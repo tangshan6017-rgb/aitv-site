@@ -265,7 +265,8 @@ function mergeItems(items){
 }
 
 /* ---------- views ---------- */
-function show(v){
+let curView='home';
+function show(v){ curView=v;
   document.querySelectorAll('.view').forEach(el => el.classList.remove('on'));
   $('#v-' + v).classList.add('on');
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
@@ -417,6 +418,7 @@ function renderCats(){
     const cat = CATS.find(c => c.key === b.dataset.cat);
     const sub = b.dataset.sub ? cat.subs.find(a => a[0] === b.dataset.sub) : null;
     catBrowse = {cat, sub, title: sub ? sub[0] : cat.name, page: 0, items: [], seen: new Map(), done: false};
+    if(window.__pushCat)window.__pushCat();
     renderCatBrowse();
     loadCatPage();
   });
@@ -434,7 +436,7 @@ function renderCatBrowse(){
       : '<div class="empty">正在从 5 个源加载…</div>'}</div>
     ${b.items.length && !b.done ? '<button class="loadmore" id="catMore">加载更多</button>' : ''}
     ${b.done && b.items.length ? '<div class="empty">没有更多了</div>' : ''}`;
-  $('#catBack').onclick = () => { catBrowse = null; renderCats(); };
+  $('#catBack').onclick = () => { if(window.__goBack)window.__goBack(); else {catBrowse=null;renderCats();} };
   $('#catBody').querySelectorAll('[data-open]').forEach(el => el.onclick = () =>
     openDetail(b.items[+el.dataset.open.split(':')[1]]));
   const more = $('#catMore');
@@ -597,21 +599,54 @@ function closePlayer(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   /* detail stays open underneath, so back returns to detail */
 }
-/* system/browser swipe-back: close player first, then detail */
+/* navigation stack + swipe back (v2.4): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
-let pushedDetail=false, pushedPlayer=false;
+let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
 openDetail=function(m,autoplay){ _openDetail(m,autoplay); if(!pushedDetail){history.pushState({aitv:'detail'},'');pushedDetail=true;} };
 const _startPlay=startPlay;
 startPlay=function(){ _startPlay(); if(!pushedPlayer){history.pushState({aitv:'player'},'');pushedPlayer=true;} };
+window.__pushCat=function(){ if(!pushedCat){history.pushState({aitv:'catlist'},'');pushedCat=true;} };
+function closeDetail(){ pushedDetail=false; $('#detail').classList.remove('on'); }
+function exitCatList(){ pushedCat=false; catBrowse=null; if(curView==='cat')renderCats(); }
+function goBack(){
+  if($('#player').classList.contains('on')){ if(pushedPlayer){history.back();} else closePlayer(); return true; }
+  if($('#detail').classList.contains('on')){ if(pushedDetail){history.back();} else closeDetail(); return true; }
+  if(curView==='cat' && catBrowse){ if(pushedCat){history.back();} else exitCatList(); return true; }
+  if(curView!=='home'){ show('home'); return true; }
+  return false;
+}
+window.__goBack=goBack;
 addEventListener('popstate',()=>{
   if($('#player').classList.contains('on')){pushedPlayer=false;closePlayer();}
-  else if($('#detail').classList.contains('on')){pushedDetail=false;$('#detail').classList.remove('on');}
+  else if($('#detail').classList.contains('on')){closeDetail();}
+  else if(curView==='cat' && catBrowse){exitCatList();}
+  else if(curView!=='home'){show('home');}
 });
-/* left-edge swipe back in player and detail */
-let edgeX=null,edgeY=null;
-document.addEventListener('touchstart',e=>{const t=e.touches[0];edgeX=t.clientX<28?t.clientX:null;edgeY=t.clientY;},{passive:true});
-document.addEventListener('touchend',e=>{if(edgeX===null)return;const t=e.changedTouches[0];const dx=t.clientX-edgeX,dy=Math.abs(t.clientY-edgeY);edgeX=null;if(dx>80&&dy<80){if($('#player').classList.contains('on'))closePlayer();else if($('#detail').classList.contains('on'))$('#detail').classList.remove('on');}},{passive:true});
+/* global swipe back: left-edge swipe right anywhere; also rightward swipe anywhere
+   that isn't a horizontally scrollable strip (home rows/tabs keep their scroll);
+   right-edge swipe left also exits on non-player pages. Vertical scroll & taps untouched. */
+let swX=null,swY=null,swT=0,swH=false,swipeAt=0;
+function inHScroll(el){ for(let n=el;n&&n!==document.body;n=n.parentElement){
+  if(n.classList&&(n.classList.contains('row')||n.classList.contains('tabs')||n.classList.contains('catsubs')))return true;
+  const st=getComputedStyle(n); if((st.overflowX==='auto'||st.overflowX==='scroll')&&n.scrollWidth>n.clientWidth+4)return true;
+} return false; }
+document.addEventListener('touchstart',e=>{ if(e.touches.length!==1){swX=null;return;}
+  const t=e.touches[0]; swX=t.clientX; swY=t.clientY; swT=Date.now();
+  swH=inHScroll(e.target)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+},{passive:true});
+document.addEventListener('touchend',e=>{ if(swX===null)return;
+  const t=e.changedTouches[0], dx=t.clientX-swX, dy=t.clientY-swY, x0=swX, h=swH;
+  swX=null;
+  if(Date.now()-swT>900||Math.abs(dy)>70)return;
+  const playerOn=$('#player').classList.contains('on');
+  const edgeRight = x0<24 && dx>70;
+  const anywhereRight = !h && !playerOn && dx>80 && dx>Math.abs(dy)*1.6;
+  const edgeLeft = !playerOn && x0>innerWidth-24 && dx<-70;
+  if(edgeRight||anywhereRight||edgeLeft){ if(goBack())swipeAt=Date.now(); }
+},{passive:true});
+/* swallow the click that follows a swipe so posters don't open by accident */
+document.addEventListener('click',e=>{ if(Date.now()-swipeAt<350){e.preventDefault();e.stopPropagation();} },true);
 $('#pSwitch').onclick = () => failSwitch('手动换源');
 $('#pPrev').onclick = () => playCurrent(curEpIdx - 1);
 $('#pNext').onclick = () => playCurrent(curEpIdx + 1);
@@ -771,7 +806,7 @@ loadHome();
 <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
 <div style="text-align:center;padding:24px;width:min(320px,90vw)">
 <div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
-<div style="margin:12px 0 20px;color:#aaa">v2.3 · 输入访问密码</div>
+<div style="margin:12px 0 20px;color:#aaa">v2.4 · 输入访问密码</div>
 <input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
 <div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
 <button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
