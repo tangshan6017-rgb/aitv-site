@@ -109,6 +109,10 @@ video{width:100%;height:100%;display:block}
 .loadmore{display:block;margin:18px auto 8px;background:#f5c518;color:#000;border:0;border-radius:999px;padding:13px 38px;font-size:16px;font-weight:800;cursor:pointer}
 .loadmore:disabled{background:#333;color:#888}
 .backbtn{background:#1c1c1e;border:1px solid #333;color:#fff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer}
+.sechead{display:flex;align-items:baseline;margin:20px 16px 10px}.sechead h2{margin:0}.sechead .more2{margin-left:auto;color:#999;font-size:14px;cursor:pointer;background:none;border:0}.sechead .cnt{margin-left:auto;color:#999;font-size:14px}
+.hotgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:0 16px}.hotitem{display:flex;gap:8px;align-items:center;padding:9px 0;cursor:pointer;font-size:16px;white-space:nowrap;overflow:hidden}.hotitem b{color:#f5c518;font-size:13px}.hotitem span{overflow:hidden;text-overflow:ellipsis}
+.week{display:flex;gap:9px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}.day{flex:1 0 74px;background:#161616;border:1px solid #2c2c2e;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;color:#ccc}.day .w{font-size:13px;color:#999}.day .d{font-size:20px;font-weight:800;margin:4px 0}.day .c{font-size:12px;color:#888}.day.today{border-color:#f5c518;background:#2a2305;color:#f5c518}.day.today .w,.day.today .c{color:#d8b93a}.day.sel{outline:2px solid #f5c518}
+.minicard{flex:none;width:216px;display:flex;gap:10px;cursor:pointer}.minicard img,.minicard .ph{width:58px;height:80px;border-radius:9px;object-fit:cover;background:#222;flex:none}.minicard .ph{font-size:11px;padding:3px}.minicard .t{font-size:15px;font-weight:700;line-height:1.35}.minicard .s{color:#999;font-size:13px;margin-top:5px}
 @media(min-width:900px){body{max-width:1100px;margin:auto}nav{max-width:1100px;margin:auto}}
 </style></head><body>
 <header><div class="logo">Ai<b>Tv</b></div><div class="tag">AI 搜剧 · 5 个源</div></header>
@@ -271,6 +275,7 @@ function show(v){ curView=v;
   $('#v-' + v).classList.add('on');
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   window.scrollTo(0, 0);
+  if (v === 'home' && homeWeek && Date.now()-(homeWeek.at||0)>300000) loadHome();
   if (v === 'cat') renderCats();
   if (v === 'rank') renderRank();
   if (v === 'list') renderLists();
@@ -283,26 +288,70 @@ const HOT = ['战狼2','流浪地球2','庆余年','繁花','长津湖','狂飙'
 $('#hot').innerHTML = HOT.map(h => `<button class="chip">${h}</button>`).join('');
 document.querySelectorAll('#hot .chip').forEach(c => c.onclick = () => { $('#q').value = c.textContent; doSearch(); });
 
+
+let homeWeek = null, homeSelDay = null, hotExpanded = false;
+function dayKey(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+async function fetchRecent(){
+  const now = new Date();
+  const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay()+6)%7)); mon.setHours(0,0,0,0);
+  const hours = Math.max(1, Math.ceil((now - mon)/36e5) + 1);
+  const all = [];
+  await Promise.allSettled(SOURCES.map(async src => {
+    let pg = 1, total = Infinity;
+    while ((pg-1)*100 < total && pg <= 12){
+      const j = await cms(src, {ac:'detail', h:hours, pagesize:100, pg});
+      total = j.total || 0;
+      (j.list||[]).forEach(v => { const it = norm(v, src); if (it.eps.length) all.push(it); });
+      if (!(j.list||[]).length) break;
+      pg++;
+    }
+  }));
+  const mergedAll = mergeItems(all);
+  // attach best time/hits/type from variants
+  mergedAll.forEach(m => { m.time = m.variants.map(v=>v.time).sort().pop()||''; m.hits = Math.max(...m.variants.map(v=>v.hits||0)); });
+  return {mon, items: mergedAll, at: Date.now()};
+}
+function miniCard(m){
+  const it = m.variants[0];
+  return `<div class="minicard" data-open="${esc(it.key)}">${poster(it)}<div><div class="t">${esc(m.name)}</div><div class="s">${esc(m.remarks||m.type||'')}</div></div></div>`;
+}
+function renderHome(){
+  const {mon, items} = homeWeek;
+  const todayK = dayKey(new Date());
+  if (!homeSelDay) homeSelDay = todayK;
+  const days = [...Array(7)].map((_,i)=>{ const d=new Date(mon); d.setDate(mon.getDate()+i); return d; });
+  const byDay = {}; days.forEach(d=>byDay[dayKey(d)]=[]);
+  items.forEach(m=>{ const k=(m.time||'').slice(0,10); if (byDay[k]) byDay[k].push(m); });
+  Object.values(byDay).forEach(l=>l.sort((a,b)=>(b.time||'').localeCompare(a.time||'')));
+  const hot = [...items].sort((a,b)=>b.hits-a.hits).slice(0, hotExpanded?30:8);
+  const catRow = (title, re) => {
+    const list = items.filter(m=>re.test(m.type||'')).sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+    if (!list.length) return '';
+    return `<div class="sechead"><h2>${title}</h2><span class="cnt">${list.length} 部</span></div><div class="row">${list.slice(0,15).map(miniCard).join('')}</div>`;
+  };
+  const selList = byDay[homeSelDay] || [];
+  $('#homeRows').innerHTML = `
+    <div class="sechead"><h2>热门影片</h2><button class="more2" id="hotMore">${hotExpanded?'收起':'展开全部'} ▾</button></div>
+    <div class="hotgrid">${hot.map(m=>`<div class="hotitem" data-open="${esc(m.variants[0].key)}"><b>▶</b><span>${esc(m.name)}</span></div>`).join('') || '<div class="empty">暂无数据</div>'}</div>
+    <div class="sechead"><h2>📅 本周追剧</h2><span class="cnt">按日期查看影片更新</span></div>
+    <div class="week">${days.map(d=>{const k=dayKey(d);return `<div class="day ${k===todayK?'today':''} ${k===homeSelDay?'sel':''}" data-day="${k}"><div class="w">${'周一二三四五六日'[d.getDay()===0?6:d.getDay()-1] ? '周'+'一二三四五六日'[(d.getDay()+6)%7] : ''}</div><div class="d">${d.getDate()}日</div><div class="c">${byDay[k].length}部</div></div>`}).join('')}</div>
+    <div class="sechead"><h2>${homeSelDay===todayK?'今日更新':homeSelDay.slice(5)+' 更新'}</h2><span class="cnt">${selList.length} 部</span></div>
+    ${selList.length?`<div class="row">${selList.slice(0,20).map(miniCard).join('')}</div>`:'<div class="empty">这一天暂无更新</div>'}
+    ${catRow('电视剧',/剧/)}${catRow('动漫',/动漫|动画/)}${catRow('综艺',/综艺/)}${catRow('电影',/电影|片/)}`;
+  bindCards($('#homeRows'));
+  $('#hotMore').onclick = () => { hotExpanded = !hotExpanded; renderHome(); };
+  document.querySelectorAll('.day').forEach(el => el.onclick = () => { homeSelDay = el.dataset.day; renderHome(); });
+}
 async function loadHome(){
   try {
-    const j = await cms(SOURCES[0], {ac:'detail', pg:1});
-    const items = (j.list || []).map(v => norm(v, SOURCES[0])).filter(i => i.eps.length);
-    items.forEach(i => catalog.set(i.key, i));
-    const rows = [
-      ['最新更新', items.slice(0, 14)],
-      ['电视剧', items.filter(i => /剧/.test(i.type)).slice(0, 14)],
-      ['电影', items.filter(i => /电影|片/.test(i.type)).slice(0, 14)],
-      ['动漫', items.filter(i => /动漫|动画/.test(i.type)).slice(0, 14)],
-      ['综艺', items.filter(i => /综艺/.test(i.type)).slice(0, 14)]
-    ].filter(r => r[1].length);
-    $('#homeRows').innerHTML = rows.map(([t, list]) =>
-      `<h2>${t}</h2><div class="row">${list.map(cardHTML).join('')}</div>`).join('')
-      || '<div class="empty">暂时没拿到片源，点上面搜一下试试</div>';
-    bindCards($('#homeRows'));
+    homeWeek = await fetchRecent();
+    if (!homeWeek.items.length) throw new Error('empty');
+    renderHome();
   } catch(e){
     $('#homeRows').innerHTML = '<div class="empty">片源连不上，检查网络后刷新</div>';
   }
 }
+
 function bindCards(root){
   root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => {
     const it = catalog.get(el.dataset.open);
@@ -599,7 +648,7 @@ function closePlayer(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   /* detail stays open underneath, so back returns to detail */
 }
-/* navigation stack + swipe back (v2.4): player > detail > category list > category > home */
+/* navigation stack + swipe back (v2.5): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
@@ -806,7 +855,7 @@ loadHome();
 <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
 <div style="text-align:center;padding:24px;width:min(320px,90vw)">
 <div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
-<div style="margin:12px 0 20px;color:#aaa">v2.4 · 输入访问密码</div>
+<div style="margin:12px 0 20px;color:#aaa">v2.5 · 输入访问密码</div>
 <input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
 <div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
 <button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
