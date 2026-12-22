@@ -64,14 +64,15 @@ nav .ic{display:block;font-size:20px;margin-bottom:2px}
 .srcs button.on{background:#f5c518;border-color:#f5c518;font-weight:800}
 .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
 .eps button{border:1px solid #e3e3e3;background:#fafafa;border-radius:10px;padding:11px 4px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eps button.on{background:#f5c518;border-color:#f5c518;font-weight:800}
 .dfoot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:61}
 .dfoot .btn{flex:1;padding:14px;font-size:16px}
 /* player */
-.player{position:fixed;inset:0;background:#000;z-index:80;display:none;flex-direction:column}
-.player.on{display:flex}
+.player{position:sticky;top:0;background:#000;z-index:65;display:none}
+.player.on{display:block}
 .ptitle{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:relative;z-index:5;flex:none} .ptitle button{min-height:44px;min-width:84px;font-size:16px;touch-action:manipulation;cursor:pointer} .ptitle{display:flex;gap:12px;align-items:center;font-size:16px}
 .ptitle button{background:#222;color:#fff;border:0;border-radius:999px;padding:7px 14px}
-.vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;margin:auto 0}
+.vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 video{width:100%;height:100%;display:block}
 .loading{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.55);border:2px solid #f5c518;pointer-events:none;text-align:center;padding:16px}
 .loading.on{display:flex}
@@ -82,7 +83,7 @@ video{width:100%;height:100%;display:block}
 .bigplay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:0;color:#f5c518;font-size:74px}
 .bigplay.on{display:flex}
 .seekhint{position:absolute;top:42%;left:0;right:0;text-align:center;font-size:26px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
-.pctrl{display:flex;gap:10px;justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
+.pctrl{display:flex;gap:8px;justify-content:center;padding:10px 10px 12px;flex-wrap:wrap;background:#000}
 .pctrl button{background:#1c1c1e;color:#fff;border:1px solid #333;border-radius:999px;padding:10px 18px;font-size:15px}
 /* lists / mine */
 .panel{margin:14px 16px;background:#161616;border:1px solid #2a2a2a;border-radius:18px;padding:16px}
@@ -154,11 +155,7 @@ video{width:100%;height:100%;display:block}
   <button data-v="mine"><span class="ic">◉</span>我的</button>
 </nav>
 
-<div class="overlay" id="detail"><div class="in" id="detailIn"></div>
-  <div class="dfoot"><button class="btn" id="dFav">加入片单</button><button class="btn play" id="dPlay">▶ 立即播放</button></div>
-</div>
-
-<div class="player" id="player">
+<div class="overlay" id="detail"><div class="player" id="player">
   <div class="ptitle"><button id="pBack">‹ 返回</button><span id="pName"></span><span class="y" id="pSrc"></span></div>
   <div class="vwrap" id="vwrap">
     <video id="video" controls playsinline webkit-playsinline></video>
@@ -172,6 +169,10 @@ video{width:100%;height:100%;display:block}
     <button id="pSwitch">立即换源</button><button id="pFull">⛶ 全屏</button>
   </div>
 </div>
+<div class="in" id="detailIn"></div>
+  <div class="dfoot"><button class="btn" id="dFav">加入片单</button><button class="btn play" id="dPlay">▶ 立即播放</button></div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
 const TV = /[?&]tv=1\b/.test(location.search) || location.hash.includes('tv');
@@ -551,6 +552,7 @@ function paintRank(cat, list, ok){
 
 /* ---------- detail ---------- */
 function openDetail(m, autoplay){
+  stopPlayback();
   current = m; curSrcIdx = 0; curEpIdx = 0;
   renderDetail();
   $('#detail').classList.add('on');
@@ -572,10 +574,15 @@ function renderDetail(){
     <div class="srcs">${m.variants.map((x, i) =>
       `<button class="${i === curSrcIdx ? 'on' : ''}" data-src="${i}">${esc(x.srcName)}（${x.eps.length}集）</button>`).join('')}</div>
     <h3 style="margin:8px 0">剧集列表</h3>
-    <div class="eps">${v.eps.map((e, i) => `<button data-ep="${i}">${esc(e.name)}</button>`).join('')}</div>`;
-  $('#dClose').onclick = () => $('#detail').classList.remove('on');
+    <div class="eps">${v.eps.map((e, i) => `<button class="${i === curEpIdx && $('#player').classList.contains('on') ? 'on' : ''}" data-ep="${i}">${esc(e.name)}</button>`).join('')}</div>`;
+  $('#dClose').onclick = () => { stopPlayback(); $('#detail').classList.remove('on'); };
   $('#synMore').onclick = () => { const s = $('#syn'); s.classList.toggle('open'); $('#synMore').textContent = s.classList.contains('open') ? '收起' : '展开'; };
-  $('#detailIn').querySelectorAll('[data-src]').forEach(b => b.onclick = () => { curSrcIdx = +b.dataset.src; renderDetail(); });
+  $('#detailIn').querySelectorAll('[data-src]').forEach(b => b.onclick = () => {
+    curSrcIdx = +b.dataset.src;
+    curEpIdx = Math.min(curEpIdx, current.variants[curSrcIdx].eps.length - 1);
+    renderDetail();
+    if ($('#player').classList.contains('on')) playCurrent(curEpIdx);
+  });
   $('#detailIn').querySelectorAll('[data-ep]').forEach(b => b.onclick = () => playCurrent(+b.dataset.ep));
 }
 $('#dPlay').onclick = () => current && playCurrent(0);
@@ -598,6 +605,8 @@ function startPlay(){
   const v = current.variants[curSrcIdx], ep = v.eps[curEpIdx];
   if (!ep) return toast('这一集没有播放地址');
   $('#player').classList.add('on');
+  $('#detail').scrollTop = 0;
+  renderDetail();
   $('#pName').textContent = current.name + ' · ' + ep.name;
   $('#pSrc').textContent = v.srcName;
   $('#bigPlay').classList.remove('on');
@@ -642,26 +651,23 @@ video.addEventListener('ended', () => {
 });
 $('#bigPlay').onclick = () => video.play().catch(() => toast('点播放键再试'));
 $('#pBack').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closePlayer(); });
-function closePlayer(){
-  clearTimeout(playTimer); clearInterval(histTimer);
+function stopPlayback(){
+  clearTimeout(playTimer);
   try { video.pause(); } catch(e){}
   if (hls){ hls.destroy(); hls = null; }
-  $('#player').classList.remove('on'); pushedPlayer=false;
+  const pl = $('#player'); if (pl) pl.classList.remove('on');
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  /* detail stays open underneath, so back returns to detail */
 }
-/* navigation stack + swipe back (v2.6): player > detail > category list > category > home */
+function closePlayer(){ stopPlayback(); renderDetail(); }
+/* navigation stack + swipe back (v2.7): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
 openDetail=function(m,autoplay){ _openDetail(m,autoplay); if(!pushedDetail){history.pushState({aitv:'detail'},'');pushedDetail=true;} };
-const _startPlay=startPlay;
-startPlay=function(){ _startPlay(); if(!pushedPlayer){history.pushState({aitv:'player'},'');pushedPlayer=true;} };
 window.__pushCat=function(){ if(!pushedCat){history.pushState({aitv:'catlist'},'');pushedCat=true;} };
-function closeDetail(){ pushedDetail=false; $('#detail').classList.remove('on'); }
+function closeDetail(){ pushedDetail=false; stopPlayback(); $('#detail').classList.remove('on'); }
 function exitCatList(){ pushedCat=false; catBrowse=null; if(curView==='cat')renderCats(); }
 function goBack(){
-  if($('#player').classList.contains('on')){ if(pushedPlayer){history.back();} else closePlayer(); return true; }
   if($('#detail').classList.contains('on')){ if(pushedDetail){history.back();} else closeDetail(); return true; }
   if(curView==='cat' && catBrowse){ if(pushedCat){history.back();} else exitCatList(); return true; }
   if(curView!=='home'){ show('home'); return true; }
@@ -669,8 +675,7 @@ function goBack(){
 }
 window.__goBack=goBack;
 addEventListener('popstate',()=>{
-  if($('#player').classList.contains('on')){pushedPlayer=false;closePlayer();}
-  else if($('#detail').classList.contains('on')){closeDetail();}
+  if($('#detail').classList.contains('on')){closeDetail();}
   else if(curView==='cat' && catBrowse){exitCatList();}
   else if(curView!=='home'){show('home');}
 });
@@ -684,16 +689,15 @@ function inHScroll(el){ for(let n=el;n&&n!==document.body;n=n.parentElement){
 } return false; }
 document.addEventListener('touchstart',e=>{ if(e.touches.length!==1){swX=null;return;}
   const t=e.touches[0]; swX=t.clientX; swY=t.clientY; swT=Date.now();
-  swH=inHScroll(e.target)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+  swH=inHScroll(e.target)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!!e.target.closest('#vwrap');
 },{passive:true});
 document.addEventListener('touchend',e=>{ if(swX===null)return;
   const t=e.changedTouches[0], dx=t.clientX-swX, dy=t.clientY-swY, x0=swX, h=swH;
   swX=null;
   if(Date.now()-swT>900||Math.abs(dy)>70)return;
-  const playerOn=$('#player').classList.contains('on');
-  const edgeRight = x0<24 && dx>70;
-  const anywhereRight = !h && !playerOn && dx>80 && dx>Math.abs(dy)*1.6;
-  const edgeLeft = !playerOn && x0>innerWidth-24 && dx<-70;
+  const edgeRight = !h && x0<24 && dx>70;
+  const anywhereRight = !h && dx>80 && dx>Math.abs(dy)*1.6;
+  const edgeLeft = !h && x0>innerWidth-24 && dx<-70;
   if(edgeRight||anywhereRight||edgeLeft){ if(goBack())swipeAt=Date.now(); }
 },{passive:true});
 /* swallow the click that follows a swipe so posters don't open by accident */
@@ -857,7 +861,7 @@ loadHome();
 <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
 <div style="text-align:center;padding:24px;width:min(320px,90vw)">
 <div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
-<div style="margin:12px 0 20px;color:#aaa">v2.6 · 输入访问密码</div>
+<div style="margin:12px 0 20px;color:#aaa">v2.7 · 输入访问密码</div>
 <input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
 <div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
 <button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
