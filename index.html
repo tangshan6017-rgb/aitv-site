@@ -3,6 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AiTv</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/p2p-media-loader-core@0.6.2/build/p2p-media-loader-core.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/p2p-media-loader-hlsjs@0.6.2/build/p2p-media-loader-hlsjs.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#0a0a0a;color:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:76px}
@@ -118,11 +120,99 @@ video{width:100%;height:100%;display:block}
 .hotgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:0 16px}.hotitem{display:flex;gap:8px;align-items:center;padding:9px 0;cursor:pointer;font-size:16px;white-space:nowrap;overflow:hidden}.hotitem b{color:#f5c518;font-size:13px}.hotitem span{overflow:hidden;text-overflow:ellipsis}
 .week{display:flex;gap:9px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}.day{flex:1 0 74px;background:#161616;border:1px solid #2c2c2e;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;color:#ccc}.day .w{font-size:13px;color:#999}.day .d{font-size:20px;font-weight:800;margin:4px 0}.day .c{font-size:12px;color:#888}.day.today{border-color:#f5c518;background:#2a2305;color:#f5c518}.day.today .w,.day.today .c{color:#d8b93a}.day.sel{outline:2px solid #f5c518}
 .minicard{flex:none;width:216px;display:flex;gap:10px;cursor:pointer}.minicard img,.minicard .ph{width:58px;height:80px;border-radius:9px;object-fit:cover;background:#222;flex:none}.minicard .ph{font-size:11px;padding:3px}.minicard .t{font-size:15px;font-weight:700;line-height:1.35}.minicard .s{color:#999;font-size:13px;margin-top:5px}
+
+/* ===== v3.0 theme / liquid / mine / settings / danmaku ===== */
+:root{--bg:#0a0a0a;--card:#161616;--card2:#1c1c1e;--cardA:rgba(28,28,30,.72);--text:#fff;--muted:#999;--muted2:#ccc;--border:#2a2a2a;--input:#0f0f0f;--navbg:rgba(16,16,16,.96);--radius:18px}
+html[data-theme="light"]{--bg:#f4f4f6;--card:#fff;--card2:#fff;--cardA:rgba(255,255,255,.75);--text:#111;--muted:#777;--muted2:#444;--border:#e2e2e6;--input:#f7f7f9;--navbg:rgba(255,255,255,.96)}
+body{background:var(--bg);color:var(--text)}
+header .tag,.card .s,.empty,.rm,.rankm{color:var(--muted)}
+.searchbox{background:var(--card2);border-color:var(--border)}
+.searchbox textarea{color:var(--text)}
+.seg{background:var(--border)} .seg button{color:var(--muted)}
+.chip{background:var(--card2);border-color:var(--border);color:var(--muted2)}
+.card img,.ph,.dflex img,.dflex .ph,.rankrow img,.rankrow .ph,.minicard img,.minicard .ph{background:var(--border)}
+nav{background:var(--navbg);border-top-color:var(--border)}
+.overlay{background:var(--bg);color:var(--text)}
+.player,.pctrl,.dmbar{background:var(--bg)}
+.ptitle button{color:var(--text)} #pName{color:var(--text)}
+.pctrl button{color:var(--muted2)}
+.syn{color:var(--muted2)}
+.srcs button,.eps button{background:var(--card);border-color:var(--border);color:var(--muted2)}
+.dfoot{background:var(--navbg);border-top-color:var(--border)}
+.dfoot .btn{background:var(--card2);color:var(--text);border-color:var(--border)}
+.x{background:var(--card2);color:var(--text)}
+.panel{background:var(--card);border-color:var(--border);border-radius:var(--radius)}
+.panel input,.panel select{background:var(--input);border-color:var(--border);color:var(--text)}
+.tabs button{background:var(--card);border-color:var(--border);color:var(--muted2)}
+.stat{border-bottom-color:var(--border);color:var(--muted2)}
+.catsubs button,.backbtn{background:var(--card2);border-color:var(--border);color:var(--muted2)}
+.catmain{color:var(--text)}
+html[data-theme="light"] .catmain{background:linear-gradient(120deg,#fff3c4,#fff);border-color:#e8d98a}
+.rankrow{border-bottom-color:var(--border)}
+.day{background:var(--card);border-color:var(--border);color:var(--muted2)}
+html.liquid{--radius:26px}
+html.liquid .panel,html.liquid .searchbox,html.liquid .libcard,html.liquid .svc,html.liquid .profile,html.liquid .setcard,html.liquid .white{border-radius:26px;background:var(--cardA);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html.liquid nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--border);border-radius:26px;background:var(--cardA);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-bottom:0;overflow:hidden}
+html.liquid .chip,html.liquid .day{border-radius:18px}
+.minehead{font-size:20px;font-weight:800;text-align:center;padding:6px 0 14px}
+.profile{margin:0 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:center}
+.avatar{flex:none;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#3a3205,#161616);border:2px solid #f5c518;color:#f5c518;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.pname{font-size:19px;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{background:rgba(245,197,24,.16);border:1px solid #8a6d00;color:#f5c518;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.pstats{color:var(--muted);font-size:13px;margin-top:6px}
+.minesec{font-size:18px;font-weight:800;margin:22px 16px 12px}
+.libgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:0 16px}
+.libcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 14px;cursor:pointer;text-align:left;color:var(--text)}
+.libic{width:40px;height:40px;border-radius:12px;background:rgba(245,197,24,.16);color:#f5c518;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.libcard .lt{font-size:15px;font-weight:700}.libcard .lc{font-size:22px;font-weight:900;margin-top:8px}.libcard .lc small{font-size:12px;color:var(--muted);font-weight:400}
+.svc{margin:0 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.svcrow{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);padding:15px 16px;font-size:16px;cursor:pointer;text-align:left}
+.svcrow:last-child{border-bottom:0}
+.svcrow .libic{margin:0;width:38px;height:38px;font-size:18px}
+.svcrow .chev{margin-left:auto;color:var(--muted)}
+.svcrow.red{color:#ff7b72}.svcrow.red .libic{background:rgba(255,90,80,.14);color:#ff7b72}
+.sheet{z-index:70}.sheet .in{padding-bottom:60px}
+.sheethead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sheethead button{width:40px;height:40px;border-radius:12px;border:0;background:var(--card2);color:var(--text);font-size:19px;cursor:pointer}
+.sheethead h3{margin:0;font-size:21px}
+.setsec{font-size:15px;font-weight:800;margin:20px 2px 10px}
+.setcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.setrow{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--border)}
+.setrow:last-child{border-bottom:0}
+.setrow .sl{flex:1;min-width:0}.setrow .sl b{font-size:16px;font-weight:600;display:block}
+.setrow .sl span{color:var(--muted);font-size:13px;display:block;margin-top:3px;line-height:1.45}
+.setrow select{background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 10px;font-size:15px;max-width:46%}
+.seg2{display:flex;background:var(--input);border:1px solid var(--border);border-radius:12px;padding:3px;flex:none}
+.seg2 button{border:0;background:none;color:var(--muted);padding:7px 13px;border-radius:9px;font-size:14px;cursor:pointer}
+.seg2 button.on{background:rgba(245,197,24,.18);color:#f5c518;font-weight:700;box-shadow:inset 0 0 0 1px #f5c518}
+.switch{position:relative;flex:none;width:52px;height:31px;appearance:none;-webkit-appearance:none;background:#3a3a3c;border-radius:999px;cursor:pointer;transition:.2s;margin:0}
+.switch:checked{background:#f5c518}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:.2s}
+.switch:checked::after{left:23px}
+html[data-theme="light"] .switch{background:#d8d8de}
+.sessrow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);padding:14px 16px;cursor:pointer;text-align:left;font-size:16px}
+.sessrow small{color:var(--muted);margin-left:auto;flex:none;font-size:12px}
+.dm-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.dm-item{position:absolute;left:100%;white-space:nowrap;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.85);animation-name:dmMove;animation-timing-function:linear;animation-fill-mode:forwards;will-change:transform}
+@keyframes dmMove{to{transform:translateX(calc(-100vw - 100%))}}
+.dmbar{display:none;gap:8px;padding:4px 14px 8px;align-items:center}
+.dmbar.on{display:flex}
+.dmbar input{flex:1;background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:9px 14px;font-size:14px;outline:0}
+.dmbar button{background:#f5c518;color:#000;border:0;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer}
+video.enhance{filter:contrast(1.08) saturate(1.2) brightness(1.03)}
+.fsask{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:none;gap:8px;background:rgba(0,0,0,.72);border:1px solid #444;border-radius:999px;padding:6px}
+.fsask.on{display:flex}
+.fsask button{border:0;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;background:#2c2c2e;color:#fff}
+.fsask button.yb{background:#f5c518;color:#000;font-weight:800}
+#announce{margin:12px 16px 0;background:rgba(245,197,24,.14);border:1px solid #8a6d00;color:var(--text);border-radius:14px;padding:12px 14px;gap:10px;align-items:center;font-size:14px;line-height:1.5}
+#announce button{background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer}
+
 @media(min-width:900px){body{max-width:1100px;margin:auto}nav{max-width:1100px;margin:auto}}
 </style></head><body>
 <header><div class="logo">Ai<b>Tv</b></div><div class="tag">AI 搜剧 · 7 个源</div></header>
 
 <section id="v-home" class="view on">
+  <div id="announce" style="display:none"></div>
   <div class="searchbox">
     <textarea id="q" rows="2" placeholder="今天你想看什么？"></textarea>
     <div class="srow">
@@ -166,16 +256,20 @@ video{width:100%;height:100%;display:block}
     <div class="loading" id="loading"><div class="spin"></div><div id="loadTxt">正在准备播放</div></div>
     <button class="bigplay" id="bigPlay">▶</button>
     <div class="seekhint" id="seekHint"></div>
+    <div class="dm-layer" id="dmLayer"></div>
+    <div class="fsask" id="fsAsk"><button class="yb" id="fsAskYes">全屏</button><button id="fsAskNo">内嵌播放</button></div>
   </div>
   <div class="pctrl">
     <button id="pPrev">上一集</button><button id="pNext">下一集</button>
     <button id="pSwitch">换源</button><button id="pFull">全屏</button>
   </div>
+  <div class="dmbar" id="dmBar"><input id="dmInput" placeholder="发一条本机弹幕" maxlength="60"><button id="dmSend">发送</button></div>
 </div>
 <div class="in" id="detailIn"></div>
   <div class="dfoot"><button class="btn" id="dFav">加入片单</button><button class="btn play" id="dPlay">▶ 立即播放</button></div>
 </div>
 
+<div class="overlay sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const TV = /[?&]tv=1\b/.test(location.search) || location.hash.includes('tv');
@@ -208,6 +302,48 @@ function isAdultItem(m){
 }
 const visibleItem = m => c8Enabled() || !isAdultItem(m);
 const visibleItems = items => (items || []).filter(visibleItem);
+
+/* v3.0 settings (all persisted, all real) */
+const SET = {
+  theme: () => store.get('theme', 'dark'),          // auto|light|dark
+  layout: () => store.get('layout', 'classic'),     // classic|liquid
+  linePref: () => store.get('linePref', true),      // on=优先默认源 off=自动优选第一个可用
+  skipIntro: () => store.get('skipIntro', false),
+  skipIntroSec: () => store.get('skipIntroSec', 90),
+  skipOutro: () => store.get('skipOutro', false),
+  skipOutroSec: () => store.get('skipOutroSec', 60),
+  fsMode: () => store.get('fsMode', 'inline'),      // inline|ask|auto (default inline: no auto fullscreen)
+  enhance: () => store.get('enhance', false),
+  danmaku: () => store.get('danmaku', true),
+  dmSize: () => store.get('dmSize', 16),
+  dmOpacity: () => store.get('dmOpacity', 0.9),
+  dmSpeed: () => store.get('dmSpeed', 'normal'),    // slow|normal|fast
+  p2p: () => store.get('p2p', false)
+};
+function applyAppearance(){
+  const t = SET.theme();
+  const resolved = t === 'auto'
+    ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;
+  document.documentElement.dataset.theme = resolved;
+  document.documentElement.classList.toggle('liquid', SET.layout() === 'liquid');
+}
+applyAppearance();
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => { if (SET.theme() === 'auto') applyAppearance(); });
+/* pure helpers (logic-tested) */
+function skipIntroTarget(cur, dur, on, sec){ return (on && dur > sec + 120 && cur < sec) ? sec : null; }
+function skipOutroHit(cur, dur, on, sec){ return !!(on && dur > sec + 120 && dur - cur <= sec && cur > 0); }
+function dmDue(items, cur, shown){ return (items || []).filter((d, i) => !shown.has(i) && Math.abs(d.t - cur) < 0.7); }
+const disabledSrcs = () => store.get('disabledSrcs', []);
+const enabledSources = () => SOURCES.filter(x => !disabledSrcs().includes(x.id));
+function updateAnnounce(){
+  const a = store.get('announce', {on: false, text: ''});
+  const el = document.getElementById('announce'); if (!el) return;
+  const showIt = a.on && a.text && sessionStorage.getItem('aitv_announce_closed') !== a.text;
+  el.style.display = showIt ? 'flex' : 'none';
+  if (showIt) el.innerHTML = '<span style="flex:1">📣 ' + esc(a.text) + '</span><button id="annClose" aria-label="关闭公告">✕</button>';
+  const b = document.getElementById('annClose');
+  if (b) b.onclick = () => { sessionStorage.setItem('aitv_announce_closed', a.text); updateAnnounce(); };
+}
 
 /* ---------- CMS fetch via proxy (own /api first, aitv-proxy fallback) ---------- */
 async function fetchJSON(url){
@@ -282,7 +418,9 @@ function mergeItems(items){
   }
   const order = Object.fromEntries(SOURCES.map((s,i) => [s.id, i]));
   const def = store.get('defSrc', 'hongniu');
-  for (const m of map.values()) m.variants.sort((a,b) => (a.srcId === def ? -1 : b.srcId === def ? 1 : order[a.srcId] - order[b.srcId]));
+  for (const m of map.values()) m.variants.sort((a,b) => SET.linePref()
+    ? (a.srcId === def ? -1 : b.srcId === def ? 1 : order[a.srcId] - order[b.srcId])
+    : ((b.eps.length > 0) - (a.eps.length > 0)) || order[a.srcId] - order[b.srcId]);
   return [...map.values()].sort((a,b) => b.variants.length - a.variants.length);
 }
 
@@ -293,7 +431,8 @@ function show(v){ curView=v;
   $('#v-' + v).classList.add('on');
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   window.scrollTo(0, 0);
-  if (v === 'home' && homeWeek && Date.now()-(homeWeek.at||0)>300000) loadHome();
+  if (v === 'home' && homeWeek && Date.now()-(homeWeek.at||0)>300000) updateAnnounce();
+loadHome();
   if (v === 'cat') renderCats();
   if (v === 'rank') renderRank();
   if (v === 'list') renderLists();
@@ -314,7 +453,7 @@ async function fetchRecent(){
   const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay()+6)%7)); mon.setHours(0,0,0,0);
   const hours = Math.max(1, Math.ceil((now - mon)/36e5) + 1);
   const all = [];
-  await Promise.allSettled(SOURCES.map(async src => {
+  await Promise.allSettled(enabledSources().map(async src => {
     let pg = 1, total = Infinity;
     while ((pg-1)*100 < total && pg <= 12){
       const j = await cms(src, {ac:'detail', h:hours, pagesize:100, pg});
@@ -396,9 +535,12 @@ async function doSearch(){
   const raw = $('#q').value.trim();
   if (!raw) return toast('先输入片名');
   const kw = mode === 'smart' ? smartKeyword(raw) : raw;
+  try { const sk = 'sessions_' + (typeof user === 'function' ? (user() || 'guest') : 'guest');
+    const ss = store.get(sk, []).filter(x => !(x.q === raw && x.mode === mode));
+    ss.unshift({q: raw, mode, kw, at: Date.now()}); store.set(sk, ss.slice(0, 50)); } catch(e){}
   show('search');
-  $('#results').innerHTML = `<h3>正在搜「${esc(kw)}」…</h3><div class="empty">7 个源一起找</div>`;
-  const settled = await Promise.allSettled(SOURCES.map(async s => {
+  $('#results').innerHTML = `<h3>正在搜「${esc(kw)}」…</h3><div class="empty">${enabledSources().length} 个源一起找</div>`;
+  const settled = await Promise.allSettled(enabledSources().map(async s => {
     const j = await cms(s, {ac:'detail', wd:kw});
     return (j.list || []).map(v => norm(v, s)).filter(i => i.eps.length);
   }));
@@ -431,7 +573,7 @@ function renderResults(kw, filter){
 </script>
 <script>
 
-/* ---------- categories + ranking (v2.3) ---------- */
+/* ---------- categories + ranking ---------- */
 const CATS = [
   {key:'movie', name:'电影', parents:['电影','电影片'], subs:[['动作片'],['喜剧片'],['爱情片'],['科幻片'],['恐怖片'],['剧情片'],['战争片'],['惊悚片'],['悬疑片'],['犯罪片'],['古装片'],['历史片'],['家庭片'],['灾难片'],['纪录片','记录片'],['动画片','动画电影','动漫电影'],['短片']]},
   {key:'tv', name:'电视剧', parents:['连续剧','电视剧'], subs:[['国产剧','内地剧'],['香港剧','港澳剧'],['韩国剧','韩剧'],['欧美剧'],['台湾剧'],['日本剧','日剧'],['海外剧'],['泰国剧','泰剧','马泰剧']]},
@@ -449,7 +591,7 @@ let classMapP = null;
 function loadClassMap(){
   if (!classMapP) classMapP = (async () => {
     const map = {};
-    await Promise.allSettled(SOURCES.map(async s => {
+    await Promise.allSettled(enabledSources().map(async s => {
       const j = await cms(s, {ac:'list'});
       map[s.id] = new Map((j.class || []).map(c => [c.type_name, c.type_id]));
     }));
@@ -460,7 +602,7 @@ function loadClassMap(){
 async function fetchCategory(cat, subAliases, page, pagesize, subLimit){
   const classMap = await loadClassMap();
   const jobs = [];
-  for (const s of SOURCES){
+  for (const s of enabledSources()){
     const m = classMap[s.id]; if (!m) continue;
     const names = subAliases ? [subAliases] : [cat.parents, ...cat.subs.slice(0, subLimit || 99)];
     const ids = new Set();
@@ -632,7 +774,8 @@ $('#dFav').onclick = () => current && addToList(current, 'fav');
 
 /* ---------- player ---------- */
 const video = $('#video');
-let hls = null, playTimer = null, triedSrc = new Set(), histTimer = null, playStarted = false;
+let hls = null, p2pEngine = null, playTimer = null, triedSrc = new Set(), histTimer = null, playStarted = false;
+let introDone = false, outroDone = false, dmShown = new Set(), dmLastT = 0, fsAskT = null;
 function setLoading(on, txt){
   $('#loading').classList.toggle('on', on);
   if (txt) $('#loadTxt').textContent = txt;
@@ -654,26 +797,43 @@ function startPlay(){
   $('#pName').textContent = current.name + ' · ' + ep.name;
   $('#pSrc').textContent = v.srcName;
   $('#bigPlay').classList.remove('on');
-  playStarted = false;
+  playStarted = false; introDone = false; outroDone = false; dmShown = new Set(); dmLastT = 0;
+  $('#dmLayer').innerHTML = '';
+  $('#dmBar').classList.toggle('on', SET.danmaku());
+  video.classList.toggle('enhance', SET.enhance());
   setLoading(true, '正在连接 ' + v.srcName + ' 线路');
   saveHistory();
   clearTimeout(playTimer);
   playTimer = setTimeout(() => failSwitch('15秒没出画面'), 15000);
   if (hls){ hls.destroy(); hls = null; }
+  if (p2pEngine){ try { p2pEngine.destroy(); } catch(e){} p2pEngine = null; }
   video.removeAttribute('src'); video.load();
   const native = video.canPlayType('application/vnd.apple.mpegurl');
   if (native){
     video.src = ep.url;
   } else if (window.Hls && Hls.isSupported()){
-    hls = new Hls({maxBufferLength: 30});
+    /* P2P共享加速: hls.js path only; iPhone native HLS cannot use it (labelled in settings) */
+    let loaderClass = null;
+    if (SET.p2p() && window.p2pml && p2pml.hlsjs && p2pml.hlsjs.Engine.isSupported()){
+      try { p2pEngine = new p2pml.hlsjs.Engine(); loaderClass = p2pEngine.createLoaderClass(); }
+      catch(e){ p2pEngine = null; loaderClass = null; }
+    }
+    hls = new Hls(loaderClass ? {maxBufferLength: 30, loader: loaderClass} : {maxBufferLength: 30});
+    if (p2pEngine) { try { p2pml.hlsjs.initHlsJsPlayer(hls); } catch(e){} }
     hls.loadSource(ep.url); hls.attachMedia(video);
     hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) failSwitch('线路出错'); });
   } else {
     video.src = ep.url;
   }
-  video.playsInline = true; /* inline only: never auto-fullscreen on play */
+  video.playsInline = true; /* inline only by default: no auto-fullscreen unless user set 自动全屏 */
   video.playbackRate = store.get('speed', 1);
   video.play().catch(() => { setLoading(false); $('#bigPlay').classList.add('on'); });
+  const fsm = SET.fsMode();
+  if (fsm === 'auto') enterFullscreen();
+  else if (fsm === 'ask'){
+    $('#fsAsk').classList.add('on');
+    clearTimeout(fsAskT); fsAskT = setTimeout(() => $('#fsAsk').classList.remove('on'), 6000);
+  } else $('#fsAsk').classList.remove('on');
 }
 function failSwitch(why){
   if (!$('#player').classList.contains('on')) return;
@@ -693,21 +853,73 @@ video.addEventListener('playing', () => { playStarted = true; clearTimeout(playT
 video.addEventListener('canplay', () => { playStarted = true; setLoading(false); });
 video.addEventListener('waiting', () => { if (!playStarted) setLoading(true, '缓冲中…'); });
 video.addEventListener('error', () => { if (video.currentSrc) failSwitch('播放出错'); });
+video.addEventListener('loadedmetadata', () => {
+  const target = skipIntroTarget(video.currentTime || 0, video.duration || 0, SET.skipIntro(), SET.skipIntroSec());
+  if (target !== null && !introDone){ introDone = true; video.currentTime = target; toast('已跳过片头'); }
+});
+video.addEventListener('timeupdate', () => {
+  if (!current) return;
+  const cur = video.currentTime || 0, dur = video.duration || 0;
+  if (!introDone){
+    const target = skipIntroTarget(cur, dur, SET.skipIntro(), SET.skipIntroSec());
+    if (target !== null){ introDone = true; video.currentTime = target; toast('已跳过片头'); return; }
+  }
+  if (!outroDone && skipOutroHit(cur, dur, SET.skipOutro(), SET.skipOutroSec())){
+    outroDone = true;
+    if (store.get('autoNext', true) && curEpIdx + 1 < current.variants[curSrcIdx].eps.length){
+      toast('已跳过片尾，下一集'); playCurrent(curEpIdx + 1); return;
+    }
+    video.pause(); toast('已跳过片尾'); return;
+  }
+  if (SET.danmaku()){
+    if (cur < dmLastT - 2) dmShown = new Set();
+    dmLastT = cur;
+    const items = dmItems();
+    dmDue(items, cur, dmShown).forEach(d => { dmShown.add(items.indexOf(d)); spawnDanmaku(d.text); });
+  }
+});
 video.addEventListener('ended', () => {
   if (store.get('autoNext', true) && curEpIdx + 1 < current.variants[curSrcIdx].eps.length) playCurrent(curEpIdx + 1);
 });
+/* 本机弹幕: stored per title+episode with timestamp, replayed scrolling. No external source. */
+function dmKey(){ const v = current.variants[curSrcIdx]; return current.name + '|' + (current.year || '') + '|' + (v.eps[curEpIdx] ? v.eps[curEpIdx].name : ''); }
+function dmItems(){ const all = store.get('danmaku', {}); return (current && all[dmKey()]) || []; }
+function spawnDanmaku(text){
+  const el = document.createElement('div');
+  el.className = 'dm-item'; el.textContent = text;
+  el.style.top = (6 + Math.random() * 38) + '%';
+  el.style.fontSize = SET.dmSize() + 'px';
+  el.style.opacity = SET.dmOpacity();
+  el.style.animationDuration = ({slow: 13, normal: 9, fast: 6}[SET.dmSpeed()] || 9) + 's';
+  el.onanimationend = () => el.remove();
+  $('#dmLayer').appendChild(el);
+}
+function sendDanmaku(){
+  const inp = $('#dmInput'), text = inp.value.trim();
+  if (!text || !current) return;
+  if (!SET.danmaku()) return toast('先在设置里打开显示弹幕');
+  const all = store.get('danmaku', {}), k = dmKey();
+  all[k] = (all[k] || []).concat([{t: Math.round((video.currentTime || 0) * 10) / 10, text, at: Date.now()}]).slice(-300);
+  store.set('danmaku', all);
+  dmShown.add(all[k].length - 1);
+  spawnDanmaku(text); inp.value = '';
+}
+$('#dmSend').onclick = sendDanmaku;
+$('#dmInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendDanmaku(); });
 $('#bigPlay').onclick = () => video.play().catch(() => toast('点播放键再试'));
 $('#pBack').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closePlayer(); });
 function stopPlayback(){
   clearTimeout(playTimer);
   try { video.pause(); } catch(e){}
   if (hls){ hls.destroy(); hls = null; }
+  if (p2pEngine){ try { p2pEngine.destroy(); } catch(e){} p2pEngine = null; }
+  $('#fsAsk').classList.remove('on'); $('#dmLayer').innerHTML = '';
   const pl = $('#player'); if (pl) pl.classList.remove('on');
   syncDetailChrome();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 function closePlayer(){ stopPlayback(); renderDetail(); }
-/* navigation stack + swipe back (v2.9): player > detail > category list > category > home */
+/* navigation stack + swipe back (v3.0): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
@@ -715,7 +927,13 @@ openDetail=function(m,autoplay){ _openDetail(m,autoplay); if(!pushedDetail){hist
 window.__pushCat=function(){ if(!pushedCat){history.pushState({aitv:'catlist'},'');pushedCat=true;} };
 function closeDetail(){ pushedDetail=false; stopPlayback(); $('#detail').classList.remove('on'); }
 function exitCatList(){ pushedCat=false; catBrowse=null; if(curView==='cat')renderCats(); }
+let pushedSheet=false;
+function openSheet(html){ $('#sheetIn').innerHTML = html; $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0;
+  if(!pushedSheet){ history.pushState({aitv:'sheet'},''); pushedSheet = true; } }
+function closeSheet(){ pushedSheet = false; $('#sheet').classList.remove('on'); }
+function sheetBack(){ if(pushedSheet) history.back(); else closeSheet(); }
 function goBack(){
+  if($('#sheet').classList.contains('on')){ sheetBack(); return true; }
   if($('#detail').classList.contains('on')){ if(pushedDetail){history.back();} else closeDetail(); return true; }
   if(curView==='cat' && catBrowse){ if(pushedCat){history.back();} else exitCatList(); return true; }
   if(curView!=='home'){ show('home'); return true; }
@@ -723,7 +941,8 @@ function goBack(){
 }
 window.__goBack=goBack;
 addEventListener('popstate',()=>{
-  if($('#detail').classList.contains('on')){closeDetail();}
+  if($('#sheet').classList.contains('on')){closeSheet();}
+  else if($('#detail').classList.contains('on')){closeDetail();}
   else if(curView==='cat' && catBrowse){exitCatList();}
   else if(curView!=='home'){show('home');}
 });
@@ -753,12 +972,17 @@ document.addEventListener('click',e=>{ if(Date.now()-swipeAt<350){e.preventDefau
 $('#pSwitch').onclick = () => failSwitch('手动换源');
 $('#pPrev').onclick = () => playCurrent(curEpIdx - 1);
 $('#pNext').onclick = () => playCurrent(curEpIdx + 1);
-$('#pFull').onclick = () => {
+function enterFullscreen(){
   const w = $('#vwrap');
-  if (video.webkitEnterFullscreen && /iPhone/.test(navigator.userAgent)) video.webkitEnterFullscreen();
-  else if (w.requestFullscreen) w.requestFullscreen().catch(() => {});
+  try {
+    if (video.webkitEnterFullscreen && /iPhone/.test(navigator.userAgent)) video.webkitEnterFullscreen();
+    else if (w.requestFullscreen) w.requestFullscreen().catch(() => {});
+  } catch(e){}
   if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
-};
+}
+$('#pFull').onclick = enterFullscreen;
+$('#fsAskYes').onclick = () => { $('#fsAsk').classList.remove('on'); enterFullscreen(); };
+$('#fsAskNo').onclick = () => $('#fsAsk').classList.remove('on');
 function seekBy(s){
   video.currentTime = Math.max(0, video.currentTime + s);
   const h = $('#seekHint'); h.textContent = (s > 0 ? '⏩ +' : '⏪ ') + s + '秒';
@@ -826,90 +1050,410 @@ function renderLists(){
 <script>
 /* ---------- login (local only) + settings + admin ---------- */
 function hash(s){ let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return 'h' + h.toString(36); }
+const isOwnerUser = () => { const u = user(); return !!(u && store.get('owner', null) === u); };
+const sessionsKey = () => 'sessions_' + uid();
+const getSessions = () => store.get(sessionsKey(), []);
+function sheetHead(title){ return `<div class="sheethead"><button data-sheetback>‹</button><h3>${title}</h3></div>`; }
+function bindSheetBack(){ document.querySelectorAll('[data-sheetback]').forEach(b => b.onclick = sheetBack); }
+function copyText(t, msg){
+  const done = () => toast(msg || '已复制');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(() => fallbackCopy(t, done));
+  else fallbackCopy(t, done);
+}
+function fallbackCopy(t, done){
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch(e){ toast('复制失败，长按手动复制'); }
+  ta.remove();
+}
+const siteUrl = () => location.origin + location.pathname;
+
+/* ---------- 我的 (grouped, nothing sprawled) ---------- */
 function renderMine(){
-  const u = user(), users = store.get('users', {});
-  const isOwner = u && store.get('owner', null) === u;
-  let html = '';
-  if (!u){
-    html += `<div class="panel"><h3 style="margin:4px 0">登录 AiTv</h3>
-      <div style="color:#999;font-size:14px">账号只存在这台设备上，${c8Enabled() ? '登录后有午夜片单，' : ''}历史收藏按账号分开。</div>
+  const u = user(), owner = isOwnerUser();
+  const histN = visibleCount('history'), favN = visibleCount('fav'), sessN = getSessions().length;
+  $('#mineBody').innerHTML = `
+    <div class="minehead">我的</div>
+    <div class="profile">
+      <div class="avatar">${esc(u ? u.slice(0,1).toUpperCase() : '客')}</div>
+      <div style="flex:1;min-width:0">
+        <div class="pname">${u ? esc(u) : '未登录'}${owner && !TV ? '<span class="badge">站长</span>' : ''}</div>
+        <div class="pstats">${u ? `收藏 ${favN} · 观看记录 ${histN}${c8Enabled() ? ' · 午夜片单 ' + getList('midnight').length : ''}` : '登录后历史收藏按账号分开'}</div>
+      </div>
+      ${u ? '' : '<button class="btn play" id="mineLogin">登录 / 注册</button>'}
+    </div>
+    <div class="minesec">我的片库</div>
+    <div class="libgrid">
+      <button class="libcard" data-lib="history"><div class="libic">◷</div><div class="lt">播放历史</div><div class="lc">${histN}<small> 条</small></div></button>
+      <button class="libcard" data-lib="fav"><div class="libic">🔖</div><div class="lt">我的收藏</div><div class="lc">${favN}<small> 条</small></div></button>
+      <button class="libcard" data-lib="sessions"><div class="libic">💬</div><div class="lt">找片会话</div><div class="lc">${sessN}<small> 条</small></div></button>
+    </div>
+    <div class="minesec">账号与服务</div>
+    <div class="svc">
+      <button class="svcrow" id="svcSettings"><span class="libic">⚙</span>设置<span class="chev">›</span></button>
+      <button class="svcrow" id="svcDownload"><span class="libic">⬇</span>应用下载<span class="chev">›</span></button>
+      <button class="svcrow" id="svcShare"><span class="libic">↗</span>分享 AiTv<span class="chev">›</span></button>
+      ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
+      ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
+    </div>
+    <div class="empty">AiTv v3.0 · 7 个源：红牛 / 魔都 / 如意 / 金鹰 / 百度 / 360 / iKun${TV ? '<br>电视版' : ''}</div>`;
+  if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
+  document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
+  $('#svcSettings').onclick = openSettings;
+  $('#svcDownload').onclick = openDownload;
+  $('#svcShare').onclick = async () => {
+    const data = {title: 'AiTv', text: 'AiTv AI 搜剧', url: siteUrl()};
+    if (navigator.share){ try { await navigator.share(data); } catch(e){} }
+    else copyText(siteUrl(), '链接已复制');
+  };
+  if ($('#svcAdmin')) $('#svcAdmin').onclick = openAdmin;
+  if ($('#svcLogout')) $('#svcLogout').onclick = () => { store.set('session', null); toast('已退出登录'); renderMine(); };
+}
+
+/* ---------- auth panel ---------- */
+function openAuth(){
+  openSheet(sheetHead('登录 AiTv') + `
+    <div class="panel" style="margin:14px 0">
+      <div style="color:var(--muted);font-size:14px">账号只存在这台设备上，${c8Enabled() ? '登录后有午夜片单，' : ''}历史收藏按账号分开。</div>
       <input id="lu" placeholder="用户名" autocomplete="username">
       <input id="lp" type="password" placeholder="密码" autocomplete="current-password">
       <button class="btn play full" id="loginBtn">登录</button>
-      <button class="btn full" id="regBtn" style="background:#222;color:#fff;border-color:#333">注册新账号</button></div>`;
-  } else {
-    html += `<div class="panel"><h3 style="margin:4px 0">${esc(u)}${isOwner && !TV ? ' <span class="y">· 站长</span>' : ''}</h3>
-      <div class="stat"><span>收藏</span><b>${visibleCount('fav')}</b></div>
-      <div class="stat"><span>观看记录</span><b>${visibleCount('history')}</b></div>
-      ${c8Enabled() ? `<div class="stat"><span>午夜片单</span><b>${getList('midnight').length}</b></div>` : ''}
-      <button class="btn full" id="logoutBtn" style="background:#222;color:#fff;border-color:#333">退出登录</button></div>`;
-  }
-  html += `<div class="panel"><h3 style="margin:4px 0">设置</h3>
-    <label style="color:#999;font-size:14px">默认播放源</label>
-    <select id="defSrc">${SOURCES.map(s => `<option value="${s.id}" ${store.get('defSrc','hongniu') === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
-    <label style="color:#999;font-size:14px">播放速度</label>
-    <select id="speed">${[0.75,1,1.25,1.5,2].map(s => `<option value="${s}" ${store.get('speed',1) === s ? 'selected' : ''}>${s}x</option>`).join('')}</select>
-    <label style="color:#ccc;display:block;padding:10px 0"><input type="checkbox" id="autoNext" ${store.get('autoNext', true) ? 'checked' : ''} style="width:auto"> 自动连播下一集</label>
-    ${TV ? '' : `<label style="color:#ccc;display:flex;align-items:center;justify-content:space-between;padding:10px 0"><span>C8</span><input type="checkbox" id="c8Toggle" ${c8Enabled() ? 'checked' : ''} style="width:auto;transform:scale(1.35)"></label>`}
-    <button class="btn full" id="srcHealth" style="background:#222;color:#fff;border-color:#333">检查 7 个源状态</button>
-    <div id="healthOut"></div></div>`;
-  if (!TV && isOwner){
-    const all = Object.keys(users);
-    html += `<div class="panel"><h3 style="margin:4px 0">站长后台</h3>
-      <div class="stat"><span>本机注册用户</span><b>${all.length}</b></div>
-      <div class="stat"><span>用户列表</span><b>${esc(all.join('、') || '无')}</b></div>
-      <div class="stat"><span>我的观看记录</span><b>${visibleCount('history')}</b></div>
-      ${c8Enabled()
-        ? `<div class="stat"><span>我的收藏 / 片单</span><b>${visibleCount('fav')} / ${getList('midnight').length}</b></div>`
-        : `<div class="stat"><span>我的收藏</span><b>${visibleCount('fav')}</b></div>`}
-      <div style="color:#888;font-size:13px;padding-top:8px">独立站是纯本地版，后台统计的是这台设备的数据；电视版不显示后台。</div>
-      <button class="btn full" id="wipeBtn" style="background:#3a1414;color:#ff9c9c;border-color:#5a2222">清空本机全部数据</button></div>`;
-  }
-  html += `<div class="empty">AiTv · 7 个源：红牛 / 魔都 / 如意 / 金鹰 / 百度 / 360 / iKun${TV ? '<br>电视版' : ''}</div>`;
-  $('#mineBody').innerHTML = html;
-
+      <button class="btn full" id="regBtn" style="background:var(--card2);color:var(--text);border-color:var(--border)">注册新账号</button>
+    </div>`);
+  bindSheetBack();
   const doAuth = register => {
     const name = $('#lu').value.trim(), pw = $('#lp').value;
     if (!name || pw.length < 4) return toast('用户名必填，密码至少 4 位');
-    const users2 = store.get('users', {});
+    const users = store.get('users', {});
+    const rec = users[name], recHash = typeof rec === 'string' ? rec : (rec && rec.h);
     if (register){
-      if (users2[name]) return toast('这个用户名已注册，直接登录');
-      users2[name] = hash(pw); store.set('users', users2);
+      if (rec) return toast('这个用户名已注册，直接登录');
+      users[name] = {h: hash(pw), at: Date.now()}; store.set('users', users);
       if (!store.get('owner', null)) store.set('owner', name);
-    } else if (users2[name] !== hash(pw)) return toast('用户名或密码不对');
-    // merge guest history/favorites into account
+    } else if (recHash !== hash(pw)) return toast('用户名或密码不对');
     for (const kind of ['fav','history']){
       const guest = store.get(kind + '_guest', []), mine = store.get(kind + '_' + name, []);
       const seen = new Set(mine.map(x => x.name + x.year));
       store.set(kind + '_' + name, mine.concat(guest.filter(x => !seen.has(x.name + x.year))));
       store.set(kind + '_guest', []);
     }
-    store.set('session', name); toast('欢迎，' + name); renderMine();
+    const gs = store.get('sessions_guest', []), ms = store.get('sessions_' + name, []);
+    store.set('sessions_' + name, ms.concat(gs).slice(0, 50)); store.set('sessions_guest', []);
+    store.set('session', name); toast('欢迎，' + name); sheetBack(); renderMine();
   };
-  if ($('#loginBtn')) $('#loginBtn').onclick = () => doAuth(false);
-  if ($('#regBtn')) $('#regBtn').onclick = () => doAuth(true);
-  if ($('#logoutBtn')) $('#logoutBtn').onclick = () => { store.set('session', null); renderMine(); };
+  $('#loginBtn').onclick = () => doAuth(false);
+  $('#regBtn').onclick = () => doAuth(true);
+}
+
+/* ---------- library panels ---------- */
+function openLib(kind){
+  if (kind === 'sessions'){
+    const list = getSessions();
+    openSheet(sheetHead('找片会话') + (list.length
+      ? `<div class="setcard" style="margin-top:14px">${list.map((x, i) => `
+          <button class="sessrow" data-sess="${i}"><span>${esc(x.q)}</span>
+          <small>${x.mode === 'smart' ? '智能' : '快速'} · ${new Date(x.at).toLocaleString('zh-CN', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'})}</small></button>`).join('')}</div>
+         <button class="btn full" id="clearSess" style="background:var(--card2);color:var(--text);border-color:var(--border)">清空找片会话</button>`
+      : '<div class="empty">还没搜过片，搜一次这里就有记录</div>'));
+    bindSheetBack();
+    document.querySelectorAll('[data-sess]').forEach(b => b.onclick = () => {
+      const x = list[+b.dataset.sess];
+      sheetBack(); setMode(x.mode); $('#q').value = x.q; doSearch();
+    });
+    if ($('#clearSess')) $('#clearSess').onclick = () => { if (confirm('清空全部找片会话？')){ store.set(sessionsKey(), []); openLib('sessions'); renderMine(); } };
+    return;
+  }
+  const list = visibleSaved(kind), title = kind === 'history' ? '播放历史' : '我的收藏';
+  openSheet(sheetHead(title) + (list.length
+    ? `<div class="grid" style="padding:16px 0">${list.map((m, i) => cardHTML({...m, key:'lib:' + i, remarks: m.remarks || m.year})).join('')}</div>
+       <button class="btn full" id="clearLib" style="background:var(--card2);color:var(--text);border-color:var(--border)">清空${title}</button>`
+    : `<div class="empty">${kind === 'history' ? '还没看过片，搜一部开始' : '这里是空的，看到喜欢的点「加入片单」'}</div>`));
+  bindSheetBack();
+  document.querySelectorAll('[data-open]').forEach(el => el.onclick = () => { closeSheet(); openSaved(list[+el.dataset.open.split(':')[1]]); });
+  if ($('#clearLib')) $('#clearLib').onclick = () => {
+    if (!confirm('清空' + title + '？')) return;
+    store.set(listKey(kind), c8Enabled() ? [] : getList(kind).filter(isAdultItem));
+    openLib(kind); renderMine();
+  };
+}
+
+/* ---------- download panel ---------- */
+function openDownload(){
+  openSheet(sheetHead('应用下载') + `
+    <div class="panel" style="margin:14px 0;line-height:1.8">
+      <div>网页版就是最新版，重开即新版，不用重装：</div>
+      <div style="word-break:break-all;color:#f5c518;margin:8px 0">${esc(siteUrl())}</div>
+      <button class="btn play full" id="copySite">复制站点链接</button>
+      <div style="color:var(--muted);font-size:14px;margin-top:14px">
+        手机 IPA / 电视 APK 安装包找站长拿（不在网页里放下载链接）。<br>
+        电视版地址：${esc(siteUrl() + '?tv=1')}</div>
+      <button class="btn full" id="copyTv" style="background:var(--card2);color:var(--text);border-color:var(--border)">复制电视版链接</button>
+    </div>`);
+  bindSheetBack();
+  $('#copySite').onclick = () => copyText(siteUrl(), '站点链接已复制');
+  $('#copyTv').onclick = () => copyText(siteUrl() + '?tv=1', '电视版链接已复制');
+}
+
+/* ---------- settings page (grouped, all real) ---------- */
+function setRow(label, sub, control){
+  return `<div class="setrow"><div class="sl"><b>${label}</b>${sub ? `<span>${sub}</span>` : ''}</div>${control}</div>`;
+}
+const sw = (id, on) => `<input type="checkbox" class="switch" id="${id}" ${on ? 'checked' : ''}>`;
+function seg2(id, opts, cur){
+  return `<div class="seg2" id="${id}">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+}
+function bindSeg(id, fn){
+  const el = document.getElementById(id); if (!el) return;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => {
+    el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v);
+  });
+}
+function openSettings(){
+  openSheet(sheetHead('设置') + `
+    <div class="setsec">外观</div>
+    <div class="setcard">
+      ${setRow('界面主题', '', seg2('setTheme', [['auto','自动'],['light','浅色'],['dark','深色']], SET.theme()))}
+      ${setRow('布局风格', '液态：大圆角 + 毛玻璃卡片', seg2('setLayout', [['classic','经典'],['liquid','液态']], SET.layout()))}
+    </div>
+    <div class="setsec">▶ 播放</div>
+    <div class="setcard">
+      ${setRow('默认播放源', '', `<select id="defSrc">${enabledSources().map(s => `<option value="${s.id}" ${store.get('defSrc','hongniu') === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select>`)}
+      ${setRow('默认播放倍速', '下次打开视频时使用', `<select id="speed">${[0.75,1,1.25,1.5,2].map(s => `<option value="${s}" ${store.get('speed',1) === s ? 'selected' : ''}>${s === 1 ? '正常 · 1 倍' : s + ' 倍'}</option>`).join('')}</select>`)}
+      ${setRow('自动连播下一集', '', sw('autoNext', store.get('autoNext', true)))}
+      ${setRow('线路偏好', '开：优先默认源；关：自动优选第一个可用源', sw('linePref', SET.linePref()))}
+      ${setRow('跳过片头', '长片自动跳过开头', sw('skipIntro', SET.skipIntro()) +
+        `<select id="skipIntroSec">${[60,90,120].map(s => `<option value="${s}" ${SET.skipIntroSec() === s ? 'selected' : ''}>${s}秒</option>`).join('')}</select>`)}
+      ${setRow('跳过片尾', '到片尾自动下一集或停播', sw('skipOutro', SET.skipOutro()) +
+        `<select id="skipOutroSec">${[30,60,90].map(s => `<option value="${s}" ${SET.skipOutroSec() === s ? 'selected' : ''}>${s}秒</option>`).join('')}</select>`)}
+      ${setRow('默认全屏方式', '内嵌播放不自动全屏', `<select id="fsMode">
+        <option value="inline" ${SET.fsMode() === 'inline' ? 'selected' : ''}>内嵌播放</option>
+        <option value="ask" ${SET.fsMode() === 'ask' ? 'selected' : ''}>每次询问</option>
+        <option value="auto" ${SET.fsMode() === 'auto' ? 'selected' : ''}>自动全屏</option></select>`)}
+      ${setRow('画质增强', '对比度/饱和度滤镜，下次打开视频时使用', sw('enhance', SET.enhance()))}
+      ${TV ? '' : setRow('C8', '关闭时相关分类与记录全部隐藏', sw('c8Toggle', c8Enabled()))}
+    </div>
+    <div class="setsec">弹幕</div>
+    <div class="setcard">
+      ${setRow('显示弹幕', '本机弹幕，自己发的存本机回放', sw('danmaku', SET.danmaku()))}
+      <div class="setrow" id="dmSetRow" style="cursor:pointer"><div class="sl"><b>弹幕设置</b><span>字号 / 透明度 / 速度</span></div><span style="color:var(--muted)">⌄</span></div>
+      <div id="dmSetBody" style="display:none">
+        ${setRow('字号', '', seg2('dmSize', [[14,'小'],[16,'中'],[20,'大']], SET.dmSize()))}
+        ${setRow('透明度', '', seg2('dmOpacity', [[0.6,'淡'],[0.9,'中'],[1,'实']], SET.dmOpacity()))}
+        ${setRow('速度', '', seg2('dmSpeed', [['slow','慢'],['normal','中'],['fast','快']], SET.dmSpeed()))}
+      </div>
+    </div>
+    <div class="setsec">网络</div>
+    <div class="setcard">
+      ${setRow('P2P 共享加速', '仅非 iPhone 的网页播放生效；iPhone 原生播放不生效', sw('p2p', SET.p2p()))}
+      <div class="setrow"><div class="sl"><b>源状态</b><span>检查 7 个源能不能连上</span></div>
+        <button class="btn" id="srcHealth" style="background:var(--card2);color:var(--text);border-color:var(--border)">检查</button></div>
+      <div id="healthOut"></div>
+    </div>
+    <div class="setsec">数据</div>
+    <div class="setcard">
+      <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
+      <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
+    </div>
+    <div class="empty">AiTv v3.0 · 设置都存在这台设备上</div>`);
+  bindSheetBack();
+  bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
+  bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
   $('#defSrc').onchange = e => { store.set('defSrc', e.target.value); toast('默认源已改'); };
   $('#speed').onchange = e => { store.set('speed', +e.target.value); video.playbackRate = +e.target.value; };
   $('#autoNext').onchange = e => store.set('autoNext', e.target.checked);
+  $('#linePref').onchange = e => store.set('linePref', e.target.checked);
+  $('#skipIntro').onchange = e => store.set('skipIntro', e.target.checked);
+  $('#skipIntroSec').onchange = e => store.set('skipIntroSec', +e.target.value);
+  $('#skipOutro').onchange = e => store.set('skipOutro', e.target.checked);
+  $('#skipOutroSec').onchange = e => store.set('skipOutroSec', +e.target.value);
+  $('#fsMode').onchange = e => store.set('fsMode', e.target.value);
+  $('#enhance').onchange = e => { store.set('enhance', e.target.checked); video.classList.toggle('enhance', e.target.checked); };
   if ($('#c8Toggle')) $('#c8Toggle').onchange = e => {
     store.set('c8', e.target.checked);
     if (!e.target.checked && catBrowse && catBrowse.cat.key === 'c8') catBrowse = null;
-    toast(e.target.checked ? 'C8 已显示' : 'C8 已隐藏');
-    renderMine();
+    toast(e.target.checked ? 'C8 已显示' : 'C8 已隐藏'); renderMine();
   };
-  $('#srcHealth').onclick = async () => {
-    $('#healthOut').innerHTML = '<div class="stat"><span>检查中…</span></div>';
-    const rs = await Promise.all(SOURCES.map(async s => {
-      try { const j = await cms(s, {ac:'detail', wd:'战狼2'}); return [s.name, (j.list || []).length > 0]; }
-      catch { return [s.name, false]; }
-    }));
-    $('#healthOut').innerHTML = rs.map(([n, ok]) =>
-      `<div class="stat"><span>${n}</span><b style="color:${ok ? '#7ee787' : '#ff9c9c'}">${ok ? '正常' : '连不上'}</b></div>`).join('');
+  $('#danmaku').onchange = e => {
+    store.set('danmaku', e.target.checked);
+    $('#dmBar').classList.toggle('on', e.target.checked && $('#player').classList.contains('on'));
+    if (!e.target.checked) $('#dmLayer').innerHTML = '';
   };
-  if ($('#wipeBtn')) $('#wipeBtn').onclick = () => {
+  $('#dmSetRow').onclick = () => { const b = $('#dmSetBody'); b.style.display = b.style.display === 'none' ? '' : 'none'; };
+  bindSeg('dmSize', v => store.set('dmSize', +v));
+  bindSeg('dmOpacity', v => store.set('dmOpacity', +v));
+  bindSeg('dmSpeed', v => store.set('dmSpeed', v));
+  $('#p2p').onchange = e => { store.set('p2p', e.target.checked); toast(e.target.checked ? 'P2P 已开（iPhone 原生播放不生效）' : 'P2P 已关'); };
+  $('#srcHealth').onclick = () => runHealth($('#healthOut'));
+  $('#clearHist').onclick = () => {
+    if (!confirm('清空观看记录？')) return;
+    store.set(listKey('history'), c8Enabled() ? [] : getList('history').filter(isAdultItem));
+    toast('观看记录已清空'); renderMine();
+  };
+  $('#clearSess2').onclick = () => {
+    if (!confirm('清空找片会话？')) return;
+    store.set(sessionsKey(), []); toast('找片会话已清空'); renderMine();
+  };
+}
+async function runHealth(out){
+  out.innerHTML = '<div class="setrow"><div class="sl"><span>检查中…</span></div></div>';
+  const dis = disabledSrcs();
+  const rs = await Promise.all(SOURCES.map(async s => {
+    if (dis.includes(s.id)) return [s.name, '已停用', '#999'];
+    try { const j = await cms(s, {ac:'detail', wd:'战狼2'}); const ok = (j.list || []).length > 0;
+      return [s.name, ok ? '正常' : '无结果', ok ? '#7ee787' : '#ff9c9c']; }
+    catch { return [s.name, '连不上', '#ff9c9c']; }
+  }));
+  out.innerHTML = rs.map(([n, t, c]) =>
+    `<div class="setrow"><div class="sl"><b style="font-weight:400">${n}</b></div><b style="color:${c}">${t}</b></div>`).join('');
+}
+
+/* ---------- 站长后台 (grouped, local data only) ---------- */
+function openAdmin(){
+  if (TV || !isOwnerUser()) return;
+  const users = store.get('users', {}), names = Object.keys(users);
+  const recent = visibleSaved('history').slice(0, 10);
+  const ann = store.get('announce', {on: false, text: ''});
+  const dis = disabledSrcs();
+  const userRows = names.map(n => {
+    const rec = users[n], at = (rec && typeof rec === 'object' && rec.at) ? new Date(rec.at).toLocaleDateString('zh-CN') : '早期账号';
+    const h = visibleItems(store.get('history_' + n, [])).length;
+    const f = visibleItems(store.get('fav_' + n, [])).length;
+    return `<div class="setrow"><div class="sl"><b>${esc(n)}${store.get('owner', null) === n ? ' <span class="badge">站长</span>' : ''}</b>
+      <span>注册 ${at} · 观看 ${h} · 收藏 ${f}</span></div>
+      <button class="btn" data-reset="${esc(n)}" style="background:var(--card2);color:var(--text);border-color:var(--border);padding:7px 14px">重置密码</button>
+      <button class="btn" data-deluser="${esc(n)}" style="background:#3a1414;color:#ff9c9c;border-color:#5a2222;padding:7px 14px">删除</button></div>`;
+  }).join('') || '<div class="setrow"><div class="sl"><span>还没有注册用户</span></div></div>';
+  openSheet(sheetHead('站长后台') + `
+    <div style="color:var(--muted);font-size:13px;margin:4px 2px">纯本地版：下面都是这台设备的数据，电视版不显示后台。</div>
+    <div class="setsec">数据概览</div>
+    <div class="setcard">
+      ${setRow('注册用户', '', `<b>${names.length}</b>`)}
+      ${setRow('观看记录', '我的', `<b>${visibleCount('history')}</b>`)}
+      ${setRow('收藏', '我的', `<b>${visibleCount('fav')}</b>`)}
+      ${setRow('片单数', c8Enabled() ? '收藏 + 午夜片单' : '收藏', `<b>${visibleCount('fav') + (c8Enabled() ? getList('midnight').length : 0)}</b>`)}
+      ${c8Enabled() ? setRow('午夜片单', '我的', `<b>${getList('midnight').length}</b>`) : ''}
+    </div>
+    <div class="setsec">最近观看</div>
+    <div class="setcard">${recent.length ? recent.map(m =>
+      `<div class="setrow"><div class="sl"><b style="font-weight:400">${esc(m.name)}</b>
+       <span>${esc([m.year, m.type, m.remarks].filter(Boolean).join(' · '))}</span></div></div>`).join('')
+      : '<div class="setrow"><div class="sl"><span>还没看过片</span></div></div>'}</div>
+    <div class="setsec">用户管理</div>
+    <div class="setcard">${userRows}</div>
+    <div class="setsec">源管理</div>
+    <div class="setcard">
+      ${SOURCES.map(src => setRow(src.name, dis.includes(src.id) ? '已停用：搜索/分类/排行榜/首页不再拉这个源' : '启用中',
+        sw('src_' + src.id, !dis.includes(src.id)))).join('')}
+      ${setRow('默认源', '', `<select id="adminDefSrc">${enabledSources().map(src => `<option value="${src.id}" ${store.get('defSrc','hongniu') === src.id ? 'selected' : ''}>${src.name}</option>`).join('')}</select>`)}
+      <div class="setrow"><div class="sl"><b>源状态检查</b></div>
+        <button class="btn" id="adminHealth" style="background:var(--card2);color:var(--text);border-color:var(--border)">检查</button></div>
+      <div id="adminHealthOut"></div>
+    </div>
+    <div class="setsec">站点设置</div>
+    <div class="setcard">
+      ${setRow('公告横幅', '显示在首页顶部，可关闭', sw('annOn', !!ann.on))}
+      <div class="setrow"><input id="annText" placeholder="公告文字" value="${esc(ann.text || '')}"
+        style="flex:1;background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:11px;font-size:15px">
+        <button class="btn play" id="annSave">保存</button></div>
+      ${setRow('C8', '快捷开关，关时相关分类与记录全隐藏', sw('adminC8', c8Enabled()))}
+    </div>
+    <div class="setsec">数据备份</div>
+    <div class="setcard">
+      <div class="setrow"><div class="sl"><b>导出本机数据</b><span>历史/收藏/片单/设置/找片会话/弹幕，不含账号密码</span></div>
+        <button class="btn" id="bkExport" style="background:var(--card2);color:var(--text);border-color:var(--border)">导出 JSON</button></div>
+      <div class="setrow"><div class="sl"><b>导入恢复</b><span>选之前导出的 JSON 文件</span></div>
+        <button class="btn" id="bkImportBtn" style="background:var(--card2);color:var(--text);border-color:var(--border)">导入</button>
+        <input type="file" id="bkFile" accept=".json,application/json" style="display:none"></div>
+    </div>
+    <div class="setsec" style="color:#ff7b72">危险操作</div>
+    <div class="setcard">
+      <div class="setrow" id="dangerHist" style="cursor:pointer"><div class="sl"><b>清空本机观看记录</b></div><span style="color:var(--muted)">›</span></div>
+      <div class="setrow" id="dangerWipe" style="cursor:pointer"><div class="sl"><b style="color:#ff7b72">清空全部本机数据</b><span>账号/历史/收藏/设置全删，不可恢复</span></div><span style="color:var(--muted)">›</span></div>
+    </div>`);
+  bindSheetBack();
+  document.querySelectorAll('[data-deluser]').forEach(b => b.onclick = () => {
+    const n = b.dataset.deluser;
+    if (n === user()) return toast('不能删当前登录的站长账号');
+    if (!confirm('删除用户「' + n + '」？他的历史/收藏一起删')) return;
+    const users2 = store.get('users', {}); delete users2[n]; store.set('users', users2);
+    ['fav','history','midnight','sessions'].forEach(k => localStorage.removeItem('aitv_' + k + '_' + n));
+    toast('已删除用户 ' + n); openAdmin();
+  });
+  document.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => {
+    const n = b.dataset.reset, pw = prompt('给「' + n + '」设新密码（至少 4 位）');
+    if (pw === null) return;
+    if (pw.length < 4) return toast('密码至少 4 位');
+    const users2 = store.get('users', {}), rec = users2[n];
+    users2[n] = {h: hash(pw), at: (rec && rec.at) || Date.now()}; store.set('users', users2);
+    toast('已重置 ' + n + ' 的密码');
+  });
+  SOURCES.forEach(src => {
+    const el = document.getElementById('src_' + src.id);
+    el.onchange = e => {
+      let d = disabledSrcs();
+      if (!e.target.checked){
+        if (enabledSources().length <= 1){ e.target.checked = true; return toast('至少保留一个源，不能全停'); }
+        d = [...new Set([...d, src.id])];
+      } else d = d.filter(x => x !== src.id);
+      store.set('disabledSrcs', d);
+      if (d.includes(store.get('defSrc', 'hongniu'))) store.set('defSrc', enabledSources()[0].id);
+      classMapP = null;
+      toast(e.target.checked ? src.name + ' 已启用' : src.name + ' 已停用');
+      openAdmin();
+    };
+  });
+  $('#adminDefSrc').onchange = e => { store.set('defSrc', e.target.value); toast('默认源已改'); };
+  $('#adminHealth').onclick = () => runHealth($('#adminHealthOut'));
+  const saveAnn = () => {
+    store.set('announce', {on: $('#annOn').checked, text: $('#annText').value.trim()});
+    sessionStorage.removeItem('aitv_announce_closed'); updateAnnounce();
+  };
+  $('#annSave').onclick = () => { saveAnn(); toast('公告已保存'); };
+  $('#annOn').onchange = saveAnn;
+  $('#adminC8').onchange = e => {
+    store.set('c8', e.target.checked);
+    if (!e.target.checked && catBrowse && catBrowse.cat.key === 'c8') catBrowse = null;
+    toast(e.target.checked ? 'C8 已显示' : 'C8 已隐藏'); renderMine(); openAdmin();
+  };
+  $('#bkExport').onclick = () => {
+    const data = {};
+    Object.keys(localStorage).filter(k => k.startsWith('aitv_')).forEach(k => {
+      if (['aitv_users','aitv_session','aitv_owner','aitv_pw_ok'].includes(k)) return;
+      try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
+    });
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v3.0', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    toast('备份已导出（不含账号密码）');
+  };
+  $('#bkImportBtn').onclick = () => $('#bkFile').click();
+  $('#bkFile').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => {
+      let j; try { j = JSON.parse(t); } catch(err){ return toast('文件不对，不是备份 JSON'); }
+      const data = (j && j.data) || j;
+      if (!data || typeof data !== 'object') return toast('文件不对，不是备份 JSON');
+      if (!confirm('导入会覆盖本机现有的历史/收藏/设置，继续？')) return;
+      let n = 0;
+      Object.entries(data).forEach(([k, v]) => {
+        if (!k.startsWith('aitv_') || ['aitv_users','aitv_session','aitv_owner','aitv_pw_ok'].includes(k)) return;
+        localStorage.setItem(k, JSON.stringify(v)); n++;
+      });
+      applyAppearance(); updateAnnounce(); classMapP = null;
+      toast('已导入 ' + n + ' 项数据'); renderMine(); openAdmin();
+    }).catch(() => toast('读取文件失败'));
+  };
+  $('#dangerHist').onclick = () => {
+    if (!confirm('清空本机观看记录？')) return;
+    store.set(listKey('history'), c8Enabled() ? [] : getList('history').filter(isAdultItem));
+    toast('观看记录已清空'); renderMine(); openAdmin();
+  };
+  $('#dangerWipe').onclick = () => {
+    if (!confirm('清空全部本机数据？账号/历史/收藏/设置全删')) return;
+    if (!confirm('再确认一次：真的全删？不可恢复')) return;
     Object.keys(localStorage).filter(k => k.startsWith('aitv_')).forEach(k => localStorage.removeItem(k));
-    toast('已清空'); renderMine();
+    toast('已清空全部本机数据'); sheetBack(); applyAppearance(); updateAnnounce(); renderMine();
   };
 }
 /* midnight add from detail: long-press fav button */
@@ -923,7 +1467,7 @@ loadHome();
 <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
 <div style="text-align:center;padding:24px;width:min(320px,90vw)">
 <div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
-<div style="margin:12px 0 20px;color:#aaa">v2.9 · 输入访问密码</div>
+<div style="margin:12px 0 20px;color:#aaa">v3.0 · 输入访问密码</div>
 <input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
 <div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
 <button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
