@@ -95,6 +95,20 @@ video{width:100%;height:100%;display:block}
 .empty{color:#888;text-align:center;padding:44px 20px;line-height:1.7}
 .stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #262626;color:#ccc}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#f5c518;color:#000;font-weight:700;padding:11px 22px;border-radius:999px;z-index:99;display:none;max-width:88vw;text-align:center}
+.catgroup{margin:6px 16px 4px}.catmain{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(120deg,#26220f,#161616);border:1px solid #4a3f10;color:#fff;border-radius:16px;padding:15px 16px;font-size:19px;font-weight:800;cursor:pointer}
+.catmain span{margin-left:auto;color:#f5c518;font-size:14px;font-weight:600}
+.catsubs{display:flex;flex-wrap:wrap;gap:9px;padding:12px 2px 14px}
+.catsubs button{background:#1c1c1e;border:1px solid #333;color:#ddd;border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer}
+.rankrow{display:flex;gap:13px;align-items:center;margin:0 16px;padding:12px 4px;border-bottom:1px solid #222;cursor:pointer}
+.rankno{flex:none;width:36px;text-align:center;font-size:21px;font-weight:900;color:#888}
+.rankno.top{color:#000;background:#f5c518;border-radius:10px;padding:5px 0}
+.rankrow img,.rankrow .ph{width:58px;height:80px;border-radius:9px;object-fit:cover;background:#222;flex:none}
+.rankrow .ph{font-size:12px;padding:4px}
+.rankt{font-size:16px;font-weight:700;line-height:1.35}
+.rankm{color:#999;font-size:13px;margin-top:4px;line-height:1.5}
+.loadmore{display:block;margin:18px auto 8px;background:#f5c518;color:#000;border:0;border-radius:999px;padding:13px 38px;font-size:16px;font-weight:800;cursor:pointer}
+.loadmore:disabled{background:#333;color:#888}
+.backbtn{background:#1c1c1e;border:1px solid #333;color:#fff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer}
 @media(min-width:900px){body{max-width:1100px;margin:auto}nav{max-width:1100px;margin:auto}}
 </style></head><body>
 <header><div class="logo">Ai<b>Tv</b></div><div class="tag">AI 搜剧 · 5 个源</div></header>
@@ -113,6 +127,14 @@ video{width:100%;height:100%;display:block}
 
 <section id="v-search" class="view"><div class="white" id="results"></div></section>
 
+<section id="v-cat" class="view"><div id="catBody"></div></section>
+
+<section id="v-rank" class="view">
+  <h2>排行榜</h2>
+  <div class="tabs" id="rankTabs" style="flex-wrap:wrap"></div>
+  <div id="rankBody"></div>
+</section>
+
 <section id="v-list" class="view">
   <div class="tabs" id="listTabs"></div>
   <div id="listBody"></div>
@@ -122,6 +144,8 @@ video{width:100%;height:100%;display:block}
 
 <nav>
   <button data-v="home" class="on"><span class="ic">⌂</span>首页</button>
+  <button data-v="cat"><span class="ic">▤</span>分类</button>
+  <button data-v="rank"><span class="ic">♛</span>排行榜</button>
   <button data-v="list"><span class="ic">▦</span>片单</button>
   <button data-v="mine"><span class="ic">◉</span>我的</button>
 </nav>
@@ -198,6 +222,7 @@ function norm(vod, src){
     name: vod.vod_name || '未命名', pic: vod.vod_pic || '', year: vod.vod_year || '',
     type: vod.type_name || '', area: vod.vod_area || '', remarks: vod.vod_remarks || '',
     actor: vod.vod_actor || '', director: vod.vod_director || '',
+    hits: +vod.vod_hits || 0, time: vod.vod_time || '',
     content: String(vod.vod_content || vod.vod_blurb || '').replace(/<[^>]+>/g, ''),
     eps: parseEps(vod)
   };
@@ -225,9 +250,12 @@ function mergeItems(items){
   for (const it of items){
     catalog.set(it.key, it);
     const mk = it.name.replace(/\s+/g,'').toLowerCase() + '|' + (it.year || '');
-    if (!map.has(mk)) map.set(mk, {name: it.name, year: it.year, pic: it.pic, type: it.type, area: it.area, remarks: it.remarks, variants: []});
+    if (!map.has(mk)) map.set(mk, {name: it.name, year: it.year, pic: it.pic, type: it.type, area: it.area, remarks: it.remarks, hits: 0, time: '', variants: []});
     const m = map.get(mk);
     if (!m.pic && it.pic) m.pic = it.pic;
+    m.hits = Math.max(m.hits || 0, it.hits || 0);
+    if ((it.time || '') > (m.time || '')) m.time = it.time;
+    if (!m.remarks && it.remarks) m.remarks = it.remarks;
     if (!m.variants.some(v => v.srcId === it.srcId)) m.variants.push(it);
   }
   const order = Object.fromEntries(SOURCES.map((s,i) => [s.id, i]));
@@ -242,6 +270,8 @@ function show(v){
   $('#v-' + v).classList.add('on');
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   window.scrollTo(0, 0);
+  if (v === 'cat') renderCats();
+  if (v === 'rank') renderRank();
   if (v === 'list') renderLists();
   if (v === 'mine') renderMine();
 }
@@ -331,6 +361,141 @@ function renderResults(kw, filter){
 }
 </script>
 <script>
+
+/* ---------- categories + ranking (v2.3) ---------- */
+const CATS = [
+  {key:'movie', name:'电影', parents:['电影','电影片'], subs:[['动作片'],['喜剧片'],['爱情片'],['科幻片'],['恐怖片'],['剧情片'],['战争片'],['惊悚片'],['悬疑片'],['犯罪片'],['古装片'],['历史片'],['家庭片'],['灾难片'],['纪录片','记录片'],['动画片','动画电影','动漫电影'],['短片']]},
+  {key:'tv', name:'电视剧', parents:['连续剧','电视剧'], subs:[['国产剧','内地剧'],['香港剧','港澳剧'],['韩国剧','韩剧'],['欧美剧'],['台湾剧'],['日本剧','日剧'],['海外剧'],['泰国剧','泰剧','马泰剧']]},
+  {key:'anime', name:'动漫', parents:['动漫','动漫片'], subs:[['国产动漫','中国动漫'],['日本动漫','日韩动漫'],['欧美动漫'],['港台动漫'],['海外动漫'],['动漫电影','动画电影'],['AI漫剧']]},
+  {key:'variety', name:'综艺', parents:['综艺','综艺片'], subs:[['大陆综艺'],['港台综艺'],['日韩综艺'],['欧美综艺']]},
+  {key:'short', name:'短剧', parents:['短剧'], subs:[['短剧'],['爽文短剧'],['古装仙侠'],['现代都市'],['穿越年代'],['言情总裁'],['重生民国'],['反转爽剧'],['脑洞悬疑'],['AI漫剧']]},
+  {key:'other', name:'其他', parents:[], subs:[['纪录片','记录片'],['体育','体育赛事'],['足球'],['篮球'],['电影解说'],['预告片']]}
+];
+let classMapP = null;
+function loadClassMap(){
+  if (!classMapP) classMapP = (async () => {
+    const map = {};
+    await Promise.allSettled(SOURCES.map(async s => {
+      const j = await cms(s, {ac:'list'});
+      map[s.id] = new Map((j.class || []).map(c => [c.type_name, c.type_id]));
+    }));
+    return map;
+  })();
+  return classMapP;
+}
+async function fetchCategory(cat, subAliases, page, pagesize, subLimit){
+  const classMap = await loadClassMap();
+  const jobs = [];
+  for (const s of SOURCES){
+    const m = classMap[s.id]; if (!m) continue;
+    const names = subAliases ? [subAliases] : [cat.parents, ...cat.subs.slice(0, subLimit || 99)];
+    const ids = new Set();
+    for (const aliases of names) for (const n of aliases) if (m.has(n)) ids.add(m.get(n));
+    for (const id of ids) jobs.push({s, id});
+  }
+  const settled = await Promise.allSettled(jobs.map(async ({s, id}) => {
+    const j = await cms(s, {ac:'detail', t:id, pg:page, pagesize});
+    return (j.list || []).map(v => norm(v, s)).filter(i => i.eps.length);
+  }));
+  const ok = settled.filter(r => r.status === 'fulfilled').length;
+  const items = settled.flatMap(r => r.status === 'fulfilled' ? r.value : []);
+  return {mergedList: mergeItems(items), ok, totalJobs: jobs.length};
+}
+const byFresh = (a,b) => (b.time || '').localeCompare(a.time || '') || (b.hits || 0) - (a.hits || 0);
+const byRank = (a,b) => (b.hits || 0) - (a.hits || 0) || b.variants.length - a.variants.length || byFresh(a,b);
+
+/* category page */
+let catBrowse = null; // {cat, subAliases, title, page, items, seen:Map}
+function renderCats(){
+  if (catBrowse) return renderCatBrowse();
+  $('#catBody').innerHTML = '<h2>分类</h2>' + CATS.map(c => `
+    <div class="catgroup">
+      <button class="catmain" data-cat="${c.key}">${c.name}<span>全部 ›</span></button>
+      <div class="catsubs">${c.subs.map(a => `<button data-cat="${c.key}" data-sub="${esc(a[0])}">${esc(a[0])}</button>`).join('')}</div>
+    </div>`).join('');
+  $('#catBody').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+    const cat = CATS.find(c => c.key === b.dataset.cat);
+    const sub = b.dataset.sub ? cat.subs.find(a => a[0] === b.dataset.sub) : null;
+    catBrowse = {cat, sub, title: sub ? sub[0] : cat.name, page: 0, items: [], seen: new Map(), done: false};
+    renderCatBrowse();
+    loadCatPage();
+  });
+}
+function renderCatBrowse(){
+  const b = catBrowse;
+  $('#catBody').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin:16px 16px 2px">
+      <button class="backbtn" id="catBack">‹ 分类</button>
+      <div style="font-size:20px;font-weight:800">${esc(b.title)}</div>
+      <div style="color:#888;font-size:13px">${b.items.length ? '已加载 ' + b.items.length + ' 部' : ''}</div>
+    </div>
+    <div id="catGrid">${b.items.length
+      ? `<div class="grid">${b.items.map((m,i) => cardHTML({...m, key:'cat:' + i, remarks: m.remarks || m.year})).join('')}</div>`
+      : '<div class="empty">正在从 5 个源加载…</div>'}</div>
+    ${b.items.length && !b.done ? '<button class="loadmore" id="catMore">加载更多</button>' : ''}
+    ${b.done && b.items.length ? '<div class="empty">没有更多了</div>' : ''}`;
+  $('#catBack').onclick = () => { catBrowse = null; renderCats(); };
+  $('#catBody').querySelectorAll('[data-open]').forEach(el => el.onclick = () =>
+    openDetail(b.items[+el.dataset.open.split(':')[1]]));
+  const more = $('#catMore');
+  if (more) more.onclick = () => { more.disabled = true; more.textContent = '加载中…'; loadCatPage(); };
+}
+async function loadCatPage(){
+  const b = catBrowse; if (!b) return;
+  b.page++;
+  try {
+    const {mergedList, ok} = await fetchCategory(b.cat, b.sub, b.page, b.sub ? 20 : 5, 10);
+    if (catBrowse !== b) return;
+    let added = 0;
+    for (const m of mergedList.sort(byFresh)){
+      const k = m.name.replace(/\s+/g,'').toLowerCase() + '|' + (m.year || '');
+      if (b.seen.has(k)){
+        const old = b.seen.get(k);
+        for (const v of m.variants) if (!old.variants.some(x => x.srcId === v.srcId)) old.variants.push(v);
+      } else { b.seen.set(k, m); b.items.push(m); added++; }
+    }
+    if (!ok || !mergedList.length || added === 0) b.done = true;
+    if (!b.items.length) b.done = true;
+    renderCatBrowse();
+    if (!b.items.length) $('#catGrid').innerHTML = '<div class="empty">这个分类暂时没拿到片，换个分类或稍后再试</div>';
+  } catch(e){
+    if (catBrowse === b){ b.done = true; renderCatBrowse(); }
+  }
+}
+
+/* ranking page */
+let rankTab = 'movie';
+const rankCache = {};
+function renderRank(){
+  const tabs = CATS.filter(c => c.key !== 'other');
+  $('#rankTabs').innerHTML = tabs.map(c =>
+    `<button class="${c.key === rankTab ? 'on' : ''}" data-rank="${c.key}" style="flex:1 1 18%">${c.name}</button>`).join('');
+  $('#rankTabs').querySelectorAll('[data-rank]').forEach(b => b.onclick = () => { rankTab = b.dataset.rank; renderRank(); });
+  const cat = CATS.find(c => c.key === rankTab);
+  const cached = rankCache[rankTab];
+  if (cached) return paintRank(cat, cached);
+  $('#rankBody').innerHTML = '<div class="empty">正在统计 5 个源的热度…</div>';
+  fetchCategory(cat, null, 1, 10, 8).then(({mergedList, ok}) => {
+    const list = mergedList.sort(byRank).slice(0, 50);
+    rankCache[rankTab] = list;
+    if (rankTab === cat.key) paintRank(cat, list, ok);
+  }).catch(() => { $('#rankBody').innerHTML = '<div class="empty">排行榜加载失败，稍后再试</div>'; });
+}
+function paintRank(cat, list, ok){
+  $('#rankBody').innerHTML = (list.length ? list.map((m,i) => `
+    <div class="rankrow" data-rank-i="${i}">
+      <div class="rankno ${i < 3 ? 'top' : ''}">${i + 1}</div>
+      ${poster(m)}
+      <div><div class="rankt">${esc(m.name)}</div>
+      <div class="rankm">${esc([m.year, m.type, m.remarks].filter(Boolean).join(' · '))}<br>
+      ${m.hits ? '热度 ' + m.hits.toLocaleString() + ' · ' : ''}${m.variants.length} 个源</div></div>
+    </div>`).join('')
+    : '<div class="empty">这个分类暂时没拿到数据</div>')
+    + '<div class="empty" style="padding:18px">按 5 个源的播放热度排序，热度缺失时按更新时间和源数排</div>';
+  $('#rankBody').querySelectorAll('[data-rank-i]').forEach(el => el.onclick = () =>
+    openDetail(list[+el.dataset.rankI]));
+}
+
 /* ---------- detail ---------- */
 function openDetail(m, autoplay){
   current = m; curSrcIdx = 0; curEpIdx = 0;
@@ -606,7 +771,7 @@ loadHome();
 <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
 <div style="text-align:center;padding:24px;width:min(320px,90vw)">
 <div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
-<div style="margin:12px 0 20px;color:#aaa">v2.2 · 输入访问密码</div>
+<div style="margin:12px 0 20px;color:#aaa">v2.3 · 输入访问密码</div>
 <input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
 <div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
 <button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
