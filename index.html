@@ -585,4 +585,28 @@ $('#dFav').addEventListener('contextmenu', e => {
 });
 loadHome();
 </script>
+
+<div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
+<div style="text-align:center;padding:24px;width:min(320px,90vw)">
+<div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
+<div style="margin:12px 0 20px;color:#aaa">v2.1 · 输入访问密码</div>
+<input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
+<div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
+<button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
+</div></div>
+<script>
+(function(){
+ var PW="12j5d15O",KEY="aitv_pw_ok";
+ if(localStorage.getItem(KEY)===PW)return;
+ var g=document.getElementById("pwGate");g.style.display="flex";
+ document.documentElement.style.overflow="hidden";
+ function tryPw(){
+  if(document.getElementById("pwInput").value===PW){
+   localStorage.setItem(KEY,PW);g.style.display="none";document.documentElement.style.overflow="";
+  }else{document.getElementById("pwErr").textContent="密码不对";}
+ }
+ document.getElementById("pwBtn").onclick=tryPw;
+ document.getElementById("pwInput").addEventListener("keydown",function(e){if(e.key==="Enter")tryPw();});
+})();
+</script>
 </body></html>
