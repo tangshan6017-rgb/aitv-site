@@ -1,8 +1,8 @@
-// AiTv CMS proxy (Vercel serverless). Allowlist only the 5 CMS hosts + poster hosts.
+// AiTv CMS proxy (Vercel serverless). Allowlist only the 7 CMS hosts + poster hosts.
 const ALLOW = new Set([
-  'www.hongniuzy2.com','moduzy.com','cj.rycjapi.com','jinyingzy.com','ikunzyapi.com'
+  'www.hongniuzy2.com','moduzy.com','cj.rycjapi.com','jinyingzy.com','api.apibdzy.com','360zy.com','ikunzyapi.com'
 ]);
-const IMG_RE = /hongniuzyimage|mdzypic|ry-pic|ryzypics|jinyingimg|ynztctv/;
+const IMG_RE = /hongniuzyimage|mdzypic|ry-pic|ryzypics|jinyingimg|ynztctv|bdzyimg|imgzy360/;
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
