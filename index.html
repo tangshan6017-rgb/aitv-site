@@ -50,41 +50,44 @@ nav .ic{display:block;font-size:20px;margin-bottom:2px}
 .btn.dark{background:#111;color:#fff;border-color:#111}
 .btn.full{width:100%;margin-top:12px;padding:13px;font-size:16px}
 /* detail overlay */
-.overlay{position:fixed;inset:0;background:#fff;color:#111;z-index:60;overflow-y:auto;display:none}
+.overlay{position:fixed;inset:0;background:#0a0a0a;color:#fff;z-index:60;overflow-y:auto;display:none}
 .overlay.on{display:block}
-.overlay .in{padding:calc(20px + env(safe-area-inset-top)) 18px 110px;max-width:860px;margin:auto}
-.x{position:sticky;top:calc(12px + env(safe-area-inset-top));float:right;width:38px;height:38px;border-radius:50%;border:0;background:#eee;font-size:18px;z-index:2}
+.overlay .in{padding:calc(16px + env(safe-area-inset-top)) 18px 110px;max-width:860px;margin:auto}
+.overlay.playing .in{padding-top:16px}
+.x{position:sticky;top:calc(12px + env(safe-area-inset-top));float:right;width:38px;height:38px;border-radius:50%;border:0;background:#1c1c1e;color:#fff;font-size:18px;z-index:2}
 .dflex{display:flex;gap:16px;margin-top:14px}
-.dflex img,.dflex .ph{width:130px;height:182px;border-radius:12px;object-fit:cover;background:#eee;flex:none}
-.syn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#444;line-height:1.6;font-size:15px}
+.dflex img,.dflex .ph{width:130px;height:182px;border-radius:12px;object-fit:cover;background:#222;flex:none}
+.syn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#ccc;line-height:1.6;font-size:15px}
 .syn.open{-webkit-line-clamp:unset}
-.more{color:#b8860b;font-size:14px;cursor:pointer}
+.more{color:#f5c518;font-size:14px;cursor:pointer}
 .srcs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
-.srcs button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:7px 16px}
-.srcs button.on{background:#f5c518;border-color:#f5c518;font-weight:800}
+.srcs button{border:1px solid #333;background:#161616;color:#ddd;border-radius:999px;padding:7px 16px}
+.srcs button.on{background:#f5c518;border-color:#f5c518;color:#000;font-weight:800}
 .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
-.eps button{border:1px solid #e3e3e3;background:#fafafa;border-radius:10px;padding:11px 4px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.eps button.on{background:#f5c518;border-color:#f5c518;font-weight:800}
-.dfoot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:61}
+.eps button{border:1px solid #2c2c2e;background:#161616;color:#ddd;border-radius:10px;padding:11px 4px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eps button.on{background:#f5c518;border-color:#f5c518;color:#000;font-weight:800}
+.dfoot{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,10,.96);border-top:1px solid #222;display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:61}
+.dfoot .btn{background:#1c1c1e;color:#fff;border-color:#333}
+.dfoot .btn.play{background:#f5c518;color:#000;border-color:#f5c518}
 .dfoot .btn{flex:1;padding:14px;font-size:16px}
 /* player */
-.player{position:sticky;top:0;background:#000;z-index:65;display:none}
+.player{position:sticky;top:0;background:#0a0a0a;z-index:65;display:none}
 .player.on{display:block}
-.ptitle{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:relative;z-index:5;flex:none} .ptitle button{min-height:44px;min-width:84px;font-size:16px;touch-action:manipulation;cursor:pointer} .ptitle{display:flex;gap:12px;align-items:center;font-size:16px}
-.ptitle button{background:#222;color:#fff;border:0;border-radius:999px;padding:7px 14px}
+.ptitle{padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;gap:10px;align-items:center;font-size:15px}
+.ptitle button{background:none;color:#fff;border:0;padding:6px 2px;min-height:40px;font-size:16px;touch-action:manipulation;cursor:pointer;flex:none}
+#pName{flex:1;min-width:0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pSrc{color:#f5c518;font-size:13px;flex:none}
 .vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 video{width:100%;height:100%;display:block}
-.loading{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.55);border:2px solid #f5c518;pointer-events:none;text-align:center;padding:16px}
+.loading{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.25);pointer-events:none;text-align:center;padding:16px;color:#eee;font-size:14px}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#f5c518;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .loading.on{display:flex}
-.loading .bolt{font-size:34px;color:#f5c518}
-.bar{width:70%;height:3px;background:#333;border-radius:2px;overflow:hidden}
-.bar i{display:block;height:100%;width:40%;background:#f5c518;animation:ld 1.1s infinite alternate}
-@keyframes ld{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
 .bigplay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:0;color:#f5c518;font-size:74px}
 .bigplay.on{display:flex}
 .seekhint{position:absolute;top:42%;left:0;right:0;text-align:center;font-size:26px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
-.pctrl{display:flex;gap:8px;justify-content:center;padding:10px 10px 12px;flex-wrap:wrap;background:#000}
-.pctrl button{background:#1c1c1e;color:#fff;border:1px solid #333;border-radius:999px;padding:10px 18px;font-size:15px}
+.pctrl{display:flex;gap:4px;justify-content:space-around;padding:2px 10px 6px;background:#0a0a0a}
+.pctrl button{background:none;color:#ddd;border:0;padding:8px 12px;font-size:14px;cursor:pointer}
 /* lists / mine */
 .panel{margin:14px 16px;background:#161616;border:1px solid #2a2a2a;border-radius:18px;padding:16px}
 .panel input,.panel select{width:100%;background:#0f0f0f;border:1px solid #333;color:#fff;border-radius:12px;padding:12px;margin:6px 0;font-size:16px}
@@ -100,6 +103,7 @@ video{width:100%;height:100%;display:block}
 .catmain span{margin-left:auto;color:#f5c518;font-size:14px;font-weight:600}
 .catsubs{display:flex;flex-wrap:wrap;gap:9px;padding:12px 2px 14px}
 .catsubs button{background:#1c1c1e;border:1px solid #333;color:#ddd;border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer}
+.catsubs button.on{background:#f5c518;border-color:#f5c518;color:#000;font-weight:700}
 .rankrow{display:flex;gap:13px;align-items:center;margin:0 16px;padding:12px 4px;border-bottom:1px solid #222;cursor:pointer}
 .rankno{flex:none;width:36px;text-align:center;font-size:21px;font-weight:900;color:#888}
 .rankno.top{color:#000;background:#f5c518;border-radius:10px;padding:5px 0}
@@ -156,17 +160,16 @@ video{width:100%;height:100%;display:block}
 </nav>
 
 <div class="overlay" id="detail"><div class="player" id="player">
-  <div class="ptitle"><button id="pBack">‹ 返回</button><span id="pName"></span><span class="y" id="pSrc"></span></div>
+  <div class="ptitle"><button id="pBack">‹ 返回</button><span id="pName"></span><span id="pSrc"></span></div>
   <div class="vwrap" id="vwrap">
     <video id="video" controls playsinline webkit-playsinline></video>
-    <div class="loading" id="loading"><div class="bolt">⚡</div><div style="font-weight:800">正在准备播放</div><div id="loadTxt" style="color:#ccc">精彩即将开始</div><div class="bar"><i></i></div></div>
+    <div class="loading" id="loading"><div class="spin"></div><div id="loadTxt">正在准备播放</div></div>
     <button class="bigplay" id="bigPlay">▶</button>
     <div class="seekhint" id="seekHint"></div>
   </div>
   <div class="pctrl">
-    <button id="pPrev">⏮ 上一集</button><button id="pBack10">⏪ 10秒</button>
-    <button id="pFwd10">10秒 ⏩</button><button id="pNext">下一集 ⏭</button>
-    <button id="pSwitch">立即换源</button><button id="pFull">⛶ 全屏</button>
+    <button id="pPrev">上一集</button><button id="pNext">下一集</button>
+    <button id="pSwitch">换源</button><button id="pFull">全屏</button>
   </div>
 </div>
 <div class="in" id="detailIn"></div>
@@ -194,6 +197,17 @@ const store = {
 };
 let toastT;
 function toast(m){ const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 2200); }
+
+/* C8 hidden collection: default off; TV mode is always off. */
+const c8Enabled = () => !TV && store.get('c8', false) === true;
+const ADULT_TYPE_RE = /(伦理|里番|擦边|三级|写真热舞|两性课堂|成人|情色)/;
+const isAdultType = type => ADULT_TYPE_RE.test(String(type || ''));
+function isAdultItem(m){
+  return !!(m && (m.adult || isAdultType(m.type) ||
+    (m.variants || []).some(v => v && (v.adult || isAdultType(v.type)))));
+}
+const visibleItem = m => c8Enabled() || !isAdultItem(m);
+const visibleItems = items => (items || []).filter(visibleItem);
 
 /* ---------- CMS fetch via proxy (own /api first, aitv-proxy fallback) ---------- */
 async function fetchJSON(url){
@@ -229,7 +243,7 @@ function norm(vod, src){
     name: vod.vod_name || '未命名', pic: vod.vod_pic || '', year: vod.vod_year || '',
     type: vod.type_name || '', area: vod.vod_area || '', remarks: vod.vod_remarks || '',
     actor: vod.vod_actor || '', director: vod.vod_director || '',
-    hits: +vod.vod_hits || 0, time: vod.vod_time || '',
+    hits: +vod.vod_hits || 0, time: vod.vod_time || '', adult: isAdultType(vod.type_name),
     content: String(vod.vod_content || vod.vod_blurb || '').replace(/<[^>]+>/g, ''),
     eps: parseEps(vod)
   };
@@ -257,8 +271,9 @@ function mergeItems(items){
   for (const it of items){
     catalog.set(it.key, it);
     const mk = it.name.replace(/\s+/g,'').toLowerCase() + '|' + (it.year || '');
-    if (!map.has(mk)) map.set(mk, {name: it.name, year: it.year, pic: it.pic, type: it.type, area: it.area, remarks: it.remarks, hits: 0, time: '', variants: []});
+    if (!map.has(mk)) map.set(mk, {name: it.name, year: it.year, pic: it.pic, type: it.type, area: it.area, remarks: it.remarks, hits: 0, time: '', adult: false, variants: []});
     const m = map.get(mk);
+    if (it.adult || isAdultType(it.type)) m.adult = true;
     if (!m.pic && it.pic) m.pic = it.pic;
     m.hits = Math.max(m.hits || 0, it.hits || 0);
     if ((it.time || '') > (m.time || '')) m.time = it.time;
@@ -319,7 +334,8 @@ function miniCard(m){
   return `<div class="minicard" data-open="${esc(it.key)}">${poster(it)}<div><div class="t">${esc(m.name)}</div><div class="s">${esc(m.remarks||m.type||'')}</div></div></div>`;
 }
 function renderHome(){
-  const {mon, items} = homeWeek;
+  const {mon} = homeWeek;
+  const items = visibleItems(homeWeek.items);
   const todayK = dayKey(new Date());
   if (!homeSelDay) homeSelDay = todayK;
   const days = [...Array(7)].map((_,i)=>{ const d=new Date(mon); d.setDate(mon.getDate()+i); return d; });
@@ -388,7 +404,7 @@ async function doSearch(){
   }));
   const okSrc = settled.filter(r => r.status === 'fulfilled').length;
   const items = settled.flatMap(r => r.status === 'fulfilled' ? r.value : []);
-  merged = mergeItems(items);
+  merged = visibleItems(mergeItems(items));
   if (!merged.length){
     $('#results').innerHTML = `<h3>${okSrc ? '没找到「' + esc(kw) + '」' : '片源连不上'}</h3>
       <div class="empty">${okSrc ? '换个片名试试' : '网络或片源暂时不可用'}<br><br><button class="btn play" onclick="doSearch()">重新搜</button></div>`;
@@ -424,6 +440,11 @@ const CATS = [
   {key:'short', name:'短剧', parents:['短剧'], subs:[['短剧'],['爽文短剧'],['古装仙侠'],['现代都市'],['穿越年代'],['言情总裁'],['重生民国'],['反转爽剧'],['脑洞悬疑'],['AI漫剧']]},
   {key:'other', name:'其他', parents:[], subs:[['纪录片','记录片'],['体育','体育赛事'],['足球'],['篮球'],['电影解说'],['预告片']]}
 ];
+/* C8 subs verified 2026-12-22: 伦理片(7源) 里番动漫(魔都/iKun) 擦边短剧(红牛/金鹰) all return playable items.
+   百度 finer types (港台三级/韩国伦理/西方伦理/日本伦理/两性课堂/写真热舞) return 0 items - no empty chips. */
+const C8_CAT = {key:'c8', name:'C8', parents:['伦理片','伦理'],
+  subs:[['伦理片','伦理'],['里番动漫'],['擦边短剧']]};
+const visibleCats = () => c8Enabled() ? [...CATS, C8_CAT] : CATS;
 let classMapP = null;
 function loadClassMap(){
   if (!classMapP) classMapP = (async () => {
@@ -452,7 +473,9 @@ async function fetchCategory(cat, subAliases, page, pagesize, subLimit){
   }));
   const ok = settled.filter(r => r.status === 'fulfilled').length;
   const items = settled.flatMap(r => r.status === 'fulfilled' ? r.value : []);
-  return {mergedList: mergeItems(items), ok, totalJobs: jobs.length};
+  if (cat.key === 'c8') items.forEach(it => { it.adult = true; });
+  const mergedList = mergeItems(items);
+  return {mergedList: cat.key === 'c8' ? mergedList : visibleItems(mergedList), ok, totalJobs: jobs.length};
 }
 const byFresh = (a,b) => (b.time || '').localeCompare(a.time || '') || (b.hits || 0) - (a.hits || 0);
 const byRank = (a,b) => (b.hits || 0) - (a.hits || 0) || b.variants.length - a.variants.length || byFresh(a,b);
@@ -460,14 +483,15 @@ const byRank = (a,b) => (b.hits || 0) - (a.hits || 0) || b.variants.length - a.v
 /* category page */
 let catBrowse = null; // {cat, subAliases, title, page, items, seen:Map}
 function renderCats(){
+  if (catBrowse && catBrowse.cat.key === 'c8' && !c8Enabled()) catBrowse = null;
   if (catBrowse) return renderCatBrowse();
-  $('#catBody').innerHTML = '<h2>分类</h2>' + CATS.map(c => `
+  $('#catBody').innerHTML = '<h2>分类</h2>' + visibleCats().map(c => `
     <div class="catgroup">
       <button class="catmain" data-cat="${c.key}">${c.name}<span>全部 ›</span></button>
-      <div class="catsubs">${c.subs.map(a => `<button data-cat="${c.key}" data-sub="${esc(a[0])}">${esc(a[0])}</button>`).join('')}</div>
+      <div class="catsubs">${c.key === 'c8' ? `<button data-cat="${c.key}">全部</button>` : ''}${c.subs.map(a => `<button data-cat="${c.key}" data-sub="${esc(a[0])}">${esc(a[0])}</button>`).join('')}</div>
     </div>`).join('');
   $('#catBody').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
-    const cat = CATS.find(c => c.key === b.dataset.cat);
+    const cat = visibleCats().find(c => c.key === b.dataset.cat);
     const sub = b.dataset.sub ? cat.subs.find(a => a[0] === b.dataset.sub) : null;
     catBrowse = {cat, sub, title: sub ? sub[0] : cat.name, page: 0, items: [], seen: new Map(), done: false};
     if(window.__pushCat)window.__pushCat();
@@ -483,12 +507,23 @@ function renderCatBrowse(){
       <div style="font-size:20px;font-weight:800">${esc(b.title)}</div>
       <div style="color:#888;font-size:13px">${b.items.length ? '已加载 ' + b.items.length + ' 部' : ''}</div>
     </div>
+    ${b.cat.key === 'c8' ? `<div class="catsubs" style="padding:10px 16px 2px">
+      <button data-c8sub="" class="${!b.sub ? 'on' : ''}">全部</button>
+      ${b.cat.subs.map(a => `<button data-c8sub="${esc(a[0])}" class="${b.sub && b.sub[0] === a[0] ? 'on' : ''}">${esc(a[0])}</button>`).join('')}
+    </div>` : ''}
     <div id="catGrid">${b.items.length
       ? `<div class="grid">${b.items.map((m,i) => cardHTML({...m, key:'cat:' + i, remarks: m.remarks || m.year})).join('')}</div>`
       : '<div class="empty">正在从 7 个源加载…</div>'}</div>
     ${b.items.length && !b.done ? '<button class="loadmore" id="catMore">加载更多</button>' : ''}
     ${b.done && b.items.length ? '<div class="empty">没有更多了</div>' : ''}`;
   $('#catBack').onclick = () => { if(window.__goBack)window.__goBack(); else {catBrowse=null;renderCats();} };
+  $('#catBody').querySelectorAll('[data-c8sub]').forEach(btn => btn.onclick = () => {
+    const sub = btn.dataset.c8sub ? b.cat.subs.find(a => a[0] === btn.dataset.c8sub) : null;
+    if ((sub && b.sub && sub[0] === b.sub[0]) || (!sub && !b.sub)) return;
+    b.sub = sub; b.title = sub ? sub[0] : b.cat.name;
+    b.page = 0; b.items = []; b.seen = new Map(); b.done = false;
+    renderCatBrowse(); loadCatPage();
+  });
   $('#catBody').querySelectorAll('[data-open]').forEach(el => el.onclick = () =>
     openDetail(b.items[+el.dataset.open.split(':')[1]]));
   const more = $('#catMore');
@@ -552,12 +587,19 @@ function paintRank(cat, list, ok){
 
 /* ---------- detail ---------- */
 function openDetail(m, autoplay){
+  if (!visibleItem(m)) return;
   stopPlayback();
   current = m; curSrcIdx = 0; curEpIdx = 0;
   renderDetail();
+  syncDetailChrome();
   $('#detail').classList.add('on');
   $('#detail').scrollTop = 0;
   if (autoplay) playCurrent(0);
+}
+function syncDetailChrome(){
+  const playing = $('#player').classList.contains('on');
+  $('#detail').classList.toggle('playing', playing);
+  $('#dPlay').style.display = playing ? 'none' : '';
 }
 function renderDetail(){
   const m = current, v = m.variants[curSrcIdx];
@@ -590,7 +632,7 @@ $('#dFav').onclick = () => current && addToList(current, 'fav');
 
 /* ---------- player ---------- */
 const video = $('#video');
-let hls = null, playTimer = null, triedSrc = new Set(), histTimer = null;
+let hls = null, playTimer = null, triedSrc = new Set(), histTimer = null, playStarted = false;
 function setLoading(on, txt){
   $('#loading').classList.toggle('on', on);
   if (txt) $('#loadTxt').textContent = txt;
@@ -605,11 +647,14 @@ function startPlay(){
   const v = current.variants[curSrcIdx], ep = v.eps[curEpIdx];
   if (!ep) return toast('这一集没有播放地址');
   $('#player').classList.add('on');
+  syncDetailChrome();
   $('#detail').scrollTop = 0;
   renderDetail();
+  syncDetailChrome();
   $('#pName').textContent = current.name + ' · ' + ep.name;
   $('#pSrc').textContent = v.srcName;
   $('#bigPlay').classList.remove('on');
+  playStarted = false;
   setLoading(true, '正在连接 ' + v.srcName + ' 线路');
   saveHistory();
   clearTimeout(playTimer);
@@ -626,6 +671,7 @@ function startPlay(){
   } else {
     video.src = ep.url;
   }
+  video.playsInline = true; /* inline only: never auto-fullscreen on play */
   video.playbackRate = store.get('speed', 1);
   video.play().catch(() => { setLoading(false); $('#bigPlay').classList.add('on'); });
 }
@@ -643,8 +689,9 @@ function failSwitch(why){
   toast(why + '，自动换到' + current.variants[next].srcName);
   startPlay();
 }
-video.addEventListener('playing', () => { clearTimeout(playTimer); setLoading(false); $('#bigPlay').classList.remove('on'); });
-video.addEventListener('waiting', () => setLoading(true, '缓冲中…'));
+video.addEventListener('playing', () => { playStarted = true; clearTimeout(playTimer); setLoading(false); $('#bigPlay').classList.remove('on'); });
+video.addEventListener('canplay', () => { playStarted = true; setLoading(false); });
+video.addEventListener('waiting', () => { if (!playStarted) setLoading(true, '缓冲中…'); });
 video.addEventListener('error', () => { if (video.currentSrc) failSwitch('播放出错'); });
 video.addEventListener('ended', () => {
   if (store.get('autoNext', true) && curEpIdx + 1 < current.variants[curSrcIdx].eps.length) playCurrent(curEpIdx + 1);
@@ -656,10 +703,11 @@ function stopPlayback(){
   try { video.pause(); } catch(e){}
   if (hls){ hls.destroy(); hls = null; }
   const pl = $('#player'); if (pl) pl.classList.remove('on');
+  syncDetailChrome();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 function closePlayer(){ stopPlayback(); renderDetail(); }
-/* navigation stack + swipe back (v2.7): player > detail > category list > category > home */
+/* navigation stack + swipe back (v2.9): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
@@ -705,8 +753,6 @@ document.addEventListener('click',e=>{ if(Date.now()-swipeAt<350){e.preventDefau
 $('#pSwitch').onclick = () => failSwitch('手动换源');
 $('#pPrev').onclick = () => playCurrent(curEpIdx - 1);
 $('#pNext').onclick = () => playCurrent(curEpIdx + 1);
-$('#pBack10').onclick = () => seekBy(-10);
-$('#pFwd10').onclick = () => seekBy(10);
 $('#pFull').onclick = () => {
   const w = $('#vwrap');
   if (video.webkitEnterFullscreen && /iPhone/.test(navigator.userAgent)) video.webkitEnterFullscreen();
@@ -736,8 +782,11 @@ const user = () => store.get('session', null);
 const uid = () => user() || 'guest';
 function listKey(kind){ return kind + '_' + uid(); }
 function getList(kind){ return store.get(listKey(kind), []); }
-function snapshot(m){ return {name:m.name, year:m.year, pic:m.pic, type:m.type, area:m.area, remarks:m.remarks, variants:m.variants}; }
+function snapshot(m){ return {name:m.name, year:m.year, pic:m.pic, type:m.type, area:m.area, remarks:m.remarks, adult:isAdultItem(m), variants:m.variants}; }
+function visibleSaved(kind){ return visibleItems(getList(kind)); }
+function visibleCount(kind){ return visibleSaved(kind).length; }
 function addToList(m, kind){
+  if (kind === 'midnight' && !c8Enabled()) return;
   if (kind === 'midnight' && !user()) return toast('午夜片单登录后才能用');
   const list = getList(kind);
   if (list.some(x => x.name === m.name && x.year === m.year)) return toast('已经在片单里了');
@@ -756,18 +805,22 @@ function openSaved(item){
 }
 function renderLists(){
   const tabs = [['fav','我的收藏'], ['history','观看历史']];
-  if (!TV && user()) tabs.push(['midnight','午夜片单']);
+  if (c8Enabled() && user()) tabs.push(['midnight','午夜片单']);
   if (!tabs.some(t => t[0] === listTab)) listTab = 'fav';
   $('#listTabs').innerHTML = tabs.map(([k, t]) =>
     `<button class="${k === listTab ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('');
   $('#listTabs').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { listTab = b.dataset.tab; renderLists(); });
-  const list = getList(listTab);
+  const list = visibleSaved(listTab);
   $('#listBody').innerHTML = list.length
     ? `<div class="grid">${list.map((m, i) => cardHTML({...m, key:'saved:' + i, remarks: m.remarks || m.year})).join('')}</div>
        <div style="padding:0 16px"><button class="btn full" id="clearList" style="background:#161616;color:#ccc;border-color:#333">清空这一栏</button></div>`
-    : `<div class="empty">${listTab === 'history' ? '还没看过片，搜一部开始' : '这里是空的，看到喜欢的点「加入片单」'}${!TV && !user() ? '<br>登录后有午夜片单' : ''}</div>`;
+    : `<div class="empty">${listTab === 'history' ? '还没看过片，搜一部开始' : '这里是空的，看到喜欢的点「加入片单」'}${c8Enabled() && !user() ? '<br>登录后有午夜片单' : ''}</div>`;
   $('#listBody').querySelectorAll('[data-open]').forEach(el => el.onclick = () => openSaved(list[+el.dataset.open.split(':')[1]]));
-  const cl = $('#clearList'); if (cl) cl.onclick = () => { store.set(listKey(listTab), []); renderLists(); };
+  const cl = $('#clearList'); if (cl) cl.onclick = () => {
+    // Clearing the visible list must not delete C8 entries hidden by the toggle.
+    store.set(listKey(listTab), c8Enabled() ? [] : getList(listTab).filter(isAdultItem));
+    renderLists();
+  };
 }
 </script>
 <script>
@@ -779,16 +832,16 @@ function renderMine(){
   let html = '';
   if (!u){
     html += `<div class="panel"><h3 style="margin:4px 0">登录 AiTv</h3>
-      <div style="color:#999;font-size:14px">账号只存在这台设备上，登录后有午夜片单，历史收藏按账号分开。</div>
+      <div style="color:#999;font-size:14px">账号只存在这台设备上，${c8Enabled() ? '登录后有午夜片单，' : ''}历史收藏按账号分开。</div>
       <input id="lu" placeholder="用户名" autocomplete="username">
       <input id="lp" type="password" placeholder="密码" autocomplete="current-password">
       <button class="btn play full" id="loginBtn">登录</button>
       <button class="btn full" id="regBtn" style="background:#222;color:#fff;border-color:#333">注册新账号</button></div>`;
   } else {
     html += `<div class="panel"><h3 style="margin:4px 0">${esc(u)}${isOwner && !TV ? ' <span class="y">· 站长</span>' : ''}</h3>
-      <div class="stat"><span>收藏</span><b>${getList('fav').length}</b></div>
-      <div class="stat"><span>观看记录</span><b>${getList('history').length}</b></div>
-      ${!TV ? `<div class="stat"><span>午夜片单</span><b>${getList('midnight').length}</b></div>` : ''}
+      <div class="stat"><span>收藏</span><b>${visibleCount('fav')}</b></div>
+      <div class="stat"><span>观看记录</span><b>${visibleCount('history')}</b></div>
+      ${c8Enabled() ? `<div class="stat"><span>午夜片单</span><b>${getList('midnight').length}</b></div>` : ''}
       <button class="btn full" id="logoutBtn" style="background:#222;color:#fff;border-color:#333">退出登录</button></div>`;
   }
   html += `<div class="panel"><h3 style="margin:4px 0">设置</h3>
@@ -797,6 +850,7 @@ function renderMine(){
     <label style="color:#999;font-size:14px">播放速度</label>
     <select id="speed">${[0.75,1,1.25,1.5,2].map(s => `<option value="${s}" ${store.get('speed',1) === s ? 'selected' : ''}>${s}x</option>`).join('')}</select>
     <label style="color:#ccc;display:block;padding:10px 0"><input type="checkbox" id="autoNext" ${store.get('autoNext', true) ? 'checked' : ''} style="width:auto"> 自动连播下一集</label>
+    ${TV ? '' : `<label style="color:#ccc;display:flex;align-items:center;justify-content:space-between;padding:10px 0"><span>C8</span><input type="checkbox" id="c8Toggle" ${c8Enabled() ? 'checked' : ''} style="width:auto;transform:scale(1.35)"></label>`}
     <button class="btn full" id="srcHealth" style="background:#222;color:#fff;border-color:#333">检查 7 个源状态</button>
     <div id="healthOut"></div></div>`;
   if (!TV && isOwner){
@@ -804,8 +858,10 @@ function renderMine(){
     html += `<div class="panel"><h3 style="margin:4px 0">站长后台</h3>
       <div class="stat"><span>本机注册用户</span><b>${all.length}</b></div>
       <div class="stat"><span>用户列表</span><b>${esc(all.join('、') || '无')}</b></div>
-      <div class="stat"><span>我的观看记录</span><b>${getList('history').length}</b></div>
-      <div class="stat"><span>我的收藏 / 片单</span><b>${getList('fav').length} / ${getList('midnight').length}</b></div>
+      <div class="stat"><span>我的观看记录</span><b>${visibleCount('history')}</b></div>
+      ${c8Enabled()
+        ? `<div class="stat"><span>我的收藏 / 片单</span><b>${visibleCount('fav')} / ${getList('midnight').length}</b></div>`
+        : `<div class="stat"><span>我的收藏</span><b>${visibleCount('fav')}</b></div>`}
       <div style="color:#888;font-size:13px;padding-top:8px">独立站是纯本地版，后台统计的是这台设备的数据；电视版不显示后台。</div>
       <button class="btn full" id="wipeBtn" style="background:#3a1414;color:#ff9c9c;border-color:#5a2222">清空本机全部数据</button></div>`;
   }
@@ -836,6 +892,12 @@ function renderMine(){
   $('#defSrc').onchange = e => { store.set('defSrc', e.target.value); toast('默认源已改'); };
   $('#speed').onchange = e => { store.set('speed', +e.target.value); video.playbackRate = +e.target.value; };
   $('#autoNext').onchange = e => store.set('autoNext', e.target.checked);
+  if ($('#c8Toggle')) $('#c8Toggle').onchange = e => {
+    store.set('c8', e.target.checked);
+    if (!e.target.checked && catBrowse && catBrowse.cat.key === 'c8') catBrowse = null;
+    toast(e.target.checked ? 'C8 已显示' : 'C8 已隐藏');
+    renderMine();
+  };
   $('#srcHealth').onclick = async () => {
     $('#healthOut').innerHTML = '<div class="stat"><span>检查中…</span></div>';
     const rs = await Promise.all(SOURCES.map(async s => {
@@ -853,7 +915,7 @@ function renderMine(){
 /* midnight add from detail: long-press fav button */
 $('#dFav').addEventListener('contextmenu', e => {
   e.preventDefault();
-  if (!TV && current) addToList(current, 'midnight');
+  if (c8Enabled() && current) addToList(current, 'midnight');
 });
 loadHome();
 </script>
@@ -861,7 +923,7 @@ loadHome();
 <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
 <div style="text-align:center;padding:24px;width:min(320px,90vw)">
 <div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
-<div style="margin:12px 0 20px;color:#aaa">v2.7 · 输入访问密码</div>
+<div style="margin:12px 0 20px;color:#aaa">v2.9 · 输入访问密码</div>
 <input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
 <div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
 <button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
