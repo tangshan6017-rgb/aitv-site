@@ -121,7 +121,7 @@ video{width:100%;height:100%;display:block}
 .week{display:flex;gap:9px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}.day{flex:1 0 74px;background:#161616;border:1px solid #2c2c2e;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;color:#ccc}.day .w{font-size:13px;color:#999}.day .d{font-size:20px;font-weight:800;margin:4px 0}.day .c{font-size:12px;color:#888}.day.today{border-color:#f5c518;background:#2a2305;color:#f5c518}.day.today .w,.day.today .c{color:#d8b93a}.day.sel{outline:2px solid #f5c518}
 .minicard{flex:none;width:216px;display:flex;gap:10px;cursor:pointer}.minicard img,.minicard .ph{width:58px;height:80px;border-radius:9px;object-fit:cover;background:#222;flex:none}.minicard .ph{font-size:11px;padding:3px}.minicard .t{font-size:15px;font-weight:700;line-height:1.35}.minicard .s{color:#999;font-size:13px;margin-top:5px}
 
-/* ===== v3.1 theme / liquid / mine / settings / danmaku ===== */
+/* ===== v3.2 theme / liquid / mine / settings / danmaku ===== */
 :root{--bg:#0a0a0a;--card:#161616;--card2:#1c1c1e;--cardA:rgba(28,28,30,.72);--text:#fff;--muted:#999;--muted2:#ccc;--border:#2a2a2a;--input:#0f0f0f;--navbg:rgba(16,16,16,.96);--radius:18px}
 html[data-theme="light"]{--bg:#f4f4f6;--card:#fff;--card2:#fff;--cardA:rgba(255,255,255,.75);--text:#111;--muted:#777;--muted2:#444;--border:#e2e2e6;--input:#f7f7f9;--navbg:rgba(255,255,255,.96)}
 body{background:var(--bg);color:var(--text)}
@@ -209,7 +209,7 @@ video.enhance{filter:contrast(1.08) saturate(1.2) brightness(1.03)}
 
 @media(min-width:900px){body{max-width:1100px;margin:auto}nav{max-width:1100px;margin:auto}}
 
-/* ===== v3.1 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
+/* ===== v3.2 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
 :root{--bg:#0a0a0a;--card:#141414;--card2:#1a1a1a;--cardA:rgba(26,26,26,.78);--text:#f5f5f5;--muted:#9a9a9a;--muted2:#d4d4d4;--border:rgba(255,255,255,.07);--input:#101010;--navbg:rgba(10,10,10,.84);--seg:rgba(255,255,255,.08);--radius:16px}
 html[data-theme="light"]{--bg:#f5f5f7;--card:#ffffff;--card2:#ffffff;--cardA:rgba(255,255,255,.82);--text:#161616;--muted:#8a8a8e;--muted2:#3c3c40;--border:rgba(0,0,0,.06);--input:#f0f0f3;--navbg:rgba(245,245,247,.86);--seg:rgba(0,0,0,.05)}
 html.liquid{--radius:24px}
@@ -361,6 +361,113 @@ nav .ic{font-size:21px;margin-bottom:3px;line-height:1.1}
   nav .ic{font-size:18px;margin-bottom:1px}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 }
+
+/* ===== v3.2 TV mode: big screen, D-pad focus, no C8 (logic-side forced off) ===== */
+body.tv{font-size:17px;padding-bottom:118px;max-width:none}
+body.tv header{padding:30px 48px 8px}
+body.tv .logo{font-size:42px}
+body.tv .tag{font-size:16px}
+body.tv .searchbox{margin:16px 48px;padding:20px 22px;border-radius:24px}
+body.tv .searchbox textarea{font-size:23px;min-height:58px}
+body.tv .seg button{font-size:17px;padding:10px 24px}
+body.tv .send{width:58px;height:58px;font-size:24px}
+body.tv .chips{padding:8px 48px 12px;gap:12px}
+body.tv .chip{font-size:17px;padding:12px 24px}
+body.tv h2{font-size:25px;margin:30px 48px 14px}
+body.tv .sechead{margin:30px 48px 14px}
+body.tv .sechead h2{margin:0}
+body.tv .sechead .more2,body.tv .sechead .cnt{font-size:16px}
+body.tv .row{padding:6px 48px 14px;gap:20px}
+body.tv .card{width:172px}
+body.tv .card img,body.tv .card .ph{width:172px;height:240px;border-radius:14px}
+body.tv .skel{width:172px;height:240px}
+body.tv .card .t{font-size:17px;margin-top:9px}
+body.tv .card .s{font-size:14px;margin-top:3px}
+body.tv .grid{grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px;padding:24px 48px}
+body.tv .grid .card{width:auto}
+body.tv .grid .card img,body.tv .grid .ph{width:100%;height:auto;aspect-ratio:112/156}
+body.tv .hotgrid{padding:0 48px;gap:10px 28px}
+body.tv .hotitem{font-size:19px;padding:13px 6px}
+body.tv .week{padding:6px 48px 14px;gap:14px}
+body.tv .day{flex:1 0 118px;padding:18px 6px}
+body.tv .day .w{font-size:15px}body.tv .day .d{font-size:26px}body.tv .day .c{font-size:14px}
+body.tv .minicard{width:320px;gap:14px}
+body.tv .minicard img,body.tv .minicard .ph{width:76px;height:106px}
+body.tv .minicard .t{font-size:18px}body.tv .minicard .s{font-size:15px}
+body.tv .white{margin:24px 48px;padding:30px 34px}
+body.tv .white h3{font-size:26px}
+body.tv .filters{gap:12px;padding-bottom:16px}
+body.tv .filters button{font-size:17px;padding:11px 24px}
+body.tv .rcard{gap:22px;padding:22px 8px}
+body.tv .rcard img,body.tv .rcard .ph{width:112px;height:156px}
+body.tv .rt{font-size:23px}body.tv .rm{font-size:16px;margin:8px 0}
+body.tv .rtag{font-size:14px;padding:4px 12px}
+body.tv .btn{font-size:18px;padding:14px 30px}
+body.tv .btn.full{font-size:19px;padding:17px}
+body.tv nav{max-width:none}
+body.tv nav button{font-size:18px;padding:15px 0 13px;min-height:74px}
+body.tv nav .ic{font-size:27px;margin-bottom:4px}
+body.tv .tabs{margin:22px 48px 0;gap:14px}
+body.tv .tabs button{font-size:19px;padding:16px}
+body.tv .catgroup{margin:10px 48px 6px}
+body.tv .catmain{font-size:24px;padding:22px 24px;min-height:72px}
+body.tv .catmain span{font-size:16px}
+body.tv .catsubs{gap:12px;padding:16px 2px 20px}
+body.tv .catsubs button{font-size:18px;padding:13px 26px}
+body.tv .rankrow{margin:0 48px;padding:18px 10px;gap:20px}
+body.tv .rankno{width:48px;font-size:27px}
+body.tv .rankrow img,body.tv .rankrow .ph{width:76px;height:106px}
+body.tv .rankt{font-size:21px}body.tv .rankm{font-size:16px}
+body.tv .loadmore{font-size:19px;padding:17px 52px;margin:26px auto 12px}
+body.tv .backbtn{font-size:18px;padding:13px 26px}
+body.tv .empty{font-size:18px;padding:64px 30px}
+body.tv .overlay .in{max-width:1440px;padding:28px 48px 140px}
+body.tv .dflex{gap:26px;margin-top:20px}
+body.tv .dflex img,body.tv .dflex .ph{width:188px;height:262px}
+body.tv .syn{font-size:18px;line-height:1.7}
+body.tv .more{font-size:17px}
+body.tv .srcs{gap:12px;margin:22px 0 14px}
+body.tv .srcs button{font-size:18px;padding:13px 28px}
+body.tv .eps{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}
+body.tv .eps button{font-size:18px;padding:17px 6px;border-radius:12px}
+body.tv .dfoot{padding:18px 48px;gap:18px}
+body.tv .dfoot .btn{font-size:20px;padding:18px}
+body.tv .ptitle{padding:14px 48px 10px;font-size:19px}
+body.tv .ptitle button{font-size:19px;min-height:52px;padding:10px 6px}
+body.tv #pSrc{font-size:16px}
+body.tv .vwrap{width:min(100%,calc((100vh - 210px)*16/9));margin:0 auto}
+body.tv .pctrl{padding:6px 48px 12px}
+body.tv .pctrl button{font-size:18px;padding:15px 24px}
+body.tv .dmbar{padding:6px 48px 14px}
+body.tv .dmbar input{font-size:17px;padding:13px 20px}
+body.tv .dmbar button{font-size:17px;padding:13px 26px}
+body.tv .panel,body.tv .profile,body.tv .svc{margin-left:48px;margin-right:48px}
+body.tv .libgrid{margin:0 48px;gap:18px}
+body.tv .minesec{font-size:22px;margin:30px 48px 16px}
+body.tv .minehead{font-size:25px}
+body.tv .pname{font-size:23px}body.tv .pstats{font-size:16px}
+body.tv .libcard{padding:22px 20px}
+body.tv .libcard .lt{font-size:18px}body.tv .libcard .lc{font-size:28px}
+body.tv .svcrow{font-size:19px;padding:20px 22px}
+body.tv .sheethead h3{font-size:26px}
+body.tv .sheethead button{width:52px;height:52px;font-size:23px}
+body.tv .setsec{font-size:18px;margin:26px 2px 12px}
+body.tv .setrow{padding:20px 22px}
+body.tv .setrow .sl b{font-size:19px}
+body.tv .setrow .sl span{font-size:15px}
+body.tv .setrow select{font-size:18px;padding:13px 14px}
+body.tv .seg2 button{font-size:17px;padding:11px 20px}
+body.tv .sessrow{font-size:19px;padding:19px 22px}
+body.tv .panel input,body.tv .panel select{font-size:19px;padding:16px}
+body.tv #announce{margin:16px 48px 0;font-size:17px;padding:16px 20px}
+body.tv .toast{font-size:18px;bottom:130px;padding:15px 30px}
+/* D-pad focus: unmistakable yellow ring + slight grow */
+body.tv :focus{outline:3px solid #f5c518!important;outline-offset:3px}
+body.tv .card,body.tv .rcard,body.tv .rankrow,body.tv .minicard,body.tv .hotitem,body.tv .day{transition:transform .15s;border-radius:14px}
+body.tv .card:focus,body.tv .minicard:focus,body.tv .day:focus{transform:scale(1.06)}
+body.tv .rcard:focus,body.tv .rankrow:focus,body.tv .hotitem:focus{transform:scale(1.015);background:rgba(245,197,24,.08)}
+body.tv button:focus{filter:brightness(1.18)}
+body.tv textarea:focus,body.tv input:focus,body.tv select:focus{outline:3px solid #f5c518!important;outline-offset:2px}
 </style></head><body>
 <header><div class="logo">Ai<b>Tv</b></div><div class="tag">AI 搜剧 · 7 个源</div></header>
 
@@ -426,6 +533,20 @@ nav .ic{font-size:21px;margin-bottom:3px;line-height:1.1}
 <div class="toast" id="toast"></div>
 <script>
 const TV = /[?&]tv=1\b/.test(location.search) || location.hash.includes('tv');
+if (TV) {
+  document.body.classList.add('tv');
+  /* D-pad: make clickable divs focusable, Enter = click, keep focus on screen */
+  const FOCUSABLE = '.card,.rcard,.rankrow,.minicard,.hotitem,.day,.more,.more2';
+  const markFocusable = root => (root.querySelectorAll ? root.querySelectorAll(FOCUSABLE) : []).forEach(el => { if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0'); });
+  markFocusable(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(FOCUSABLE)) n.setAttribute('tabindex','0'); markFocusable(n); } }))).observe(document.body, {childList:true, subtree:true});
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const el = document.activeElement;
+    if (el && el.matches && el.matches(FOCUSABLE)) { e.preventDefault(); el.click(); }
+  });
+  document.addEventListener('focusin', e => { if (e.target.scrollIntoView) e.target.scrollIntoView({block:'nearest', inline:'nearest'}); });
+}
 const SOURCES = [
   {id:'hongniu', name:'红牛', base:'https://www.hongniuzy2.com/api.php/provide/vod/'},
   {id:'modu', name:'魔都', base:'https://moduzy.com/api.php/provide/vod/'},
@@ -456,7 +577,7 @@ function isAdultItem(m){
 const visibleItem = m => c8Enabled() || !isAdultItem(m);
 const visibleItems = items => (items || []).filter(visibleItem);
 
-/* v3.1 settings (all persisted, all real) */
+/* v3.2 settings (all persisted, all real) */
 const SET = {
   theme: () => store.get('theme', 'dark'),          // auto|light|dark
   layout: () => store.get('layout', 'classic'),     // classic|liquid
@@ -1072,7 +1193,7 @@ function stopPlayback(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 function closePlayer(){ stopPlayback(); renderDetail(); }
-/* navigation stack + swipe back (v3.1): player > detail > category list > category > home */
+/* navigation stack + swipe back (v3.2): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
@@ -1249,7 +1370,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v3.1 · 7 个源：红牛 / 魔都 / 如意 / 金鹰 / 百度 / 360 / iKun${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v3.2 · 7 个源：红牛 / 魔都 / 如意 / 金鹰 / 百度 / 360 / iKun${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -1407,7 +1528,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v3.1 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v3.2 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -1574,7 +1695,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner','aitv_pw_ok'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v3.1', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v3.2', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
@@ -1620,7 +1741,7 @@ loadHome();
 <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
 <div style="text-align:center;padding:24px;width:min(320px,90vw)">
 <div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
-<div style="margin:12px 0 20px;color:#aaa">v3.1 · 输入访问密码</div>
+<div style="margin:12px 0 20px;color:#aaa">v3.2 · 输入访问密码</div>
 <input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
 <div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
 <button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
