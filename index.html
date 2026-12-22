@@ -121,7 +121,7 @@ video{width:100%;height:100%;display:block}
 .week{display:flex;gap:9px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}.day{flex:1 0 74px;background:#161616;border:1px solid #2c2c2e;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;color:#ccc}.day .w{font-size:13px;color:#999}.day .d{font-size:20px;font-weight:800;margin:4px 0}.day .c{font-size:12px;color:#888}.day.today{border-color:#f5c518;background:#2a2305;color:#f5c518}.day.today .w,.day.today .c{color:#d8b93a}.day.sel{outline:2px solid #f5c518}
 .minicard{flex:none;width:216px;display:flex;gap:10px;cursor:pointer}.minicard img,.minicard .ph{width:58px;height:80px;border-radius:9px;object-fit:cover;background:#222;flex:none}.minicard .ph{font-size:11px;padding:3px}.minicard .t{font-size:15px;font-weight:700;line-height:1.35}.minicard .s{color:#999;font-size:13px;margin-top:5px}
 
-/* ===== v3.4 theme / liquid / mine / settings / danmaku ===== */
+/* ===== v3.5 theme / liquid / mine / settings / danmaku ===== */
 :root{--bg:#0a0a0a;--card:#161616;--card2:#1c1c1e;--cardA:rgba(28,28,30,.72);--text:#fff;--muted:#999;--muted2:#ccc;--border:#2a2a2a;--input:#0f0f0f;--navbg:rgba(16,16,16,.96);--radius:18px}
 html[data-theme="light"]{--bg:#f4f4f6;--card:#fff;--card2:#fff;--cardA:rgba(255,255,255,.75);--text:#111;--muted:#777;--muted2:#444;--border:#e2e2e6;--input:#f7f7f9;--navbg:rgba(255,255,255,.96)}
 body{background:var(--bg);color:var(--text)}
@@ -209,7 +209,7 @@ video.enhance{filter:contrast(1.08) saturate(1.2) brightness(1.03)}
 
 @media(min-width:900px){body{max-width:1100px;margin:auto}nav{max-width:1100px;margin:auto}}
 
-/* ===== v3.4 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
+/* ===== v3.5 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
 :root{--bg:#0a0a0a;--card:#141414;--card2:#1a1a1a;--cardA:rgba(26,26,26,.78);--text:#f5f5f5;--muted:#9a9a9a;--muted2:#d4d4d4;--border:rgba(255,255,255,.07);--input:#101010;--navbg:rgba(10,10,10,.84);--seg:rgba(255,255,255,.08);--radius:16px}
 html[data-theme="light"]{--bg:#f5f5f7;--card:#ffffff;--card2:#ffffff;--cardA:rgba(255,255,255,.82);--text:#161616;--muted:#8a8a8e;--muted2:#3c3c40;--border:rgba(0,0,0,.06);--input:#f0f0f3;--navbg:rgba(245,245,247,.86);--seg:rgba(0,0,0,.05)}
 html.liquid{--radius:24px}
@@ -358,7 +358,7 @@ nav .ic{font-size:21px;margin-bottom:3px;line-height:1.1}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 }
 
-/* ===== v3.4 TV mode: big screen, D-pad focus, no C8 (logic-side forced off) ===== */
+/* ===== v3.5 TV mode: big screen, D-pad focus, no C8 (logic-side forced off) ===== */
 body.tv{font-size:17px;padding-bottom:118px;max-width:none}
 body.tv header{padding:30px 48px 8px}
 body.tv .logo{font-size:42px}
@@ -552,7 +552,7 @@ const SOURCES = [
   {id:'zy360', name:'360', base:'https://360zy.com/api.php/provide/vod/'},
   {id:'ikun', name:'iKun', base:'https://ikunzyapi.com/api.php/provide/vod/'}
 ];
-/* v3.4 three-level proxy chain: own /api -> Cloudflare pages proxy -> vercel proxy.
+/* v3.5 three-level proxy chain: own /api -> Cloudflare pages proxy -> vercel proxy.
    Last successful channel is remembered and tried first. On pages.dev/github.io
    there is no own /api, so channel 0 is skipped instead of 404-waiting. */
 const PROXIES = ['/api/proxy?url=', 'https://aitv-proxy.pages.dev/?url=', 'https://aitv-proxy.vercel.app/api?url='];
@@ -576,7 +576,7 @@ function isAdultItem(m){
 const visibleItem = m => c8Enabled() || !isAdultItem(m);
 const visibleItems = items => (items || []).filter(visibleItem);
 
-/* v3.4 settings (all persisted, all real) */
+/* v3.5 settings (all persisted, all real) */
 const SET = {
   theme: () => store.get('theme', 'dark'),          // auto|light|dark
   layout: () => store.get('layout', 'classic'),     // classic|liquid
@@ -585,7 +585,7 @@ const SET = {
   skipIntroSec: () => store.get('skipIntroSec', 90),
   skipOutro: () => store.get('skipOutro', false),
   skipOutroSec: () => store.get('skipOutroSec', 60),
-  fsMode: () => store.get('fsMode', 'inline'),      // inline|ask|auto (default inline: no auto fullscreen)
+  fsMode: () => { const v = store.get('fsMode', 'inline'); return (v === 'ask' || v === 'auto') ? v : 'inline'; },      // inline|ask|auto (default inline: no auto fullscreen)
   enhance: () => store.get('enhance', false),
   danmaku: () => store.get('danmaku', true),
   dmSize: () => store.get('dmSize', 16),
@@ -721,8 +721,7 @@ function show(v){ curView=v;
   $('#v-' + v).classList.add('on');
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   window.scrollTo(0, 0);
-  if (v === 'home' && homeWeek && Date.now()-(homeWeek.at||0)>300000) updateAnnounce();
-loadHome();
+  if (v === 'home'){ updateAnnounce(); if (!homeWeek || Date.now()-(homeWeek.at||0)>300000) loadHome(); }
   if (v === 'cat') renderCats();
   if (v === 'rank') renderRank();
   if (v === 'list') renderLists();
@@ -823,7 +822,9 @@ setMode(mode);
 $('#go').onclick = doSearch;
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); doSearch(); } });
 
+let searchSeq = 0;
 async function doSearch(){
+  const seq = ++searchSeq;
   const raw = $('#q').value.trim();
   if (!raw) return toast('先输入片名');
   const kw = mode === 'smart' ? smartKeyword(raw) : raw;
@@ -836,6 +837,7 @@ async function doSearch(){
     const j = await cms(s, {ac:'detail', wd:kw});
     return (j.list || []).map(v => norm(v, s)).filter(i => i.eps.length);
   }));
+  if (seq !== searchSeq) return; /* a newer search superseded this one */
   const okSrc = settled.filter(r => r.status === 'fulfilled').length;
   const items = settled.flatMap(r => r.status === 'fulfilled' ? r.value : []);
   merged = visibleItems(mergeItems(items));
@@ -1051,7 +1053,7 @@ function renderDetail(){
       `<button class="${i === curSrcIdx ? 'on' : ''}" data-src="${i}">${esc(x.srcName)}（${x.eps.length}集）</button>`).join('')}</div>
     <h3 style="margin:8px 0">剧集列表</h3>
     <div class="eps">${v.eps.map((e, i) => `<button class="${i === curEpIdx && $('#player').classList.contains('on') ? 'on' : ''}" data-ep="${i}">${esc(e.name)}</button>`).join('')}</div>`;
-  $('#dClose').onclick = () => { stopPlayback(); $('#detail').classList.remove('on'); };
+  $('#dClose').onclick = () => { if (typeof goBack === 'function') goBack(); else { stopPlayback(); $('#detail').classList.remove('on'); } };
   $('#synMore').onclick = () => { const s = $('#syn'); s.classList.toggle('open'); $('#synMore').textContent = s.classList.contains('open') ? '收起' : '展开'; };
   $('#detailIn').querySelectorAll('[data-src]').forEach(b => b.onclick = () => {
     curSrcIdx = +b.dataset.src;
@@ -1100,6 +1102,10 @@ function startPlay(){
   if (hls){ hls.destroy(); hls = null; }
   if (p2pEngine){ try { p2pEngine.destroy(); } catch(e){} p2pEngine = null; }
   video.removeAttribute('src'); video.load();
+  /* inline playback: set BEFORE assigning src so iOS never promotes to fullscreen */
+  video.playsInline = true;
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
   const native = video.canPlayType('application/vnd.apple.mpegurl');
   if (native){
     video.src = ep.url;
@@ -1117,7 +1123,6 @@ function startPlay(){
   } else {
     video.src = ep.url;
   }
-  video.playsInline = true; /* inline only by default: no auto-fullscreen unless user set 自动全屏 */
   video.playbackRate = store.get('speed', 1);
   video.play().catch(() => { setLoading(false); $('#bigPlay').classList.add('on'); });
   const fsm = SET.fsMode();
@@ -1145,7 +1150,7 @@ video.addEventListener('playing', () => { playStarted = true; clearTimeout(playT
 video.addEventListener('canplay', () => { playStarted = true; setLoading(false); });
 video.addEventListener('waiting', () => { if (!playStarted) setLoading(true, '缓冲中…'); });
 video.addEventListener('error', () => { if (video.currentSrc) failSwitch('播放出错'); });
-video.addEventListener('loadedmetadata', () => {
+video.addEventListener('loadedmetadata', () => { video.playsInline = true;
   const target = skipIntroTarget(video.currentTime || 0, video.duration || 0, SET.skipIntro(), SET.skipIntroSec());
   if (target !== null && !introDone){ introDone = true; video.currentTime = target; toast('已跳过片头'); }
 });
@@ -1211,7 +1216,7 @@ function stopPlayback(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 function closePlayer(){ stopPlayback(); renderDetail(); }
-/* navigation stack + swipe back (v3.4): player > detail > category list > category > home */
+/* navigation stack + swipe back (v3.5): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
@@ -1388,7 +1393,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v3.4 · 7 个源：红牛 / 魔都 / 如意 / 金鹰 / 百度 / 360 / iKun${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v3.5 · 7 个源：红牛 / 魔都 / 如意 / 金鹰 / 百度 / 360 / iKun${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -1546,7 +1551,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v3.4 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v3.5 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -1713,7 +1718,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v3.4', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v3.5', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
