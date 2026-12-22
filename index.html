@@ -7,7 +7,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#0a0a0a;color:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:76px}
 a{color:inherit}.y{color:#f5c518}
-header{padding:18px 16px 6px;display:flex;align-items:baseline;gap:8px}
+header{padding:calc(18px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:baseline;gap:8px}
 .logo{font-size:34px;font-weight:900;letter-spacing:.5px}.logo b{color:#f5c518}
 .tag{color:#999;font-size:13px}
 .searchbox{margin:12px 16px;background:#1c1c1e;border:1px solid #333;border-radius:22px;padding:14px}
@@ -52,8 +52,8 @@ nav .ic{display:block;font-size:20px;margin-bottom:2px}
 /* detail overlay */
 .overlay{position:fixed;inset:0;background:#fff;color:#111;z-index:60;overflow-y:auto;display:none}
 .overlay.on{display:block}
-.overlay .in{padding:20px 18px 110px;max-width:860px;margin:auto}
-.x{position:sticky;top:12px;float:right;width:38px;height:38px;border-radius:50%;border:0;background:#eee;font-size:18px;z-index:2}
+.overlay .in{padding:calc(20px + env(safe-area-inset-top)) 18px 110px;max-width:860px;margin:auto}
+.x{position:sticky;top:calc(12px + env(safe-area-inset-top));float:right;width:38px;height:38px;border-radius:50%;border:0;background:#eee;font-size:18px;z-index:2}
 .dflex{display:flex;gap:16px;margin-top:14px}
 .dflex img,.dflex .ph{width:130px;height:182px;border-radius:12px;object-fit:cover;background:#eee;flex:none}
 .syn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#444;line-height:1.6;font-size:15px}
@@ -69,7 +69,7 @@ nav .ic{display:block;font-size:20px;margin-bottom:2px}
 /* player */
 .player{position:fixed;inset:0;background:#000;z-index:80;display:none;flex-direction:column}
 .player.on{display:flex}
-.ptitle{padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:16px}
+.ptitle{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:relative;z-index:5;flex:none} .ptitle button{min-height:44px;min-width:84px;font-size:16px;touch-action:manipulation;cursor:pointer} .ptitle{display:flex;gap:12px;align-items:center;font-size:16px}
 .ptitle button{background:#222;color:#fff;border:0;border-radius:999px;padding:7px 14px}
 .vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;margin:auto 0}
 video{width:100%;height:100%;display:block}
@@ -82,7 +82,7 @@ video{width:100%;height:100%;display:block}
 .bigplay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:0;color:#f5c518;font-size:74px}
 .bigplay.on{display:flex}
 .seekhint{position:absolute;top:42%;left:0;right:0;text-align:center;font-size:26px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
-.pctrl{display:flex;gap:10px;justify-content:center;padding:14px;flex-wrap:wrap}
+.pctrl{display:flex;gap:10px;justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
 .pctrl button{background:#1c1c1e;color:#fff;border:1px solid #333;border-radius:999px;padding:10px 18px;font-size:15px}
 /* lists / mine */
 .panel{margin:14px 16px;background:#161616;border:1px solid #2a2a2a;border-radius:18px;padding:16px}
@@ -202,10 +202,10 @@ function norm(vod, src){
     eps: parseEps(vod)
   };
 }
-const picUrl = p => p ? PROXIES[1] + encodeURIComponent(p) : '';
+const picUrl = p => p ? PROXIES[0] + encodeURIComponent(p) : '';
 function poster(item, cls){
   return item.pic
-    ? `<img class="${cls||''}" loading="lazy" src="${esc(picUrl(item.pic))}" onerror="this.outerHTML='<div class=ph>${esc(item.name)}</div>'" alt="">`
+    ? `<img class="${cls||''}" loading="lazy" referrerpolicy="no-referrer" src="${esc(picUrl(item.pic))}" data-direct="${esc(item.pic)}" data-name="${esc(item.name)}" onerror="if(this.dataset.direct){this.src=this.dataset.direct;this.dataset.direct=''}else{var d=document.createElement('div');d.className='ph';d.textContent=this.dataset.name;this.replaceWith(d)}" alt="">`
     : `<div class="ph">${esc(item.name)}</div>`;
 }
 function cardHTML(item){
@@ -423,13 +423,30 @@ video.addEventListener('ended', () => {
   if (store.get('autoNext', true) && curEpIdx + 1 < current.variants[curSrcIdx].eps.length) playCurrent(curEpIdx + 1);
 });
 $('#bigPlay').onclick = () => video.play().catch(() => toast('点播放键再试'));
-$('#pBack').onclick = closePlayer;
+$('#pBack').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closePlayer(); });
 function closePlayer(){
   clearTimeout(playTimer); clearInterval(histTimer);
-  video.pause(); if (hls){ hls.destroy(); hls = null; }
-  $('#player').classList.remove('on');
+  try { video.pause(); } catch(e){}
+  if (hls){ hls.destroy(); hls = null; }
+  $('#player').classList.remove('on'); pushedPlayer=false;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  /* detail stays open underneath, so back returns to detail */
 }
+/* system/browser swipe-back: close player first, then detail */
+history.replaceState({aitv:'home'}, '');
+let pushedDetail=false, pushedPlayer=false;
+const _openDetail=openDetail;
+openDetail=function(m,autoplay){ _openDetail(m,autoplay); if(!pushedDetail){history.pushState({aitv:'detail'},'');pushedDetail=true;} };
+const _startPlay=startPlay;
+startPlay=function(){ _startPlay(); if(!pushedPlayer){history.pushState({aitv:'player'},'');pushedPlayer=true;} };
+addEventListener('popstate',()=>{
+  if($('#player').classList.contains('on')){pushedPlayer=false;closePlayer();}
+  else if($('#detail').classList.contains('on')){pushedDetail=false;$('#detail').classList.remove('on');}
+});
+/* left-edge swipe back in player and detail */
+let edgeX=null,edgeY=null;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];edgeX=t.clientX<28?t.clientX:null;edgeY=t.clientY;},{passive:true});
+document.addEventListener('touchend',e=>{if(edgeX===null)return;const t=e.changedTouches[0];const dx=t.clientX-edgeX,dy=Math.abs(t.clientY-edgeY);edgeX=null;if(dx>80&&dy<80){if($('#player').classList.contains('on'))closePlayer();else if($('#detail').classList.contains('on'))$('#detail').classList.remove('on');}},{passive:true});
 $('#pSwitch').onclick = () => failSwitch('手动换源');
 $('#pPrev').onclick = () => playCurrent(curEpIdx - 1);
 $('#pNext').onclick = () => playCurrent(curEpIdx + 1);
@@ -589,7 +606,7 @@ loadHome();
 <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
 <div style="text-align:center;padding:24px;width:min(320px,90vw)">
 <div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
-<div style="margin:12px 0 20px;color:#aaa">v2.1 · 输入访问密码</div>
+<div style="margin:12px 0 20px;color:#aaa">v2.2 · 输入访问密码</div>
 <input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
 <div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
 <button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
