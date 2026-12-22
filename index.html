@@ -115,7 +115,7 @@ video{width:100%;height:100%;display:block}
 .minicard{flex:none;width:216px;display:flex;gap:10px;cursor:pointer}.minicard img,.minicard .ph{width:58px;height:80px;border-radius:9px;object-fit:cover;background:#222;flex:none}.minicard .ph{font-size:11px;padding:3px}.minicard .t{font-size:15px;font-weight:700;line-height:1.35}.minicard .s{color:#999;font-size:13px;margin-top:5px}
 @media(min-width:900px){body{max-width:1100px;margin:auto}nav{max-width:1100px;margin:auto}}
 </style></head><body>
-<header><div class="logo">Ai<b>Tv</b></div><div class="tag">AI 搜剧 · 5 个源</div></header>
+<header><div class="logo">Ai<b>Tv</b></div><div class="tag">AI 搜剧 · 7 个源</div></header>
 
 <section id="v-home" class="view on">
   <div class="searchbox">
@@ -180,6 +180,8 @@ const SOURCES = [
   {id:'modu', name:'魔都', base:'https://moduzy.com/api.php/provide/vod/'},
   {id:'ruyi', name:'如意', base:'https://cj.rycjapi.com/api.php/provide/vod/'},
   {id:'jinying', name:'金鹰', base:'https://jinyingzy.com/api.php/provide/vod/'},
+  {id:'baidu', name:'百度', base:'https://api.apibdzy.com/api.php/provide/vod/'},
+  {id:'zy360', name:'360', base:'https://360zy.com/api.php/provide/vod/'},
   {id:'ikun', name:'iKun', base:'https://ikunzyapi.com/api.php/provide/vod/'}
 ];
 const PROXIES = ['/api/proxy?url=', 'https://aitv-proxy.vercel.app/api?url='];
@@ -378,7 +380,7 @@ async function doSearch(){
   if (!raw) return toast('先输入片名');
   const kw = mode === 'smart' ? smartKeyword(raw) : raw;
   show('search');
-  $('#results').innerHTML = `<h3>正在搜「${esc(kw)}」…</h3><div class="empty">5 个源一起找</div>`;
+  $('#results').innerHTML = `<h3>正在搜「${esc(kw)}」…</h3><div class="empty">7 个源一起找</div>`;
   const settled = await Promise.allSettled(SOURCES.map(async s => {
     const j = await cms(s, {ac:'detail', wd:kw});
     return (j.list || []).map(v => norm(v, s)).filter(i => i.eps.length);
@@ -482,7 +484,7 @@ function renderCatBrowse(){
     </div>
     <div id="catGrid">${b.items.length
       ? `<div class="grid">${b.items.map((m,i) => cardHTML({...m, key:'cat:' + i, remarks: m.remarks || m.year})).join('')}</div>`
-      : '<div class="empty">正在从 5 个源加载…</div>'}</div>
+      : '<div class="empty">正在从 7 个源加载…</div>'}</div>
     ${b.items.length && !b.done ? '<button class="loadmore" id="catMore">加载更多</button>' : ''}
     ${b.done && b.items.length ? '<div class="empty">没有更多了</div>' : ''}`;
   $('#catBack').onclick = () => { if(window.__goBack)window.__goBack(); else {catBrowse=null;renderCats();} };
@@ -525,7 +527,7 @@ function renderRank(){
   const cat = CATS.find(c => c.key === rankTab);
   const cached = rankCache[rankTab];
   if (cached) return paintRank(cat, cached);
-  $('#rankBody').innerHTML = '<div class="empty">正在统计 5 个源的热度…</div>';
+  $('#rankBody').innerHTML = '<div class="empty">正在统计 7 个源的热度…</div>';
   fetchCategory(cat, null, 1, 10, 8).then(({mergedList, ok}) => {
     const list = mergedList.sort(byRank).slice(0, 50);
     rankCache[rankTab] = list;
@@ -542,7 +544,7 @@ function paintRank(cat, list, ok){
       ${m.hits ? '热度 ' + m.hits.toLocaleString() + ' · ' : ''}${m.variants.length} 个源</div></div>
     </div>`).join('')
     : '<div class="empty">这个分类暂时没拿到数据</div>')
-    + '<div class="empty" style="padding:18px">按 5 个源的播放热度排序，热度缺失时按更新时间和源数排</div>';
+    + '<div class="empty" style="padding:18px">按 7 个源的播放热度排序，热度缺失时按更新时间和源数排</div>';
   $('#rankBody').querySelectorAll('[data-rank-i]').forEach(el => el.onclick = () =>
     openDetail(list[+el.dataset.rankI]));
 }
@@ -648,7 +650,7 @@ function closePlayer(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   /* detail stays open underneath, so back returns to detail */
 }
-/* navigation stack + swipe back (v2.5): player > detail > category list > category > home */
+/* navigation stack + swipe back (v2.6): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
@@ -791,7 +793,7 @@ function renderMine(){
     <label style="color:#999;font-size:14px">播放速度</label>
     <select id="speed">${[0.75,1,1.25,1.5,2].map(s => `<option value="${s}" ${store.get('speed',1) === s ? 'selected' : ''}>${s}x</option>`).join('')}</select>
     <label style="color:#ccc;display:block;padding:10px 0"><input type="checkbox" id="autoNext" ${store.get('autoNext', true) ? 'checked' : ''} style="width:auto"> 自动连播下一集</label>
-    <button class="btn full" id="srcHealth" style="background:#222;color:#fff;border-color:#333">检查 5 个源状态</button>
+    <button class="btn full" id="srcHealth" style="background:#222;color:#fff;border-color:#333">检查 7 个源状态</button>
     <div id="healthOut"></div></div>`;
   if (!TV && isOwner){
     const all = Object.keys(users);
@@ -803,7 +805,7 @@ function renderMine(){
       <div style="color:#888;font-size:13px;padding-top:8px">独立站是纯本地版，后台统计的是这台设备的数据；电视版不显示后台。</div>
       <button class="btn full" id="wipeBtn" style="background:#3a1414;color:#ff9c9c;border-color:#5a2222">清空本机全部数据</button></div>`;
   }
-  html += `<div class="empty">AiTv · 5 个源：红牛 / 魔都 / 如意 / 金鹰 / iKun${TV ? '<br>电视版' : ''}</div>`;
+  html += `<div class="empty">AiTv · 7 个源：红牛 / 魔都 / 如意 / 金鹰 / 百度 / 360 / iKun${TV ? '<br>电视版' : ''}</div>`;
   $('#mineBody').innerHTML = html;
 
   const doAuth = register => {
@@ -855,7 +857,7 @@ loadHome();
 <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;font-family:-apple-system,sans-serif;align-items:center;justify-content:center">
 <div style="text-align:center;padding:24px;width:min(320px,90vw)">
 <div style="font-size:42px;font-weight:800;color:#f5c518">Ai<span style="color:#fff">Tv</span></div>
-<div style="margin:12px 0 20px;color:#aaa">v2.5 · 输入访问密码</div>
+<div style="margin:12px 0 20px;color:#aaa">v2.6 · 输入访问密码</div>
 <input id="pwInput" type="password" placeholder="密码" style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:18px;text-align:center">
 <div id="pwErr" style="color:#ff5252;min-height:22px;margin:8px 0"></div>
 <button id="pwBtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f5c518;color:#000;font-size:18px;font-weight:700">进入</button>
