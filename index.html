@@ -2140,6 +2140,16 @@ const secHash = s => hash('sec:' + normAns(s));
 const isOwnerUser = () => { const u = user(); return !!(u && store.get('owner', null) === u); };
 const sessionsKey = () => 'sessions_' + uid();
 const getSessions = () => store.get(sessionsKey(), []);
+/* v5.3: clear-sessions fix — confirm() silently blocked in iOS shell/PWA (same
+   root cause as v5.2 history). Two-tap armClear instead; wipe guest + every
+   account's sessions_* key so nothing resurrects on re-login merge. */
+function clearSessionsAll(){
+  store.set('sessions_guest', []);
+  if (user()) store.set(sessionsKey(), []);
+  try { Object.keys(localStorage).filter(k => k.startsWith('aitv_sessions_')).forEach(k => localStorage.setItem(k, '[]')); } catch(e){}
+  viewDirty.mine = true;
+  toast('找片会话已清空');
+}
 function sheetHead(title){ return `<div class="sheethead"><button data-sheetback>‹</button><h3>${title}</h3></div>`; }
 function bindSheetBack(){ document.querySelectorAll('[data-sheetback]').forEach(b => b.onclick = sheetBack); }
 function copyText(t, msg){
@@ -2219,7 +2229,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v5.2 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v5.3 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2364,7 +2374,7 @@ function openLib(kind){
       const x = list[+b.dataset.sess];
       sheetBack(); setMode(x.mode); $('#q').value = x.q; doSearch();
     });
-    if ($('#clearSess')) $('#clearSess').onclick = () => { if (confirm('清空全部找片会话？')){ store.set(sessionsKey(), []); openLib('sessions'); renderMine(); } };
+    armClear($('#clearSess'), '清空找片会话', () => { clearSessionsAll(); openLib('sessions'); renderMine(); }); /* v5.3 */
     return;
   }
   const list = visibleSaved(kind), title = kind === 'history' ? '播放历史' : '我的收藏';
@@ -2463,7 +2473,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v5.2 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v5.3 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2494,10 +2504,7 @@ function openSettings(){
   $('#p2p').onchange = e => { store.set('p2p', e.target.checked); toast(e.target.checked ? 'P2P 已开（iPhone 原生播放不生效）' : 'P2P 已关'); };
   $('#srcHealth').onclick = () => runHealth($('#healthOut'));
   armClear($('#clearHist'), '清空观看记录', () => { clearHistoryAll(); renderMine(); });
-  $('#clearSess2').onclick = () => {
-    if (!confirm('清空找片会话？')) return;
-    store.set(sessionsKey(), []); toast('找片会话已清空'); renderMine();
-  };
+  armClear($('#clearSess2'), '清空找片会话', () => { clearSessionsAll(); renderMine(); }); /* v5.3 */
   if ($('#setSecurity')) $('#setSecurity').onclick = openSecurity;
   if ($('#recoverOwner')) $('#recoverOwner').onclick = () => {
     const u = user();
@@ -2642,7 +2649,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.2', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.3', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
