@@ -12,7 +12,7 @@ a{color:inherit}.y{color:#f5c518}
 header{padding:calc(18px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:baseline;gap:8px}
 .logo{font-size:34px;font-weight:900;letter-spacing:.5px}.logo b{color:#f5c518}
 .tag{color:#999;font-size:13px}
-/* v4.9 account module (top-left) */
+/* v5.0 account module (top-left) */
 header{align-items:center}
 .acctmod{display:flex;align-items:center;gap:9px;min-width:0;max-width:46vw;padding:5px 11px 5px 5px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);cursor:pointer;text-align:left;font-family:inherit}
 .acctmod:active{opacity:.75}
@@ -1925,19 +1925,32 @@ window.__pushCat=function(){ if(!pushedCat){history.pushState({aitv:'catlist'},'
 function closeDetail(){ pushedDetail=false; stopPlayback(); setDetailOpen(false); }
 function exitCatList(){ pushedCat=false; catBrowse=null; if(curView==='cat')renderCats(); }
 let pushedSheet=false;
+/* v5.0 anti double-back: one back action closes exactly one layer.
+   Before, a second swipe/tap (or gesture + native browser back together)
+   fell through to show('home'), so admin "easily jumped back home". */
+let lastBackAt=0, pendingPops=0;
+function navBack(){ pendingPops++; history.back(); }
 function openSheet(html){ $('#sheetIn').innerHTML = html; $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; syncDetailChrome();
   if(!pushedSheet){ history.pushState({aitv:'sheet'},''); pushedSheet = true; } }
 function closeSheet(){ pushedSheet = false; $('#sheet').classList.remove('on'); syncDetailChrome(); }
-function sheetBack(){ if(pushedSheet) history.back(); else closeSheet(); }
+function sheetBack(){
+  if(!$('#sheet').classList.contains('on')) return;
+  const was = pushedSheet; closeSheet(); lastBackAt = Date.now();
+  if(was) navBack();
+}
 function goBack(){
+  if(Date.now() - lastBackAt < 700) return true; /* swallow repeat back, don't cascade to home */
   if($('#sheet').classList.contains('on')){ sheetBack(); return true; }
-  if($('#detail').classList.contains('on')){ if(pushedDetail){history.back();} else closeDetail(); return true; }
-  if(curView==='cat' && catBrowse){ if(pushedCat){history.back();} else exitCatList(); return true; }
-  if(curView!=='home'){ show('home'); return true; }
+  if($('#detail').classList.contains('on')){ const was = pushedDetail; closeDetail(); lastBackAt = Date.now(); if(was) navBack(); return true; }
+  if(curView==='cat' && catBrowse){ const was = pushedCat; exitCatList(); lastBackAt = Date.now(); if(was) navBack(); return true; }
+  if(curView!=='home'){ show('home'); lastBackAt = Date.now(); return true; }
   return false;
 }
 window.__goBack=goBack;
 addEventListener('popstate',()=>{
+  if(pendingPops > 0){ pendingPops--; return; } /* our own back, UI already updated */
+  if(Date.now() - lastBackAt < 700){ history.pushState({aitv:'home'},''); return; } /* duplicate native back: stay put */
+  lastBackAt = Date.now();
   if($('#sheet').classList.contains('on')){closeSheet();}
   else if($('#detail').classList.contains('on')){closeDetail();}
   else if(curView==='cat' && catBrowse){exitCatList();}
@@ -1953,15 +1966,19 @@ function inHScroll(el){ for(let n=el;n&&n!==document.body;n=n.parentElement){
 } return false; }
 document.addEventListener('touchstart',e=>{ if(e.touches.length!==1){swX=null;return;}
   const t=e.touches[0]; swX=t.clientX; swY=t.clientY; swT=Date.now();
-  swH=inHScroll(e.target)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!!e.target.closest('#vwrap')||!!e.target.closest('#tabbar');
+  swH=inHScroll(e.target)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!!e.target.closest('#vwrap')||!!e.target.closest('#tabbar')
+    ||!!e.target.closest('#sheet button,#sheet label,#sheet select,#sheet input,#sheet textarea');
 },{passive:true});
 document.addEventListener('touchend',e=>{ if(swX===null)return;
   const t=e.changedTouches[0], dx=t.clientX-swX, dy=t.clientY-swY, x0=swX, h=swH;
   swX=null;
   if(Date.now()-swT>900||Math.abs(dy)>70)return;
+  const inSheet = $('#sheet').classList.contains('on');
   const edgeRight = !h && x0<24 && dx>70;
-  const anywhereRight = !h && dx>80 && dx>Math.abs(dy)*1.6;
-  const edgeLeft = !h && x0>innerWidth-24 && dx<-70;
+  /* v5.0: inside a sheet (admin/settings) only the left edge goes back;
+     anywhere-swipe misfired while scrolling/toggling the long admin list */
+  const anywhereRight = !h && !inSheet && dx>80 && dx>Math.abs(dy)*1.6;
+  const edgeLeft = !h && !inSheet && x0>innerWidth-24 && dx<-70;
   if(edgeRight||anywhereRight||edgeLeft){ if(goBack())swipeAt=Date.now(); }
 },{passive:true});
 /* swallow the click that follows a swipe so posters don't open by accident */
@@ -2048,7 +2065,7 @@ function renderLists(){
 <script>
 /* ---------- login (local only) + settings + admin ---------- */
 function hash(s){ let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return 'h' + h.toString(36); }
-/* v4.9 密保找回密码：问题明文存本地，答案只存哈希；答案比对忽略大小写和前后空格 */
+/* v5.0 密保找回密码：问题明文存本地，答案只存哈希；答案比对忽略大小写和前后空格 */
 const normAns = s => String(s || '').trim().toLowerCase();
 const secHash = s => hash('sec:' + normAns(s));
 const isOwnerUser = () => { const u = user(); return !!(u && store.get('owner', null) === u); };
@@ -2069,7 +2086,7 @@ function fallbackCopy(t, done){
 }
 const siteUrl = () => location.origin + location.pathname;
 
-/* ---------- v4.9 account module (top-left, reuses existing auth/history/settings) ---------- */
+/* ---------- v5.0 account module (top-left, reuses existing auth/history/settings) ---------- */
 function renderAcctMod(){
   const btn = $('#acctBtn'); if (!btn) return;
   const u = user(), owner = isOwnerUser() && !TV;
@@ -2133,7 +2150,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v4.9 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v5.0 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2191,7 +2208,7 @@ function openAuth(){
   $('#forgotBtn').onclick = () => openForgot($('#lu').value.trim());
 }
 
-/* ---------- v4.9 密保找回密码 ---------- */
+/* ---------- v5.0 密保找回密码 ---------- */
 function openForgot(prefill){
   openSheet(sheetHead('找回密码') + `
     <div class="panel" style="margin:14px 0">
@@ -2229,7 +2246,7 @@ function openForgot(prefill){
   };
 }
 
-/* ---------- v4.9 设置/修改密保（已登录） ---------- */
+/* ---------- v5.0 设置/修改密保（已登录） ---------- */
 function openSecurity(){
   const u = user();
   if (!u) return toast('先登录再设置密保');
@@ -2377,7 +2394,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v4.9 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v5.0 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2443,6 +2460,7 @@ async function runHealth(out){
 let adminSrcOpen = false;
 function openAdmin(){
   if (TV || !isOwnerUser()) return;
+  const keepScroll = $('#sheet').classList.contains('on') ? $('#sheet').scrollTop : 0;
   const users = store.get('users', {}), names = Object.keys(users);
   const recent = visibleSaved('history').slice(0, 10);
   const ann = store.get('announce', {on: false, text: ''});
@@ -2507,6 +2525,7 @@ function openAdmin(){
       <div class="setrow" id="dangerWipe" style="cursor:pointer"><div class="sl"><b style="color:#ff7b72">清空全部本机数据</b><span>账号/历史/收藏/设置全删，不可恢复</span></div><span style="color:var(--muted)">›</span></div>
     </div>`);
   bindSheetBack();
+  if (keepScroll) $('#sheet').scrollTop = keepScroll; /* v5.0: admin re-render keeps place, no jump to top */
   document.querySelectorAll('[data-deluser]').forEach(b => b.onclick = () => {
     const n = b.dataset.deluser;
     if (n === user()) return toast('不能删当前登录的站长账号');
@@ -2558,7 +2577,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.9', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.0', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
