@@ -1,0 +1,28 @@
+name: build-agent-hq-ipa
+on:
+  push:
+    branches: [agent-hq-ios]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and package unsigned IPA
+        run: |
+          swift agent-hq/make_icon.swift
+          sips -z 120 120 agent-hq/icon-1024.png --out agent-hq/AppIcon120.png
+          sips -z 180 180 agent-hq/icon-1024.png --out agent-hq/AppIcon180.png
+          mkdir -p Payload/AgentHQ.app
+          xcrun -sdk iphoneos swiftc -parse-as-library -target arm64-apple-ios16.0 -O agent-hq/main.swift -o Payload/AgentHQ.app/AgentHQ
+          cp agent-hq/Info.plist agent-hq/index.html agent-hq/AppIcon120.png agent-hq/AppIcon180.png Payload/AgentHQ.app/
+          zip -r AgentHQ-1.0-unsigned.ipa Payload
+          ls -lh AgentHQ-1.0-unsigned.ipa
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: agent-hq-v1.0
+          name: Agent总部 IPA v1.0
+          files: AgentHQ-1.0-unsigned.ipa
