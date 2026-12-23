@@ -1,11 +1,16 @@
-// AiTv CMS proxy (Vercel serverless). Allowlist only the 7 CMS hosts + poster hosts.
+// AiTv proxy (Vercel serverless). Allowlist: 7 CMS hosts + poster hosts + 懂片帝/看剧AI hosts.
+// Forwards x-ai-movie-* signature headers + POST body for the signed /v1 API;
+// maps x-aitv-cookie -> Cookie and Set-Cookie -> x-aitv-set-cookie (anonymous session).
 const ALLOW = new Set([
-  'www.hongniuzy2.com','moduzy.com','cj.rycjapi.com','jinyingzy.com','api.apibdzy.com','360zy.com','ikunzyapi.com'
+  'www.hongniuzy2.com','moduzy.com','cj.rycjapi.com','jinyingzy.com','api.apibdzy.com','360zy.com','ikunzyapi.com',
+  'kanju53.com','kanju.ai','kanju3.com','dongpian6.com','dongpian2.com','dongpian27.com','ai.dongpian20.com'
 ]);
 const IMG_RE = /hongniuzyimage|mdzypic|ry-pic|ryzypics|jinyingimg|ynztctv|bdzyimg|imgzy360/;
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', '*');
+  res.setHeader('Access-Control-Expose-Headers', 'x-aitv-set-cookie');
   if (req.method === 'OPTIONS') return res.status(204).end();
   const target = (req.query && req.query.url) || '';
   if (!target) return res.status(200).json({ ok: true, service: 'aitv-site-proxy' });
@@ -14,16 +19,32 @@ module.exports = async (req, res) => {
   if (!ALLOW.has(u.hostname) && !IMG_RE.test(u.hostname) && !u.hostname.endsWith('baidu.com')) {
     return res.status(403).json({ error: 'host not allowed' });
   }
+  const headers = {
+    'User-Agent': 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',
+    'Accept': 'application/json, text/html;q=0.9, */*;q=0.8',
+    'Accept-Language': 'zh-CN,zh;q=0.9',
+    'Referer': u.origin + '/',
+    'Origin': u.origin
+  };
+  for (const [k, v] of Object.entries(req.headers || {})) {
+    if (k.startsWith('x-ai-movie-')) headers[k] = v;
+  }
+  if (req.headers && req.headers['x-aitv-cookie']) headers['Cookie'] = req.headers['x-aitv-cookie'];
+  if (req.headers && req.headers['content-type']) headers['Content-Type'] = req.headers['content-type'];
+  let body;
+  if (req.method === 'POST') {
+    body = typeof req.body === 'string' ? req.body
+      : req.body ? JSON.stringify(req.body) : '{}';
+  }
   try {
-    const r = await fetch(u.toString(), {
-      headers: { 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15' },
-      redirect: 'follow'
-    });
+    const r = await fetch(u.toString(), { method: req.method, headers, body, redirect: 'follow' });
     const buf = Buffer.from(await r.arrayBuffer());
     res.status(r.status);
     const ct = r.headers.get('content-type');
     if (ct) res.setHeader('Content-Type', ct);
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+    const sc = r.headers.get('set-cookie');
+    if (sc) res.setHeader('x-aitv-set-cookie', sc);
+    res.setHeader('Cache-Control', req.method === 'GET' ? 'public, s-maxage=300, stale-while-revalidate=600' : 'no-store');
     return res.send(buf);
   } catch (e) {
     return res.status(502).json({ error: 'upstream failed' });
