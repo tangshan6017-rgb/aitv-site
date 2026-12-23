@@ -12,7 +12,7 @@ a{color:inherit}.y{color:#f5c518}
 header{padding:calc(18px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:baseline;gap:8px}
 .logo{font-size:34px;font-weight:900;letter-spacing:.5px}.logo b{color:#f5c518}
 .tag{color:#999;font-size:13px}
-/* v4.8 account module (top-left) */
+/* v4.9 account module (top-left) */
 header{align-items:center}
 .acctmod{display:flex;align-items:center;gap:9px;min-width:0;max-width:46vw;padding:5px 11px 5px 5px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);cursor:pointer;text-align:left;font-family:inherit}
 .acctmod:active{opacity:.75}
@@ -2048,6 +2048,9 @@ function renderLists(){
 <script>
 /* ---------- login (local only) + settings + admin ---------- */
 function hash(s){ let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return 'h' + h.toString(36); }
+/* v4.9 密保找回密码：问题明文存本地，答案只存哈希；答案比对忽略大小写和前后空格 */
+const normAns = s => String(s || '').trim().toLowerCase();
+const secHash = s => hash('sec:' + normAns(s));
 const isOwnerUser = () => { const u = user(); return !!(u && store.get('owner', null) === u); };
 const sessionsKey = () => 'sessions_' + uid();
 const getSessions = () => store.get(sessionsKey(), []);
@@ -2066,7 +2069,7 @@ function fallbackCopy(t, done){
 }
 const siteUrl = () => location.origin + location.pathname;
 
-/* ---------- v4.8 account module (top-left, reuses existing auth/history/settings) ---------- */
+/* ---------- v4.9 account module (top-left, reuses existing auth/history/settings) ---------- */
 function renderAcctMod(){
   const btn = $('#acctBtn'); if (!btn) return;
   const u = user(), owner = isOwnerUser() && !TV;
@@ -2130,7 +2133,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v4.8 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v4.9 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2151,18 +2154,26 @@ function openAuth(){
       <div style="color:var(--muted);font-size:14px">账号只存在这台设备上，${c8Enabled() ? '登录后有午夜片单，' : ''}历史收藏按账号分开。</div>
       <input id="lu" placeholder="用户名" autocomplete="username">
       <input id="lp" type="password" placeholder="密码" autocomplete="current-password">
+      <input id="lq" placeholder="密保问题（注册时可选填，自己设置）" autocomplete="off">
+      <input id="la" placeholder="密保答案（注册时可选填，找回密码用）" autocomplete="off">
+      <div style="color:var(--muted);font-size:12px">密保问题和答案要么都填、要么都不填；答案不区分大小写，前后空格忽略，只存哈希不存明文。</div>
       <button class="btn play full" id="loginBtn">登录</button>
       <button class="btn full" id="regBtn" style="background:var(--card2);color:var(--text);border-color:var(--border)">注册新账号</button>
+      <button class="btn full" id="forgotBtn" style="background:transparent;color:var(--muted);border-color:var(--border)">找回密码</button>
     </div>`);
   bindSheetBack();
   const doAuth = register => {
     const name = $('#lu').value.trim(), pw = $('#lp').value;
     if (!name || pw.length < 4) return toast('用户名必填，密码至少 4 位');
+    const sq = $('#lq') ? $('#lq').value.trim() : '', sa = $('#la') ? $('#la').value : '';
+    if (register && (!!sq !== !!normAns(sa))) return toast('密保问题和答案要一起填，或都不填');
     const users = store.get('users', {});
     const rec = users[name], recHash = typeof rec === 'string' ? rec : (rec && rec.h);
     if (register){
       if (rec) return toast('这个用户名已注册，直接登录');
-      users[name] = {h: hash(pw), at: Date.now()}; store.set('users', users);
+      users[name] = {h: hash(pw), at: Date.now()};
+      if (sq) { users[name].sq = sq; users[name].sa = secHash(sa); }
+      store.set('users', users);
     } else if (recHash !== hash(pw)) return toast('用户名或密码不对');
     if (!store.get('owner', null)) store.set('owner', name);
     for (const kind of ['fav','history']){
@@ -2177,6 +2188,79 @@ function openAuth(){
   };
   $('#loginBtn').onclick = () => doAuth(false);
   $('#regBtn').onclick = () => doAuth(true);
+  $('#forgotBtn').onclick = () => openForgot($('#lu').value.trim());
+}
+
+/* ---------- v4.9 密保找回密码 ---------- */
+function openForgot(prefill){
+  openSheet(sheetHead('找回密码') + `
+    <div class="panel" style="margin:14px 0">
+      <div style="color:var(--muted);font-size:14px">输入用户名，回答你自己设置的密保问题，答对就能设置新密码。账号只存在这台设备上，换设备/换域名找回不了。</div>
+      <input id="fu" placeholder="用户名" autocomplete="username" value="${esc(prefill || '')}">
+      <button class="btn play full" id="forgotNext">下一步</button>
+      <div id="forgotBody"></div>
+    </div>`);
+  bindSheetBack();
+  $('#forgotNext').onclick = () => {
+    const name = $('#fu').value.trim();
+    if (!name) return toast('先填用户名');
+    const users = store.get('users', {});
+    const rec = users[name];
+    if (!rec) { $('#forgotBody').innerHTML = '<div class="empty">这个账号不存在，无法找回</div>'; return; }
+    if (typeof rec === 'string' || !rec.sq || !rec.sa) { $('#forgotBody').innerHTML = '<div class="empty">这个账号没设置密保，无法找回</div>'; return; }
+    $('#forgotBody').innerHTML = `
+      <div style="margin-top:14px;color:var(--muted);font-size:14px">密保问题</div>
+      <div style="margin:6px 0 2px;font-size:17px;font-weight:700">${esc(rec.sq)}</div>
+      <input id="fa" placeholder="密保答案（不区分大小写）" autocomplete="off">
+      <input id="fnp" type="password" placeholder="新密码（至少 4 位）" autocomplete="new-password">
+      <button class="btn play full" id="forgotReset">重置密码</button>`;
+    $('#forgotReset').onclick = () => {
+      const ans = $('#fa').value, np = $('#fnp').value;
+      if (secHash(ans) !== rec.sa) return toast('密保答案不对，密码没重置');
+      if (np.length < 4) return toast('新密码至少 4 位');
+      const users2 = store.get('users', {});
+      const r2 = users2[name];
+      if (!r2 || typeof r2 === 'string' || r2.sa !== rec.sa) return toast('账号状态变了，重新找回一次');
+      r2.h = hash(np); users2[name] = r2; store.set('users', users2);
+      toast('密码已重置，用新密码登录');
+      openAuth();
+      if ($('#lu')) $('#lu').value = name;
+    };
+  };
+}
+
+/* ---------- v4.9 设置/修改密保（已登录） ---------- */
+function openSecurity(){
+  const u = user();
+  if (!u) return toast('先登录再设置密保');
+  const users = store.get('users', {});
+  const rec = users[u];
+  const hasSec = !!(rec && typeof rec !== 'string' && rec.sq && rec.sa);
+  openSheet(sheetHead(hasSec ? '修改密保问题' : '设置密保问题') + `
+    <div class="panel" style="margin:14px 0">
+      <div style="color:var(--muted);font-size:14px">问题和答案都由你自己设置，忘了密码时靠它找回。答案不区分大小写，前后空格忽略，只存哈希不存明文。</div>
+      ${hasSec ? `<div style="margin-top:12px;color:var(--muted);font-size:14px">当前密保问题</div><div style="margin:6px 0 2px;font-size:17px;font-weight:700">${esc(rec.sq)}</div>
+      <input id="sv" type="password" placeholder="验证：当前密码，或原密保答案" autocomplete="off">` : ''}
+      <input id="sq2" placeholder="新的密保问题（自己设置）" autocomplete="off">
+      <input id="sa2" placeholder="新的密保答案（自己设置）" autocomplete="off">
+      <button class="btn play full" id="secSave">保存密保</button>
+    </div>`);
+  bindSheetBack();
+  $('#secSave').onclick = () => {
+    const q = $('#sq2').value.trim(), a = $('#sa2').value;
+    if (!q || !normAns(a)) return toast('密保问题和答案都要填');
+    const users2 = store.get('users', {});
+    let r2 = users2[u];
+    if (!r2) return toast('账号不存在，重新登录');
+    if (typeof r2 === 'string') r2 = {h: r2};
+    if (hasSec){
+      const v = $('#sv').value;
+      if (hash(v) !== r2.h && secHash(v) !== r2.sa) return toast('验证不对：当前密码或原密保答案填一个');
+    }
+    r2.sq = q; r2.sa = secHash(a); users2[u] = r2; store.set('users', users2);
+    toast('密保已保存');
+    openSettings();
+  };
 }
 
 /* ---------- library panels ---------- */
@@ -2285,6 +2369,7 @@ function openSettings(){
     </div>
     ${TV ? '' : `<div class="setsec">账号</div>
     <div class="setcard">
+      ${user() ? `<div class="setrow" id="setSecurity" style="cursor:pointer"><div class="sl"><b>密保问题</b><span>自己设置问题和答案，忘了密码靠它找回</span></div><span style="color:var(--muted)">›</span></div>` : ''}
       <div class="setrow" id="recoverOwner" style="cursor:pointer"><div class="sl"><b>找回站长权限</b><span>忘了第一个注册账号时用，不删用户、历史、收藏</span></div><span style="color:var(--muted)">›</span></div>
     </div>`}
     <div class="setsec">数据</div>
@@ -2292,7 +2377,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v4.8 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v4.9 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2331,6 +2416,7 @@ function openSettings(){
     if (!confirm('清空找片会话？')) return;
     store.set(sessionsKey(), []); toast('找片会话已清空'); renderMine();
   };
+  if ($('#setSecurity')) $('#setSecurity').onclick = openSecurity;
   if ($('#recoverOwner')) $('#recoverOwner').onclick = () => {
     const u = user();
     if (u && isOwnerUser()) return toast('当前账号已是站长');
@@ -2472,7 +2558,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.8', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.9', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
