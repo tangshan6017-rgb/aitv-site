@@ -12,6 +12,21 @@ a{color:inherit}.y{color:#f5c518}
 header{padding:calc(18px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:baseline;gap:8px}
 .logo{font-size:34px;font-weight:900;letter-spacing:.5px}.logo b{color:#f5c518}
 .tag{color:#999;font-size:13px}
+/* v4.7 account module (top-left) */
+header{align-items:center}
+.acctmod{display:flex;align-items:center;gap:9px;min-width:0;max-width:46vw;padding:5px 11px 5px 5px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);cursor:pointer;text-align:left;font-family:inherit}
+.acctmod:active{opacity:.75}
+.acctava{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3a3205,#161616);border:2px solid #f5c518;color:#f5c518;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900}
+.acctmeta{min-width:0;line-height:1.15}
+.acctname{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acctsub{display:block;margin-top:2px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acctchev{color:#f5c518;font-size:17px;line-height:1}
+.acctpanel{margin:8px 16px 2px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.acctpanel[hidden]{display:none}
+.accthead{display:flex;align-items:center;gap:12px;padding:15px 16px}
+.accthead .acctava{width:50px;height:50px;font-size:21px}
+.acctrows{border-top:1px solid var(--border)}
+body.tv .acctmod,body.tv .acctpanel{display:none}
 .searchbox{margin:12px 16px;background:#1c1c1e;border:1px solid #333;border-radius:22px;padding:14px}
 .searchbox textarea{width:100%;background:none;border:0;color:#fff;font-size:18px;resize:none;outline:0;min-height:44px;font-family:inherit}
 .srow{display:flex;align-items:center;gap:10px}
@@ -584,7 +599,15 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
 .dfoot.on{display:flex}
 .player,.pctrl,.dmbar{background:var(--bg)}
 </style></head><body>
-<header><div class="logo">Ai<b>Tv</b></div><div class="tag" id="srcTag">AI 搜剧 · 11 个源</div></header>
+<header><button class="acctmod" id="acctBtn" aria-label="账号信息" aria-expanded="false"><span class="acctava" id="acctAvatar">客</span><span class="acctmeta"><span class="acctname" id="acctName">未登录</span><span class="acctsub" id="acctSub">点开登录 / 注册</span></span><span class="acctchev">›</span></button><div class="logo">Ai<b>Tv</b></div><div class="tag" id="srcTag">AI 搜剧 · 11 个源</div></header>
+<div class="acctpanel" id="acctPanel" hidden>
+  <div class="accthead"><span class="acctava" id="acctPanelAvatar">客</span><div style="flex:1;min-width:0"><div class="pname"><span id="acctPanelName">未登录</span><span class="badge" id="acctBadge" hidden>站长</span></div><div class="pstats" id="acctPanelSub">登录后历史收藏按账号分开</div></div></div>
+  <div class="acctrows">
+    <button class="svcrow" data-acct="account"><span class="libic">◉</span>账号信息<span class="chev">›</span></button>
+    <button class="svcrow" data-acct="history"><span class="libic">◷</span>历史记录<span class="chev">›</span></button>
+    <button class="svcrow" data-acct="settings"><span class="libic">⚙</span>设置<span class="chev">›</span></button>
+  </div>
+</div>
 
 <section id="v-home" class="view on">
   <div id="announce" style="display:none"></div>
@@ -2043,8 +2066,44 @@ function fallbackCopy(t, done){
 }
 const siteUrl = () => location.origin + location.pathname;
 
+/* ---------- v4.7 account module (top-left, reuses existing auth/history/settings) ---------- */
+function renderAcctMod(){
+  const btn = $('#acctBtn'); if (!btn) return;
+  const u = user(), owner = isOwnerUser() && !TV;
+  const initial = u ? u.slice(0,1).toUpperCase() : '客';
+  const histN = visibleCount('history');
+  $('#acctAvatar').textContent = initial;
+  $('#acctName').textContent = u || '未登录';
+  $('#acctSub').textContent = u ? ('ID：' + u + ' · 历史 ' + histN + ' 条') : '点开登录 / 注册';
+  $('#acctPanelAvatar').textContent = initial;
+  $('#acctPanelName').textContent = u || '未登录';
+  $('#acctPanelSub').textContent = u ? ('ID：' + u + ' · 观看记录 ' + histN + ' 条') : '登录后历史收藏按账号分开';
+  $('#acctBadge').hidden = !owner;
+}
+function closeAcctPanel(){
+  const p = $('#acctPanel'); if (!p) return;
+  p.hidden = true; $('#acctBtn').setAttribute('aria-expanded','false');
+}
+(function bindAcctMod(){
+  const btn = $('#acctBtn'), panel = $('#acctPanel');
+  if (!btn || !panel) return;
+  btn.onclick = () => {
+    renderAcctMod();
+    panel.hidden = !panel.hidden;
+    btn.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+  };
+  panel.querySelectorAll('[data-acct]').forEach(b => b.onclick = () => {
+    closeAcctPanel();
+    if (b.dataset.acct === 'history') openLib('history');
+    else if (b.dataset.acct === 'settings') openSettings();
+    else if (user()){ viewDirty.mine = true; show('mine'); }
+    else openAuth();
+  });
+})();
+
 /* ---------- 我的 (grouped, nothing sprawled) ---------- */
 function renderMine(){
+  renderAcctMod();
   const u = user(), owner = isOwnerUser();
   const histN = visibleCount('history'), favN = visibleCount('fav'), sessN = getSessions().length;
   $('#mineBody').innerHTML = `
@@ -2071,7 +2130,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v4.6 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v4.7 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2229,7 +2288,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v4.6 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v4.7 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2401,7 +2460,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.6', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.7', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
@@ -2441,6 +2500,7 @@ $('#dFav').addEventListener('contextmenu', e => {
   e.preventDefault();
   if (c8Enabled() && current) addToList(current, 'midnight');
 });
+renderAcctMod();
 loadHome();
 /* idle prefetch: category map + movie ranking, so first tap into 分类/排行榜 is instant */
 (function(){
