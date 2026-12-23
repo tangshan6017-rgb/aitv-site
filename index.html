@@ -121,7 +121,7 @@ video{width:100%;height:100%;display:block}
 .week{display:flex;gap:9px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}.day{flex:1 0 74px;background:#161616;border:1px solid #2c2c2e;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;color:#ccc}.day .w{font-size:13px;color:#999}.day .d{font-size:20px;font-weight:800;margin:4px 0}.day .c{font-size:12px;color:#888}.day.today{border-color:#f5c518;background:#2a2305;color:#f5c518}.day.today .w,.day.today .c{color:#d8b93a}.day.sel{outline:2px solid #f5c518}
 .minicard{flex:none;width:216px;display:flex;gap:10px;cursor:pointer}.minicard img,.minicard .ph{width:58px;height:80px;border-radius:9px;object-fit:cover;background:#222;flex:none}.minicard .ph{font-size:11px;padding:3px}.minicard .t{font-size:15px;font-weight:700;line-height:1.35}.minicard .s{color:#999;font-size:13px;margin-top:5px}
 
-/* ===== v3.6 theme / liquid / mine / settings / danmaku ===== */
+/* ===== v3.7 theme / liquid / mine / settings / danmaku ===== */
 :root{--bg:#0a0a0a;--card:#161616;--card2:#1c1c1e;--cardA:rgba(28,28,30,.72);--text:#fff;--muted:#999;--muted2:#ccc;--border:#2a2a2a;--input:#0f0f0f;--navbg:rgba(16,16,16,.96);--radius:18px}
 html[data-theme="light"]{--bg:#f4f4f6;--card:#fff;--card2:#fff;--cardA:rgba(255,255,255,.75);--text:#111;--muted:#777;--muted2:#444;--border:#e2e2e6;--input:#f7f7f9;--navbg:rgba(255,255,255,.96)}
 body{background:var(--bg);color:var(--text)}
@@ -209,7 +209,7 @@ video.enhance{filter:contrast(1.08) saturate(1.2) brightness(1.03)}
 
 @media(min-width:900px){body{max-width:1100px;margin:auto}nav{max-width:1100px;margin:auto}}
 
-/* ===== v3.6 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
+/* ===== v3.7 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
 :root{--bg:#0a0a0a;--card:#141414;--card2:#1a1a1a;--cardA:rgba(26,26,26,.78);--text:#f5f5f5;--muted:#9a9a9a;--muted2:#d4d4d4;--border:rgba(255,255,255,.07);--input:#101010;--navbg:rgba(10,10,10,.84);--seg:rgba(255,255,255,.08);--radius:16px}
 html[data-theme="light"]{--bg:#f5f5f7;--card:#ffffff;--card2:#ffffff;--cardA:rgba(255,255,255,.82);--text:#161616;--muted:#8a8a8e;--muted2:#3c3c40;--border:rgba(0,0,0,.06);--input:#f0f0f3;--navbg:rgba(245,245,247,.86);--seg:rgba(0,0,0,.05)}
 html.liquid{--radius:24px}
@@ -358,7 +358,7 @@ nav .ic{font-size:21px;margin-bottom:3px;line-height:1.1}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 }
 
-/* ===== v3.6 TV mode: big screen, D-pad focus, no C8 (logic-side forced off) ===== */
+/* ===== v3.7 TV mode: big screen, D-pad focus, no C8 (logic-side forced off) ===== */
 body.tv{font-size:17px;padding-bottom:118px;max-width:none}
 body.tv header{padding:30px 48px 8px}
 body.tv .logo{font-size:42px}
@@ -465,7 +465,7 @@ body.tv .rcard:focus,body.tv .rankrow:focus,body.tv .hotitem:focus{transform:sca
 body.tv button:focus{filter:brightness(1.18)}
 body.tv textarea:focus,body.tv input:focus,body.tv select:focus{outline:3px solid #f5c518!important;outline-offset:2px}
 
-/* ===== v3.6 smoothness: press feedback / transitions / skeletons / poster fade ===== */
+/* ===== v3.7 smoothness: press feedback / transitions / skeletons / poster fade ===== */
 button,.card,.rcard,.rankrow,.minicard,.hotitem,.day,.chip,.more,.more2,.catmain,.svcrow,.libcard{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,.card,.rcard,.rankrow,.minicard,.hotitem,.day,.chip,.catmain{transition:transform .12s ease,filter .12s ease,background-color .12s ease}
 button:active,.chip:active{transform:scale(.96);filter:brightness(1.25)}
@@ -499,8 +499,30 @@ html[data-theme="light"] .skelline,html[data-theme="light"] .skel{background-ima
   button,.card,.rcard,.rankrow,.minicard,.hotitem,.day,.chip,img{transition:none}
   .skel,.skelline{animation:none}
 }
+
+/* v3.7 懂片帝式收尾: pure black, yellow accent, capsule filters, slim player row */
+body{background:#000}
+header{padding-top:calc(20px + env(safe-area-inset-top))}
+.logo{font-size:32px;letter-spacing:0}
+.searchbox{background:#141414;border-color:#262626;border-radius:20px;padding:16px}
+.searchbox textarea{font-size:17px}
+.chip{background:#141414;border-color:#262626;padding:8px 15px}
+.chip:active,.card:active,.minicard:active,.hotitem:active,.rcard:active,.rankrow:active{opacity:.72}
+.card{width:108px}.card img,.card .ph{width:108px;height:150px;border-radius:10px}
+.card .t{font-size:13.5px;margin-top:7px}.card .s{font-size:12px;color:#8a8a8a}
+.sechead h2{font-size:18px;font-weight:800}
+.hotitem{border-bottom:1px solid #161616}
+.filters button.on{background:#f5c518;border-color:#f5c518;color:#000;font-weight:800}
+.rtag{border-radius:999px}
+.btn.play{background:#f5c518;color:#000;font-weight:800;border-color:#f5c518}
+.overlay{background:#000}
+.srcs button.on,.eps button.on{background:#f5c518;color:#000}
+.eps button{border-radius:10px}
+.pctrl{gap:2px}.pctrl button{font-size:13.5px;color:#ccc}
+nav{background:rgba(0,0,0,.92);backdrop-filter:blur(14px);border-top-color:#1c1c1c}
+body.tv .card{width:150px}body.tv .card img,body.tv .card .ph{width:150px;height:208px}
 </style></head><body>
-<header><div class="logo">Ai<b>Tv</b></div><div class="tag">AI 搜剧 · 7 个源</div></header>
+<header><div class="logo">Ai<b>Tv</b></div><div class="tag">AI 搜剧 · 8 个源</div></header>
 
 <section id="v-home" class="view on">
   <div id="announce" style="display:none"></div>
@@ -585,9 +607,10 @@ const SOURCES = [
   {id:'jinying', name:'金鹰', base:'https://jinyingzy.com/api.php/provide/vod/'},
   {id:'baidu', name:'百度', base:'https://api.apibdzy.com/api.php/provide/vod/'},
   {id:'zy360', name:'360', base:'https://360zy.com/api.php/provide/vod/'},
-  {id:'ikun', name:'iKun', base:'https://ikunzyapi.com/api.php/provide/vod/'}
+  {id:'ikun', name:'iKun', base:'https://ikunzyapi.com/api.php/provide/vod/'},
+  {id:'dongpian', name:'懂片帝', kind:'dp'}
 ];
-/* v3.6 three-level proxy chain: own /api -> Cloudflare pages proxy -> vercel proxy.
+/* v3.7 three-level proxy chain: own /api -> Cloudflare pages proxy -> vercel proxy.
    Last successful channel is remembered and tried first. On pages.dev/github.io
    there is no own /api, so channel 0 is skipped instead of 404-waiting. */
 const PROXIES = ['/api/proxy?url=', 'https://aitv-proxy.pages.dev/?url=', 'https://aitv-proxy.vercel.app/api?url='];
@@ -611,7 +634,7 @@ function isAdultItem(m){
 const visibleItem = m => c8Enabled() || !isAdultItem(m);
 const visibleItems = items => (items || []).filter(visibleItem);
 
-/* v3.6 settings (all persisted, all real) */
+/* v3.7 settings (all persisted, all real) */
 const SET = {
   theme: () => store.get('theme', 'dark'),          // auto|light|dark
   layout: () => store.get('layout', 'classic'),     // classic|liquid
@@ -643,6 +666,7 @@ function skipOutroHit(cur, dur, on, sec){ return !!(on && dur > sec + 120 && dur
 function dmDue(items, cur, shown){ return (items || []).filter((d, i) => !shown.has(i) && Math.abs(d.t - cur) < 0.7); }
 const disabledSrcs = () => store.get('disabledSrcs', []);
 const enabledSources = () => SOURCES.filter(x => !disabledSrcs().includes(x.id));
+const cmsSources = () => enabledSources().filter(x => !x.kind);
 function updateAnnounce(){
   const a = store.get('announce', {on: false, text: ''});
   const el = document.getElementById('announce'); if (!el) return;
@@ -674,6 +698,182 @@ async function fetchJSON(url){
     } catch(e){ lastErr = e; }
   }
   throw lastErr || new Error('fetch failed');
+}
+/* raw fetch through proxy chain with custom headers / POST body (signed APIs).
+   Proxy forwards x-ai-movie-* + content-type and maps x-aitv-cookie <-> Cookie. */
+async function fetchViaProxy(url, opts = {}){
+  let lastErr;
+  const order = proxyOrder().slice(0, opts.maxChannels || 3);
+  for (const i of order){
+    try {
+      const r = await fetch(PROXIES[i] + encodeURIComponent(url), {
+        method: opts.method || 'GET',
+        headers: opts.headers || {},
+        body: opts.body,
+        signal: AbortSignal.timeout(opts.timeout || 8000)
+      });
+      if (r.ok && store.get('proxyPref', -1) !== i) store.set('proxyPref', i);
+      /* geo/bot block on one egress (403/5xx): try next channel before giving up */
+      if ((r.status === 403 || r.status >= 500) && i !== order[order.length - 1]){ lastErr = new Error('http ' + r.status); continue; }
+      return r;
+    } catch(e){ lastErr = e; }
+  }
+  throw lastErr || new Error('proxy fetch failed');
+}
+
+/* ---------- 懂片帝/看剧AI source (signed /v1 API, key extracted at runtime) ----------
+   Hosts tried in order; kanju53 is mainland-reachable, others are mirrors.
+   Key is never stored in this file: fetched from the site's own JS bundle
+   at runtime and kept in memory only. Any failure degrades to the 7 CMS
+   sources (search allSettled + playback auto-switch). */
+const DP_HOSTS = ['https://kanju53.com', 'https://kanju.ai', 'https://dongpian6.com'];
+const DP_KIND = {movie:'电影', series:'电视剧', short_drama:'短剧', anime:'动漫', variety:'综艺', documentary:'纪录片', sports:'体育'};
+let dpConf = null, dpConfP = null, dpCookie = '';
+async function dpExtractConf(host){
+  const home = await fetchViaProxy(host + '/', {timeout: 7000, maxChannels: 2});
+  if (!home.ok) throw new Error('dp home http ' + home.status);
+  const html = await home.text();
+  const urls = [];
+  const re = /(?:href|src)\s*=\s*["']([^"']*\/assets\/[A-Za-z0-9._\-\/]+\.js)["']/g;
+  let m;
+  while ((m = re.exec(html)) !== null){
+    let u = m[1];
+    if (u.startsWith('//')) u = 'https:' + u;
+    else if (u.startsWith('/')) u = host + u;
+    if (!urls.includes(u)) urls.push(u);
+  }
+  const rank = x => /movie-card-runtime/i.test(x) ? 0 : /runtime/i.test(x) ? 1 : /\/main-/i.test(x) ? 2 : 3;
+  urls.sort((a, b) => rank(a) - rank(b));
+  for (const u of urls.slice(0, 6)){
+    try {
+      const r = await fetchViaProxy(u, {timeout: 7000, maxChannels: 2});
+      if (!r.ok) continue;
+      const js = await r.text();
+      const km = js.match(/x-ai-movie-signature",[^;]{0,200}?"([0-9a-f]{64})"/)
+        || js.match(/"([0-9a-f]{64})"\.trim\(\)/) || js.match(/"([0-9a-f]{64})"/);
+      if (!km) continue;
+      const vm = js.match(/x-ai-movie-client-version",\s*"([^"]+)"/);
+      const bm = js.match(/dianyingtiantang-v[0-9][A-Za-z0-9._\-]*-web/);
+      const pm = js.match(/\d{4}-\d{2}-\d{2}\.[a-z0-9.\-]*playback-v\d+/);
+      return {host, key: km[1], cv: vm ? vm[1] : '1.0.0', bv: bm ? bm[0] : '', pv: pm ? pm[0] : ''};
+    } catch(e){}
+  }
+  throw new Error('dp key not found @ ' + host);
+}
+function dpEnsureConf(force){
+  if (!force && dpConf) return Promise.resolve(dpConf);
+  if (!force && dpConfP) return dpConfP;
+  dpConfP = (async () => {
+    let lastErr;
+    for (const host of DP_HOSTS){
+      try { dpConf = await dpExtractConf(host); return dpConf; }
+      catch(e){ lastErr = e; }
+    }
+    dpConfP = null;
+    throw lastErr || new Error('dp unavailable');
+  })();
+  return dpConfP;
+}
+async function dpSign(conf, method, path){
+  const ts = String(Date.now());
+  const nonce = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const canon = method.toUpperCase() + '\n' + path + '\n' + ts + '\n' + nonce;
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(conf.key),
+    {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
+  const sigBuf = await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(canon));
+  const sig = [...new Uint8Array(sigBuf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  const h = {'x-ai-movie-timestamp': ts, 'x-ai-movie-nonce': nonce, 'x-ai-movie-signature': sig,
+    'x-ai-movie-client-name': 'dianyingtiantang-frontend', 'x-ai-movie-client-version': conf.cv};
+  if (conf.bv) h['x-ai-movie-build-version'] = conf.bv;
+  if (conf.pv) h['x-ai-movie-protocol-version'] = conf.pv;
+  if (dpCookie) h['x-aitv-cookie'] = dpCookie;
+  return h;
+}
+async function dpApi(method, path, payload, retried){
+  const conf = await dpEnsureConf(false);
+  const headers = await dpSign(conf, method, path);
+  let body;
+  if (payload != null || method === 'POST'){
+    headers['content-type'] = 'application/json';
+    body = JSON.stringify(payload || {});
+  }
+  const r = await fetchViaProxy(conf.host + path, {method, headers, body, timeout: 9000, maxChannels: 2});
+  const setCookie = r.headers.get('x-aitv-set-cookie');
+  if (setCookie) dpCookie = setCookie.split(';')[0];
+  const text = await r.text();
+  if (r.status === 401 && !retried){
+    if (/session|login_required/.test(text)){
+      try { await dpApi('POST', '/v1/users/anonymous',
+        {anonymous_id: 'web_' + [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('')}, true); } catch(e){}
+    } else {
+      dpConf = null; dpConfP = null; await dpEnsureConf(true); /* key rotated: re-extract once */
+    }
+    return dpApi(method, path, payload, true);
+  }
+  if (!r.ok) throw new Error('dp http ' + r.status + ' @ ' + path + ' ' + text.slice(0, 80));
+  return JSON.parse(text);
+}
+function dpNorm(c){
+  return {
+    key: 'dongpian:' + c.id, srcId: 'dongpian', srcName: '懂片帝', dpId: String(c.id),
+    name: c.title || c.normalized_title || '未命名',
+    pic: c.poster_url || c.carousel_url || c.backdrop_url || '',
+    year: c.year ? String(c.year) : '', type: DP_KIND[c.content_kind] || c.content_kind || '',
+    area: c.area || '', remarks: c.remarks || '', actor: '', director: '',
+    hits: 0, time: '', adult: false, content: '', eps: []
+  };
+}
+async function dpSearch(kw){
+  const path = '/v1/browse/catalog?q=' + encodeURIComponent(kw) + '&page=1&limit=20&intent=catalog_search';
+  const j = await dpApi('GET', path);
+  return (j.cards || []).filter(c => c && c.id).map(dpNorm);
+}
+async function dpFillDetail(item){
+  if (!item.dpId || item.eps.length) return item;
+  const base = '/v1/catalog/' + encodeURIComponent(item.dpId);
+  const j = await dpApi('GET', base + '?episode_limit=120&episode_offset=0');
+  const eps = [], seen = new Set();
+  const take = list => { for (const e of (list || [])){
+    if (!e.token || seen.has(e.token)) continue;
+    seen.add(e.token);
+    eps.push({name: e.title || ('第' + (e.number || eps.length + 1) + '集'), token: e.token, url: ''});
+  }};
+  take(j.episodes);
+  const total = j.episode_count || j.total_episode_count || eps.length;
+  let guard = 0;
+  while (eps.length && eps.length < total && guard++ < 4){
+    const more = await dpApi('GET', base + '/episodes?limit=120&offset=' + eps.length);
+    const before = eps.length; take(more.episodes);
+    if (eps.length === before) break;
+  }
+  item.eps = eps;
+  item.content = String(j.description || '');
+  item.actor = (j.actors || []).join(' ');
+  item.director = (j.directors || []).join(' ');
+  if (!item.pic) item.pic = j.poster_url || j.backdrop_url || '';
+  if (j.remarks || j.episode_progress_text) item.remarks = j.remarks || j.episode_progress_text;
+  return item;
+}
+async function dpResolveEp(ep){
+  if (ep.url) return ep.url;
+  const j = await dpApi('GET', '/v1/playback/resolve/' + encodeURIComponent(ep.token));
+  const lines = (j.line_options || []).filter(l => !(l.minimum_user_level > 0) && l.url);
+  const rank = l => l.url_kind === 'm3u8' ? 0 : l.url_kind === 'mp4' ? 1
+    : (l.url_kind === 'resolve_ticket' || String(l.url).startsWith('resolve://')) ? 2 : 3;
+  lines.sort((a, b) => rank(a) - rank(b) || ((b.selected === true) - (a.selected === true)));
+  let lastErr;
+  for (const l of lines.slice(0, 4)){
+    try {
+      let url = String(l.url);
+      if (url.startsWith('resolve://')){
+        const rj = await dpApi('POST', '/v1/playback/resolve-line?view=compact',
+          {ticket: url.slice('resolve://'.length).trim()});
+        url = (rj.line || {}).url || '';
+      }
+      if (/^https?:\/\//i.test(url)){ ep.url = url; return url; }
+    } catch(e){ lastErr = e; }
+  }
+  throw lastErr || new Error('懂片帝线路解析失败');
 }
 function cms(src, params){
   const u = src.base + '?' + new URLSearchParams(params).toString();
@@ -784,7 +984,7 @@ async function fetchRecent(){
   const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay()+6)%7)); mon.setHours(0,0,0,0);
   const hours = Math.max(1, Math.ceil((now - mon)/36e5) + 1);
   const all = [];
-  await Promise.allSettled(enabledSources().map(async src => {
+  await Promise.allSettled(cmsSources().map(async src => {
     let pg = 1, total = Infinity;
     while ((pg-1)*100 < total && pg <= 12){
       const j = await cms(src, {ac:'detail', h:hours, pagesize:100, pg});
@@ -878,6 +1078,7 @@ async function doSearch(){
   show('search');
   $('#results').innerHTML = `<h3>正在搜「${esc(kw)}」…</h3>` + Array(5).fill('<div class="skelrow"><div class="skel"></div><div style="flex:1"><div class="skelline" style="width:55%"></div><div class="skelline" style="width:35%"></div><div class="skelline" style="width:70%"></div></div></div>').join('');
   const settled = await Promise.allSettled(enabledSources().map(async s => {
+    if (s.kind === 'dp') return dpSearch(kw);
     const j = await cms(s, {ac:'detail', wd:kw});
     return (j.list || []).map(v => norm(v, s)).filter(i => i.eps.length);
   }));
@@ -930,7 +1131,7 @@ let classMapP = null;
 function loadClassMap(){
   if (!classMapP) classMapP = (async () => {
     const map = {};
-    await Promise.allSettled(enabledSources().map(async s => {
+    await Promise.allSettled(cmsSources().map(async s => {
       const j = await cms(s, {ac:'list'});
       map[s.id] = new Map((j.class || []).map(c => [c.type_name, c.type_id]));
     }));
@@ -941,7 +1142,7 @@ function loadClassMap(){
 async function fetchCategory(cat, subAliases, page, pagesize, subLimit){
   const classMap = await loadClassMap();
   const jobs = [];
-  for (const s of enabledSources()){
+  for (const s of cmsSources()){
     const m = classMap[s.id]; if (!m) continue;
     const names = subAliases ? [subAliases] : [cat.parents, ...cat.subs.slice(0, subLimit || 99)];
     const ids = new Set();
@@ -1075,7 +1276,7 @@ function paintRank(cat, list, ok){
       ${m.hits ? '热度 ' + m.hits.toLocaleString() + ' · ' : ''}${m.variants.length} 个源</div></div>
     </div>`).join('')
     : '<div class="empty">这个分类暂时没拿到数据</div>')
-    + '<div class="empty" style="padding:18px">按 7 个源的播放热度排序，热度缺失时按更新时间和源数排</div>';
+    + '<div class="empty" style="padding:18px">按采集源的播放热度排序，热度缺失时按更新时间和源数排</div>';
   markLoaded($('#rankBody'));
   $('#rankBody').querySelectorAll('[data-rank-i]').forEach(el => el.onclick = () =>
     openDetail(list[+el.dataset.rankI]));
@@ -1087,6 +1288,7 @@ function openDetail(m, autoplay){
   stopPlayback();
   current = m; curSrcIdx = 0; curEpIdx = 0;
   renderDetail();
+  ensureDpDetail(m, autoplay);
   syncDetailChrome();
   $('#detail').classList.add('on');
   $('#detail').scrollTop = 0;
@@ -1096,6 +1298,22 @@ function syncDetailChrome(){
   const playing = $('#player').classList.contains('on');
   $('#detail').classList.toggle('playing', playing);
   $('#dPlay').style.display = playing ? 'none' : '';
+}
+/* 懂片帝 variant has no episodes until detail is fetched; fill lazily, then re-render.
+   If it was the autoplay variant, start playing once episodes arrive. */
+async function ensureDpDetail(m, autoplay){
+  const v = m.variants[curSrcIdx];
+  if (!v || !v.dpId || v.eps.length) return;
+  try {
+    await dpFillDetail(v);
+    if (current !== m) return;
+    renderDetail(); syncDetailChrome();
+    if (autoplay && v.eps.length) playCurrent(0);
+    else if (autoplay) failSwitch('懂片帝没拿到剧集');
+  } catch(e){
+    if (current === m && autoplay) failSwitch('懂片帝详情失败');
+    else if (current === m) toast('懂片帝详情没拿到，可换源看');
+  }
 }
 function renderDetail(){
   const m = current, v = m.variants[curSrcIdx];
@@ -1110,16 +1328,19 @@ function renderDetail(){
       <span class="more" id="synMore">展开</span>
     </div></div>
     <div class="srcs">${m.variants.map((x, i) =>
-      `<button class="${i === curSrcIdx ? 'on' : ''}" data-src="${i}">${esc(x.srcName)}（${x.eps.length}集）</button>`).join('')}</div>
+      `<button class="${i === curSrcIdx ? 'on' : ''}" data-src="${i}">${esc(x.srcName)}（${x.eps.length ? x.eps.length + '集' : '点开加载'}）</button>`).join('')}</div>
     <h3 style="margin:8px 0">剧集列表</h3>
-    <div class="eps">${v.eps.map((e, i) => `<button class="${i === curEpIdx && $('#player').classList.contains('on') ? 'on' : ''}" data-ep="${i}">${esc(e.name)}</button>`).join('')}</div>`;
+    <div class="eps">${v.eps.length ? v.eps.map((e, i) => `<button class="${i === curEpIdx && $('#player').classList.contains('on') ? 'on' : ''}" data-ep="${i}">${esc(e.name)}</button>`).join('')
+      : '<div class="empty" style="grid-column:1/-1">正在从懂片帝拿剧集…</div>'}</div>`;
   $('#dClose').onclick = () => { if (typeof goBack === 'function') goBack(); else { stopPlayback(); $('#detail').classList.remove('on'); } };
   $('#synMore').onclick = () => { const s = $('#syn'); s.classList.toggle('open'); $('#synMore').textContent = s.classList.contains('open') ? '收起' : '展开'; };
   $('#detailIn').querySelectorAll('[data-src]').forEach(b => b.onclick = () => {
     curSrcIdx = +b.dataset.src;
-    curEpIdx = Math.min(curEpIdx, current.variants[curSrcIdx].eps.length - 1);
+    curEpIdx = Math.min(curEpIdx, Math.max(0, current.variants[curSrcIdx].eps.length - 1));
     renderDetail();
-    if ($('#player').classList.contains('on')) playCurrent(curEpIdx);
+    if (current.variants[curSrcIdx].dpId && !current.variants[curSrcIdx].eps.length)
+      ensureDpDetail(current, $('#player').classList.contains('on'));
+    else if ($('#player').classList.contains('on')) playCurrent(curEpIdx);
   });
   $('#detailIn').querySelectorAll('[data-ep]').forEach(b => b.onclick = () => playCurrent(+b.dataset.ep));
 }
@@ -1140,9 +1361,18 @@ function playCurrent(epIdx){
   triedSrc = new Set([curSrcIdx]);
   startPlay();
 }
-function startPlay(){
+let playSeq = 0;
+async function startPlay(){
+  const seq = ++playSeq;
   const v = current.variants[curSrcIdx], ep = v.eps[curEpIdx];
   if (!ep) return toast('这一集没有播放地址');
+  if (ep.token && !ep.url){
+    $('#player').classList.add('on'); syncDetailChrome();
+    setLoading(true, '正在从懂片帝换播放地址');
+    try { await dpResolveEp(ep); }
+    catch(e){ if (seq === playSeq) failSwitch('懂片帝换链失败'); return; }
+    if (seq !== playSeq || !current) return;
+  }
   $('#player').classList.add('on');
   syncDetailChrome();
   $('#detail').scrollTop = 0;
@@ -1195,16 +1425,17 @@ function startPlay(){
 function failSwitch(why){
   if (!$('#player').classList.contains('on')) return;
   clearTimeout(playTimer);
-  const next = current.variants.findIndex((v, i) => !triedSrc.has(i) && v.eps.length);
+  const next = current.variants.findIndex((v, i) => !triedSrc.has(i) && (v.eps.length || v.dpId));
   if (next < 0){
     setLoading(false);
     toast(current.variants.length + ' 个源都播不了，换个片试试');
     return;
   }
   triedSrc.add(next); curSrcIdx = next;
-  curEpIdx = Math.min(curEpIdx, current.variants[next].eps.length - 1);
+  curEpIdx = Math.min(curEpIdx, Math.max(0, current.variants[next].eps.length - 1));
   toast(why + '，自动换到' + current.variants[next].srcName);
-  startPlay();
+  if (current.variants[next].dpId && !current.variants[next].eps.length) ensureDpDetail(current, true);
+  else startPlay();
 }
 video.addEventListener('playing', () => { playStarted = true; clearTimeout(playTimer); setLoading(false); $('#bigPlay').classList.remove('on'); });
 video.addEventListener('canplay', () => { playStarted = true; setLoading(false); });
@@ -1276,7 +1507,7 @@ function stopPlayback(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 function closePlayer(){ stopPlayback(); renderDetail(); }
-/* navigation stack + swipe back (v3.6): player > detail > category list > category > home */
+/* navigation stack + swipe back (v3.7): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
@@ -1454,7 +1685,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v3.6 · 7 个源：红牛 / 魔都 / 如意 / 金鹰 / 百度 / 360 / iKun${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v3.7 · 8 个源：懂片帝 / 红牛 / 魔都 / 如意 / 金鹰 / 百度 / 360 / iKun${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -1603,7 +1834,7 @@ function openSettings(){
     <div class="setsec">网络</div>
     <div class="setcard">
       ${setRow('P2P 共享加速', '仅非 iPhone 的网页播放生效；iPhone 原生播放不生效', sw('p2p', SET.p2p()))}
-      <div class="setrow"><div class="sl"><b>源状态</b><span>检查 7 个源能不能连上</span></div>
+      <div class="setrow"><div class="sl"><b>源状态</b><span>检查 8 个源能不能连上</span></div>
         <button class="btn" id="srcHealth" style="background:var(--card2);color:var(--text);border-color:var(--border)">检查</button></div>
       <div id="healthOut"></div>
     </div>
@@ -1612,7 +1843,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v3.6 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v3.7 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -1657,7 +1888,7 @@ async function runHealth(out){
   const dis = disabledSrcs();
   const rs = await Promise.all(SOURCES.map(async s => {
     if (dis.includes(s.id)) return [s.name, '已停用', '#999'];
-    try { const j = await cms(s, {ac:'detail', wd:'战狼2'}); const ok = (j.list || []).length > 0;
+    try { const j = s.kind === 'dp' ? {list: await dpSearch('战狼2')} : await cms(s, {ac:'detail', wd:'战狼2'}); const ok = (j.list || []).length > 0;
       return [s.name, ok ? '正常' : '无结果', ok ? '#7ee787' : '#ff9c9c']; }
     catch { return [s.name, '连不上', '#ff9c9c']; }
   }));
@@ -1779,7 +2010,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v3.6', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v3.7', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
