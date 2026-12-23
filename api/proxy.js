@@ -6,7 +6,8 @@ const ALLOW = new Set([
   'cj.ffzyapi.com','cj.lziapi.com','bfzyapi.com',
   'kanju53.com','kanju.ai','kanju3.com','dongpian6.com','dongpian2.com','dongpian27.com','ai.dongpian20.com'
 ,
-  'slapibf.com','lbapi9.com','155api.com','shayuapi.com'
+  'slapibf.com','lbapi9.com','155api.com','shayuapi.com',
+  '91md.me','jkunzyapi.com','aosikazy.com','naixxzy.com','fhapi9.com','www.jingpinx.com','apilj.com','xingba111.com','www.xrbsp.com','apiyutu.com','www.kxgav.com','www.msnii.com','apilsbzy1.com','www.gdlsp.com','www.pgxdy.com','hsckzy888.com','api.souavzy.vip','mozhuazy.com','www.xxibaozyw.com'
 ]);
 const IMG_RE = /hongniuzyimage|mdzypic|ry-pic|ryzypics|jinyingimg|ynztctv|bdzyimg|imgzy360|feifeiacc|lzp261211|bfp261211|slp[0-9]|lbp[0-9]|155p[0-9]|shayu[0-9]/;
 module.exports = async (req, res) => {
