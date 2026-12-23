@@ -1347,7 +1347,7 @@ function renderResults(kw, filter){
   $('#results').querySelectorAll('[data-m]').forEach(el => el.onclick = e => {
     const m = merged[+el.dataset.m];
     if (e.target.closest('[data-fav]')) return addToList(m, 'fav');
-    openDetail(m, true); /* v5.1: poster click plays in top player, no second step */
+    openDetail(m, true); /* v5.2: poster click plays in top player, no second step */
   });
 }
 </script>
@@ -1669,6 +1669,7 @@ function paintRank(cat, list, ok){
 function openDetail(m, autoplay, resumeEp){
   if (!visibleItem(m)) return;
   if (autoplay === undefined) autoplay = true; /* v5.1: detail = player on top, synopsis/eps below */
+  wantPlay = !!autoplay;
   stopPlayback();
   current = m; curSrcIdx = 0; srcOpen = false;
   if (resumeEp == null && m.ep != null) resumeEp = m.ep;
@@ -1706,13 +1707,14 @@ async function ensureDpDetail(m, autoplay, epIdx){
   const stillOnSrc = () => current === m && curSrcIdx === srcIdx;
   try {
     await dpFillDetail(v);
-    if (current !== m) return;
+    if (current !== m || !$('#detail').classList.contains('on')) return; /* v5.2: backed out while loading: don't pop synopsis/player back */
     renderDetail(); syncDetailChrome();
-    if (!autoplay || !stillOnSrc()) return; /* user switched source meanwhile: don't steal playback */
+    if (!autoplay || !wantPlay || !stillOnSrc()) return; /* user switched source / closed player meanwhile */
     if (v.eps.length) playCurrent(clampEp(epIdx != null ? epIdx : curEpIdx, v.eps.length));
     else failSwitch('线路11没拿到剧集');
   } catch(e){
-    if (stillOnSrc() && autoplay) failSwitch('线路11详情失败');
+    if (!$('#detail').classList.contains('on')) return;
+    if (stillOnSrc() && autoplay && wantPlay) failSwitch('线路11详情失败');
     else if (current === m) toast('线路11详情没拿到，可换源看');
   }
 }
@@ -1735,7 +1737,7 @@ function renderDetail(){
     <h3 style="margin:8px 0">剧集列表</h3>
     <div class="eps">${v.eps.length ? v.eps.map((e, i) => `<button class="${i === curEpIdx && $('#player').classList.contains('on') ? 'on' : ''}" data-ep="${i}">${esc(e.name)}</button>`).join('')
       : '<div class="empty" style="grid-column:1/-1">正在从线路11拿剧集…</div>'}</div>`;
-  $('#dClose').onclick = () => { if (typeof goBack === 'function') goBack(); else { stopPlayback(); setDetailOpen(false); } };
+  $('#dClose').onclick = () => { if (typeof exitDetail === 'function') exitDetail(); else { stopPlayback(); setDetailOpen(false); } }; /* v5.2: X exits detail in one tap, not just player */
   $('#synMore').onclick = () => { const s = $('#syn'); s.classList.toggle('open'); $('#synMore').textContent = s.classList.contains('open') ? '收起' : '展开'; };
   const st = $('#srcToggle'); if (st) st.onclick = () => { srcOpen = !srcOpen; renderDetail(); };
   $('#detailIn').querySelectorAll('[data-src]').forEach(b => b.onclick = () => {
@@ -1756,12 +1758,14 @@ const video = $('#video');
 let hls = null, p2pEngine = null, playTimer = null, triedSrc = new Set(), histTimer = null, playStarted = false;
 let introDone = false, outroDone = false, dmShown = new Set(), dmLastT = 0, fsAskT = null;
 let histSuppress = false; /* v5.1: after clearing, 15s timer must not re-add current title */
+let wantPlay = false; /* v5.2: user intent; async loads must not reopen player after back */
 function setLoading(on, txt){
   $('#loading').classList.toggle('on', on);
   if (txt) $('#loadTxt').textContent = txt;
 }
 function playCurrent(epIdx){
-  if (!current) return;
+  if (!current || !$('#detail').classList.contains('on')) return;
+  wantPlay = true;
   histSuppress = false;
   const v = current.variants[curSrcIdx];
   curEpIdx = clampEp(epIdx, v.eps.length);
@@ -1778,13 +1782,12 @@ async function startPlay(){
     $('#player').classList.add('on'); syncDetailChrome();
     setLoading(true, '正在从线路11换播放地址');
     try { await dpResolveEp(ep); }
-    catch(e){ if (seq === playSeq) failSwitch('线路11换链失败'); return; }
-    if (seq !== playSeq || !current) return;
+    catch(e){ if (seq === playSeq && wantPlay) failSwitch('线路11换链失败'); return; }
+    if (seq !== playSeq || !current || !wantPlay || !$('#detail').classList.contains('on')) return; /* v5.2 */
   }
   $('#player').classList.add('on');
   syncDetailChrome();
-  $('#detail').scrollTop = 0;
-  renderDetail();
+  renderDetail(); /* v5.2: keep scroll; ep/source switch must not bounce to synopsis top */
   syncDetailChrome();
   $('#pName').textContent = current.name + ' · ' + ep.name;
   $('#pSrc').textContent = srcLabel(v);
@@ -1832,7 +1835,7 @@ async function startPlay(){
 }
 let lastFailAt = 0;
 function failSwitch(why, manual){
-  if (!$('#player').classList.contains('on')) return;
+  if (!wantPlay || !$('#detail').classList.contains('on') || !$('#player').classList.contains('on')) return; /* v5.2 */
   const now = Date.now();
   if (!manual && now - lastFailAt < 800) return; /* debounce: one failure, one switch */
   lastFailAt = now;
@@ -1910,6 +1913,7 @@ $('#dmInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendDanm
 $('#bigPlay').onclick = () => video.play().catch(() => toast('点播放键再试'));
 $('#pBack').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closePlayer(); });
 function stopPlayback(){
+  playSeq++; /* v5.2: invalidate pending startPlay/dpResolve so back can't be undone by async */
   clearTimeout(playTimer);
   try { video.pause(); } catch(e){}
   if (hls){ hls.destroy(); hls = null; }
@@ -1919,43 +1923,68 @@ function stopPlayback(){
   syncDetailChrome();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
-function closePlayer(){ stopPlayback(); renderDetail(); }
-/* navigation stack + swipe back (v4.6): player > detail > category list > category > home */
+function closePlayer(){
+  wantPlay = false;
+  stopPlayback();
+  if ($('#detail').classList.contains('on')){
+    const st = $('#detail').scrollTop;
+    renderDetail(); syncDetailChrome();
+    $('#detail').scrollTop = st; /* stay where user was; synopsis must not pop/jump */
+  }
+}
+/* navigation stack + swipe back: sheet > player > detail > category list > category > home.
+   v5.2 state machine: detail is ONE layer (top player + synopsis/eps below).
+   - playing back: close player only, stay on detail, history untouched.
+   - detail back / X: close detail once, pop its history entry once.
+   - no time-based swallow in goBack (that made back feel stuck);
+     duplicate native popstate from the same gesture is absorbed in popstate. */
 history.replaceState({aitv:'home'}, '');
-let pushedDetail=false, pushedPlayer=false, pushedCat=false;
+let pushedDetail=false, pushedCat=false, pushedSheet=false;
 const _openDetail=openDetail;
-openDetail=function(m,autoplay,resumeEp){ _openDetail(m,autoplay,resumeEp); if(!pushedDetail){history.pushState({aitv:'detail'},'');pushedDetail=true;} };
+openDetail=function(m,autoplay,resumeEp){
+  _openDetail(m,autoplay,resumeEp);
+  if(!$('#detail').classList.contains('on')) return;
+  if(window.__reuseEntry){ /* sheet entry becomes detail entry: no dead layer in stack */
+    window.__reuseEntry=false; history.replaceState({aitv:'detail'},''); pushedDetail=true;
+  } else if(!pushedDetail){ history.pushState({aitv:'detail'},''); pushedDetail=true; }
+};
 window.__pushCat=function(){ if(!pushedCat){history.pushState({aitv:'catlist'},'');pushedCat=true;} };
-function closeDetail(){ pushedDetail=false; stopPlayback(); setDetailOpen(false); }
+function closeDetail(){ pushedDetail=false; wantPlay=false; stopPlayback(); setDetailOpen(false); }
+function exitDetail(){
+  if(!$('#detail').classList.contains('on')) return;
+  const was = pushedDetail; closeDetail(); lastBackAt = Date.now(); lastBackLayer='detail';
+  if(was) navBack();
+}
 function exitCatList(){ pushedCat=false; catBrowse=null; if(curView==='cat')renderCats(); }
-let pushedSheet=false;
-/* v5.0 anti double-back: one back action closes exactly one layer.
-   Before, a second swipe/tap (or gesture + native browser back together)
-   fell through to show('home'), so admin "easily jumped back home". */
-let lastBackAt=0, pendingPops=0;
+let lastBackAt=0, pendingPops=0, lastBackLayer='', lastGestureBackAt=0;
 function navBack(){ pendingPops++; history.back(); }
 function openSheet(html){ $('#sheetIn').innerHTML = html; $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; syncDetailChrome();
   if(!pushedSheet){ history.pushState({aitv:'sheet'},''); pushedSheet = true; } }
 function closeSheet(){ pushedSheet = false; $('#sheet').classList.remove('on'); syncDetailChrome(); }
 function sheetBack(){
   if(!$('#sheet').classList.contains('on')) return;
-  const was = pushedSheet; closeSheet(); lastBackAt = Date.now();
+  const was = pushedSheet; closeSheet(); lastBackAt = Date.now(); lastBackLayer='sheet';
   if(was) navBack();
 }
-function goBack(){
-  if(Date.now() - lastBackAt < 700) return true; /* swallow repeat back, don't cascade to home */
+function goBack(fromGesture){
+  if(fromGesture) lastGestureBackAt = Date.now();
   if($('#sheet').classList.contains('on')){ sheetBack(); return true; }
-  /* v5.1: back while playing only closes player, stays on detail (was: whole detail -> home) */
-  if($('#detail').classList.contains('on') && $('#player').classList.contains('on')){ closePlayer(); lastBackAt = Date.now(); return true; }
-  if($('#detail').classList.contains('on')){ const was = pushedDetail; closeDetail(); lastBackAt = Date.now(); if(was) navBack(); return true; }
-  if(curView==='cat' && catBrowse){ const was = pushedCat; exitCatList(); lastBackAt = Date.now(); if(was) navBack(); return true; }
-  if(curView!=='home'){ show('home'); lastBackAt = Date.now(); return true; }
+  if($('#detail').classList.contains('on') && $('#player').classList.contains('on')){
+    closePlayer(); lastBackAt = Date.now(); lastBackLayer='player'; return true;
+  }
+  if($('#detail').classList.contains('on')){ exitDetail(); return true; }
+  if(curView==='cat' && catBrowse){ const was = pushedCat; exitCatList(); lastBackAt = Date.now(); lastBackLayer='cat'; if(was) navBack(); return true; }
+  if(curView!=='home'){ show('home'); lastBackAt = Date.now(); lastBackLayer='home'; return true; }
   return false;
 }
 window.__goBack=goBack;
 addEventListener('popstate',()=>{
   if(pendingPops > 0){ pendingPops--; return; } /* our own back, UI already updated */
-  if(Date.now() - lastBackAt < 700){ history.pushState({aitv:'home'},''); return; } /* duplicate native back: stay put */
+  /* Same edge-swipe also fired native back: absorb it and restore the entry
+     for the layer still on screen, instead of cascading to the next layer. */
+  if(Date.now() - lastGestureBackAt < 700 && lastBackLayer === 'player' && $('#detail').classList.contains('on')){
+    history.pushState({aitv:'detail'},''); pushedDetail = true; lastGestureBackAt = 0; return;
+  }
   lastBackAt = Date.now();
   if($('#sheet').classList.contains('on')){closeSheet();}
   else if($('#detail').classList.contains('on') && $('#player').classList.contains('on')){
@@ -1979,18 +2008,19 @@ document.addEventListener('touchstart',e=>{ if(e.touches.length!==1){swX=null;re
     ||!!e.target.closest('#sheet button,#sheet label,#sheet select,#sheet input,#sheet textarea')||!!e.target.closest('#player,#detail .eps,#detail .srcs');
 },{passive:true});
 document.addEventListener('touchend',e=>{ if(swX===null)return;
-  /* v5.1: no swipe-back during playback/fullscreen exit (seek & fs-exit swipes jumped home) */
-  if($('#player').classList.contains('on') || document.fullscreenElement || Date.now() - (window.__fsExitAt || 0) < 1200){ swX=null; return; }
+  /* v5.2: fullscreen-exit swipes ignored; playing edge-swipe closes player only */
+  if(document.fullscreenElement || Date.now() - (window.__fsExitAt || 0) < 1200){ swX=null; return; }
   const t=e.changedTouches[0], dx=t.clientX-swX, dy=t.clientY-swY, x0=swX, h=swH;
   swX=null;
   if(Date.now()-swT>900||Math.abs(dy)>70)return;
   const inSheet = $('#sheet').classList.contains('on');
+  const inDetail = $('#detail').classList.contains('on');
   const edgeRight = !h && x0<24 && dx>70;
-  /* v5.0: inside a sheet (admin/settings) only the left edge goes back;
-     anywhere-swipe misfired while scrolling/toggling the long admin list */
-  const anywhereRight = !h && !inSheet && dx>80 && dx>Math.abs(dy)*1.6;
-  const edgeLeft = !h && !inSheet && x0>innerWidth-24 && dx<-70;
-  if(edgeRight||anywhereRight||edgeLeft){ if(goBack())swipeAt=Date.now(); }
+  /* v5.2: sheet/detail are edge-only (anywhere-swipe while scrolling synopsis
+     closed detail / popped layers); anywhere-swipe only on plain views */
+  const anywhereRight = !h && !inSheet && !inDetail && dx>80 && dx>Math.abs(dy)*1.6;
+  const edgeLeft = !h && !inSheet && !inDetail && x0>innerWidth-24 && dx<-70;
+  if(edgeRight||anywhereRight||edgeLeft){ if(goBack(true))swipeAt=Date.now(); }
 },{passive:true});
 /* swallow the click that follows a swipe so posters don't open by accident */
 document.addEventListener('click',e=>{ if(Date.now()-swipeAt<350){e.preventDefault();e.stopPropagation();} },true);
@@ -2055,7 +2085,7 @@ function openSaved(item){
   item.variants.forEach(v => catalog.set(v.key, v));
   openDetail(item, item.ep != null, item.ep);
 }
-/* v5.1 clear-history fix: confirm() is silently blocked in some iOS shells/PWA,
+/* v5.2 clear-history fix: confirm() is silently blocked in some iOS shells/PWA,
    so clearing appeared dead. Use two-tap arm instead; clear guest+account keys;
    refresh every view that shows history. */
 function armClear(el, label, fn){
@@ -2189,7 +2219,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v5.1 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v5.2 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2343,7 +2373,7 @@ function openLib(kind){
        <button class="btn full" id="clearLib" style="background:var(--card2);color:var(--text);border-color:var(--border)">清空${title}</button>`
     : `<div class="empty">${kind === 'history' ? '还没看过片，搜一部开始' : '这里是空的，看到喜欢的点「加入片单」'}</div>`));
   bindSheetBack();
-  document.querySelectorAll('[data-open]').forEach(el => el.onclick = () => { closeSheet(); openSaved(list[+el.dataset.open.split(':')[1]]); });
+  document.querySelectorAll('[data-open]').forEach(el => el.onclick = () => { window.__reuseEntry = pushedSheet; closeSheet(); openSaved(list[+el.dataset.open.split(':')[1]]); }); /* v5.2 */
   armClear($('#clearLib'), '清空' + title, () => {
     if (kind === 'history') clearHistoryAll();
     else { store.set(listKey(kind), c8Enabled() ? [] : getList(kind).filter(isAdultItem)); viewDirty.list = true; viewDirty.mine = true; toast('已清空'); }
@@ -2433,7 +2463,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v5.1 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v5.2 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2612,7 +2642,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.1', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.2', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
