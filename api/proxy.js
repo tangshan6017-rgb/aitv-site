@@ -1,10 +1,12 @@
-// AiTv proxy (Vercel serverless). Allowlist: 10 CMS hosts + poster hosts + 懂片帝/看剧AI hosts.
+// AiTv proxy (Vercel serverless). Allowlist: CMS hosts + poster hosts + signed-API hosts.
 // Forwards x-ai-movie-* signature headers + POST body for the signed /v1 API;
 // maps x-aitv-cookie -> Cookie and Set-Cookie -> x-aitv-set-cookie (anonymous session).
 const ALLOW = new Set([
   'www.hongniuzy2.com','moduzy.com','cj.rycjapi.com','jinyingzy.com','api.apibdzy.com','360zy.com','ikunzyapi.com',
   'cj.ffzyapi.com','cj.lziapi.com','bfzyapi.com',
   'kanju53.com','kanju.ai','kanju3.com','dongpian6.com','dongpian2.com','dongpian27.com','ai.dongpian20.com'
+,
+  'slapibf.com','lbapi9.com','155api.com','91md.me','jkunzyapi.com','fhapi9.com','xingba111.com','shayuapi.com'
 ]);
 const IMG_RE = /hongniuzyimage|mdzypic|ry-pic|ryzypics|jinyingimg|ynztctv|bdzyimg|imgzy360|feifeiacc|lzp261211|bfp261211/;
 module.exports = async (req, res) => {
