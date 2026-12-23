@@ -1347,7 +1347,7 @@ function renderResults(kw, filter){
   $('#results').querySelectorAll('[data-m]').forEach(el => el.onclick = e => {
     const m = merged[+el.dataset.m];
     if (e.target.closest('[data-fav]')) return addToList(m, 'fav');
-    openDetail(m, !!e.target.closest('[data-play]'));
+    openDetail(m, true); /* v5.1: poster click plays in top player, no second step */
   });
 }
 </script>
@@ -1668,10 +1668,11 @@ function paintRank(cat, list, ok){
 /* ---------- detail ---------- */
 function openDetail(m, autoplay, resumeEp){
   if (!visibleItem(m)) return;
+  if (autoplay === undefined) autoplay = true; /* v5.1: detail = player on top, synopsis/eps below */
   stopPlayback();
   current = m; curSrcIdx = 0; srcOpen = false;
   if (resumeEp == null && m.ep != null) resumeEp = m.ep;
-  if (resumeEp == null && autoplay){
+  if (resumeEp == null){
     const h = getList('history').find(x => x.name === m.name && x.year === m.year);
     if (h && h.ep != null) resumeEp = h.ep;
   }
@@ -1679,6 +1680,7 @@ function openDetail(m, autoplay, resumeEp){
   renderDetail();
   ensureDpDetail(m, autoplay, curEpIdx);
   setDetailOpen(true);
+  if (autoplay){ $('#player').classList.add('on'); syncDetailChrome(); } /* player visible immediately */
   $('#detail').scrollTop = 0;
   const v0 = m.variants[0];
   if (autoplay && !(v0 && v0.dpId && !v0.eps.length)) playCurrent(curEpIdx);
@@ -1753,12 +1755,14 @@ $('#dFav').onclick = () => current && addToList(current, 'fav');
 const video = $('#video');
 let hls = null, p2pEngine = null, playTimer = null, triedSrc = new Set(), histTimer = null, playStarted = false;
 let introDone = false, outroDone = false, dmShown = new Set(), dmLastT = 0, fsAskT = null;
+let histSuppress = false; /* v5.1: after clearing, 15s timer must not re-add current title */
 function setLoading(on, txt){
   $('#loading').classList.toggle('on', on);
   if (txt) $('#loadTxt').textContent = txt;
 }
 function playCurrent(epIdx){
   if (!current) return;
+  histSuppress = false;
   const v = current.variants[curSrcIdx];
   curEpIdx = clampEp(epIdx, v.eps.length);
   triedSrc = new Set([curSrcIdx]);
@@ -1941,6 +1945,8 @@ function sheetBack(){
 function goBack(){
   if(Date.now() - lastBackAt < 700) return true; /* swallow repeat back, don't cascade to home */
   if($('#sheet').classList.contains('on')){ sheetBack(); return true; }
+  /* v5.1: back while playing only closes player, stays on detail (was: whole detail -> home) */
+  if($('#detail').classList.contains('on') && $('#player').classList.contains('on')){ closePlayer(); lastBackAt = Date.now(); return true; }
   if($('#detail').classList.contains('on')){ const was = pushedDetail; closeDetail(); lastBackAt = Date.now(); if(was) navBack(); return true; }
   if(curView==='cat' && catBrowse){ const was = pushedCat; exitCatList(); lastBackAt = Date.now(); if(was) navBack(); return true; }
   if(curView!=='home'){ show('home'); lastBackAt = Date.now(); return true; }
@@ -1952,6 +1958,9 @@ addEventListener('popstate',()=>{
   if(Date.now() - lastBackAt < 700){ history.pushState({aitv:'home'},''); return; } /* duplicate native back: stay put */
   lastBackAt = Date.now();
   if($('#sheet').classList.contains('on')){closeSheet();}
+  else if($('#detail').classList.contains('on') && $('#player').classList.contains('on')){
+    closePlayer(); history.pushState({aitv:'detail'},''); pushedDetail = true; /* stay on detail */
+  }
   else if($('#detail').classList.contains('on')){closeDetail();}
   else if(curView==='cat' && catBrowse){exitCatList();}
   else if(curView!=='home'){show('home');}
@@ -1967,9 +1976,11 @@ function inHScroll(el){ for(let n=el;n&&n!==document.body;n=n.parentElement){
 document.addEventListener('touchstart',e=>{ if(e.touches.length!==1){swX=null;return;}
   const t=e.touches[0]; swX=t.clientX; swY=t.clientY; swT=Date.now();
   swH=inHScroll(e.target)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!!e.target.closest('#vwrap')||!!e.target.closest('#tabbar')
-    ||!!e.target.closest('#sheet button,#sheet label,#sheet select,#sheet input,#sheet textarea');
+    ||!!e.target.closest('#sheet button,#sheet label,#sheet select,#sheet input,#sheet textarea')||!!e.target.closest('#player,#detail .eps,#detail .srcs');
 },{passive:true});
 document.addEventListener('touchend',e=>{ if(swX===null)return;
+  /* v5.1: no swipe-back during playback/fullscreen exit (seek & fs-exit swipes jumped home) */
+  if($('#player').classList.contains('on') || document.fullscreenElement || Date.now() - (window.__fsExitAt || 0) < 1200){ swX=null; return; }
   const t=e.changedTouches[0], dx=t.clientX-swX, dy=t.clientY-swY, x0=swX, h=swH;
   swX=null;
   if(Date.now()-swT>900||Math.abs(dy)>70)return;
@@ -1995,6 +2006,8 @@ function enterFullscreen(){
   if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
 }
 $('#pFull').onclick = enterFullscreen;
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) window.__fsExitAt = Date.now(); });
+video.addEventListener('webkitendfullscreen', () => { window.__fsExitAt = Date.now(); });
 $('#fsAskYes').onclick = () => { $('#fsAsk').classList.remove('on'); enterFullscreen(); };
 $('#fsAskNo').onclick = () => $('#fsAsk').classList.remove('on');
 function seekBy(s){
@@ -2033,7 +2046,7 @@ function addToList(m, kind){
   toast(kind === 'midnight' ? '已加入午夜片单' : '已加入片单');
 }
 function saveHistory(){
-  if (!current) return;
+  if (!current || histSuppress) return;
   const h = getList('history').filter(x => !(x.name === current.name && x.year === current.year));
   h.unshift({...snapshot(current), at: Date.now(), ep: curEpIdx});
   store.set(listKey('history'), h.slice(0, 100)); viewDirty.list = true; viewDirty.mine = true;
@@ -2041,6 +2054,31 @@ function saveHistory(){
 function openSaved(item){
   item.variants.forEach(v => catalog.set(v.key, v));
   openDetail(item, item.ep != null, item.ep);
+}
+/* v5.1 clear-history fix: confirm() is silently blocked in some iOS shells/PWA,
+   so clearing appeared dead. Use two-tap arm instead; clear guest+account keys;
+   refresh every view that shows history. */
+function armClear(el, label, fn){
+  if (!el) return;
+  el.onclick = () => {
+    if (el.dataset.armed){ delete el.dataset.armed; fn(); return; }
+    el.dataset.armed = '1';
+    const old = el.innerHTML;
+    el.innerHTML = '再点一次确认' + label;
+    el.style.color = '#ff7b72';
+    setTimeout(() => { if (el.isConnected && el.dataset.armed){ delete el.dataset.armed; el.innerHTML = old; el.style.color = ''; } }, 3000);
+  };
+}
+function clearHistoryAll(){
+  histSuppress = true;
+  const keep = list => c8Enabled() ? [] : list.filter(isAdultItem);
+  store.set('history_guest', keep(store.get('history_guest', [])));
+  if (user()) store.set(listKey('history'), keep(getList('history')));
+  viewDirty.list = true; viewDirty.mine = true;
+  if (typeof renderAcctMod === 'function') renderAcctMod();
+  if (curView === 'list') renderLists();
+  if (curView === 'home' && typeof renderHome === 'function') renderHome();
+  toast('观看记录已清空');
 }
 function renderLists(){
   const tabs = [['fav','我的收藏'], ['history','观看历史']];
@@ -2055,11 +2093,12 @@ function renderLists(){
        <div style="padding:0 16px"><button class="btn full" id="clearList" style="background:#161616;color:#ccc;border-color:#333">清空这一栏</button></div>`
     : `<div class="empty">${listTab === 'history' ? '还没看过片，搜一部开始' : '这里是空的，看到喜欢的点「加入片单」'}${c8Enabled() && !user() ? '<br>登录后有午夜片单' : ''}</div>`;
   $('#listBody').querySelectorAll('[data-open]').forEach(el => el.onclick = () => openSaved(list[+el.dataset.open.split(':')[1]]));
-  const cl = $('#clearList'); if (cl) cl.onclick = () => {
-    // Clearing the visible list must not delete C8 entries hidden by the toggle.
+  const cl = $('#clearList');
+  if (cl) armClear(cl, '清空', () => {
+    if (listTab === 'history'){ clearHistoryAll(); renderLists(); return; }
     store.set(listKey(listTab), c8Enabled() ? [] : getList(listTab).filter(isAdultItem));
-    renderLists();
-  };
+    viewDirty.mine = true; renderLists(); toast('已清空');
+  });
 }
 </script>
 <script>
@@ -2150,7 +2189,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v5.0 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v5.1 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2305,11 +2344,11 @@ function openLib(kind){
     : `<div class="empty">${kind === 'history' ? '还没看过片，搜一部开始' : '这里是空的，看到喜欢的点「加入片单」'}</div>`));
   bindSheetBack();
   document.querySelectorAll('[data-open]').forEach(el => el.onclick = () => { closeSheet(); openSaved(list[+el.dataset.open.split(':')[1]]); });
-  if ($('#clearLib')) $('#clearLib').onclick = () => {
-    if (!confirm('清空' + title + '？')) return;
-    store.set(listKey(kind), c8Enabled() ? [] : getList(kind).filter(isAdultItem));
+  armClear($('#clearLib'), '清空' + title, () => {
+    if (kind === 'history') clearHistoryAll();
+    else { store.set(listKey(kind), c8Enabled() ? [] : getList(kind).filter(isAdultItem)); viewDirty.list = true; viewDirty.mine = true; toast('已清空'); }
     openLib(kind); renderMine();
-  };
+  });
 }
 
 /* ---------- download panel ---------- */
@@ -2394,7 +2433,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v5.0 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v5.1 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2424,11 +2463,7 @@ function openSettings(){
   bindSeg('dmSpeed', v => store.set('dmSpeed', v));
   $('#p2p').onchange = e => { store.set('p2p', e.target.checked); toast(e.target.checked ? 'P2P 已开（iPhone 原生播放不生效）' : 'P2P 已关'); };
   $('#srcHealth').onclick = () => runHealth($('#healthOut'));
-  $('#clearHist').onclick = () => {
-    if (!confirm('清空观看记录？')) return;
-    store.set(listKey('history'), c8Enabled() ? [] : getList('history').filter(isAdultItem));
-    toast('观看记录已清空'); renderMine();
-  };
+  armClear($('#clearHist'), '清空观看记录', () => { clearHistoryAll(); renderMine(); });
   $('#clearSess2').onclick = () => {
     if (!confirm('清空找片会话？')) return;
     store.set(sessionsKey(), []); toast('找片会话已清空'); renderMine();
@@ -2577,7 +2612,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.0', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.1', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
@@ -2600,11 +2635,7 @@ function openAdmin(){
       toast('已导入 ' + n + ' 项数据'); renderMine(); openAdmin();
     }).catch(() => toast('读取文件失败'));
   };
-  $('#dangerHist').onclick = () => {
-    if (!confirm('清空本机观看记录？')) return;
-    store.set(listKey('history'), c8Enabled() ? [] : getList('history').filter(isAdultItem));
-    toast('观看记录已清空'); renderMine(); openAdmin();
-  };
+  armClear($('#dangerHist'), '清空本机观看记录', () => { clearHistoryAll(); renderMine(); openAdmin(); });
   $('#dangerWipe').onclick = () => {
     if (!confirm('清空全部本机数据？账号/历史/收藏/设置全删')) return;
     if (!confirm('再确认一次：真的全删？不可恢复')) return;
