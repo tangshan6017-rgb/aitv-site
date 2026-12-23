@@ -130,7 +130,7 @@ video{width:100%;height:100%;display:block}
 .week{display:flex;gap:9px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}.day{flex:1 0 74px;background:#161616;border:1px solid #2c2c2e;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;color:#ccc}.day .w{font-size:13px;color:#999}.day .d{font-size:20px;font-weight:800;margin:4px 0}.day .c{font-size:12px;color:#888}.day.today{border-color:#f5c518;background:#2a2305;color:#f5c518}.day.today .w,.day.today .c{color:#d8b93a}.day.sel{outline:2px solid #f5c518}
 .minicard{flex:none;width:216px;display:flex;gap:10px;cursor:pointer}.minicard img,.minicard .ph{width:58px;height:80px;border-radius:9px;object-fit:cover;background:#222;flex:none}.minicard .ph{font-size:11px;padding:3px}.minicard .t{font-size:15px;font-weight:700;line-height:1.35}.minicard .s{color:#999;font-size:13px;margin-top:5px}
 
-/* ===== v4.3 theme / liquid / mine / settings / danmaku ===== */
+/* ===== v4.4 theme / liquid / mine / settings / danmaku ===== */
 :root{--bg:#0a0a0a;--card:#161616;--card2:#1c1c1e;--cardA:rgba(28,28,30,.72);--text:#fff;--muted:#999;--muted2:#ccc;--border:#2a2a2a;--input:#0f0f0f;--navbg:rgba(16,16,16,.96);--radius:18px}
 html[data-theme="light"]{--bg:#f4f4f6;--card:#fff;--card2:#fff;--cardA:rgba(255,255,255,.75);--text:#111;--muted:#777;--muted2:#444;--border:#e2e2e6;--input:#f7f7f9;--navbg:rgba(255,255,255,.96)}
 body{background:var(--bg);color:var(--text)}
@@ -218,7 +218,7 @@ video.enhance{filter:contrast(1.08) saturate(1.2) brightness(1.03)}
 
 @media(min-width:900px){body{max-width:1100px;margin:auto}nav{max-width:1100px;margin:auto}}
 
-/* ===== v4.3 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
+/* ===== v4.4 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
 :root{--bg:#0a0a0a;--card:#141414;--card2:#1a1a1a;--cardA:rgba(26,26,26,.78);--text:#f5f5f5;--muted:#9a9a9a;--muted2:#d4d4d4;--border:rgba(255,255,255,.07);--input:#101010;--navbg:rgba(10,10,10,.84);--seg:rgba(255,255,255,.08);--radius:16px}
 html[data-theme="light"]{--bg:#f5f5f7;--card:#ffffff;--card2:#ffffff;--cardA:rgba(255,255,255,.82);--text:#161616;--muted:#8a8a8e;--muted2:#3c3c40;--border:rgba(0,0,0,.06);--input:#f0f0f3;--navbg:rgba(245,245,247,.86);--seg:rgba(0,0,0,.05)}
 html.liquid{--radius:24px}
@@ -367,7 +367,7 @@ nav .ic{font-size:21px;margin-bottom:3px;line-height:1.1}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 }
 
-/* ===== v4.3 TV mode: big screen, D-pad focus, no C8 (logic-side forced off) ===== */
+/* ===== v4.4 TV mode: big screen, D-pad focus, no C8 (logic-side forced off) ===== */
 body.tv{font-size:17px;padding-bottom:118px;max-width:none}
 body.tv header{padding:30px 48px 8px}
 body.tv .logo{font-size:42px}
@@ -474,7 +474,7 @@ body.tv .rcard:focus,body.tv .rankrow:focus,body.tv .hotitem:focus{transform:sca
 body.tv button:focus{filter:brightness(1.18)}
 body.tv textarea:focus,body.tv input:focus,body.tv select:focus{outline:3px solid #f5c518!important;outline-offset:2px}
 
-/* ===== v4.3 smoothness: press feedback / transitions / skeletons / poster fade ===== */
+/* ===== v4.4 smoothness: press feedback / transitions / skeletons / poster fade ===== */
 button,.card,.rcard,.rankrow,.minicard,.hotitem,.day,.chip,.more,.more2,.catmain,.svcrow,.libcard{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,.card,.rcard,.rankrow,.minicard,.hotitem,.day,.chip,.catmain{transition:transform .12s ease,filter .12s ease,background-color .12s ease}
 button:active,.chip:active{transform:scale(.96);filter:brightness(1.25)}
@@ -509,7 +509,7 @@ html[data-theme="light"] .skelline,html[data-theme="light"] .skel{background-ima
   .skel,.skelline{animation:none}
 }
 
-/* v4.3 懂片帝式收尾: pure black, yellow accent, capsule filters, slim player row */
+/* v4.4 极简收尾: pure black, yellow accent, capsule filters, slim player row */
 body{background:#000}
 header{padding-top:calc(20px + env(safe-area-inset-top))}
 .logo{font-size:32px;letter-spacing:0}
@@ -531,7 +531,7 @@ header{padding-top:calc(20px + env(safe-area-inset-top))}
 nav{background:rgba(0,0,0,.92);backdrop-filter:blur(14px);border-top-color:#1c1c1c}
 body.tv .card{width:150px}body.tv .card img,body.tv .card .ph{width:150px;height:208px}
 
-/* ===== v4.3 liquid glass floating tab bar (phone only; TV keeps big D-pad bar) ===== */
+/* ===== v4.4 liquid glass floating tab bar (phone only; TV keeps big D-pad bar) ===== */
 body:not(.tv){padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 body:not(.tv) nav,html.liquid body:not(.tv) nav{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;height:64px;padding:6px;border:1px solid rgba(255,255,255,.20);border-radius:999px;background:rgba(30,30,34,.52);backdrop-filter:blur(24px) saturate(1.9);-webkit-backdrop-filter:blur(24px) saturate(1.9);box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06);overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
 html[data-theme="light"] body:not(.tv) nav{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08);box-shadow:0 14px 36px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.75)}
@@ -547,7 +547,7 @@ body.tv nav{left:0;right:0;bottom:0;border-radius:0;touch-action:auto}
 .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.navind{transition:none}}
 
-/* ===== v4.3 search results (dongpiandi-style structure) ===== */
+/* ===== v4.4 search results (minimal-style structure) ===== */
 .ssum{font-size:16px;line-height:1.5;margin:6px 0 14px}
 .ssum b{color:#f5c518}
 .contcard{border:1px solid rgba(245,197,24,.35);background:linear-gradient(160deg,rgba(245,197,24,.10),rgba(245,197,24,.03));border-radius:18px;padding:16px;margin:0 0 18px}
@@ -574,10 +574,10 @@ body.tv .relhead h3{font-size:25px}
 body.tv .relhead .fold{font-size:17px}
 body.tv .grphead .gt{font-size:23px}
 body.tv .grphead .gs{font-size:16px}
-/* v4.3 smaller search-result posters (phone only; TV keeps big) */
+/* v4.4 smaller search-result posters (phone only; TV keeps big) */
 body:not(.tv) .rcard{gap:12px;padding:12px 0}
 body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border-radius:10px}
-/* v4.3 detail footer fix: .dfoot is a body-level fixed bar (outside #detail.overlay),
+/* v4.4 detail footer fix: .dfoot is a body-level fixed bar (outside #detail.overlay),
    opaque, shown only while detail is open. Sticky player chrome stays opaque so
    scrolled episode rows never ghost through it. */
 .dfoot{display:none;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;z-index:61}
@@ -663,23 +663,23 @@ if (TV) {
   document.addEventListener('focusin', e => { if (e.target.scrollIntoView) e.target.scrollIntoView({block:'nearest', inline:'nearest'}); });
 }
 const SOURCES = [
-  {id:'hongniu', name:'红牛', base:'https://www.hongniuzy2.com/api.php/provide/vod/'},
-  {id:'modu', name:'魔都', base:'https://moduzy.com/api.php/provide/vod/'},
-  {id:'ruyi', name:'如意', base:'https://cj.rycjapi.com/api.php/provide/vod/'},
-  {id:'jinying', name:'金鹰', base:'https://jinyingzy.com/api.php/provide/vod/'},
-  {id:'baidu', name:'百度', base:'https://api.apibdzy.com/api.php/provide/vod/'},
-  {id:'zy360', name:'360', base:'https://360zy.com/api.php/provide/vod/'},
-  {id:'ikun', name:'iKun', base:'https://ikunzyapi.com/api.php/provide/vod/'},
-  /* v4.3 foreign-drama sources (tested 2026-12-23): 非凡 韩1324/欧美5509/日1883/泰829,
-     量子 韩1834/欧美5962/日2087/泰807, 暴风 韩1404/欧美6810/日2008/泰916.
+  {id:'hongniu', name:'线路1', base:'https://www.hongniuzy2.com/api.php/provide/vod/'},
+  {id:'modu', name:'线路2', base:'https://moduzy.com/api.php/provide/vod/'},
+  {id:'ruyi', name:'线路3', base:'https://cj.rycjapi.com/api.php/provide/vod/'},
+  {id:'jinying', name:'线路4', base:'https://jinyingzy.com/api.php/provide/vod/'},
+  {id:'baidu', name:'线路5', base:'https://api.apibdzy.com/api.php/provide/vod/'},
+  {id:'zy360', name:'线路6', base:'https://360zy.com/api.php/provide/vod/'},
+  {id:'ikun', name:'线路7', base:'https://ikunzyapi.com/api.php/provide/vod/'},
+  /* v4.4 foreign-drama sources (tested 2026-12-23): line8 韩1324/欧美5509/日1883/泰829,
+     line9 韩1834/欧美5962/日2087/泰807, line10 韩1404/欧美6810/日2008/泰916.
      Their CDNs geo-fence foreign IPs (403 region-denied / 404 from VM), so real
      playback is device-verified only; auto-switch covers failure. */
-  {id:'feifan', name:'非凡', base:'https://cj.ffzyapi.com/api.php/provide/vod/'},
-  {id:'liangzi', name:'量子', base:'https://cj.lziapi.com/api.php/provide/vod/'},
-  {id:'baofeng', name:'暴风', base:'https://bfzyapi.com/api.php/provide/vod/'},
-  {id:'dongpian', name:'懂片帝', kind:'dp'}
+  {id:'feifan', name:'线路8', base:'https://cj.ffzyapi.com/api.php/provide/vod/'},
+  {id:'liangzi', name:'线路9', base:'https://cj.lziapi.com/api.php/provide/vod/'},
+  {id:'baofeng', name:'线路10', base:'https://bfzyapi.com/api.php/provide/vod/'},
+  {id:'dongpian', name:'线路11', kind:'dp'}
 ];
-/* v4.3 three-level proxy chain: own /api -> Cloudflare pages proxy -> vercel proxy.
+/* v4.4 three-level proxy chain: own /api -> Cloudflare pages proxy -> vercel proxy.
    Last successful channel is remembered and tried first. On pages.dev/github.io
    there is no own /api, so channel 0 is skipped instead of 404-waiting. */
 const PROXIES = ['/api/proxy?url=', 'https://aitv-proxy.pages.dev/?url=', 'https://aitv-proxy.vercel.app/api?url='];
@@ -734,7 +734,7 @@ function isAdultItem(m){
 const visibleItem = m => c8Enabled() || !isAdultItem(m);
 const visibleItems = items => (items || []).filter(visibleItem);
 
-/* v4.3 settings (all persisted, all real) */
+/* v4.4 settings (all persisted, all real) */
 const SET = {
   theme: () => store.get('theme', 'dark'),          // auto|light|dark
   layout: () => store.get('layout', 'classic'),     // classic|liquid
@@ -766,6 +766,7 @@ function skipOutroHit(cur, dur, on, sec){ return !!(on && dur > sec + 120 && dur
 function dmDue(items, cur, shown){ return (items || []).filter((d, i) => !shown.has(i) && Math.abs(d.t - cur) < 0.7); }
 const disabledSrcs = () => store.get('disabledSrcs', []);
 const enabledSources = () => SOURCES.filter(x => !disabledSrcs().includes(x.id));
+const srcLabel = v => (SOURCES.find(x => x.id === (v && v.srcId)) || {}).name || '线路';
 const cmsSources = () => enabledSources().filter(x => !x.kind);
 function updateAnnounce(){
   const a = store.get('announce', {on: false, text: ''});
@@ -821,7 +822,7 @@ async function fetchViaProxy(url, opts = {}){
   throw lastErr || new Error('proxy fetch failed');
 }
 
-/* ---------- 懂片帝/看剧AI source (signed /v1 API, key extracted at runtime) ----------
+/* ---------- line-11 source (signed /v1 API, key extracted at runtime) ----------
    Hosts tried in order; kanju53 is mainland-reachable, others are mirrors.
    Key is never stored in this file: fetched from the site's own JS bundle
    at runtime and kept in memory only. Any failure degrades to the 7 CMS
@@ -915,7 +916,7 @@ async function dpApi(method, path, payload, retried){
 }
 function dpNorm(c){
   return {
-    key: 'dongpian:' + c.id, srcId: 'dongpian', srcName: '懂片帝', dpId: String(c.id),
+    key: 'dongpian:' + c.id, srcId: 'dongpian', srcName: '线路11', dpId: String(c.id),
     name: c.title || c.normalized_title || '未命名',
     pic: c.poster_url || c.carousel_url || c.backdrop_url || '',
     year: c.year ? String(c.year) : '', type: DP_KIND[c.content_kind] || c.content_kind || '',
@@ -973,7 +974,7 @@ async function dpResolveEp(ep){
       if (/^https?:\/\//i.test(url)){ ep.url = url; return url; }
     } catch(e){ lastErr = e; }
   }
-  throw lastErr || new Error('懂片帝线路解析失败');
+  throw lastErr || new Error('线路11解析失败');
 }
 function cms(src, params){
   const u = src.base + '?' + new URLSearchParams(params).toString();
@@ -1051,7 +1052,7 @@ function mergeItems(items){
 }
 
 
-/* v4.3 liquid glass tab bar: sliding indicator + drag-to-switch (phone only) */
+/* v4.4 liquid glass tab bar: sliding indicator + drag-to-switch (phone only) */
 const NAV_VIEWS=['home','cat','rank','list','mine'];
 function moveInd(i,animate=true){
   const ind=document.getElementById('navInd'); if(!ind||i<0) return;
@@ -1314,13 +1315,13 @@ const CATS = [
   {key:'other', name:'其他', parents:[], subs:[['纪录片','记录片'],['体育','体育赛事'],['足球'],['篮球'],['电影解说'],['预告片']]}
 ];
 /* C8 subs verified 2026-12-23 via proxy across all 10 CMS sources (ac=detail, playable eps):
-   伦理片 8源 total~16315, 伦理 百度569, 理论片 暴风1541 (new in v4.3, was not wired into C8),
-   里番动漫 魔都1722/iKun1538, 擦边短剧 红牛/金鹰各202.
-   百度 finer types (港台三级/韩国伦理/西方伦理/日本伦理/两性课堂/写真热舞) still total=0 - no empty chips.
-   伦理片 chip aliases 理论片 so it covers every source; 理论片 chip is the 暴风-only subset. */
+   伦理片 8源 total~16315, 伦理 line5-569, 理论片 line10-1541 (new in v4.4, was not wired into C8),
+   里番动漫 line2-1722/line7-1538, 擦边短剧 line1/line4各202.
+   line5 finer types (港台三级/韩国伦理/西方伦理/日本伦理/两性课堂/写真热舞) still total=0 - no empty chips.
+   伦理片 chip aliases 理论片 so it covers every source; 理论片 chip is the line10-only subset. */
 const C8_CAT = {key:'c8', name:'C8', parents:['伦理片','伦理','理论片'],
   subs:[['伦理片','伦理','理论片'],['里番动漫'],['擦边短剧'],['理论片']]};
-/* C8 country/year filters (v4.3). Options from real sampled data 2026-12-23 (651 items):
+/* C8 country/year filters (v4.4). Options from real sampled data 2026-12-23 (651 items):
    areas 日本227 韩国105 中国大陆103 菲律宾78 美国35 香港/中国香港55 台湾/中国台湾7 欧洲多国 泰国1;
    years 2026/2025/2024...2020 then 2010s/2000s/1990s/earlier/unknown. */
 const C8_AREAS = ['全部','中国大陆','香港','台湾','日本','韩国','美国','菲律宾','泰国','欧洲','其他/未知'];
@@ -1629,7 +1630,7 @@ function syncDetailChrome(){
   const playing = $('#player').classList.contains('on');
   $('#detail').classList.toggle('playing', playing);
   $('#dPlay').style.display = playing ? 'none' : '';
-  /* v4.3: footer bar lives outside #detail; visible iff detail open and no sheet above it */
+  /* v4.4: footer bar lives outside #detail; visible iff detail open and no sheet above it */
   const foot = $('#dfoot');
   if (foot) foot.classList.toggle('on',
     $('#detail').classList.contains('on') && !$('#sheet').classList.contains('on'));
@@ -1638,7 +1639,7 @@ function setDetailOpen(open){
   $('#detail').classList.toggle('on', !!open);
   syncDetailChrome();
 }
-/* 懂片帝 variant has no episodes until detail is fetched; fill lazily, then re-render.
+/* line-11 variant has no episodes until detail is fetched; fill lazily, then re-render.
    If it was the autoplay variant, start playing once episodes arrive. */
 async function ensureDpDetail(m, autoplay, epIdx){
   const srcIdx = curSrcIdx, v = m.variants[srcIdx];
@@ -1650,10 +1651,10 @@ async function ensureDpDetail(m, autoplay, epIdx){
     renderDetail(); syncDetailChrome();
     if (!autoplay || !stillOnSrc()) return; /* user switched source meanwhile: don't steal playback */
     if (v.eps.length) playCurrent(clampEp(epIdx != null ? epIdx : curEpIdx, v.eps.length));
-    else failSwitch('懂片帝没拿到剧集');
+    else failSwitch('线路11没拿到剧集');
   } catch(e){
-    if (stillOnSrc() && autoplay) failSwitch('懂片帝详情失败');
-    else if (current === m) toast('懂片帝详情没拿到，可换源看');
+    if (stillOnSrc() && autoplay) failSwitch('线路11详情失败');
+    else if (current === m) toast('线路11详情没拿到，可换源看');
   }
 }
 let srcOpen = false;
@@ -1669,12 +1670,12 @@ function renderDetail(){
       <div class="syn" id="syn">${esc(v.content || '暂无简介')}</div>
       <span class="more" id="synMore">展开</span>
     </div></div>
-    <button class="srcbar" id="srcToggle">源 <b>${esc(v.srcName)}</b><span>${v.eps.length ? v.eps.length + '集' : '点开加载'} · 共 ${m.variants.length} 个源</span><span class="chev">${srcOpen ? '收起 ⌃' : '换源 ⌄'}</span></button>
+    <button class="srcbar" id="srcToggle">源 <b>${esc(srcLabel(v))}</b><span>${v.eps.length ? v.eps.length + '集' : '点开加载'} · 共 ${m.variants.length} 个源</span><span class="chev">${srcOpen ? '收起 ⌃' : '换源 ⌄'}</span></button>
     ${(TV || srcOpen) ? `<div class="srcs">${m.variants.map((x, i) =>
-      `<button class="${i === curSrcIdx ? 'on' : ''}" data-src="${i}">${esc(x.srcName)}（${x.eps.length ? x.eps.length + '集' : '点开加载'}）</button>`).join('')}</div>` : ''}
+      `<button class="${i === curSrcIdx ? 'on' : ''}" data-src="${i}">${esc(srcLabel(x))}（${x.eps.length ? x.eps.length + '集' : '点开加载'}）</button>`).join('')}</div>` : ''}
     <h3 style="margin:8px 0">剧集列表</h3>
     <div class="eps">${v.eps.length ? v.eps.map((e, i) => `<button class="${i === curEpIdx && $('#player').classList.contains('on') ? 'on' : ''}" data-ep="${i}">${esc(e.name)}</button>`).join('')
-      : '<div class="empty" style="grid-column:1/-1">正在从懂片帝拿剧集…</div>'}</div>`;
+      : '<div class="empty" style="grid-column:1/-1">正在从线路11拿剧集…</div>'}</div>`;
   $('#dClose').onclick = () => { if (typeof goBack === 'function') goBack(); else { stopPlayback(); setDetailOpen(false); } };
   $('#synMore').onclick = () => { const s = $('#syn'); s.classList.toggle('open'); $('#synMore').textContent = s.classList.contains('open') ? '收起' : '展开'; };
   const st = $('#srcToggle'); if (st) st.onclick = () => { srcOpen = !srcOpen; renderDetail(); };
@@ -1714,9 +1715,9 @@ async function startPlay(){
   if (!ep) return toast('这一集没有播放地址');
   if (ep.token && !ep.url){
     $('#player').classList.add('on'); syncDetailChrome();
-    setLoading(true, '正在从懂片帝换播放地址');
+    setLoading(true, '正在从线路11换播放地址');
     try { await dpResolveEp(ep); }
-    catch(e){ if (seq === playSeq) failSwitch('懂片帝换链失败'); return; }
+    catch(e){ if (seq === playSeq) failSwitch('线路11换链失败'); return; }
     if (seq !== playSeq || !current) return;
   }
   $('#player').classList.add('on');
@@ -1725,13 +1726,13 @@ async function startPlay(){
   renderDetail();
   syncDetailChrome();
   $('#pName').textContent = current.name + ' · ' + ep.name;
-  $('#pSrc').textContent = v.srcName;
+  $('#pSrc').textContent = srcLabel(v);
   $('#bigPlay').classList.remove('on');
   playStarted = false; introDone = false; outroDone = false; dmShown = new Set(); dmLastT = 0;
   $('#dmLayer').innerHTML = '';
   $('#dmBar').classList.toggle('on', SET.danmaku());
   video.classList.toggle('enhance', SET.enhance());
-  setLoading(true, '正在连接 ' + v.srcName + ' 线路');
+  setLoading(true, '正在连接 ' + srcLabel(v));
   saveHistory();
   clearTimeout(playTimer);
   playTimer = setTimeout(() => { if (seq === playSeq) failSwitch('15秒没出画面'); }, 15000);
@@ -1784,7 +1785,7 @@ function failSwitch(why, manual){
   const retrySame = next === curSrcIdx;
   triedSrc.add(next); curSrcIdx = next;
   curEpIdx = clampEp(curEpIdx, current.variants[next].eps.length);
-  toast(retrySame ? '再试一次' + current.variants[next].srcName : why + '，' + (manual ? '换到' : '自动换到') + current.variants[next].srcName);
+  toast(retrySame ? '再试一次' + srcLabel(current.variants[next]) : why + '，' + (manual ? '换到' : '自动换到') + srcLabel(current.variants[next]));
   if (current.variants[next].dpId && !current.variants[next].eps.length) ensureDpDetail(current, true, curEpIdx);
   else startPlay();
 }
@@ -1858,7 +1859,7 @@ function stopPlayback(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 function closePlayer(){ stopPlayback(); renderDetail(); }
-/* navigation stack + swipe back (v4.3): player > detail > category list > category > home */
+/* navigation stack + swipe back (v4.4): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
@@ -2036,7 +2037,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v4.3 · 11 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v4.4 · 11 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2194,7 +2195,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v4.3 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v4.4 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2366,7 +2367,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.3', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.4', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
