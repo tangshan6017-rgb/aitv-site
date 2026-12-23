@@ -6,9 +6,9 @@ const ALLOW = new Set([
   'cj.ffzyapi.com','cj.lziapi.com','bfzyapi.com',
   'kanju53.com','kanju.ai','kanju3.com','dongpian6.com','dongpian2.com','dongpian27.com','ai.dongpian20.com'
 ,
-  'slapibf.com','lbapi9.com','155api.com','91md.me','jkunzyapi.com','fhapi9.com','xingba111.com','shayuapi.com'
+  'slapibf.com','lbapi9.com','155api.com','shayuapi.com'
 ]);
-const IMG_RE = /hongniuzyimage|mdzypic|ry-pic|ryzypics|jinyingimg|ynztctv|bdzyimg|imgzy360|feifeiacc|lzp261211|bfp261211/;
+const IMG_RE = /hongniuzyimage|mdzypic|ry-pic|ryzypics|jinyingimg|ynztctv|bdzyimg|imgzy360|feifeiacc|lzp261211|bfp261211|slp[0-9]|lbp[0-9]|155p[0-9]|shayu[0-9]/;
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
