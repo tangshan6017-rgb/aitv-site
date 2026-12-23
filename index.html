@@ -73,7 +73,7 @@ nav .ic{display:block;font-size:20px;margin-bottom:2px}
 .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
 .eps button{border:1px solid #2c2c2e;background:#161616;color:#ddd;border-radius:10px;padding:11px 4px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .eps button.on{background:#f5c518;border-color:#f5c518;color:#000;font-weight:800}
-.dfoot{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,10,.96);border-top:1px solid #222;display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:61}
+.dfoot{position:fixed;left:0;right:0;bottom:0;background:#0a0a0a;border-top:1px solid #222;display:none;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:61}
 .dfoot .btn{background:#1c1c1e;color:#fff;border-color:#333}
 .dfoot .btn.play{background:#f5c518;color:#000;border-color:#f5c518}
 .dfoot .btn{flex:1;padding:14px;font-size:16px}
@@ -111,6 +111,10 @@ video{width:100%;height:100%;display:block}
 .catsubs{display:flex;flex-wrap:wrap;gap:9px;padding:12px 2px 14px}
 .catsubs button{background:#1c1c1e;border:1px solid #333;color:#ddd;border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer}
 .catsubs button.on{background:#f5c518;border-color:#f5c518;color:#000;font-weight:700}
+.catsubs.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.catsubs.scroll::-webkit-scrollbar{display:none}
+.catsubs.scroll button{flex:none;white-space:nowrap;padding:7px 13px;min-height:36px;font-size:13px}
+.catsubs.scroll .flabel{flex:none;align-self:center;color:#888;font-size:13px}
 .rankrow{display:flex;gap:13px;align-items:center;margin:0 16px;padding:12px 4px;border-bottom:1px solid #222;cursor:pointer}
 .rankno{flex:none;width:36px;text-align:center;font-size:21px;font-weight:900;color:#888}
 .rankno.top{color:#000;background:#f5c518;border-radius:10px;padding:5px 0}
@@ -126,7 +130,7 @@ video{width:100%;height:100%;display:block}
 .week{display:flex;gap:9px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}.day{flex:1 0 74px;background:#161616;border:1px solid #2c2c2e;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;color:#ccc}.day .w{font-size:13px;color:#999}.day .d{font-size:20px;font-weight:800;margin:4px 0}.day .c{font-size:12px;color:#888}.day.today{border-color:#f5c518;background:#2a2305;color:#f5c518}.day.today .w,.day.today .c{color:#d8b93a}.day.sel{outline:2px solid #f5c518}
 .minicard{flex:none;width:216px;display:flex;gap:10px;cursor:pointer}.minicard img,.minicard .ph{width:58px;height:80px;border-radius:9px;object-fit:cover;background:#222;flex:none}.minicard .ph{font-size:11px;padding:3px}.minicard .t{font-size:15px;font-weight:700;line-height:1.35}.minicard .s{color:#999;font-size:13px;margin-top:5px}
 
-/* ===== v4.1 theme / liquid / mine / settings / danmaku ===== */
+/* ===== v4.3 theme / liquid / mine / settings / danmaku ===== */
 :root{--bg:#0a0a0a;--card:#161616;--card2:#1c1c1e;--cardA:rgba(28,28,30,.72);--text:#fff;--muted:#999;--muted2:#ccc;--border:#2a2a2a;--input:#0f0f0f;--navbg:rgba(16,16,16,.96);--radius:18px}
 html[data-theme="light"]{--bg:#f4f4f6;--card:#fff;--card2:#fff;--cardA:rgba(255,255,255,.75);--text:#111;--muted:#777;--muted2:#444;--border:#e2e2e6;--input:#f7f7f9;--navbg:rgba(255,255,255,.96)}
 body{background:var(--bg);color:var(--text)}
@@ -143,7 +147,7 @@ nav{background:var(--navbg);border-top-color:var(--border)}
 .pctrl button{color:var(--muted2)}
 .syn{color:var(--muted2)}
 .srcs button,.eps button{background:var(--card);border-color:var(--border);color:var(--muted2)}
-.dfoot{background:var(--navbg);border-top-color:var(--border)}
+.dfoot{background:var(--bg);border-top-color:var(--border)}
 .dfoot .btn{background:var(--card2);color:var(--text);border-color:var(--border)}
 .x{background:var(--card2);color:var(--text)}
 .panel{background:var(--card);border-color:var(--border);border-radius:var(--radius)}
@@ -214,7 +218,7 @@ video.enhance{filter:contrast(1.08) saturate(1.2) brightness(1.03)}
 
 @media(min-width:900px){body{max-width:1100px;margin:auto}nav{max-width:1100px;margin:auto}}
 
-/* ===== v4.1 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
+/* ===== v4.3 comfort pass: one bg, no layering, unified radius/spacing/type ===== */
 :root{--bg:#0a0a0a;--card:#141414;--card2:#1a1a1a;--cardA:rgba(26,26,26,.78);--text:#f5f5f5;--muted:#9a9a9a;--muted2:#d4d4d4;--border:rgba(255,255,255,.07);--input:#101010;--navbg:rgba(10,10,10,.84);--seg:rgba(255,255,255,.08);--radius:16px}
 html[data-theme="light"]{--bg:#f5f5f7;--card:#ffffff;--card2:#ffffff;--cardA:rgba(255,255,255,.82);--text:#161616;--muted:#8a8a8e;--muted2:#3c3c40;--border:rgba(0,0,0,.06);--input:#f0f0f3;--navbg:rgba(245,245,247,.86);--seg:rgba(0,0,0,.05)}
 html.liquid{--radius:24px}
@@ -309,7 +313,7 @@ h2{font-size:18px;margin:22px 16px 12px;letter-spacing:.2px}
 .loading{background:rgba(0,0,0,.18)}
 .bigplay{font-size:62px}
 .fsask{border:0;background:rgba(20,20,20,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.dfoot{background:var(--navbg);border-top:1px solid var(--border);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.dfoot{background:var(--bg);border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .dfoot .btn{background:var(--card2);border:0;padding:14px;min-height:52px}
 /* mine / settings / admin: grouping by spacing + hairlines, not boxes in boxes */
 .minehead{font-size:18px;padding:10px 0 16px}
@@ -363,7 +367,7 @@ nav .ic{font-size:21px;margin-bottom:3px;line-height:1.1}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 }
 
-/* ===== v4.1 TV mode: big screen, D-pad focus, no C8 (logic-side forced off) ===== */
+/* ===== v4.3 TV mode: big screen, D-pad focus, no C8 (logic-side forced off) ===== */
 body.tv{font-size:17px;padding-bottom:118px;max-width:none}
 body.tv header{padding:30px 48px 8px}
 body.tv .logo{font-size:42px}
@@ -470,7 +474,7 @@ body.tv .rcard:focus,body.tv .rankrow:focus,body.tv .hotitem:focus{transform:sca
 body.tv button:focus{filter:brightness(1.18)}
 body.tv textarea:focus,body.tv input:focus,body.tv select:focus{outline:3px solid #f5c518!important;outline-offset:2px}
 
-/* ===== v4.1 smoothness: press feedback / transitions / skeletons / poster fade ===== */
+/* ===== v4.3 smoothness: press feedback / transitions / skeletons / poster fade ===== */
 button,.card,.rcard,.rankrow,.minicard,.hotitem,.day,.chip,.more,.more2,.catmain,.svcrow,.libcard{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,.card,.rcard,.rankrow,.minicard,.hotitem,.day,.chip,.catmain{transition:transform .12s ease,filter .12s ease,background-color .12s ease}
 button:active,.chip:active{transform:scale(.96);filter:brightness(1.25)}
@@ -483,7 +487,7 @@ body.tv button:active,body.tv .card:active,body.tv .rcard:active,body.tv .rankro
 .view.on{animation:vin .2s ease both}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .overlay.on{animation:oin .22s ease both}
-@keyframes oin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes oin{from{opacity:0}to{opacity:1}}
 .toast{transition:opacity .18s ease}
 .row,.chips,.week,.filters,.tabs{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .row::-webkit-scrollbar,.chips::-webkit-scrollbar,.week::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
@@ -505,7 +509,7 @@ html[data-theme="light"] .skelline,html[data-theme="light"] .skel{background-ima
   .skel,.skelline{animation:none}
 }
 
-/* v4.1 懂片帝式收尾: pure black, yellow accent, capsule filters, slim player row */
+/* v4.3 懂片帝式收尾: pure black, yellow accent, capsule filters, slim player row */
 body{background:#000}
 header{padding-top:calc(20px + env(safe-area-inset-top))}
 .logo{font-size:32px;letter-spacing:0}
@@ -527,7 +531,7 @@ header{padding-top:calc(20px + env(safe-area-inset-top))}
 nav{background:rgba(0,0,0,.92);backdrop-filter:blur(14px);border-top-color:#1c1c1c}
 body.tv .card{width:150px}body.tv .card img,body.tv .card .ph{width:150px;height:208px}
 
-/* ===== v4.1 liquid glass floating tab bar (phone only; TV keeps big D-pad bar) ===== */
+/* ===== v4.3 liquid glass floating tab bar (phone only; TV keeps big D-pad bar) ===== */
 body:not(.tv){padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 body:not(.tv) nav,html.liquid body:not(.tv) nav{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;height:64px;padding:6px;border:1px solid rgba(255,255,255,.20);border-radius:999px;background:rgba(30,30,34,.52);backdrop-filter:blur(24px) saturate(1.9);-webkit-backdrop-filter:blur(24px) saturate(1.9);box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06);overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
 html[data-theme="light"] body:not(.tv) nav{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08);box-shadow:0 14px 36px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.75)}
@@ -543,7 +547,7 @@ body.tv nav{left:0;right:0;bottom:0;border-radius:0;touch-action:auto}
 .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.navind{transition:none}}
 
-/* ===== v4.1 search results (dongpiandi-style structure) ===== */
+/* ===== v4.3 search results (dongpiandi-style structure) ===== */
 .ssum{font-size:16px;line-height:1.5;margin:6px 0 14px}
 .ssum b{color:#f5c518}
 .contcard{border:1px solid rgba(245,197,24,.35);background:linear-gradient(160deg,rgba(245,197,24,.10),rgba(245,197,24,.03));border-radius:18px;padding:16px;margin:0 0 18px}
@@ -570,9 +574,15 @@ body.tv .relhead h3{font-size:25px}
 body.tv .relhead .fold{font-size:17px}
 body.tv .grphead .gt{font-size:23px}
 body.tv .grphead .gs{font-size:16px}
-/* v4.1 smaller search-result posters (phone only; TV keeps big) */
+/* v4.3 smaller search-result posters (phone only; TV keeps big) */
 body:not(.tv) .rcard{gap:12px;padding:12px 0}
 body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border-radius:10px}
+/* v4.3 detail footer fix: .dfoot is a body-level fixed bar (outside #detail.overlay),
+   opaque, shown only while detail is open. Sticky player chrome stays opaque so
+   scrolled episode rows never ghost through it. */
+.dfoot{display:none;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;z-index:61}
+.dfoot.on{display:flex}
+.player,.pctrl,.dmbar{background:var(--bg)}
 </style></head><body>
 <header><div class="logo">Ai<b>Tv</b></div><div class="tag">AI 搜剧 · 11 个源</div></header>
 
@@ -631,8 +641,8 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
   <div class="dmbar" id="dmBar"><input id="dmInput" placeholder="发一条本机弹幕" maxlength="60"><button id="dmSend">发送</button></div>
 </div>
 <div class="in" id="detailIn"></div>
-  <div class="dfoot"><button class="btn" id="dFav">加入片单</button><button class="btn play" id="dPlay">▶ 立即播放</button></div>
 </div>
+<div class="dfoot" id="dfoot"><button class="btn" id="dFav">加入片单</button><button class="btn play" id="dPlay">▶ 立即播放</button></div>
 
 <div class="overlay sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="toast" id="toast"></div>
@@ -660,7 +670,7 @@ const SOURCES = [
   {id:'baidu', name:'百度', base:'https://api.apibdzy.com/api.php/provide/vod/'},
   {id:'zy360', name:'360', base:'https://360zy.com/api.php/provide/vod/'},
   {id:'ikun', name:'iKun', base:'https://ikunzyapi.com/api.php/provide/vod/'},
-  /* v4.1 foreign-drama sources (tested 2026-12-23): 非凡 韩1324/欧美5509/日1883/泰829,
+  /* v4.3 foreign-drama sources (tested 2026-12-23): 非凡 韩1324/欧美5509/日1883/泰829,
      量子 韩1834/欧美5962/日2087/泰807, 暴风 韩1404/欧美6810/日2008/泰916.
      Their CDNs geo-fence foreign IPs (403 region-denied / 404 from VM), so real
      playback is device-verified only; auto-switch covers failure. */
@@ -669,7 +679,7 @@ const SOURCES = [
   {id:'baofeng', name:'暴风', base:'https://bfzyapi.com/api.php/provide/vod/'},
   {id:'dongpian', name:'懂片帝', kind:'dp'}
 ];
-/* v4.1 three-level proxy chain: own /api -> Cloudflare pages proxy -> vercel proxy.
+/* v4.3 three-level proxy chain: own /api -> Cloudflare pages proxy -> vercel proxy.
    Last successful channel is remembered and tried first. On pages.dev/github.io
    there is no own /api, so channel 0 is skipped instead of 404-waiting. */
 const PROXIES = ['/api/proxy?url=', 'https://aitv-proxy.pages.dev/?url=', 'https://aitv-proxy.vercel.app/api?url='];
@@ -715,7 +725,7 @@ function toast(m){ const t = $('#toast'); t.textContent = m; t.style.display = '
 
 /* C8 hidden collection: default off; TV mode is always off. */
 const c8Enabled = () => !TV && store.get('c8', false) === true;
-const ADULT_TYPE_RE = /(伦理|理论片|里番|擦边|三级|写真热舞|两性课堂|成人|情色)/;
+const ADULT_TYPE_RE = /(伦理|理论片|里番|擦边|三级|写真|热舞|两性|成人|情色|福利|午夜|激情|诱惑)/;
 const isAdultType = type => ADULT_TYPE_RE.test(String(type || ''));
 function isAdultItem(m){
   return !!(m && (m.adult || isAdultType(m.type) ||
@@ -724,7 +734,7 @@ function isAdultItem(m){
 const visibleItem = m => c8Enabled() || !isAdultItem(m);
 const visibleItems = items => (items || []).filter(visibleItem);
 
-/* v4.1 settings (all persisted, all real) */
+/* v4.3 settings (all persisted, all real) */
 const SET = {
   theme: () => store.get('theme', 'dark'),          // auto|light|dark
   layout: () => store.get('layout', 'classic'),     // classic|liquid
@@ -1041,7 +1051,7 @@ function mergeItems(items){
 }
 
 
-/* v4.1 liquid glass tab bar: sliding indicator + drag-to-switch (phone only) */
+/* v4.3 liquid glass tab bar: sliding indicator + drag-to-switch (phone only) */
 const NAV_VIEWS=['home','cat','rank','list','mine'];
 function moveInd(i,animate=true){
   const ind=document.getElementById('navInd'); if(!ind||i<0) return;
@@ -1303,10 +1313,64 @@ const CATS = [
   {key:'short', name:'短剧', parents:['短剧'], subs:[['短剧'],['爽文短剧'],['古装仙侠'],['现代都市'],['穿越年代'],['言情总裁'],['重生民国'],['反转爽剧'],['脑洞悬疑'],['AI漫剧']]},
   {key:'other', name:'其他', parents:[], subs:[['纪录片','记录片'],['体育','体育赛事'],['足球'],['篮球'],['电影解说'],['预告片']]}
 ];
-/* C8 subs verified 2026-12-22: 伦理片(7源) 里番动漫(魔都/iKun) 擦边短剧(红牛/金鹰) all return playable items.
-   百度 finer types (港台三级/韩国伦理/西方伦理/日本伦理/两性课堂/写真热舞) return 0 items - no empty chips. */
-const C8_CAT = {key:'c8', name:'C8', parents:['伦理片','伦理'],
-  subs:[['伦理片','伦理'],['里番动漫'],['擦边短剧']]};
+/* C8 subs verified 2026-12-23 via proxy across all 10 CMS sources (ac=detail, playable eps):
+   伦理片 8源 total~16315, 伦理 百度569, 理论片 暴风1541 (new in v4.3, was not wired into C8),
+   里番动漫 魔都1722/iKun1538, 擦边短剧 红牛/金鹰各202.
+   百度 finer types (港台三级/韩国伦理/西方伦理/日本伦理/两性课堂/写真热舞) still total=0 - no empty chips.
+   伦理片 chip aliases 理论片 so it covers every source; 理论片 chip is the 暴风-only subset. */
+const C8_CAT = {key:'c8', name:'C8', parents:['伦理片','伦理','理论片'],
+  subs:[['伦理片','伦理','理论片'],['里番动漫'],['擦边短剧'],['理论片']]};
+/* C8 country/year filters (v4.3). Options from real sampled data 2026-12-23 (651 items):
+   areas 日本227 韩国105 中国大陆103 菲律宾78 美国35 香港/中国香港55 台湾/中国台湾7 欧洲多国 泰国1;
+   years 2026/2025/2024...2020 then 2010s/2000s/1990s/earlier/unknown. */
+const C8_AREAS = ['全部','中国大陆','香港','台湾','日本','韩国','美国','菲律宾','泰国','欧洲','其他/未知'];
+const C8_YEARS = [['','全部'],['2026','2026'],['2025','2025'],['2024','2024'],['2023','2023'],['2022','2022'],['2021','2021'],['2020','2020'],['2010s','2010年代'],['2000s','2000年代'],['1990s','1990年代'],['earlier','更早'],['unknown','未知']];
+const C8_EUROPE = ['英国','法国','德国','西德','东德','意大利','西班牙','葡萄牙','俄罗斯','荷兰','比利时','瑞士','丹麦','挪威','瑞典','芬兰','波兰','保加利亚','爱尔兰','奥地利','捷克','匈牙利','希腊','乌克兰','欧洲'];
+function normAreaToken(tok){
+  tok = String(tok || '').trim();
+  if (!tok) return '其他/未知';
+  if (/^(中国大陆|大陆|内地|中国内地|中国)$/.test(tok)) return '中国大陆';
+  if (/香港/.test(tok)) return '香港';
+  if (/台湾/.test(tok)) return '台湾';
+  if (['日本','韩国','美国','菲律宾','泰国'].includes(tok)) return tok;
+  if (C8_EUROPE.includes(tok)) return '欧洲';
+  return '其他/未知';
+}
+function itemAreas(m){
+  const out = new Set();
+  const raws = [m && m.area, ...((m && m.variants) || []).map(v => v && v.area)];
+  for (const raw of raws) for (const part of String(raw || '').split(/[,，\/、|]/)){
+    const tok = part.trim(); if (!tok) continue;
+    if (tok === '欧美'){ out.add('欧洲'); out.add('美国'); }
+    else if (tok === '港台'){ out.add('香港'); out.add('台湾'); }
+    else if (tok === '日韩'){ out.add('日本'); out.add('韩国'); }
+    else out.add(normAreaToken(tok));
+  }
+  if (!out.size) out.add('其他/未知');
+  return out;
+}
+function parseYear(y){ const m = String(y || '').match(/(?:19|20)\d{2}/); return m ? +m[0] : null; }
+function itemYear(m){
+  const y = parseYear(m && m.year); if (y) return y;
+  for (const v of ((m && m.variants) || [])){ const vy = parseYear(v && v.year); if (vy) return vy; }
+  return null;
+}
+function c8AreaMatch(m, area){ return !area || area === '全部' || itemAreas(m).has(area); }
+function c8YearMatch(m, yk){
+  if (!yk) return true;
+  const y = itemYear(m);
+  if (yk === 'unknown') return y == null;
+  if (y == null) return false;
+  if (/^\d{4}$/.test(yk)) return y === +yk;
+  if (yk === 'earlier') return y < 1990;
+  const d = parseInt(yk, 10); return y >= d && y <= d + 9;
+}
+const c8FilterActive = b => !!(b && b.cat && b.cat.key === 'c8' && ((b.area && b.area !== '全部') || b.year));
+function c8FilteredIdx(items, area, year){
+  const out = [];
+  (items || []).forEach((m, i) => { if (c8AreaMatch(m, area) && c8YearMatch(m, year)) out.push(i); });
+  return out;
+}
 const visibleCats = () => c8Enabled() ? [...CATS, C8_CAT] : CATS;
 let classMapP = null;
 function loadClassMap(){
@@ -1352,12 +1416,12 @@ function renderCats(){
   $('#catBody').innerHTML = '<h2>分类</h2>' + visibleCats().map(c => `
     <div class="catgroup">
       <button class="catmain" data-cat="${c.key}">${c.name}<span>全部 ›</span></button>
-      <div class="catsubs">${c.key === 'c8' ? `<button data-cat="${c.key}">全部</button>` : ''}${c.subs.map(a => `<button data-cat="${c.key}" data-sub="${esc(a[0])}">${esc(a[0])}</button>`).join('')}</div>
+      <div class="catsubs${c.key === 'c8' ? ' scroll' : ''}">${c.key === 'c8' ? `<button data-cat="${c.key}">全部</button>` : ''}${c.subs.map(a => `<button data-cat="${c.key}" data-sub="${esc(a[0])}">${esc(a[0])}</button>`).join('')}</div>
     </div>`).join('');
   $('#catBody').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
     const cat = visibleCats().find(c => c.key === b.dataset.cat);
     const sub = b.dataset.sub ? cat.subs.find(a => a[0] === b.dataset.sub) : null;
-    catBrowse = {cat, sub, title: sub ? sub[0] : cat.name, page: 0, items: [], seen: new Map(), done: false};
+    catBrowse = {cat, sub, title: sub ? sub[0] : cat.name, page: 0, items: [], seen: new Map(), done: false, area: '全部', year: '', loading: false, autoPagesLeft: 0, gen: 0, pendingLoad: false};
     if(window.__pushCat)window.__pushCat();
     renderCatBrowse();
     loadCatPage();
@@ -1365,73 +1429,146 @@ function renderCats(){
 }
 function renderCatBrowse(){
   const b = catBrowse;
+  const isC8 = b.cat.key === 'c8';
+  const idx = isC8 ? c8FilteredIdx(b.items, b.area, b.year) : b.items.map((_, i) => i);
+  const active = c8FilterActive(b);
+  const cntText = b.items.length
+    ? (active ? '筛选后 ' + idx.length + ' 部 · 已加载 ' + b.items.length + ' 部' : '已加载 ' + b.items.length + ' 部')
+    : '';
   $('#catBody').innerHTML = `
     <div style="display:flex;align-items:center;gap:12px;margin:16px 16px 2px">
       <button class="backbtn" id="catBack">‹ 分类</button>
       <div style="font-size:20px;font-weight:800">${esc(b.title)}</div>
-      <div class="catcnt" style="color:#888;font-size:13px">${b.items.length ? '已加载 ' + b.items.length + ' 部' : ''}</div>
+      <div class="catcnt" style="color:#888;font-size:13px">${cntText}</div>
     </div>
-    ${b.cat.key === 'c8' ? `<div class="catsubs" style="padding:10px 16px 2px">
+    ${isC8 ? `<div class="catsubs scroll" style="padding:8px 16px 0">
       <button data-c8sub="" class="${!b.sub ? 'on' : ''}">全部</button>
       ${b.cat.subs.map(a => `<button data-c8sub="${esc(a[0])}" class="${b.sub && b.sub[0] === a[0] ? 'on' : ''}">${esc(a[0])}</button>`).join('')}
+    </div>
+    <div class="catsubs scroll" style="padding:8px 16px 0">
+      <span class="flabel">国家</span>
+      ${C8_AREAS.map(a => `<button data-c8area="${esc(a)}" class="${b.area === a ? 'on' : ''}">${esc(a)}</button>`).join('')}
+    </div>
+    <div class="catsubs scroll" style="padding:8px 16px 2px">
+      <span class="flabel">年份</span>
+      ${C8_YEARS.map(([k, label]) => `<button data-c8year="${esc(k)}" class="${b.year === k ? 'on' : ''}">${esc(label)}</button>`).join('')}
     </div>` : ''}
-    <div id="catGrid">${b.items.length
-      ? `<div class="grid">${b.items.map((m,i) => cardHTML({...m, key:'cat:' + i, remarks: m.remarks || m.year})).join('')}</div>`
-      : (b.failed || b.done) ? '' : '<div class="skelgrid">' + '<div class="skel"></div>'.repeat(12) + '</div>'}</div>
+    <div id="catGrid">${idx.length
+      ? `<div class="grid">${idx.map(i => cardHTML({...b.items[i], key:'cat:' + i, remarks: b.items[i].remarks || b.items[i].year})).join('')}</div>`
+      : (b.loading || (!b.done && !b.failed && !b.items.length)) ? '<div class="skelgrid">' + '<div class="skel"></div>'.repeat(12) + '</div>' + (active && b.items.length ? '<div class="empty" style="padding:18px">正在按筛选加载…</div>' : '')
+      : ''}</div>
     ${b.failed ? '<div class="empty">分类加载失败，网络或片源暂时不可用<br><br><button class="btn play" id="catRetry">重试</button></div>'
-      : b.items.length && !b.done ? '<button class="loadmore" id="catMore">加载更多</button>'
-      : b.done && b.items.length ? '<div class="empty">没有更多了</div>'
-      : b.done && !b.items.length ? '<div class="empty">这个分类暂时没拿到片<br><br><button class="btn play" id="catRetry">重试</button></div>' : ''}`;
+      : idx.length && !b.done ? `<button class="loadmore" id="catMore" ${b.loading ? 'disabled' : ''}>${b.loading ? '加载中…' : '加载更多'}</button>`
+      : !idx.length && active && !b.done && !b.loading ? `<div class="empty">已加载 ${b.items.length} 部，这个筛选下还没匹配到<br><br><button class="btn play" id="catMore">继续加载</button> <button class="btn dark" id="catClearFilter">清除筛选</button></div>`
+      : b.done && idx.length ? `<div class="empty">${active ? '筛选下没有更多了' : '没有更多了'}</div>`
+      : b.done && !idx.length ? (active
+          ? `<div class="empty">这个筛选下没找到片（已加载 ${b.items.length} 部）<br><br><button class="btn play" id="catClearFilter">清除筛选</button></div>`
+          : '<div class="empty">这个分类暂时没拿到片<br><br><button class="btn play" id="catRetry">重试</button></div>')
+      : ''}`;
   $('#catBack').onclick = () => { if(window.__goBack)window.__goBack(); else {catBrowse=null;renderCats();} };
   $('#catBody').querySelectorAll('[data-c8sub]').forEach(btn => btn.onclick = () => {
     const sub = btn.dataset.c8sub ? b.cat.subs.find(a => a[0] === btn.dataset.c8sub) : null;
     if ((sub && b.sub && sub[0] === b.sub[0]) || (!sub && !b.sub)) return;
     b.sub = sub; b.title = sub ? sub[0] : b.cat.name;
-    b.page = 0; b.items = []; b.seen = new Map(); b.done = false;
-    renderCatBrowse(); loadCatPage();
+    b.page = 0; b.items = []; b.seen = new Map(); b.done = false; b.failed = false;
+    b.gen = (b.gen || 0) + 1;
+    b.autoPagesLeft = c8FilterActive(b) ? 6 : 0;
+    renderCatBrowse();
+    if (b.loading) b.pendingLoad = true; else loadCatPage();
   });
+  const onFilter = () => {
+    if (b.failed && c8FilteredIdx(b.items, b.area, b.year).length){ b.failed = false; b.done = false; }
+    renderCatBrowse();
+    if (c8FilterActive(b) && c8FilteredIdx(b.items, b.area, b.year).length < 30 && !b.done && !b.failed){
+      b.autoPagesLeft = Math.max(b.autoPagesLeft || 0, b.items.length ? 5 : 6);
+      if (!b.loading) loadCatPage();
+    }
+  };
+  $('#catBody').querySelectorAll('[data-c8area]').forEach(btn => btn.onclick = () => {
+    if (b.area === btn.dataset.c8area) return;
+    b.area = btn.dataset.c8area; onFilter();
+  });
+  $('#catBody').querySelectorAll('[data-c8year]').forEach(btn => btn.onclick = () => {
+    if (b.year === btn.dataset.c8year) return;
+    b.year = btn.dataset.c8year; onFilter();
+  });
+  const clear = $('#catClearFilter');
+  if (clear) clear.onclick = () => { b.area = '全部'; b.year = ''; renderCatBrowse(); };
   $('#catBody').querySelectorAll('[data-open]').forEach(el => el.onclick = () =>
     openDetail(b.items[+el.dataset.open.split(':')[1]]));
   const more = $('#catMore');
-  if (more) more.onclick = () => { more.disabled = true; more.textContent = '加载中…'; loadCatPage(); };
+  if (more) more.onclick = () => {
+    more.disabled = true; more.textContent = '加载中…';
+    b.autoPagesLeft = c8FilterActive(b) ? 5 : 0;
+    loadCatPage();
+  };
   const retry = $('#catRetry');
-  if (retry) retry.onclick = () => { retry.disabled = true; retry.textContent = '加载中…'; if (!b.items.length) b.page = 0; loadCatPage(); };
+  if (retry) retry.onclick = () => {
+    retry.disabled = true; retry.textContent = '加载中…';
+    if (!b.items.length) b.page = 0;
+    b.autoPagesLeft = c8FilterActive(b) ? (b.items.length ? 5 : 6) : 0;
+    loadCatPage();
+  };
 }
 async function loadCatPage(){
-  const b = catBrowse; if (!b) return;
-  b.failed = false; b.done = false;
-  b.page++;
+  const b = catBrowse; if (!b || b.loading) return;
+  b.loading = true; b.failed = false;
+  const gen = b.gen || 0;
+  const prevCount = b.items.length;
+  const prevFiltered = b.cat.key === 'c8' ? c8FilteredIdx(b.items, b.area, b.year).length : prevCount;
+  let stale = false;
   try {
-    const {mergedList, ok} = await fetchCategory(b.cat, b.sub, b.page, b.sub ? 20 : 5, 10);
-    if (catBrowse !== b) return;
-    const prevCount = b.items.length;
-    let added = 0;
-    for (const m of mergedList.sort(byFresh)){
-      const k = m.name.replace(/\s+/g,'').toLowerCase() + '|' + (m.year || '');
-      if (b.seen.has(k)){
-        const old = b.seen.get(k);
-        for (const v of m.variants) if (!old.variants.some(x => x.srcId === v.srcId)) old.variants.push(v);
-      } else { b.seen.set(k, m); b.items.push(m); added++; }
+    /* one page normally; under a C8 filter keep pulling (budget set by the
+       trigger: up to 6 extra pages) until 30 matches or sources run out */
+    let first = true;
+    while (first || (c8FilterActive(b) && c8FilteredIdx(b.items, b.area, b.year).length < 30 && !b.done && b.autoPagesLeft > 0)){
+      if (!first) b.autoPagesLeft--;
+      first = false;
+      b.done = false;
+      b.page++;
+      const {mergedList, ok} = await fetchCategory(b.cat, b.sub, b.page, b.sub ? 20 : 5, 10);
+      if (catBrowse !== b) return;
+      if ((b.gen || 0) !== gen){ stale = true; break; }
+      let added = 0;
+      for (const m of mergedList.sort(byFresh)){
+        const k = m.name.replace(/\s+/g,'').toLowerCase() + '|' + (m.year || '');
+        if (b.seen.has(k)){
+          const old = b.seen.get(k);
+          for (const v of m.variants) if (!old.variants.some(x => x.srcId === v.srcId)) old.variants.push(v);
+        } else { b.seen.set(k, m); b.items.push(m); added++; }
+      }
+      if (!ok){ b.failed = true; b.done = true; b.page = Math.max(0, b.page - 1); break; }
+      if (!mergedList.length || added === 0) b.done = true;
+      if (!b.items.length) b.done = true;
+      const cnt = $('#catBody .catcnt');
+      if (cnt && c8FilterActive(b)) cnt.textContent = '筛选中… 匹配 ' + c8FilteredIdx(b.items, b.area, b.year).length + ' 部 · 已加载 ' + b.items.length + ' 部';
     }
-    if (!ok || !mergedList.length || added === 0) b.done = true;
-    if (!b.items.length) b.done = true;
-    if (!ok){ b.failed = true; b.page = Math.max(0, b.page - 1); }
-    const grid = $('#catGrid .grid');
-    if (grid && prevCount > 0 && added > 0){
-      /* append only the new cards (one fragment insert), keep scroll & loaded posters */
-      const frag = document.createElement('div');
-      frag.innerHTML = b.items.slice(prevCount).map((m,i) => cardHTML({...m, key:'cat:' + (prevCount+i), remarks: m.remarks || m.year})).join('');
-      while (frag.firstChild) grid.appendChild(frag.firstChild);
-      grid.querySelectorAll('[data-open]').forEach(el => el.onclick = () =>
-        openDetail(b.items[+el.dataset.open.split(':')[1]]));
-      const cnt = $('#catBody .catcnt'); if (cnt) cnt.textContent = '已加载 ' + b.items.length + ' 部';
-      const more = $('#catMore');
-      if (b.done && more) more.replaceWith(Object.assign(document.createElement('div'), {className:'empty', textContent:'没有更多了'}));
-      else if (more){ more.disabled = false; more.textContent = '加载更多'; }
-    } else renderCatBrowse();
   } catch(e){
-    if (catBrowse === b){ b.page = Math.max(0, b.page - 1); b.failed = true; b.done = true; renderCatBrowse(); }
+    if (catBrowse === b && (b.gen || 0) === gen){ b.page = Math.max(0, b.page - 1); b.failed = true; b.done = true; }
+  } finally {
+    if (catBrowse === b){ b.loading = false; if (!b.pendingLoad) b.autoPagesLeft = 0; }
   }
+  if (catBrowse !== b) return;
+  if (stale || b.pendingLoad){ b.pendingLoad = false; renderCatBrowse(); loadCatPage(); return; }
+  const idx = b.cat.key === 'c8' ? c8FilteredIdx(b.items, b.area, b.year) : b.items.map((_, i) => i);
+  const grid = $('#catGrid .grid');
+  const newIdx = idx.filter(i => i >= prevCount);
+  if (grid && prevFiltered > 0 && newIdx.length && !b.failed){
+    /* append only the new matching cards, keep scroll & loaded posters;
+       data-open carries the original index in b.items */
+    const frag = document.createElement('div');
+    frag.innerHTML = newIdx.map(i => cardHTML({...b.items[i], key:'cat:' + i, remarks: b.items[i].remarks || b.items[i].year})).join('');
+    while (frag.firstChild) grid.appendChild(frag.firstChild);
+    grid.querySelectorAll('[data-open]').forEach(el => el.onclick = () =>
+      openDetail(b.items[+el.dataset.open.split(':')[1]]));
+    const cnt = $('#catBody .catcnt');
+    if (cnt) cnt.textContent = c8FilterActive(b)
+      ? '筛选后 ' + idx.length + ' 部 · 已加载 ' + b.items.length + ' 部'
+      : '已加载 ' + b.items.length + ' 部';
+    const more = $('#catMore');
+    if (b.done && more) more.replaceWith(Object.assign(document.createElement('div'), {className:'empty', textContent: c8FilterActive(b) ? '筛选下没有更多了' : '没有更多了'}));
+    else if (more){ more.disabled = false; more.textContent = '加载更多'; }
+  } else renderCatBrowse();
 }
 
 /* ranking page */
@@ -1483,8 +1620,7 @@ function openDetail(m, autoplay, resumeEp){
   curEpIdx = clampEp(resumeEp, m.variants[0] ? m.variants[0].eps.length : 0);
   renderDetail();
   ensureDpDetail(m, autoplay, curEpIdx);
-  syncDetailChrome();
-  $('#detail').classList.add('on');
+  setDetailOpen(true);
   $('#detail').scrollTop = 0;
   const v0 = m.variants[0];
   if (autoplay && !(v0 && v0.dpId && !v0.eps.length)) playCurrent(curEpIdx);
@@ -1493,6 +1629,14 @@ function syncDetailChrome(){
   const playing = $('#player').classList.contains('on');
   $('#detail').classList.toggle('playing', playing);
   $('#dPlay').style.display = playing ? 'none' : '';
+  /* v4.3: footer bar lives outside #detail; visible iff detail open and no sheet above it */
+  const foot = $('#dfoot');
+  if (foot) foot.classList.toggle('on',
+    $('#detail').classList.contains('on') && !$('#sheet').classList.contains('on'));
+}
+function setDetailOpen(open){
+  $('#detail').classList.toggle('on', !!open);
+  syncDetailChrome();
 }
 /* 懂片帝 variant has no episodes until detail is fetched; fill lazily, then re-render.
    If it was the autoplay variant, start playing once episodes arrive. */
@@ -1531,7 +1675,7 @@ function renderDetail(){
     <h3 style="margin:8px 0">剧集列表</h3>
     <div class="eps">${v.eps.length ? v.eps.map((e, i) => `<button class="${i === curEpIdx && $('#player').classList.contains('on') ? 'on' : ''}" data-ep="${i}">${esc(e.name)}</button>`).join('')
       : '<div class="empty" style="grid-column:1/-1">正在从懂片帝拿剧集…</div>'}</div>`;
-  $('#dClose').onclick = () => { if (typeof goBack === 'function') goBack(); else { stopPlayback(); $('#detail').classList.remove('on'); } };
+  $('#dClose').onclick = () => { if (typeof goBack === 'function') goBack(); else { stopPlayback(); setDetailOpen(false); } };
   $('#synMore').onclick = () => { const s = $('#syn'); s.classList.toggle('open'); $('#synMore').textContent = s.classList.contains('open') ? '收起' : '展开'; };
   const st = $('#srcToggle'); if (st) st.onclick = () => { srcOpen = !srcOpen; renderDetail(); };
   $('#detailIn').querySelectorAll('[data-src]').forEach(b => b.onclick = () => {
@@ -1714,18 +1858,18 @@ function stopPlayback(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 function closePlayer(){ stopPlayback(); renderDetail(); }
-/* navigation stack + swipe back (v4.1): player > detail > category list > category > home */
+/* navigation stack + swipe back (v4.3): player > detail > category list > category > home */
 history.replaceState({aitv:'home'}, '');
 let pushedDetail=false, pushedPlayer=false, pushedCat=false;
 const _openDetail=openDetail;
 openDetail=function(m,autoplay,resumeEp){ _openDetail(m,autoplay,resumeEp); if(!pushedDetail){history.pushState({aitv:'detail'},'');pushedDetail=true;} };
 window.__pushCat=function(){ if(!pushedCat){history.pushState({aitv:'catlist'},'');pushedCat=true;} };
-function closeDetail(){ pushedDetail=false; stopPlayback(); $('#detail').classList.remove('on'); }
+function closeDetail(){ pushedDetail=false; stopPlayback(); setDetailOpen(false); }
 function exitCatList(){ pushedCat=false; catBrowse=null; if(curView==='cat')renderCats(); }
 let pushedSheet=false;
-function openSheet(html){ $('#sheetIn').innerHTML = html; $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0;
+function openSheet(html){ $('#sheetIn').innerHTML = html; $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; syncDetailChrome();
   if(!pushedSheet){ history.pushState({aitv:'sheet'},''); pushedSheet = true; } }
-function closeSheet(){ pushedSheet = false; $('#sheet').classList.remove('on'); }
+function closeSheet(){ pushedSheet = false; $('#sheet').classList.remove('on'); syncDetailChrome(); }
 function sheetBack(){ if(pushedSheet) history.back(); else closeSheet(); }
 function goBack(){
   if($('#sheet').classList.contains('on')){ sheetBack(); return true; }
@@ -1892,7 +2036,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v4.1 · 11 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v4.3 · 11 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2050,7 +2194,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v4.1 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v4.3 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2222,7 +2366,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.1', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.3', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
