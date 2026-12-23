@@ -12,7 +12,7 @@ a{color:inherit}.y{color:#f5c518}
 header{padding:calc(18px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:baseline;gap:8px}
 .logo{font-size:34px;font-weight:900;letter-spacing:.5px}.logo b{color:#f5c518}
 .tag{color:#999;font-size:13px}
-/* v4.7 account module (top-left) */
+/* v4.8 account module (top-left) */
 header{align-items:center}
 .acctmod{display:flex;align-items:center;gap:9px;min-width:0;max-width:46vw;padding:5px 11px 5px 5px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);cursor:pointer;text-align:left;font-family:inherit}
 .acctmod:active{opacity:.75}
@@ -2066,7 +2066,7 @@ function fallbackCopy(t, done){
 }
 const siteUrl = () => location.origin + location.pathname;
 
-/* ---------- v4.7 account module (top-left, reuses existing auth/history/settings) ---------- */
+/* ---------- v4.8 account module (top-left, reuses existing auth/history/settings) ---------- */
 function renderAcctMod(){
   const btn = $('#acctBtn'); if (!btn) return;
   const u = user(), owner = isOwnerUser() && !TV;
@@ -2130,7 +2130,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v4.7 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v4.8 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2163,8 +2163,8 @@ function openAuth(){
     if (register){
       if (rec) return toast('这个用户名已注册，直接登录');
       users[name] = {h: hash(pw), at: Date.now()}; store.set('users', users);
-      if (!store.get('owner', null)) store.set('owner', name);
     } else if (recHash !== hash(pw)) return toast('用户名或密码不对');
+    if (!store.get('owner', null)) store.set('owner', name);
     for (const kind of ['fav','history']){
       const guest = store.get(kind + '_guest', []), mine = store.get(kind + '_' + name, []);
       const seen = new Set(mine.map(x => x.name + x.year));
@@ -2283,12 +2283,16 @@ function openSettings(){
         <button class="btn" id="srcHealth" style="background:var(--card2);color:var(--text);border-color:var(--border)">检查</button></div>
       <div id="healthOut"></div>
     </div>
+    ${TV ? '' : `<div class="setsec">账号</div>
+    <div class="setcard">
+      <div class="setrow" id="recoverOwner" style="cursor:pointer"><div class="sl"><b>找回站长权限</b><span>忘了第一个注册账号时用，不删用户、历史、收藏</span></div><span style="color:var(--muted)">›</span></div>
+    </div>`}
     <div class="setsec">数据</div>
     <div class="setcard">
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v4.7 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v4.8 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2326,6 +2330,14 @@ function openSettings(){
   $('#clearSess2').onclick = () => {
     if (!confirm('清空找片会话？')) return;
     store.set(sessionsKey(), []); toast('找片会话已清空'); renderMine();
+  };
+  if ($('#recoverOwner')) $('#recoverOwner').onclick = () => {
+    const u = user();
+    if (u && isOwnerUser()) return toast('当前账号已是站长');
+    if (!confirm(u ? '把当前登录账号「' + u + '」设为站长？原站长绑定会被替换，用户、历史、收藏不删。' : '清除本机站长绑定？清除后，重新注册/登录的第一个账号将成为站长。用户、历史、收藏不删。')) return;
+    if (!confirm('再确认一次：真的找回站长权限？')) return;
+    if (u){ store.set('owner', u); renderMine(); toast('已设为站长：' + u); }
+    else { store.set('owner', null); renderMine(); toast('站长绑定已清除，重新注册/登录的第一个账号将成为站长'); }
   };
 }
 async function runHealth(out){
@@ -2460,7 +2472,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.7', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v4.8', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
