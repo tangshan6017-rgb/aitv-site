@@ -16,12 +16,12 @@ jobs:
           mkdir -p Payload/AgentHQ.app
           xcrun -sdk iphoneos swiftc -parse-as-library -target arm64-apple-ios16.0 -O agent-hq/main.swift -o Payload/AgentHQ.app/AgentHQ
           cp agent-hq/Info.plist agent-hq/index.html agent-hq/AppIcon120.png agent-hq/AppIcon180.png Payload/AgentHQ.app/
-          zip -r AgentHQ-1.3-unsigned.ipa Payload
-          ls -lh AgentHQ-1.3-unsigned.ipa
-          shasum -a 256 AgentHQ-1.3-unsigned.ipa
+          zip -r AgentHQ-1.4-unsigned.ipa Payload
+          ls -lh AgentHQ-1.4-unsigned.ipa
+          shasum -a 256 AgentHQ-1.4-unsigned.ipa
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: agent-hq-v1.3
-          name: Agent总部 IPA v1.3
-          files: AgentHQ-1.3-unsigned.ipa
+          tag_name: agent-hq-v1.4
+          name: Agent总部 IPA v1.4
+          files: AgentHQ-1.4-unsigned.ipa
