@@ -6,8 +6,8 @@
     <key>CFBundleName</key><string>AgentHQ</string>
     <key>CFBundleExecutable</key><string>AgentHQ</string>
     <key>CFBundleIdentifier</key><string>com.t.agenthq</string>
-    <key>CFBundleShortVersionString</key><string>1.3</string>
-    <key>CFBundleVersion</key><string>4</string>
+    <key>CFBundleShortVersionString</key><string>1.4</string>
+    <key>CFBundleVersion</key><string>5</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>LSRequiresIPhoneOS</key><true/>
     <key>MinimumOSVersion</key><string>16.0</string>
