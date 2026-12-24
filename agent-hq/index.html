@@ -1,425 +1,109 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Agent总部小元宇宙 · 在线版 v1.4</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#1c1430;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff}
-#gl{position:fixed;inset:0;touch-action:none}
-.bar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);display:flex;align-items:center;gap:8px;z-index:5;pointer-events:none}
-.title{background:rgba(20,14,38,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,205,110,.35);border-radius:16px;padding:8px 12px;pointer-events:auto}
-.title b{font-size:17px}.title small{display:block;color:#ffd98a;font-size:11px;margin-top:2px}
-.sp{flex:1}
-.btn{pointer-events:auto;background:rgba(20,14,38,.78);color:#ffe9bd;border:1px solid rgba(255,205,110,.4);border-radius:999px;padding:9px 13px;font-size:14px}
-.btn:active{background:#8a5a1e}
-#sync{font-size:11px;color:#b8f0c0}
-#joy{position:fixed;left:18px;bottom:calc(env(safe-area-inset-bottom) + 92px);width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);z-index:6;touch-action:none}
-#stick{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(255,205,110,.85)}
-#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 64px);background:rgba(20,14,38,.6);padding:5px 12px;border-radius:999px;font-size:12px;color:#ffe9bd;z-index:5;white-space:nowrap}
-#dock{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px;z-index:7}
-#dock .btn{flex:1;padding:13px 0;font-size:15px;font-weight:600}
-#dock .gold{background:linear-gradient(180deg,#ffd968,#e8a33d);color:#3a2405;border:none}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-height:72%;overflow:auto;background:rgba(24,17,44,.96);border-top:1px solid rgba(255,205,110,.4);border-radius:20px 20px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);z-index:9;transform:translateY(105%);transition:transform .25s}
-.sheet.open{transform:none}
-.sheet h2{margin:2px 0 10px;font-size:18px}
-.sheet textarea,.sheet select{width:100%;background:#17102c;color:#fff;border:1px solid #554a7a;border-radius:12px;padding:11px;font-size:15px;margin-bottom:9px}
-.big{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(180deg,#ffd968,#e8a33d);color:#3a2405;font-size:16px;font-weight:700}
-.note{font-size:12px;color:#cbb8e8;line-height:1.55;margin-top:9px}
-.task{background:#221847;border:1px solid #453a6e;border-radius:13px;padding:11px 12px;margin-bottom:9px}
-.task b{font-size:15px}.task .meta{font-size:12px;color:#cbb8e8;margin-top:4px;line-height:1.5}
-.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;margin-right:6px}
-.open-t{background:#7a4d12;color:#ffd98a}.done-t{background:#14532d;color:#b8f0c0}
-.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#2b1f52;border:1px solid #554a7a;color:#ffe9bd;border-radius:999px;padding:7px 11px;font-size:13px}
-#card{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 70px);background:rgba(24,17,44,.95);border:1px solid rgba(255,205,110,.5);border-radius:18px;padding:14px 16px;z-index:8;display:none;line-height:1.65;font-size:14px}
-#card b{font-size:17px}#card .x{float:right;color:#ffd98a;font-size:18px;padding:0 4px}
-.mut{color:#cbb8e8}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>小元宇宙地府总部</title>
+<style>*{box-sizing:border-box;margin:0}body{background:#17102b;color:#ffe9b8;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.bar{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5}
+.pill{background:rgba(20,12,40,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,210,120,.35);border-radius:99px;padding:6px 12px;font-size:13px}
+h1{font-size:19px;text-align:center;text-shadow:0 2px 10px #000}h1 small{display:block;font-size:11px;color:#ffd98a;font-weight:400}
+#crow{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:2px solid #e8b64c;background:radial-gradient(circle at 35% 30%,#4a3566,#1c1233);font-size:26px;cursor:pointer}
+#panel{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 118px);width:min(340px,88vw);max-height:72vh;overflow:auto;background:rgba(255,248,232,.88);backdrop-filter:blur(18px);color:#4a2c14;border-radius:22px;padding:16px;z-index:6;display:none;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#panel.open{display:block}#panel h2{font-size:16px;margin-bottom:8px}#panel p{font-size:13px;line-height:1.6}
+textarea{width:100%;height:74px;border-radius:12px;border:1px solid #d8b978;padding:10px;font-size:14px;margin:8px 0}
+button.go{width:100%;padding:12px;border:0;border-radius:99px;background:#a11f2e;color:#ffe9b8;font-size:15px;font-weight:700}
+.task{background:#fff;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:rgba(20,12,40,.85);padding:8px 16px;border-radius:99px;font-size:13px;z-index:7;display:none;white-space:nowrap}
 </style></head><body>
-<div id="gl"></div>
-<div class="bar"><div class="title"><b>👑 Agent总部小元宇宙</b><small id="clock">在线版 v1.4 · 真3D</small><small id="sync">● 同步中…</small></div><div class="sp"></div>
-<button class="btn" id="modeBtn">🌇 黄昏</button><button class="btn" id="wxBtn">☀️ 晴</button></div>
-<div id="joy"><div id="stick"></div></div>
-<div id="hint">拖动旋转 · 双指缩放 · 摇杆走动 · 点小人看卡</div>
-<div id="card"></div>
-<div id="dock"><button class="btn gold" id="taskBtn">📜 颁布任务</button><button class="btn" id="empBtn">🧑‍🤝‍🧑 员工</button><button class="btn" id="cityBtn">🏙️ 城市</button></div>
-
-<div class="sheet" id="taskSheet"><h2>📜 颁布任务（联网同步）</h2>
-<textarea id="ttext" rows="3" placeholder="写下任务，例如：查一下今天的免费福利"></textarea>
-<select id="twho"><option>自动按部门派分身</option><option>队长·狗头军师</option><option>HR·小慧</option><option>研发分身</option><option>运营分身</option><option>市政分身</option></select>
-<button class="big" id="issueBtn">颁布任务 → 同步给狗头军师</button>
-<div class="note">任务经 GitHub 同步：点颁布会打开 GitHub 预填页，首次需登录你的 GitHub，再点一次绿色按钮提交；狗头军师巡检接到后执行，进度回写到下面列表。⚠️ 仓库公开，任务内容公开可见，别写隐私和密码。</div>
-<h2 style="margin-top:18px">任务进度</h2><div id="tasks"><div class="mut">读取中…</div></div></div>
-
-<div class="sheet" id="empSheet"><h2>🧑‍🤝‍🧑 员工（点开看信息）</h2><div class="chips" id="emps"></div><div id="empCard" style="margin-top:12px;line-height:1.7"></div></div>
-
-<div class="sheet" id="citySheet"><h2>🏙️ 城市运转</h2><div id="cityInfo" style="line-height:1.8"></div>
-<div class="note">第十一条铁律：T 是最大的，独一无二，能控制一切。<br>公司/员工数据与 Muse 空间总部同源快照，助手巡检刷新；任务经 GitHub 实时同步。</div></div>
-
-<script src="three.min.js"></script>
+<canvas id="cv"></canvas>
+<div class="bar"><div class="pill" id="fps">-- fps</div><h1>小元宇宙地府总部<small>👑 T 世界唯一最高存在 · 全地狱闭环</small></h1><div style="text-align:center"><div class="pill">👑 ¥353,217</div><button id="crow" title="功能">🦅</button></div></div>
+<div id="panel"><h2>🦅 狗头军师 · 派任务</h2><p>写下任务，自动分配给殿王执行，做好了发完成卡给你打分发奖金。仓库公开，别写隐私。</p>
+<textarea id="tt" placeholder="例如：查一下本周免费AI福利，整理成清单"></textarea>
+<button class="go" id="send">颁布任务</button><div id="tasks"><p style="margin-top:10px">任务进度加载中…</p></div></div>
+<div id="toast"></div>
 <script>
-"use strict";
-const $=id=>document.getElementById(id);
-const REPO="tangshan6017-rgb/aitv-site";
-let STATE=null, MEMBERS=[], CITY=[];
-const FALLBACK=[{slug:"captain",name:"狗头军师",role:"队长",dept:"指挥部",mood:71,salary:32000,ideal:"带全队把T的想法做成真东西",color:"#D9A441",skin:"#3A3A44",hair:"#2B2B33",say:"主公放心。"}];
-setInterval(()=>{const d=new Date();$("clock").textContent="在线版 v1.4 · 真3D · "+d.toLocaleString("zh-CN",{month:"numeric",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"})+" 北京时间";},1000);
-
-/* ---------- Three.js 真3D场景 ---------- */
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
-renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-$("gl").appendChild(renderer.domElement);
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x3a2758);scene.fog=new THREE.Fog(0x6e4460,55,130);
-const camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.1,300);
-let theta=.55,phi=1.02,radius=42;const target=new THREE.Vector3(0,3.2,-2);
-function cam(){camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target);}
-const hemi=new THREE.HemisphereLight(0xffd9b0,0x3a2c50,.75);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffa54e,1.9);sun.position.set(-38,17,14);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;sun.shadow.camera.far=130;sun.shadow.bias=-0.0006;
-scene.add(sun);scene.add(sun.target);
-const M=(c,r,m,e,ei)=>new THREE.MeshStandardMaterial({color:c,roughness:r==null?.85:r,metalness:m||0,emissive:e||0x000000,emissiveIntensity:ei||0});
-function box(w,h,d,mat,x,y,z,parent){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(parent||scene).add(o);return o;}
-function cyl(rt,rb,h,mat,x,y,z,parent,seg){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||14),mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(parent||scene).add(o);return o;}
-function sph(r,mat,x,y,z,parent){const o=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),mat);o.position.set(x,y,z);o.castShadow=true;(parent||scene).add(o);return o;}
-function textTex(txt,fg,bg,font){const c=document.createElement("canvas");c.width=512;c.height=128;const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,512,128);g.fillStyle=fg;g.font=font||"bold 62px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(txt,256,68);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-function sign(txt,w,h,fg,bg,x,y,z,ry){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:textTex(txt,fg,bg)}));o.position.set(x,y,z);if(ry)o.rotation.y=ry;scene.add(o);return o;}
-const colliders=[]; // {x0,x1,z0,z1}
-function collide(x0,x1,z0,z1){colliders.push({x0,x1,z0,z1});}
-
-/* 地面：草地/广场/湿路面 */
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(150,110),M(0x4a6a3e,1));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const plaza=box(46,.18,15,M(0x8a6f5c,.55,.15),0,.09,-.5);plaza.castShadow=false;
-for(let i=-5;i<=5;i++)box(.14,.02,15,M(0x6e5548,.6),i*4.2,.19,-.5).castShadow=false;
-const road=box(90,.16,7.5,new THREE.MeshStandardMaterial({color:0x2e2a3c,roughness:.22,metalness:.65}),0,.08,11.5);road.castShadow=false;
-for(let i=-10;i<=10;i++){const d=box(2.2,.03,.28,M(0xf5e9c8,.4,0,0x776633,.35),i*4.4,.18,11.5);d.castShadow=false;}
-for(let i=0;i<6;i++)box(.7,.03,6.4,M(0xe8e2d2,.5),-3.4+i*1.35,.18,11.5).castShadow=false; // 斑马线
-box(90,.2,1.6,M(0x9a7d64,.7),0,.1,7.1).castShadow=false;box(90,.2,1.6,M(0x9a7d64,.7),0,.1,15.9).castShadow=false;
-/* 路面反光条 */
-const streakMat=new THREE.MeshBasicMaterial({color:0xffb45e,transparent:true,opacity:.20,blending:THREE.AdditiveBlending,depthWrite:false});
-[-18,-9,0,9,18].forEach(x=>{const s=new THREE.Mesh(new THREE.PlaneGeometry(1.1,7),streakMat);s.rotation.x=-Math.PI/2;s.position.set(x,.2,11.5);scene.add(s);});
-
-
-/* ---------- 总部宽楼 18×7×12 四层玻璃幕墙 ---------- */
-const HQ={w:18,d:7,h:12,x:0,z:-10.5};
-const frameMat=M(0xd8cfc0,.5,.35), slabMat=M(0xe6dcc8,.8), innerMat=M(0xf2e4c8,.9);
-box(HQ.w+.8,.5,HQ.d+.8,M(0x8a7a66,.7),HQ.x,.25,HQ.z); // 基座
-for(let f=0;f<4;f++){const y=f*3;box(HQ.w,.28,HQ.d,slabMat,HQ.x,y+.14,HQ.z).castShadow=false;
-  box(HQ.w,3,.25,innerMat,HQ.x,y+1.5,HQ.z-HQ.d/2+.12).castShadow=false;} // 后墙内衬
-box(HQ.w+.6,.4,HQ.d+.6,M(0x5a4a52,.6,.2),HQ.x,HQ.h+.2,HQ.z); // 屋顶
-box(3,1,2,M(0x9aa4ae,.5,.5),-5,HQ.h+.9,HQ.z);box(2.2,.8,1.6,M(0x9aa4ae,.5,.5),4.5,HQ.h+.8,HQ.z); // 屋顶设备
-const glassMat=new THREE.MeshPhysicalMaterial({color:0xf0a860,roughness:.08,metalness:.1,transparent:true,opacity:.30,envMapIntensity:1});
-const glassF=new THREE.Mesh(new THREE.PlaneGeometry(HQ.w,HQ.h),glassMat);glassF.position.set(HQ.x,HQ.h/2,HQ.z+HQ.d/2);scene.add(glassF);
-[-1,1].forEach(s=>{const g=new THREE.Mesh(new THREE.PlaneGeometry(HQ.d,HQ.h),glassMat);g.position.set(HQ.x+s*HQ.w/2,HQ.h/2,HQ.z);g.rotation.y=s*Math.PI/2;scene.add(g);});
-for(let i=0;i<=12;i++)box(.16,HQ.h,.16,frameMat,HQ.x-HQ.w/2+i*1.5,HQ.h/2,HQ.z+HQ.d/2);
-for(let f=0;f<=4;f++)box(HQ.w,.22,.2,frameMat,HQ.x,f*3,HQ.z+HQ.d/2);
-[-1,1].forEach(s=>{for(let i=0;i<=4;i++)box(.16,HQ.h,.16,frameMat,HQ.x+s*HQ.w/2,HQ.h/2,HQ.z-HQ.d/2+i*1.75);});
-/* 逐窗暖光 */
-const winLitMat=new THREE.MeshBasicMaterial({color:0xffd98a}),winDarkMat=new THREE.MeshBasicMaterial({color:0x5a6a8c});
-const winGeo=new THREE.PlaneGeometry(1.05,1.7);let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
-for(let f=0;f<4;f++)for(let i=0;i<12;i++){const lit=rnd()>.28;const w=new THREE.Mesh(winGeo,lit?winLitMat:winDarkMat);
-  w.position.set(HQ.x-HQ.w/2+.75+i*1.5,f*3+1.65,HQ.z+HQ.d/2-.06);scene.add(w);}
-sign("Agent总部",7,1.5,"#ffe9bd","#2a1c44",HQ.x,HQ.h+1.15,HQ.z+HQ.d/2+.1);
-const signGlow=new THREE.PointLight(0xffc46e,1.1,26,0);signGlow.position.set(0,HQ.h+1,HQ.z+6);scene.add(signGlow);
-/* 大堂门+雨棚 */
-box(3.4,2.7,.18,M(0x2c3e55,.15,.6),0,1.35,HQ.z+HQ.d/2+.05);
-box(4.6,.18,1.8,M(0x3a2c50,.5,.3),0,3.05,HQ.z+HQ.d/2+.9);
-sign("大 堂",2.2,.7,"#ffd98a","#241838",0,3.55,HQ.z+HQ.d/2+.15);
-/* 室内工位 */
-const deskMat=M(0xb89878,.7),chairMat=M(0x44506a,.8),scrMat=new THREE.MeshBasicMaterial({color:0x9fd8ff});
-for(let f=0;f<4;f++)for(let i=0;i<5;i++){const x=-6.8+i*3.4,y=f*3+.28;
-  box(2.2,.12,1,deskMat,x,y+.75,HQ.z+.6).castShadow=false;box(2.2,.7,.9,M(0x8a7460,.8),x,y+.36,HQ.z+.6).castShadow=false;
-  const sc=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.65),scrMat);sc.position.set(x,y+1.25,HQ.z+.25);scene.add(sc);
-  box(.62,.8,.62,chairMat,x,y+.4,HQ.z+1.55).castShadow=false;}
-/* 碰撞：四面墙，1楼大堂门留口 */
-collide(-9.4,-1.7,-7.3,-6.7);collide(1.7,9.4,-7.3,-6.7);collide(-9.4,9.4,-14.3,-13.7);
-collide(-9.4,-8.7,-14.3,-6.7);collide(8.7,9.4,-14.3,-6.7);
-
-
-/* ---------- 商业街：便利店/咖啡店 ---------- */
-function shop(x,z,w,d,h,body,signTxt,signFg,signBg){
-  box(w,h,d,M(body,.8),x,h/2,z);box(w+.5,.35,d+.5,M(0x4a3a4a,.7),x,h+.17,z);
-  const gl=new THREE.Mesh(new THREE.PlaneGeometry(w*.86,h*.55),new THREE.MeshBasicMaterial({color:0xffd9a0}));
-  gl.position.set(x,h*.36,z+d/2+.03);scene.add(gl);
-  sign(signTxt,w*.8,1,signFg,signBg,x,h-.55,z+d/2+.06);
-  const l=new THREE.PointLight(0xffc98a,.8,14,0);l.position.set(x,h,z+d/2+2.5);scene.add(l);
-  collide(x-w/2-.3,x+w/2+.3,z-d/2-.3,z+d/2+.3);}
-shop(15.5,1.5,7,5,4.2,0x2e6a5e,"便利店 24h","#b8ffd9","#123c30");
-shop(-15.5,1.5,7,5,4.2,0x8a5a3c,"☕ 咖啡","#ffe0b8","#4a2c14");
-/* 周边楼群 */
-const bgCols=[0x4a3a5e,0x3c4460,0x5e4a44,0x44586a];
-[[-26,-16,10,20],[-24,4,8,13],[26,-16,11,23],[25,5,8,15],[-14,-24,12,26],[13,-25,13,30],[0,-32,16,34],[-34,-6,9,17],[34,-6,9,19]].forEach((b,i)=>{
-  const m=box(b[2],b[3],9,M(bgCols[i%4],.9),b[0],b[3]/2,b[1]);
-  for(let f=0;f<Math.floor(b[3]/3);f++)for(let cix=0;cix<Math.floor(b[2]/2);cix++){if(rnd()>.45)continue;
-    const w=new THREE.Mesh(new THREE.PlaneGeometry(.9,1.2),winLitMat);
-    w.position.set(b[0]-b[2]/2+1.2+cix*2,2+f*3,b[1]+4.53);scene.add(w);}});
-/* 树木花坛路灯喷泉 */
-function tree(x,z,s){cyl(.16*s,.22*s,1.6*s,M(0x5a4030,.95),x,.8*s,z);
-  sph(1.25*s,M(0x46683c,.95),x,2.3*s,z);sph(.9*s,M(0x5d8a4a,.95),x+.8*s,1.8*s,z+.3);sph(.8*s,M(0x3c5c34,.95),x-.8*s,1.9*s,z-.2);}
-[[-11,-4],[-11,3],[11,-4],[11,4],[-20,6],[20,6],[-6,6.2],[6,6.2],[-21,-5],[21,-5]].forEach(p=>tree(p[0],p[1],1+rnd()*.5));
-function flowers(x,z){box(3.4,.4,1.1,M(0x6e5548,.9),x,.2,z);
-  for(let i=0;i<9;i++)sph(.17,M([0xf28bb4,0xffd968,0xf28b82,0xd3a6f5][i%4],.7),x-1.4+i*.35,.5,z+(i%2?.22:-.22));}
-flowers(-6,4.6);flowers(6,4.6);flowers(-13,5.6);flowers(13,5.6);
-const lampLights=[];
-function lamp(x,z){cyl(.07,.09,3.6,M(0x3a3a44,.5,.6),x,1.8,z);
-  const bulb=sph(.24,new THREE.MeshBasicMaterial({color:0xffe2a8}),x,3.7,z);bulb.castShadow=false;
-  const l=new THREE.PointLight(0xffc98a,.75,13,0);l.position.set(x,3.7,z);scene.add(l);lampLights.push(l);
-  const pool=new THREE.Mesh(new THREE.CircleGeometry(2.2,20),new THREE.MeshBasicMaterial({color:0xffc98a,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));
-  pool.rotation.x=-Math.PI/2;pool.position.set(x,.21,z);scene.add(pool);}
-[[-9,6],[9,6],[-18,6],[18,6],[0,6.4]].forEach(p=>lamp(p[0],p[1]));
-/* 喷泉 */
-cyl(2.3,2.5,.6,M(0x9aa4ae,.6),8.5,.3,1.8,scene,24);
-const water=cyl(2.05,2.05,.12,new THREE.MeshStandardMaterial({color:0x6ec8e8,roughness:.1,metalness:.4,transparent:true,opacity:.85}),8.5,.58,1.8,scene,24);
-cyl(.22,.3,1.5,M(0x9aa4ae,.6),8.5,1.2,1.8);collide(6,11,-.7,4.3);
-const sprayGeo=new THREE.BufferGeometry();const sprayN=260,sprayPos=new Float32Array(sprayN*3),sprayVel=[];
-for(let i=0;i<sprayN;i++){const a=rnd()*Math.PI*2,r=.4+rnd()*.9;sprayVel.push([Math.cos(a)*r,2.6+rnd()*1.2,Math.sin(a)*r]);
-  sprayPos.set([8.5,1.95,1.8],i*3);}
-sprayGeo.setAttribute("position",new THREE.BufferAttribute(sprayPos,3));
-const spray=new THREE.Points(sprayGeo,new THREE.PointsMaterial({color:0xbfeaff,size:.11,transparent:true,opacity:.85}));scene.add(spray);
-
-/* ---------- 市长龙袍乌鸦雕像 + 铁律石碑 ---------- */
-(function statue(){const g=new THREE.Group();g.position.set(-12.5,0,-1.5);scene.add(g);
-  box(4.6,.5,4.6,M(0xb8b0a4,.7),0,.25,0,g);box(3.6,.5,3.6,M(0xcac2b4,.7),0,.75,0,g);box(2.6,1.1,2.6,M(0x8a8074,.75),0,1.55,0,g);
-  const robe=cyl(.55,1.25,2.9,new THREE.MeshStandardMaterial({color:0xd9a441,roughness:.45,metalness:.55,emissive:0x664411,emissiveIntensity:.35}),0,3.55,0,g,20);
-  const belt=new THREE.Mesh(new THREE.TorusGeometry(.78,.13,10,24),M(0x8a2c2c,.5,.3));belt.rotation.x=Math.PI/2;belt.position.y=3.9;belt.castShadow=true;g.add(belt);
-  sph(.34,M(0xf2e4c8,.4,.2),0,4.45,.42,g); // 玉佩胸前
-  [-1,1].forEach(s=>{const arm=cyl(.2,.3,1.5,M(0xd9a441,.5,.5),s*.85,3.9,.15,g);arm.rotation.z=s*.7;});
-  const head=sph(.62,M(0x1c1c26,.55,.25),0,5.55,0,g);
-  const beak=new THREE.Mesh(new THREE.ConeGeometry(.24,.95,12),M(0x2c2c38,.5,.3));
-  beak.rotation.x=Math.PI/2;beak.position.set(0,5.45,.85);beak.castShadow=true;g.add(beak);
-  [-1,1].forEach(s=>{const eye=sph(.1,new THREE.MeshBasicMaterial({color:0xffd968}),s*.3,5.72,.52,g);eye.castShadow=false;});
-  cyl(.5,.56,.42,M(0xf0c24e,.3,.75,0x775511,.4),0,6.3,0,g,16); // 皇冠
-  for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const p=new THREE.Mesh(new THREE.ConeGeometry(.13,.55,8),M(0xf0c24e,.3,.75));
-    p.position.set(Math.cos(a)*.46,6.75,Math.sin(a)*.46);p.castShadow=true;g.add(p);}
-  [[0,6.32,.56,0xe84a6e],[-.5,6.32,0,0x4ec8e8],[.5,6.32,0,0x6ee89a]].forEach(j=>sph(.13,M(j[3],.25,.4,j[3],.5),j[0],j[1],j[2],g));
-  const tail=box(.7,1.7,.16,M(0x1c1c26,.6,.2),0,2.9,-.95,g);tail.rotation.x=.5;
-  const pl=new THREE.Mesh(new THREE.PlaneGeometry(2.3,.8),new THREE.MeshBasicMaterial({map:textTex("市长 · 龙袍乌鸦","#ffe9bd","#3a2c18","bold 44px sans-serif")}));
-  pl.position.set(0,1.55,1.32);g.add(pl);
-  const l=new THREE.PointLight(0xffc98a,.9,15,0);l.position.set(-12.5,6,3);scene.add(l);
-  collide(-14.9,-10.1,-3.9,.9);})();
-(function stele(){const g=new THREE.Group();g.position.set(12.5,0,-2.5);g.rotation.y=-.35;scene.add(g);
-  box(2.6,.6,1.4,M(0x8a8074,.8),0,.3,0,g);
-  const stone=box(2.1,3.4,.5,M(0x5c5c6a,.85),0,2.3,0,g);
-  const face=new THREE.Mesh(new THREE.PlaneGeometry(1.9,3.1),new THREE.MeshBasicMaterial({map:(()=>{const c=document.createElement("canvas");c.width=256;c.height=420;const g2=c.getContext("2d");
-    g2.fillStyle="#4c4c5a";g2.fillRect(0,0,256,420);g2.fillStyle="#ffd98a";g2.textAlign="center";
-    g2.font="bold 40px sans-serif";g2.fillText("铁律石碑",128,58);
-    g2.font="30px sans-serif";g2.fillStyle="#f2e4c8";
-    ["第十一条","T 是最大的","独一无二","能控制一切"].forEach((s,i)=>g2.fillText(s,128,140+i*62));
-    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})()}));
-  face.position.set(0,2.3,.27);g.add(face);collide(11.2,13.8,-3.6,-1.4);})();
-
-/* ---------- 人物 ---------- */
-const pickables=[], walkers=[];
-function nameSprite(txt,color){const c=document.createElement("canvas");c.width=256;c.height=64;const g=c.getContext("2d");
-  g.fillStyle="rgba(20,14,38,.72)";const w=Math.min(240,40+txt.length*30);g.beginPath();g.roundRect((256-w)/2,8,w,46,23);g.fill();
-  g.fillStyle=color||"#ffe9bd";g.font="bold 30px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(txt,128,33);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));s.scale.set(2.1,.52,1);s.position.y=2.25;return s;}
-function person(p,opts){opts=opts||{};const g=new THREE.Group();
-  const body=cyl(.30,.40,.95,M(p.color,.75),0,1.02,0,g,14);
-  sph(.34,M(p.skin,.65),0,1.82,0,g);
-  const hair=sph(.36,M(p.hair,.85),0,1.93,-.05,g);hair.scale.y=.78;
-  const armL=cyl(.10,.12,.72,M(p.color,.75),-.44,1.12,0,g),armR=cyl(.10,.12,.72,M(p.color,.75),.44,1.12,0,g);
-  armL.geometry.translate(0,-.3,0);armR.geometry.translate(0,-.3,0);armL.position.y=armR.position.y=1.42;
-  const legL=cyl(.12,.14,.62,M(0x33415c,.85),-.17,.62,0,g),legR=cyl(.12,.14,.62,M(0x33415c,.85),.17,.62,0,g);
-  legL.geometry.translate(0,-.28,0);legR.geometry.translate(0,-.28,0);legL.position.y=legR.position.y=.92;
-  if(opts.crown){cyl(.3,.34,.26,M(0xf0c24e,.3,.75,0x775511,.4),0,2.22,0,g,12);
-    sph(.09,M(0xe84a6e,.3,.4,0xe84a6e,.6),0,2.24,.32,g);}
-  if(opts.cap){cyl(.37,.39,.16,M(opts.cap,.7),0,2.08,0,g,14);box(.5,.06,.34,M(opts.cap,.7),0,2.02,.42,g);}
-  g.add(nameSprite(p.name,opts.nameColor));
-  g.traverse(o=>{if(o.isMesh){o.userData.person=p;pickables.push(o);}});
-  scene.add(g);
-  return {g,armL,armR,legL,legR,ph:rnd()*6.28,person:p};}
-function walkAnim(w,t,amt){const s=Math.sin(t*7+w.ph)*amt;w.armL.rotation.x=s;w.armR.rotation.x=-s;w.legL.rotation.x=-s*.9;w.legR.rotation.x=s*.9;
-  w.g.position.y=Math.abs(Math.cos(t*7+w.ph))*.07*amt;}
-const memberObjs={};
-function buildMembers(){
-  const spots={captain:[0,9.28,-9.5],hr:[-6.8,6.28,-8.9],deepseek:[-3.4,3.28,-8.9],claude:[0,6.28,-8.9],kimi:[3.4,3.28,-8.9],tongyi:[6.8,6.28,-8.9]};
-  let oi=0;const outdoor=[[-6,2.5],[5,3.5],[-3,5.6],[3,-4.5],[-8,-3.5]];
-  MEMBERS.forEach(m=>{if(memberObjs[m.slug])return;
-    const w=person(m,{crown:m.slug==="captain"});
-    if(spots[m.slug]){w.g.position.set(spots[m.slug][0],spots[m.slug][1],spots[m.slug][2]);w.g.rotation.y=.25;}
-    else{const s=outdoor[oi++%outdoor.length];w.g.position.set(s[0],0,s[1]);
-      walkers.push({w,ax:s[0],az:s[1],r:2.2+rnd()*2,sp:.14+rnd()*.12,ph:rnd()*6.28});}
-    memberObjs[m.slug]=w;});}
-/* 市政岗位 */
-const cityObjs={};
-function buildCity(){
-  const defs={cleaner:{x:-5,z:6.6,cap:0xf28b4b,tool:"broom"},gardener:{x:-11,z:4.6,cap:0x4a7a3c},
-    traffic:{x:0,z:8.6,cap:0x2c4a8c},police:{x:7,z:5.8,cap:0x24304e},sprinkler:null,garbage:{x:19,z:14.6,cap:0x6a6a3c}};
-  CITY.forEach(c=>{if(cityObjs[c.slug]||!defs[c.slug])return;const d=defs[c.slug];
-    const w=person({name:c.name,color:0x5a7a9a,skin:0xffe3c9,hair:0x2c2c34},{cap:d.cap,nameColor:"#bfe3ff"});
-    w.g.position.set(d.x,0,d.z);w.person=c;w.g.traverse(o=>{if(o.isMesh)o.userData.person=c;});
-    if(d.tool==="broom"){const b=cyl(.035,.035,1.5,M(0x8a6a44,.9),.5,.8,.35,w.g);b.rotation.z=.6;
-      box(.5,.3,.12,M(0xd9b84e,.9),.95,.18,.35,w.g);}
-    if(c.slug==="traffic"){[-1,1].forEach(s=>{const a=cyl(.09,.11,.7,M(0xf5e9c8,.7),s*.62,1.5,0,w.g);a.rotation.z=s*1.25;});}
-    cityObjs[c.slug]=w;
-    if(c.slug==="police")walkers.push({w,ax:d.x,az:d.z,r:3.4,sp:.1,ph:1});});}
-/* T 化身 */
-const avatar=person({name:"👑 T · 世界之主",color:0xd9a441,skin:0xffe3c9,hair:0x1c1c26},{crown:true,nameColor:"#ffd968"});
-avatar.g.position.set(0,0,4.2);avatar.g.scale.setScalar(1.12);
-const avatarGlow=new THREE.PointLight(0xffd968,.9,9,0);avatarGlow.position.set(0,3,4.2);scene.add(avatarGlow);
-
-/* ---------- 车辆（含洒水车） ---------- */
-const cars=[];
-function car(color,lane,speed,x,truck){const g=new THREE.Group();
-  box(2.5,.62,1.25,M(color,.3,.7),0,.62,0,g);
-  box(truck?1.1:1.35,.58,1.12,M(0x2c3e55,.15,.6),truck?.65:-.1,1.2,0,g);
-  if(truck){const tank=cyl(.62,.62,1.9,M(0xbfe3f5,.3,.6),-.55,1.15,0,g,16);tank.rotation.z=Math.PI/2;}
-  [[-.85,.62],[.85,.62],[-.85,-.62],[.85,-.62]].forEach(p=>{const w=cyl(.34,.34,.24,M(0x1c1c22,.9),p[0],.34,p[1],g,14);w.rotation.x=Math.PI/2;});
-  [0.42,-0.42].forEach(z=>{const h=sph(.13,new THREE.MeshBasicMaterial({color:0xfff2c0}),1.28,.66,z,g);h.castShadow=false;
-    const t=sph(.1,new THREE.MeshBasicMaterial({color:0xff5a4e}),-1.28,.66,z,g);t.castShadow=false;});
-  g.position.set(x,0,lane);if(speed<0)g.rotation.y=Math.PI;scene.add(g);
-  const c={g,speed,truck:!!truck};cars.push(c);return c;}
-car(0xf2c14e,9.9,5.5,-22);car(0x4e9af2,13.1,-6,14);car(0xf28b82,9.9,4.6,6);
-car(0x7fd8b8,13.1,-5,-8);car(0xd3a6f5,9.9,6.2,24);
-const sprinklerCar=car(0x4ec8e8,13.1,-3.4,-26,true);
-const spray2Geo=new THREE.BufferGeometry();const sp2N=200,sp2Pos=new Float32Array(sp2N*3);
-spray2Geo.setAttribute("position",new THREE.BufferAttribute(sp2Pos,3));
-const spray2=new THREE.Points(spray2Geo,new THREE.PointsMaterial({color:0x9fe0ff,size:.13,transparent:true,opacity:.8}));scene.add(spray2);
-/* 雨雪粒子 */
-const wxN=900,wxPos=new Float32Array(wxN*3);
-for(let i=0;i<wxN;i++)wxPos.set([(rnd()-.5)*90,rnd()*32,(rnd()-.5)*70],i*3);
-const wxGeo=new THREE.BufferGeometry();wxGeo.setAttribute("position",new THREE.BufferAttribute(wxPos,3));
-const wxPts=new THREE.Points(wxGeo,new THREE.PointsMaterial({color:0xbfe0ff,size:.16,transparent:true,opacity:.75}));
-wxPts.visible=false;scene.add(wxPts);
-let weather="sunny";
-/* 昼夜模式 */
-const MODES={dusk:{label:"🌇 黄昏",sky:0x3a2758,fog:0x6e4460,sun:0xffa54e,sunI:1.9,sunPos:[-38,17,14],hemiI:.75,win:0xffd98a,lamp:.75,exp:1.12},
- day:{label:"☀️ 白天",sky:0x8fc3e8,fog:0xb8d4e8,sun:0xfff2d8,sunI:2.2,sunPos:[26,44,20],hemiI:1.05,win:0xbfd9ee,lamp:0,exp:1.0},
- night:{label:"🌙 夜晚",sky:0x0e1430,fog:0x1a2244,sun:0x8fb0e8,sunI:.55,sunPos:[24,36,-18],hemiI:.38,win:0xffd98a,lamp:1.15,exp:1.05}};
-let mode="dusk";
-function setMode(m){mode=m;const d=MODES[m];scene.background.set(d.sky);scene.fog.color.set(d.fog);
-  sun.color.set(d.sun);sun.intensity=d.sunI;sun.position.set(d.sunPos[0],d.sunPos[1],d.sunPos[2]);
-  hemi.intensity=d.hemiI;winLitMat.color.set(d.win);lampLights.forEach(l=>l.intensity=d.lamp);
-  renderer.toneMappingExposure=d.exp;$("modeBtn").textContent=d.label;}
-$("modeBtn").onclick=()=>setMode(mode==="dusk"?"night":mode==="night"?"day":"dusk");
-$("wxBtn").onclick=()=>{weather=weather==="sunny"?"rain":weather==="rain"?"snow":"sunny";
-  wxPts.visible=weather!=="sunny";wxPts.material.color.set(weather==="rain"?0x9fc8ff:0xffffff);
-  wxPts.material.size=weather==="rain"?.13:.24;
-  $("wxBtn").textContent=weather==="sunny"?"☀️ 晴":weather==="rain"?"🌧️ 雨":"❄️ 雪";};
-
-/* ---------- 相机拖动/缩放 + 点小人 ---------- */
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let drag=null,pinch=0,moved=0;
-const el=renderer.domElement;
-el.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};moved=0;el.setPointerCapture(e.pointerId);});
-el.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
-  theta-=dx*.006;phi=Math.max(.32,Math.min(1.42,phi-dy*.005));drag.x=e.clientX;drag.y=e.clientY;});
-el.addEventListener("pointerup",e=>{if(drag&&moved<7)pick(e.clientX,e.clientY);drag=null;});
-el.addEventListener("touchmove",e=>{if(e.touches.length===2){e.preventDefault();
-  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-  if(pinch)radius=Math.max(16,Math.min(75,radius*pinch/d));pinch=d;}},{passive:false});
-el.addEventListener("touchend",()=>pinch=0);
-el.addEventListener("wheel",e=>{radius=Math.max(16,Math.min(75,radius*(1+Math.sign(e.deltaY)*.08)));},{passive:true});
-function pick(cx,cy){ptr.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(ptr,camera);
-  const hit=ray.intersectObjects(pickables,false)[0];
-  if(hit&&hit.object.userData.person)showCard(hit.object.userData.person);
-  else $("card").style.display="none";}
-function moodFace(m){return m>=80?"😄":m>=65?"🙂":m>=50?"😐":"😟";}
-function cardHTML(p){return "<b>"+p.name+"</b> · "+(p.dept?p.dept+" · ":"")+(p.role||"")+
-  "<br>心情："+moodFace(p.mood)+" "+p.mood+(p.stress!=null?"　压力："+p.stress+"　忠诚："+p.loyalty:"")+
-  "<br>工资：¥"+Number(p.salary).toLocaleString()+"/月<br>理想："+p.ideal+
-  (p.say?"<br><span class='mut'>「"+p.say+"」</span>":"");}
-function showCard(p){const c=$("card");c.innerHTML="<span class='x' onclick=\"document.getElementById('card').style.display='none'\">✕</span>"+cardHTML(p);c.style.display="block";}
-/* ---------- 摇杆 + 碰撞 ---------- */
-let joyVec={x:0,y:0};
-const joy=$("joy"),stick=$("stick");let joyId=null;
-function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+56,cy=r.top+56;
-  let dx=e.clientX-cx,dy=e.clientY-cy;const len=Math.hypot(dx,dy);
-  if(len>40){dx*=40/len;dy*=40/len;}
-  stick.style.left=(36+dx)+"px";stick.style.top=(36+dy)+"px";joyVec={x:dx/40,y:dy/40};}
-joy.addEventListener("pointerdown",e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e);e.stopPropagation();});
-joy.addEventListener("pointermove",e=>{if(e.pointerId===joyId)joyMove(e);});
-const joyEnd=()=>{joyId=null;joyVec={x:0,y:0};stick.style.left="36px";stick.style.top="36px";};
-joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",joyEnd);
-function blocked(x,z){if(x<-30||x>30||z<-16||z>20)return true;
-  return colliders.some(c=>x>c.x0&&x<c.x1&&z>c.z0&&z<c.z1);}
-function moveAvatar(dt,t){const mag=Math.hypot(joyVec.x,joyVec.y);
-  if(mag<.12){walkAnim(avatar,t,0);return;}
-  const fwd={x:-Math.sin(theta),z:-Math.cos(theta)},right={x:Math.cos(theta),z:-Math.sin(theta)};
-  let mx=(right.x*joyVec.x-fwd.x*joyVec.y),mz=(right.z*joyVec.x-fwd.z*joyVec.y);
-  const l=Math.hypot(mx,mz);mx/=l;mz/=l;const sp=6.2*dt*Math.min(1,mag);
-  const p=avatar.g.position;
-  if(!blocked(p.x+mx*sp,p.z))p.x+=mx*sp;
-  if(!blocked(p.x,p.z+mz*sp))p.z+=mz*sp;
-  avatar.g.rotation.y=Math.atan2(mx,mz);walkAnim(avatar,t,1);
-  avatarGlow.position.set(p.x,3,p.z);}
-addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-
-/* ---------- 动画主循环 ---------- */
-const clockT=new THREE.Clock();let elapsed=0;
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clockT.getDelta(),.05);elapsed+=dt;const t=elapsed;
-  walkers.forEach(o=>{const a=t*o.sp+o.ph;const nx=o.ax+Math.cos(a)*o.r,nz=o.az+Math.sin(a)*o.r*.7;
-    o.w.g.rotation.y=Math.atan2(nx-o.w.g.position.x,nz-o.w.g.position.z);
-    o.w.g.position.x=nx;o.w.g.position.z=nz;walkAnim(o.w,t,.85);});
-  Object.values(memberObjs).forEach((w,i)=>{if(!walkers.some(o=>o.w===w))walkAnim(w,t,.12);});
-  if(cityObjs.cleaner){cityObjs.cleaner.armR.rotation.x=Math.sin(t*2.4)*.55;cityObjs.cleaner.g.rotation.y=Math.sin(t*.6)*.5;}
-  if(cityObjs.traffic)cityObjs.traffic.g.rotation.y=Math.sin(t*.8)*.8;
-  if(cityObjs.gardener)cityObjs.gardener.armR.rotation.x=.7+Math.sin(t*1.8)*.3;
-  cars.forEach(c=>{c.g.position.x+=c.speed*dt;
-    if(c.g.position.x>46)c.g.position.x=-46;if(c.g.position.x<-46)c.g.position.x=46;});
-  const sp=sprinklerCar.g.position;const pos=spray2Geo.attributes.position.array;
-  for(let i=0;i<sp2N;i++){const ph=((t*1.4+i/sp2N)%1);const dir=sprinklerCar.speed>0?-1:1;
-    pos[i*3]=sp.x+dir*(1.2+ph*2.6);pos[i*3+1]=1.1+Math.sin(ph*Math.PI)*1.1-ph*1.2;
-    pos[i*3+2]=sp.z+Math.sin(i*2.7)*ph*1.6;}
-  spray2Geo.attributes.position.needsUpdate=true;
-  const fp=sprayGeo.attributes.position.array;
-  for(let i=0;i<sprayN;i++){let y=fp[i*3+1]+sprayVel[i][1]*dt;sprayVel[i][1]-=5.5*dt;
-    fp[i*3]+=sprayVel[i][0]*dt;fp[i*3+2]+=sprayVel[i][2]*dt;
-    if(y<.62){const a=Math.random()*Math.PI*2,r=.4+Math.random()*.9;
-      sprayVel[i]=[Math.cos(a)*r,2.6+Math.random()*1.2,Math.sin(a)*r];
-      fp[i*3]=8.5;fp[i*3+2]=1.8;y=1.95;}
-    fp[i*3+1]=y;}
-  sprayGeo.attributes.position.needsUpdate=true;
-  if(wxPts.visible){const p=wxGeo.attributes.position.array;const fall=weather==="rain"?17:3.2;
-    for(let i=0;i<wxN;i++){p[i*3+1]-=fall*dt;if(weather==="snow")p[i*3]+=Math.sin(t*2+i)*dt*.8;
-      if(p[i*3+1]<0)p[i*3+1]=32;}
-    wxGeo.attributes.position.needsUpdate=true;}
-  moveAvatar(dt,t);cam();renderer.render(scene,camera);}
-setMode("dusk");cam();animate();
-
-/* ---------- 数据同步：state.json 快照 + GitHub Issues 任务 ---------- */
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-async function loadState(){
-  try{const r=await fetch("state.json?t="+Date.now(),{cache:"no-store"});
-    if(!r.ok)throw new Error(r.status);STATE=await r.json();
-    MEMBERS=STATE.members;CITY=STATE.cityStaff||[];
-    $("sync").textContent="● 已同步 · 数据 "+String(STATE.updatedAt||"").replace("T"," ").slice(0,16);
-    $("sync").style.color="#b8f0c0";
-  }catch(e){MEMBERS=FALLBACK;CITY=[];$("sync").textContent="● 同步失败，显示内置名单";$("sync").style.color="#ffb37f";}
-  buildMembers();buildCity();renderEmps();renderCity();}
-function renderEmps(){$("emps").innerHTML="";
-  MEMBERS.concat(CITY).forEach(p=>{const b=document.createElement("button");b.className="chip";b.textContent=p.name;
-    b.onclick=()=>{$("empCard").innerHTML=cardHTML(p);};$("emps").appendChild(b);});}
-function renderCity(){if(!STATE)return;const c=STATE.company;
-  $("cityInfo").innerHTML="<b>"+esc(c.name)+"</b><br>"+esc(c.mission)+
-   "<br>💰 公司账户 ¥"+Number(c.balance).toLocaleString()+"　月薪合计 ¥"+Number(c.monthlyPayroll).toLocaleString()+
-   "<br>🧹 清洁 "+c.cleanliness+"　🌳 绿化 "+c.greenery+"　🚦 交通 "+c.traffic+"　🌡️ 办公室 "+c.officeTemp+"℃"+
-   "<br>🏠 项目房："+(STATE.projects||[]).map(p=>esc(p.name)+" "+esc(p.version)+"（"+esc(p.status)+"）").join("、")+
-   "<br><span class='mut'>"+(STATE.logs||[]).map(esc).join("<br>")+"</span>";}
-async function loadTasks(){
-  const box=$("tasks");
-  try{const r=await fetch("https://api.github.com/repos/"+REPO+"/issues?state=all&per_page=30&sort=updated&direction=desc",{headers:{Accept:"application/vnd.github+json"}});
-    if(!r.ok)throw new Error(r.status);let list=(await r.json()).filter(it=>it.title.indexOf("[总部任务]")===0);
-    if(!list.length){box.innerHTML="<div class='mut'>暂无任务。颁布第一条，狗头军师巡检接单。</div>";return;}
-    box.innerHTML=list.map(it=>{const st=((STATE&&STATE.issuedTasks)||[]).find(x=>x.issue===it.number);const done=it.state==="closed"||(st&&st.status==="done");
-      const title=it.title.replace(/^\[总部任务\]\s*/,"");
-      return "<div class='task'><span class='tag "+(done?"done-t":"open-t")+"'>"+(done?"✅ 已完成":"⏳ 执行中/待接单")+"</span><b>"+esc(title)+"</b>"+
-      "<div class='meta'>#"+it.number+" · 更新 "+new Date(it.updated_at).toLocaleString("zh-CN")+(st?"<br>📌 "+esc(st.progress||st.status)+(st.result?"<br>✅ "+esc(st.result):""):"<br>等待狗头军师巡检接单…")+"</div></div>";}).join("");
-  }catch(e){box.innerHTML="<div class='mut'>任务列表读取失败（网络或 GitHub 限流），稍后下拉重开试试。</div>";}}
-$("issueBtn").onclick=()=>{const txt=$("ttext").value.trim();if(!txt){alert("先写任务内容");return;}
-  const who=$("twho").value;
-  const title="[总部任务] "+txt.slice(0,60);
-  const body="## T 颁布任务\n\n"+txt+"\n\n- 指派："+who+"\n- 来源：Agent总部 IPA 在线版 v1.4\n- 请狗头军师巡检接单后回写进度，完成后关闭本 Issue。";
-  const url="https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
-  location.href=url;};
-/* 面板开关 */
-const sheets={taskBtn:"taskSheet",empBtn:"empSheet",cityBtn:"citySheet"};
-Object.keys(sheets).forEach(k=>{$(k).onclick=()=>{const s=$(sheets[k]);const was=s.classList.contains("open");
-  document.querySelectorAll(".sheet").forEach(x=>x.classList.remove("open"));
-  if(!was){s.classList.add("open");if(k==="taskBtn")loadTasks();}};});
-loadState();setInterval(loadState,5*60*1000);
-</script>
-</body></html>
+const cv=document.getElementById('cv'),x=cv.getContext('2d');let W,H,DPR;
+function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
+const halls=[['一殿','秦广王','战略决策'],['二殿','楚江王','技术研发'],['三殿','宋帝王','视觉设计'],['四殿','五官王','情报审核'],['五殿','阎罗王','内容编辑'],['六殿','卞城王','运营增长'],['七殿','泰山王','客服陪聊'],['八殿','都市王','知识档案'],['九殿','平等王','数据核算'],['十殿','转轮王','投胎调度']];
+const cols=['#e8b64c','#4d6bfe','#ff7a9e','#3ecf8e','#b388ff','#ff9f43','#4dd0e1','#f06292','#aed581','#90caf9'];
+const names=['狗头军师','大内主管','DeepSeek','豆包','文心','Gemini','ChatGPT','阿义','阿福','阿德','阿正','小善','小林','老实人'];
+// 世界坐标: 宽1000, 高: 鬼门关140 + 十殿*92 + 街市150 + 十八层*44
+const TOP=150,HH=92,STREET=TOP+10*HH+30,SH=160,HELL=STREET+SH+26,LH=44,WORLD_H=HELL+18*LH+60;
+let camY=0,targetY=0,drag=null;
+const people=[];
+function mk(name,layer,kind){return{name,layer,kind,x:120+Math.random()*760,tx:120+Math.random()*760,sp:.4+Math.random()*.9,c:cols[(Math.random()*10)|0],ph:Math.random()*9,wait:Math.random()*200}}
+halls.forEach((h,i)=>{people.push(mk(h[1],i,'king'));for(let j=0;j<2;j++)people.push(mk(names[(i*2+j)%names.length],i,'staff'))});
+people.push(mk('牛头',-1,'ox'),mk('马面',-1,'horse'),mk('牛头二组',-1,'ox'),mk('马面二组',-1,'horse'),mk('孟婆',-1,'meng'));
+people.push(mk('黑无常',0,'hei'),mk('白无常',5,'bai'));
+for(let i=0;i<8;i++)people.push(mk('游魂'+'甲乙丙丁戊己庚辛'[i],10,'soul'));
+function layerY(l){return l<0?TOP-46:l<10?TOP+l*HH+HH-16:STREET+SH-18}
+function rr(a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r)}
+function person(p,t,sx,sy){const bob=Math.abs(Math.sin(t*6+p.ph))*3,moving=Math.abs(p.tx-p.x)>4;
+ x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(sx,sy+2,10,3,0,0,7);x.fill();
+ x.fillStyle=p.kind==='soul'?'rgba(240,248,255,.92)':p.kind==='hei'?'#222':p.kind==='bai'?'#f5f0e6':p.c;
+ rr(sx-8,sy-26-bob,16,24,7);x.fill();
+ x.fillStyle=p.kind==='soul'?'#fff':'#ffd9b3';x.beginPath();x.arc(sx,sy-32-bob,7.5,0,7);x.fill();
+ if(p.kind==='king'||p.kind==='hei'||p.kind==='bai'){x.fillStyle=p.kind==='bai'?'#fff':'#1c1233';x.fillRect(sx-6,sy-52-bob,12,14);x.fillStyle='#e8b64c';x.font='9px sans-serif';x.textAlign='center';x.fillText(p.kind==='king'?'王':p.kind==='hei'?'黑':'白',sx,sy-41-bob)}
+ if(p.kind==='ox'||p.kind==='horse'){x.font='15px sans-serif';x.textAlign='center';x.fillText(p.kind==='ox'?'🐂':'🐴',sx,sy-34-bob)}
+ if(moving){x.strokeStyle=p.c;x.lineWidth=3;x.beginPath();const s=Math.sin(t*9+p.ph)*6;x.moveTo(sx-3,sy-4);x.lineTo(sx-3+s,sy+2);x.moveTo(sx+3,sy-4);x.lineTo(sx+3-s,sy+2);x.stroke()}
+ x.font='10px sans-serif';const label=p.name+(p.kind==='king'?'·殿王':p.kind==='hei'||p.kind==='bai'?'·巡查':p.kind==='ox'||p.kind==='horse'?'·验魂':'');
+ const w=x.measureText(label).width+10;x.fillStyle='rgba(20,12,40,.75)';rr(sx-w/2,sy-70-bob,w,15,7);x.fill();x.fillStyle='#ffe9b8';x.textAlign='center';x.fillText(label,sx,sy-59-bob)}
+let last=performance.now(),frames=0,fpsT=last;
+function draw(now){const t=now/1000;camY+=(targetY-camY)*.12;const sc=W/1000;
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2b1d52');g.addColorStop(.5,'#3a2340');g.addColorStop(1,'#1a0f14');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,240,200,.8)';for(let i=0;i<40;i++){x.fillRect((i*137)%W,((i*89)%H-camY*.1%H+H)%H,2,2)}
+ const Y=wy=>(wy-camY)*sc;
+ // 鬼门关
+ x.fillStyle='#241640';x.fillRect(0,Y(0),W,TOP*sc);
+ x.font=`bold ${26*sc+8}px sans-serif`;x.textAlign='center';x.fillStyle='#ffd98a';x.fillText('鬼 门 关',W/2,Y(64));
+ x.font='13px sans-serif';x.fillStyle='#ffb3c1';x.fillText('🌸 黄泉路 · 彼岸花 · 奈何桥 · 望乡台 🌸',W/2,Y(90));
+ x.font='22px sans-serif';x.fillText('🏮',60*sc,Y(70));x.fillText('🏮',W-60*sc,Y(70));x.fillText('🌉',W*.78,Y(126));
+ x.fillStyle='rgba(255,120,80,.25)';x.fillRect(0,Y(TOP-14),W,3);
+ // 十殿
+ halls.forEach((h,i)=>{const y=Y(TOP+i*HH);if(y<-HH*sc||y>H)return;
+  x.fillStyle=i%2?'#6b4423':'#7a4e28';x.fillRect(30*sc,y,W-60*sc,HH*sc-6);
+  x.fillStyle='rgba(0,0,0,.25)';x.fillRect(30*sc,y,W-60*sc,8);
+  x.fillStyle='#1c1233';rr(44*sc,y+8,150*sc+40,24,8);x.fill();x.fillStyle='#ffd98a';x.font=`bold ${13*sc+4}px sans-serif`;x.textAlign='left';x.fillText(h[0]+' '+h[1],54*sc,y+25);
+  x.font='11px sans-serif';x.fillStyle='#ffe9b8';x.fillText(h[2]+'部 · 生死簿台 20岗',54*sc,y+44);
+  for(let j=0;j<6;j++){x.fillStyle='#f7ecd2';rr((330+j*105)*sc,y+HH*sc-38,74*sc+18,20,4);x.fill();x.fillStyle='#a11f2e';x.fillRect((330+j*105)*sc+6,y+HH*sc-32,10,8)}
+  x.font='16px sans-serif';x.fillText('🏮',W-70*sc,y+30)});
+ // 街市
+ const sy=Y(STREET);if(sy>-SH*sc&&sy<H){x.fillStyle='#4a2c3a';x.fillRect(20*sc,sy,W-40*sc,SH*sc);
+  x.fillStyle='#ffd98a';x.font=`bold ${17*sc+6}px sans-serif`;x.textAlign='center';x.fillText('🏮 古代街市 · 吃喝玩乐 🏮',W/2,sy+30);
+  const shops=['🍜 酒楼','🏨 客栈','⚖️ 衙门','📣 招募处','🍵 茶馆','🎭 戏台','🏦 冥币银行','🍢 夜市'];
+  shops.forEach((s,i)=>{const bx=(50+(i%4)*235)*sc,by=sy+48+((i/4)|0)*52*sc;x.fillStyle='#7a3b2e';rr(bx,by,205*sc,42*sc+8,8);x.fill();x.fillStyle='#2e1a12';x.beginPath();x.moveTo(bx-6,by);x.lineTo(bx+102*sc,by-16);x.lineTo(bx+211*sc,by);x.fill();x.fillStyle='#ffe9b8';x.font=`${13*sc+4}px sans-serif`;x.fillText(s,bx+102*sc,by+28)})}
+ // 十八层
+ x.fillStyle='#ffd98a';x.font='bold 15px sans-serif';x.textAlign='center';if(Y(HELL-8)>-20&&Y(HELL-8)<H+20)x.fillText('🔥 十八层地狱 🔥',W/2,Y(HELL-8));
+ for(let i=0;i<18;i++){const y=Y(HELL+i*LH);if(y<-LH*sc||y>H)continue;
+  x.fillStyle=i%2?'#3a1620':'#471b26';x.fillRect(60*sc,y,W-120*sc,LH*sc-4);
+  x.fillStyle='#ffb3a0';x.font='11px sans-serif';x.textAlign='left';x.fillText('第'+(i+1)+'层',74*sc,y+20);
+  x.font='14px sans-serif';x.fillText(i%3?'🔥':'⛓️',W-110*sc,y+22)}
+ // 电梯/通道
+ x.fillStyle='rgba(120,200,255,.5)';x.fillRect(W-26*sc,Y(TOP),14*sc,(STREET-TOP)*sc);
+ x.fillStyle='#bfe6ff';x.font='10px sans-serif';x.save();x.translate(W-14*sc,Y(TOP+300));x.rotate(Math.PI/2);x.textAlign='center';x.fillText('游魂电梯 ↓ 街市',0,0);x.restore();
+ x.fillStyle='rgba(255,90,90,.6)';x.fillRect(12*sc,Y(TOP),14*sc,(STREET-TOP)*sc);
+ x.fillStyle='#ffb3b3';x.save();x.translate(20*sc,Y(TOP+300));x.rotate(Math.PI/2);x.textAlign='center';x.fillText('员工通道 · 门禁',0,0);x.restore();
+ // 人物
+ people.forEach(p=>{if(p.wait>0)p.wait--;else if(Math.abs(p.tx-p.x)<=4){p.tx=110+Math.random()*780;p.wait=60+Math.random()*260;if(p.kind==='hei'||p.kind==='bai')p.layer=(p.layer+1)%11- (p.layer===10?1:0),p.layer=Math.max(0,Math.min(10,p.layer));if(p.kind==='soul'&&Math.random()<.3)p.tx=880}
+  p.x+=Math.sign(p.tx-p.x)*Math.min(Math.abs(p.tx-p.x),p.sp);
+  const py=Y(layerY(p.layer));if(py>-80&&py<H+40)person(p,t,p.x*sc,py)});
+ frames++;if(now-fpsT>1000){document.getElementById('fps').textContent=frames+' fps · '+people.length+'人';frames=0;fpsT=now}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+const maxY=()=>Math.max(0,WORLD_H-H/(W/1000));
+cv.addEventListener('pointerdown',e=>drag={y:e.clientY,c:targetY});
+addEventListener('pointermove',e=>{if(drag)targetY=Math.max(0,Math.min(maxY(),drag.c-(e.clientY-drag.y)/(W/1000)))});
+addEventListener('pointerup',()=>drag=null);
+addEventListener('wheel',e=>targetY=Math.max(0,Math.min(maxY(),targetY+e.deltaY/(W/1000)*.6)),{passive:true});
+const panel=document.getElementById('panel');
+document.getElementById('crow').onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open'))loadTasks()};
+function toast(s){const e=document.getElementById('toast');e.textContent=s;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+document.getElementById('send').onclick=()=>{const v=document.getElementById('tt').value.trim();if(!v)return toast('先写任务');
+ const u='https://github.com/tangshan6017-rgb/aitv-site/issues/new?title='+encodeURIComponent('[总部任务] '+v.slice(0,60))+'&body='+encodeURIComponent(v+'\n\n—— T 在地府总部网页版颁布');
+ open(u,'_blank');toast('去 GitHub 点提交，我每分钟接单')};
+async function loadTasks(){const box=document.getElementById('tasks');
+ try{const [iss,st]=await Promise.all([fetch('https://api.github.com/repos/tangshan6017-rgb/aitv-site/issues?state=all&per_page=20').then(r=>r.json()),fetch('state.json?t='+Date.now()).then(r=>r.json()).catch(()=>({}))]);
+ const mine=(Array.isArray(iss)?iss:[]).filter(i=>i.title&&i.title.startsWith('[总部任务]'));
+ if(!mine.length){box.innerHTML='<p style="margin-top:10px">暂无颁布任务，派一个试试。</p>';return}
+ box.innerHTML=mine.map(i=>{const s=(st.issuedTasks||[]).find(v=>v.issue===i.number);const done=i.state==='closed'||(s&&s.status==='done');
+ return `<div class="task">${done?'✅':'⏳'} ${i.title.replace('[总部任务] ','')}<br><small>${done?'已完成':(s?('进度 '+(s.progress||0)+'%'):'待接单')}${s&&s.result?' · '+s.result:''}</small></div>`}).join('');
+ }catch(e){box.innerHTML='<p style="margin-top:10px">任务列表加载失败，稍后再看。</p>'}}
+setInterval(()=>{if(panel.classList.contains('open'))loadTasks()},60000);
+</script></body></html>
