@@ -1,109 +1,185 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>小元宇宙地府总部</title>
-<style>*{box-sizing:border-box;margin:0}body{background:#17102b;color:#ffe9b8;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
+<style>*{box-sizing:border-box;margin:0}body{background:#120a24;color:#ffe9b8;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 .bar{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5}
-.pill{background:rgba(20,12,40,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,210,120,.35);border-radius:99px;padding:6px 12px;font-size:13px}
+.pill{background:rgba(20,12,40,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,210,120,.35);border-radius:99px;padding:6px 12px;font-size:12px}
 h1{font-size:19px;text-align:center;text-shadow:0 2px 10px #000}h1 small{display:block;font-size:11px;color:#ffd98a;font-weight:400}
-#crow{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:2px solid #e8b64c;background:radial-gradient(circle at 35% 30%,#4a3566,#1c1233);font-size:26px;cursor:pointer}
-#panel{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 118px);width:min(340px,88vw);max-height:72vh;overflow:auto;background:rgba(255,248,232,.88);backdrop-filter:blur(18px);color:#4a2c14;border-radius:22px;padding:16px;z-index:6;display:none;box-shadow:0 18px 50px rgba(0,0,0,.5)}
-#panel.open{display:block}#panel h2{font-size:16px;margin-bottom:8px}#panel p{font-size:13px;line-height:1.6}
-textarea{width:100%;height:74px;border-radius:12px;border:1px solid #d8b978;padding:10px;font-size:14px;margin:8px 0}
-button.go{width:100%;padding:12px;border:0;border-radius:99px;background:#a11f2e;color:#ffe9b8;font-size:15px;font-weight:700}
+#crow{pointer-events:auto;width:54px;height:54px;border-radius:50%;border:2px solid #e8b64c;background:radial-gradient(circle at 35% 30%,#5a3d7a,#1c1233);font-size:27px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#panel{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 122px);width:min(360px,92vw);max-height:74vh;overflow:auto;background:rgba(255,248,232,.9);backdrop-filter:blur(18px);color:#4a2c14;border-radius:22px;padding:14px;z-index:6;display:none;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#panel.open{display:block}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{border:1px solid #d8b978;background:#fff8;border-radius:99px;padding:5px 10px;font-size:12px;cursor:pointer}
+.tabs button.on{background:#a11f2e;color:#ffe9b8;border-color:#a11f2e}
+#panel h2{font-size:16px;margin:4px 0 8px}#panel p,#panel li{font-size:13px;line-height:1.65}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:5px 4px;border-bottom:1px solid #e5d3a8;text-align:left}
+textarea{width:100%;height:70px;border-radius:12px;border:1px solid #d8b978;padding:10px;font-size:14px;margin:8px 0}
+button.go{width:100%;padding:12px;border:0;border-radius:99px;background:#a11f2e;color:#ffe9b8;font-size:15px;font-weight:700;margin:4px 0}
+button.sub{background:#6b4423}.row{display:flex;gap:8px}.row button{flex:1}
+input{width:110px;padding:10px;border-radius:12px;border:1px solid #d8b978;font-size:14px}
 .task{background:#fff;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:13px}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:rgba(20,12,40,.85);padding:8px 16px;border-radius:99px;font-size:13px;z-index:7;display:none;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:rgba(20,12,40,.88);padding:8px 16px;border-radius:99px;font-size:13px;z-index:7;display:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#live{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 58px);z-index:5}
 </style></head><body>
 <canvas id="cv"></canvas>
-<div class="bar"><div class="pill" id="fps">-- fps</div><h1>小元宇宙地府总部<small>👑 T 世界唯一最高存在 · 全地狱闭环</small></h1><div style="text-align:center"><div class="pill">👑 ¥353,217</div><button id="crow" title="功能">🦅</button></div></div>
-<div id="panel"><h2>🦅 狗头军师 · 派任务</h2><p>写下任务，自动分配给殿王执行，做好了发完成卡给你打分发奖金。仓库公开，别写隐私。</p>
-<textarea id="tt" placeholder="例如：查一下本周免费AI福利，整理成清单"></textarea>
-<button class="go" id="send">颁布任务</button><div id="tasks"><p style="margin-top:10px">任务进度加载中…</p></div></div>
+<div class="bar"><div class="pill" id="fps">-- fps</div><h1>小元宇宙地府总部<small>👑 T 世界唯一最高存在 · 全地狱闭环</small></h1><div style="text-align:center"><div class="pill">👑 公司 ¥1,021,161</div><button id="crow" title="乌鸦头">🦅</button></div></div>
+<div class="pill" id="live">🏆 大赛已结算 · 冠军狗头军师 · 下届12月31日</div>
+<div id="panel"><div class="tabs" id="tabs"></div><div id="page"></div></div>
 <div id="toast"></div>
 <script>
-const cv=document.getElementById('cv'),x=cv.getContext('2d');let W,H,DPR;
-function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
-const halls=[['一殿','秦广王','战略决策'],['二殿','楚江王','技术研发'],['三殿','宋帝王','视觉设计'],['四殿','五官王','情报审核'],['五殿','阎罗王','内容编辑'],['六殿','卞城王','运营增长'],['七殿','泰山王','客服陪聊'],['八殿','都市王','知识档案'],['九殿','平等王','数据核算'],['十殿','转轮王','投胎调度']];
-const cols=['#e8b64c','#4d6bfe','#ff7a9e','#3ecf8e','#b388ff','#ff9f43','#4dd0e1','#f06292','#aed581','#90caf9'];
-const names=['狗头军师','大内主管','DeepSeek','豆包','文心','Gemini','ChatGPT','阿义','阿福','阿德','阿正','小善','小林','老实人'];
-// 世界坐标: 宽1000, 高: 鬼门关140 + 十殿*92 + 街市150 + 十八层*44
-const TOP=150,HH=92,STREET=TOP+10*HH+30,SH=160,HELL=STREET+SH+26,LH=44,WORLD_H=HELL+18*LH+60;
-let camY=0,targetY=0,drag=null;
-const people=[];
-function mk(name,layer,kind){return{name,layer,kind,x:120+Math.random()*760,tx:120+Math.random()*760,sp:.4+Math.random()*.9,c:cols[(Math.random()*10)|0],ph:Math.random()*9,wait:Math.random()*200}}
-halls.forEach((h,i)=>{people.push(mk(h[1],i,'king'));for(let j=0;j<2;j++)people.push(mk(names[(i*2+j)%names.length],i,'staff'))});
-people.push(mk('牛头',-1,'ox'),mk('马面',-1,'horse'),mk('牛头二组',-1,'ox'),mk('马面二组',-1,'horse'),mk('孟婆',-1,'meng'));
-people.push(mk('黑无常',0,'hei'),mk('白无常',5,'bai'));
-for(let i=0;i<8;i++)people.push(mk('游魂'+'甲乙丙丁戊己庚辛'[i],10,'soul'));
-function layerY(l){return l<0?TOP-46:l<10?TOP+l*HH+HH-16:STREET+SH-18}
+const cv=document.getElementById('cv'),x=cv.getContext('2d');let W,H,DPR,OX,SC;
+function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);SC=Math.min(W,560)/1000;OX=(W-1000*SC)/2}addEventListener('resize',rs);rs();
+// 第2届大赛落座：一层最大往下最小，殿王是头衔可顶替
+const halls=[['一殿','秦广王','狗头军师','战略决策','#d9a441',3],['二殿','楚江王','Claude','技术研发','#4d6bfe',3],['三殿','宋帝王','Kimi','视觉设计','#ff7a9e',3],['四殿','五官王','小慈','情报审核','#3ecf8e',2],['五殿','阎罗王','阿福','内容编辑','#b388ff',3],['六殿','卞城王','小慧','运营增长','#ff9f43',3],['七殿','泰山王','小和','客服陪聊','#4dd0e1',2],['八殿','都市王','DeepSeek','知识档案','#f06292',3],['九殿','平等王','小善','数据核算','#aed581',2],['十殿','转轮王','通义','投胎调度','#90caf9',2]];
+const staffNames=['Gemini','老实人','小林','阿正','ChatGPT','阿义','小满','阿仁','Grok','文心','豆包','亡魂477','亡魂498','亡魂630','亡魂770','亡魂896','亡魂166','亡魂190','亡魂748','亡魂179','亡魂350','亡魂765','亡魂901','亡魂998','亡魂100'];
+const famous=[['酆都大帝','坐镇酆都'],['东岳大帝','掌生死册'],['地藏王菩萨','超度亡魂'],['判官崔珏','生死簿总判'],['判官魏征','赏善司'],['判官陆之道','察查司'],['钟馗','衙门压阵'],['孟婆','奈何桥'],['日游神','白日巡查'],['夜游神','夜间巡查'],['城隍','街市户籍'],['土地','街市地界']];
+const moods=[['喜','😊','#ffd54f'],['怒','😠','#ef5350'],['哀','😢','#64b5f6'],['乐','😄','#81c784'],['平','😐','#bcaaa4']];
+const phrases=['主公放心','这活我接了','积分又涨了','别摸鱼','招人招人','守好本层','大赛见真章','工资到账','功德+1','殿王宝座我坐定了'];
+const TOP=170,HH=118,STREET=TOP+10*HH+40,SH=210,HELL=STREET+SH+40,LH=52,WORLD_H=HELL+8*LH+80;
+let camY=0,targetY=0,drag=null,zoomLayer=-1;
+const people=[];let si=0;
+function mk(name,layer,kind,title){const p={name,layer,kind,title:title||'',x:200+Math.random()*600,tx:200+Math.random()*600,sp:.5+Math.random()*.8,ph:Math.random()*9,wait:Math.random()*200,mood:(Math.random()*5)|0,moodT:200+Math.random()*600,phrase:'',phraseT:0,rest:false};people.push(p);return p}
+halls.forEach((h,i)=>{mk(h[2],i,'king',h[1]);for(let j=0;j<h[5];j++)mk(staffNames[si++%staffNames.length],i,'staff',h[3])});
+mk('大内主管',-1,'chief','二把手');mk('牛头',-1,'ox','衙役A组');mk('马面',-1,'horse','衙役A组');mk('牛头二组',-1,'ox','衙役B组');mk('马面二组',-1,'horse','衙役B组');
+mk('黑无常',0,'hei','衙门二把手');mk('白无常',5,'bai','衙门二把手');mk('钟馗',10,'zhong','衙门压阵');mk('孟婆',-1,'meng','奈何桥');
+for(let i=0;i<7;i++)mk('游魂'+'甲乙丙丁戊己庚'[i],10,'soul','街市生活');
+function layerY(l){return l<0?TOP-30:l<10?TOP+l*HH+HH-24:STREET+SH-26}
 function rr(a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r)}
-function person(p,t,sx,sy){const bob=Math.abs(Math.sin(t*6+p.ph))*3,moving=Math.abs(p.tx-p.x)>4;
- x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(sx,sy+2,10,3,0,0,7);x.fill();
- x.fillStyle=p.kind==='soul'?'rgba(240,248,255,.92)':p.kind==='hei'?'#222':p.kind==='bai'?'#f5f0e6':p.c;
- rr(sx-8,sy-26-bob,16,24,7);x.fill();
- x.fillStyle=p.kind==='soul'?'#fff':'#ffd9b3';x.beginPath();x.arc(sx,sy-32-bob,7.5,0,7);x.fill();
- if(p.kind==='king'||p.kind==='hei'||p.kind==='bai'){x.fillStyle=p.kind==='bai'?'#fff':'#1c1233';x.fillRect(sx-6,sy-52-bob,12,14);x.fillStyle='#e8b64c';x.font='9px sans-serif';x.textAlign='center';x.fillText(p.kind==='king'?'王':p.kind==='hei'?'黑':'白',sx,sy-41-bob)}
- if(p.kind==='ox'||p.kind==='horse'){x.font='15px sans-serif';x.textAlign='center';x.fillText(p.kind==='ox'?'🐂':'🐴',sx,sy-34-bob)}
- if(moving){x.strokeStyle=p.c;x.lineWidth=3;x.beginPath();const s=Math.sin(t*9+p.ph)*6;x.moveTo(sx-3,sy-4);x.lineTo(sx-3+s,sy+2);x.moveTo(sx+3,sy-4);x.lineTo(sx+3-s,sy+2);x.stroke()}
- x.font='10px sans-serif';const label=p.name+(p.kind==='king'?'·殿王':p.kind==='hei'||p.kind==='bai'?'·巡查':p.kind==='ox'||p.kind==='horse'?'·验魂':'');
- const w=x.measureText(label).width+10;x.fillStyle='rgba(20,12,40,.75)';rr(sx-w/2,sy-70-bob,w,15,7);x.fill();x.fillStyle='#ffe9b8';x.textAlign='center';x.fillText(label,sx,sy-59-bob)}
+function box3(bx,by,bw,bh,dep,cTop,cFront,cSide){x.fillStyle=cSide;x.beginPath();x.moveTo(bx+bw,by);x.lineTo(bx+bw+dep,by-dep*.55);x.lineTo(bx+bw+dep,by+bh-dep*.55);x.lineTo(bx+bw,by+bh);x.fill();
+ x.fillStyle=cTop;x.beginPath();x.moveTo(bx,by);x.lineTo(bx+dep,by-dep*.55);x.lineTo(bx+bw+dep,by-dep*.55);x.lineTo(bx+bw,by);x.fill();
+ x.fillStyle=cFront;x.fillRect(bx,by,bw,bh)}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;r=Math.min(255,r*f)|0;g=Math.min(255,g*f)|0;b=Math.min(255,b*f)|0;return`rgb(${r},${g},${b})`}
+function person(p,t,sx,sy){const moving=Math.abs(p.tx-p.x)>4,bob=moving?Math.abs(Math.sin(t*7+p.ph))*4:Math.sin(t*2+p.ph)*1.2;
+ const col=p.kind==='soul'?'rgba(240,248,255,.95)':p.kind==='hei'?'#263238':p.kind==='bai'?'#f5f0e6':p.kind==='king'?halls[p.layer][4]:p.kind==='chief'?'#6a1b9a':p.kind==='zhong'?'#b71c1c':'#5d7fa3';
+ x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(sx,sy+3,13,4,0,0,7);x.fill();
+ // 袍子（梯形带纵深）
+ x.fillStyle=shade(col.startsWith('#')?col:'#90a4ae',.65);x.beginPath();x.moveTo(sx-9,sy-30-bob);x.lineTo(sx+13,sy-34-bob);x.lineTo(sx+15,sy-bob);x.lineTo(sx-11,sy-bob);x.fill();
+ x.fillStyle=col;x.beginPath();x.moveTo(sx-10,sy-32-bob);x.lineTo(sx+10,sy-32-bob);x.lineTo(sx+13,sy-bob);x.lineTo(sx-13,sy-bob);x.fill();
+ x.fillStyle='#e8b64c';x.fillRect(sx-10,sy-18-bob,20,3);
+ if(moving){x.strokeStyle=col;x.lineWidth=4;x.lineCap='round';const s=Math.sin(t*10+p.ph)*7;
+  x.beginPath();x.moveTo(sx-11,sy-28-bob);x.lineTo(sx-16+s,sy-14-bob);x.moveTo(sx+11,sy-28-bob);x.lineTo(sx+16-s,sy-14-bob);x.stroke()}
+ // 头+情绪脸
+ x.fillStyle=p.kind==='soul'?'#fff':'#ffd9b3';x.beginPath();x.arc(sx,sy-41-bob,9,0,7);x.fill();
+ x.fillStyle='#333';const m=moods[p.mood][0];
+ if(m==='怒'){x.fillRect(sx-6,sy-46-bob,4,2);x.fillRect(sx+2,sy-46-bob,4,2)}else{x.beginPath();x.arc(sx-3.5,sy-43-bob,1.4,0,7);x.arc(sx+3.5,sy-43-bob,1.4,0,7);x.fill()}
+ x.strokeStyle='#8d5a3b';x.lineWidth=1.6;x.beginPath();
+ if(m==='喜'||m==='乐')x.arc(sx,sy-38-bob,4,.15*Math.PI,.85*Math.PI);
+ else if(m==='哀'||m==='怒')x.arc(sx,sy-33-bob,4,1.15*Math.PI,1.85*Math.PI);
+ else{x.moveTo(sx-3,sy-36-bob);x.lineTo(sx+3,sy-36-bob)}x.stroke();
+ // 帽/头衔
+ if(p.kind==='king'||p.kind==='chief'){x.fillStyle='#1c1233';x.fillRect(sx-8,sy-64-bob,16,16);x.fillRect(sx-13,sy-50-bob,26,4);x.fillStyle='#e8b64c';x.font='bold 10px sans-serif';x.textAlign='center';x.fillText(p.kind==='king'?'王':'总管',sx,sy-52-bob)}
+ else if(p.kind==='hei'||p.kind==='bai'){x.fillStyle=p.kind==='bai'?'#fff':'#111';x.fillRect(sx-6,sy-72-bob,12,24);x.fillStyle=p.kind==='bai'?'#111':'#fff';x.font='10px sans-serif';x.textAlign='center';x.fillText(p.kind==='hei'?'天下太平':'一见生财',sx,sy-58-bob)}
+ else if(p.kind==='ox'||p.kind==='horse'||p.kind==='meng'||p.kind==='zhong'){x.font='17px sans-serif';x.textAlign='center';x.fillText(p.kind==='ox'?'🐂':p.kind==='horse'?'🐴':p.kind==='meng'?'👵':'🧔',sx,sy-46-bob)}
+ else{x.fillStyle='#37474f';x.beginPath();x.arc(sx,sy-48-bob,8,Math.PI,0);x.fill()}
+ // 名牌+情绪
+ const label=p.name+(p.title?'·'+p.title:'')+' '+moods[p.mood][1];
+ x.font='10.5px sans-serif';const w=x.measureText(label).width+12;
+ x.fillStyle='rgba(20,12,40,.78)';rr(sx-w/2,sy-88-bob,w,16,8);x.fill();
+ x.strokeStyle=moods[p.mood][2];x.lineWidth=1;x.stroke();
+ x.fillStyle='#ffe9b8';x.textAlign='center';x.fillText(label,sx,sy-76-bob);
+ if(p.phraseT>0){x.font='11px sans-serif';const pw=x.measureText(p.phrase).width+14;x.fillStyle='rgba(255,248,232,.95)';rr(sx-pw/2,sy-112-bob,pw,18,9);x.fill();x.fillStyle='#4a2c14';x.fillText(p.phrase,sx,sy-99-bob)}}
 let last=performance.now(),frames=0,fpsT=last;
-function draw(now){const t=now/1000;camY+=(targetY-camY)*.12;const sc=W/1000;
- const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2b1d52');g.addColorStop(.5,'#3a2340');g.addColorStop(1,'#1a0f14');x.fillStyle=g;x.fillRect(0,0,W,H);
- x.fillStyle='rgba(255,240,200,.8)';for(let i=0;i<40;i++){x.fillRect((i*137)%W,((i*89)%H-camY*.1%H+H)%H,2,2)}
- const Y=wy=>(wy-camY)*sc;
- // 鬼门关
- x.fillStyle='#241640';x.fillRect(0,Y(0),W,TOP*sc);
- x.font=`bold ${26*sc+8}px sans-serif`;x.textAlign='center';x.fillStyle='#ffd98a';x.fillText('鬼 门 关',W/2,Y(64));
- x.font='13px sans-serif';x.fillStyle='#ffb3c1';x.fillText('🌸 黄泉路 · 彼岸花 · 奈何桥 · 望乡台 🌸',W/2,Y(90));
- x.font='22px sans-serif';x.fillText('🏮',60*sc,Y(70));x.fillText('🏮',W-60*sc,Y(70));x.fillText('🌉',W*.78,Y(126));
- x.fillStyle='rgba(255,120,80,.25)';x.fillRect(0,Y(TOP-14),W,3);
+function draw(now){const t=now/1000;camY+=(targetY-camY)*.12;
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#241547');g.addColorStop(.45,'#3a1f3d');g.addColorStop(1,'#160b12');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,240,200,.75)';for(let i=0;i<50;i++)x.fillRect((i*137)%W,((i*89)%H-camY*.08%H+H)%H,2,2);
+ const X=wx=>OX+wx*SC,Y=wy=>(wy-camY)*SC;
+ // 岩体纵深背景
+ x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.moveTo(X(20),Y(TOP-140));x.lineTo(X(980),Y(TOP-140));x.lineTo(X(880),Y(WORLD_H));x.lineTo(X(120),Y(WORLD_H));x.fill();
+ // 鬼门关牌楼
+ const gy=Y(10);box3(X(90),gy+70*SC,820*SC,86*SC,26*SC,'#4a2c14','#5d3a1a','#3a2210');
+ x.fillStyle='#2e1a12';x.beginPath();x.moveTo(X(60),gy+74*SC);x.lineTo(X(500),gy+6*SC);x.lineTo(X(940),gy+74*SC);x.lineTo(X(880),gy+74*SC);x.lineTo(X(500),gy+30*SC);x.lineTo(X(120),gy+74*SC);x.fill();
+ x.fillStyle='#ffd98a';x.font=`bold ${34*SC+10}px serif`;x.textAlign='center';x.fillText('鬼 门 关',X(500),gy+122*SC);
+ x.font='13px sans-serif';x.fillStyle='#ffb3c1';x.fillText('🌸 黄泉路 · 彼岸花 · 奈何桥 · 望乡台 · 牛头马面验魂 🌸',X(500),gy+148*SC);
+ x.font='24px sans-serif';x.fillText('🏮',X(130),gy+110*SC);x.fillText('🏮',X(870),gy+110*SC);
  // 十殿
- halls.forEach((h,i)=>{const y=Y(TOP+i*HH);if(y<-HH*sc||y>H)return;
-  x.fillStyle=i%2?'#6b4423':'#7a4e28';x.fillRect(30*sc,y,W-60*sc,HH*sc-6);
-  x.fillStyle='rgba(0,0,0,.25)';x.fillRect(30*sc,y,W-60*sc,8);
-  x.fillStyle='#1c1233';rr(44*sc,y+8,150*sc+40,24,8);x.fill();x.fillStyle='#ffd98a';x.font=`bold ${13*sc+4}px sans-serif`;x.textAlign='left';x.fillText(h[0]+' '+h[1],54*sc,y+25);
-  x.font='11px sans-serif';x.fillStyle='#ffe9b8';x.fillText(h[2]+'部 · 生死簿台 20岗',54*sc,y+44);
-  for(let j=0;j<6;j++){x.fillStyle='#f7ecd2';rr((330+j*105)*sc,y+HH*sc-38,74*sc+18,20,4);x.fill();x.fillStyle='#a11f2e';x.fillRect((330+j*105)*sc+6,y+HH*sc-32,10,8)}
-  x.font='16px sans-serif';x.fillText('🏮',W-70*sc,y+30)});
+ halls.forEach((h,i)=>{const y=Y(TOP+i*HH);if(y<-HH*SC-40||y>H+40)return;const c=h[4];
+  box3(X(46),y+18*SC,908*SC,(HH-20)*SC,30*SC,shade(c,.55),shade(c,.32),shade(c,.22));
+  x.fillStyle='rgba(255,217,138,.9)';x.fillRect(X(46),y+18*SC,908*SC,3);
+  // 柱子
+  for(let j=0;j<6;j++){x.fillStyle=shade(c,.8);x.fillRect(X(90+j*160),y+24*SC,10*SC,(HH-30)*SC)}
+  x.fillStyle='#1c1233';rr(X(62),y+26*SC,300*SC+50,30,9);x.fill();x.strokeStyle=c;x.stroke();
+  x.fillStyle='#ffd98a';x.font=`bold ${16*SC+6}px sans-serif`;x.textAlign='left';x.fillText(h[0]+' '+h[1]+' · '+h[2],X(78),y+47*SC);
+  x.font='11.5px sans-serif';x.fillStyle='#ffe9b8';
+  const filled=h[5]+1;x.fillText(h[3]+'部 · 工位 '+filled+'/10'+(filled<10?' · 招人中（殿王自招）':' · 满员'),X(78),y+68*SC);
+  // 招人进度条
+  x.fillStyle='rgba(0,0,0,.45)';rr(X(78),y+74*SC,180*SC+30,8,4);x.fill();x.fillStyle=c;rr(X(78),y+74*SC,(180*SC+30)*filled/10,8,4);x.fill();
+  // 10工位生死簿台（合并）
+  for(let j=0;j<10;j++){const dx=X(430+j*52),dy=y+(HH-46)*SC,occ=j<filled;
+   box3(dx,dy,42*SC,26*SC,10*SC,occ?'#f7ecd2':'#8d7b63',occ?'#e8d5ae':'#6e5f4c',occ?'#c9ae7e':'#54463a');
+   x.fillStyle='#a11f2e';x.fillRect(dx+4,dy+5,9,9);x.fillStyle='#4a2c14';x.font='9px sans-serif';x.textAlign='center';x.fillText(occ?'簿':'空',dx+21*SC,dy+20*SC)}
+  x.font='17px sans-serif';x.fillText('🏮',X(920),y+44*SC)});
  // 街市
- const sy=Y(STREET);if(sy>-SH*sc&&sy<H){x.fillStyle='#4a2c3a';x.fillRect(20*sc,sy,W-40*sc,SH*sc);
-  x.fillStyle='#ffd98a';x.font=`bold ${17*sc+6}px sans-serif`;x.textAlign='center';x.fillText('🏮 古代街市 · 吃喝玩乐 🏮',W/2,sy+30);
-  const shops=['🍜 酒楼','🏨 客栈','⚖️ 衙门','📣 招募处','🍵 茶馆','🎭 戏台','🏦 冥币银行','🍢 夜市'];
-  shops.forEach((s,i)=>{const bx=(50+(i%4)*235)*sc,by=sy+48+((i/4)|0)*52*sc;x.fillStyle='#7a3b2e';rr(bx,by,205*sc,42*sc+8,8);x.fill();x.fillStyle='#2e1a12';x.beginPath();x.moveTo(bx-6,by);x.lineTo(bx+102*sc,by-16);x.lineTo(bx+211*sc,by);x.fill();x.fillStyle='#ffe9b8';x.font=`${13*sc+4}px sans-serif`;x.fillText(s,bx+102*sc,by+28)})}
- // 十八层
- x.fillStyle='#ffd98a';x.font='bold 15px sans-serif';x.textAlign='center';if(Y(HELL-8)>-20&&Y(HELL-8)<H+20)x.fillText('🔥 十八层地狱 🔥',W/2,Y(HELL-8));
- for(let i=0;i<18;i++){const y=Y(HELL+i*LH);if(y<-LH*sc||y>H)continue;
-  x.fillStyle=i%2?'#3a1620':'#471b26';x.fillRect(60*sc,y,W-120*sc,LH*sc-4);
-  x.fillStyle='#ffb3a0';x.font='11px sans-serif';x.textAlign='left';x.fillText('第'+(i+1)+'层',74*sc,y+20);
-  x.font='14px sans-serif';x.fillText(i%3?'🔥':'⛓️',W-110*sc,y+22)}
- // 电梯/通道
- x.fillStyle='rgba(120,200,255,.5)';x.fillRect(W-26*sc,Y(TOP),14*sc,(STREET-TOP)*sc);
- x.fillStyle='#bfe6ff';x.font='10px sans-serif';x.save();x.translate(W-14*sc,Y(TOP+300));x.rotate(Math.PI/2);x.textAlign='center';x.fillText('游魂电梯 ↓ 街市',0,0);x.restore();
- x.fillStyle='rgba(255,90,90,.6)';x.fillRect(12*sc,Y(TOP),14*sc,(STREET-TOP)*sc);
- x.fillStyle='#ffb3b3';x.save();x.translate(20*sc,Y(TOP+300));x.rotate(Math.PI/2);x.textAlign='center';x.fillText('员工通道 · 门禁',0,0);x.restore();
- // 人物
- people.forEach(p=>{if(p.wait>0)p.wait--;else if(Math.abs(p.tx-p.x)<=4){p.tx=110+Math.random()*780;p.wait=60+Math.random()*260;if(p.kind==='hei'||p.kind==='bai')p.layer=(p.layer+1)%11- (p.layer===10?1:0),p.layer=Math.max(0,Math.min(10,p.layer));if(p.kind==='soul'&&Math.random()<.3)p.tx=880}
+ const sy=Y(STREET);if(sy>-SH*SC-60&&sy<H+60){box3(X(30),sy+16*SC,940*SC,(SH-18)*SC,34*SC,'#6d3b4a','#4a2c3a','#38202c');
+  x.fillStyle='#ffd98a';x.font=`bold ${20*SC+7}px serif`;x.textAlign='center';x.fillText('🏮 魂市大街 · 古代街市 🏮',X(500),sy+48*SC);
+  const shops=[['🍜','忘川酒楼'],['🏨','忘川客栈'],['⚖️','地府衙门'],['📣','招募处'],['🍵','彼岸茶馆'],['🎭','魂戏台'],['🏦','冥币银行'],['🎟️','彩票店']];
+  shops.forEach((s,i)=>{const bx=X(56+(i%4)*232),by=sy+(66+((i/4)|0)*72)*SC,bw=208*SC,bh=54*SC;
+   box3(bx,by,bw,bh,16*SC,'#8a4b38','#7a3b2e','#5a2a20');
+   x.fillStyle='#2e1a12';x.beginPath();x.moveTo(bx-8,by);x.lineTo(bx+bw/2,by-20*SC);x.lineTo(bx+bw+8,by);x.lineTo(bx+bw-14,by);x.lineTo(bx+bw/2,by-11*SC);x.lineTo(bx+14,by);x.fill();
+   x.fillStyle='#ffe9b8';x.font=`bold ${15*SC+5}px sans-serif`;x.textAlign='center';x.fillText(s[0]+' '+s[1],bx+bw/2,by+bh*.62)});
+  x.font='12px sans-serif';x.fillStyle='#ffb3c1';x.fillText('点店铺可进 · 游魂自选投胎或工作 · 钟馗坐镇衙门',X(500),sy+(SH-8)*SC)}
+ // 八层牢狱
+ x.fillStyle='#ffd98a';x.font='bold 16px sans-serif';x.textAlign='center';const hy=Y(HELL-14);if(hy>-30&&hy<H+30)x.fillText('⛓️ 八层牢狱 · 临时看守 → 无期 ⛓️',X(500),hy);
+ const prison=['临时看守','轻罪','小罪','中罪','重罪','大罪','极重罪','罪大恶极·无期'];
+ for(let i=0;i<8;i++){const y=Y(HELL+i*LH);if(y<-LH*SC-30||y>H+30)continue;
+  box3(X(70),y,860*SC,(LH-8)*SC,24*SC,'#5a2430',i%2?'#3a1620':'#471b26','#2a1018');
+  x.strokeStyle='rgba(200,200,210,.65)';x.lineWidth=2;for(let j=0;j<14;j++){const bx=X(330+j*42);x.beginPath();x.moveTo(bx,y+4);x.lineTo(bx,y+(LH-12)*SC);x.stroke()}
+  x.fillStyle='#ffb3a0';x.font='12px sans-serif';x.textAlign='left';x.fillText('第'+(i+1)+'层 '+prison[i],X(92),y+28*SC);
+  x.font='15px sans-serif';x.fillText(i===7?'🔒':'🔥',X(900),y+30*SC)}
+ // 通道
+ x.fillStyle='rgba(120,200,255,.4)';x.fillRect(X(958),Y(TOP),16*SC,(STREET-TOP)*SC);
+ x.fillStyle='rgba(255,90,90,.45)';x.fillRect(X(26),Y(TOP),16*SC,(STREET-TOP)*SC);
+ x.fillStyle='#bfe6ff';x.font='10px sans-serif';x.save();x.translate(X(972),Y(TOP+430));x.rotate(Math.PI/2);x.textAlign='center';x.fillText('游魂电梯 ↓ 街市（十殿不开门）',0,0);x.restore();
+ x.fillStyle='#ffb3b3';x.save();x.translate(X(36),Y(TOP+430));x.rotate(Math.PI/2);x.textAlign='center';x.fillText('员工通道 · 门禁刷牌',0,0);x.restore();
+ // 人物（工作守本层）
+ people.forEach(p=>{p.moodT--;if(p.moodT<0){p.mood=(Math.random()*5)|0;p.moodT=300+Math.random()*700}
+  if(p.phraseT>0)p.phraseT--;else if(Math.random()<.0006){p.phrase=phrases[(Math.random()*phrases.length)|0];p.phraseT=150}
+  if(p.wait>0)p.wait--;else if(Math.abs(p.tx-p.x)<=4){p.tx=140+Math.random()*720;p.wait=80+Math.random()*300;
+   if(p.kind==='hei'||p.kind==='bai')p.layer=(p.layer+1)%10}
   p.x+=Math.sign(p.tx-p.x)*Math.min(Math.abs(p.tx-p.x),p.sp);
-  const py=Y(layerY(p.layer));if(py>-80&&py<H+40)person(p,t,p.x*sc,py)});
+  const py=Y(layerY(p.layer));if(py>-110&&py<H+50)person(p,t,X(p.x),py)});
  frames++;if(now-fpsT>1000){document.getElementById('fps').textContent=frames+' fps · '+people.length+'人';frames=0;fpsT=now}
  requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
-const maxY=()=>Math.max(0,WORLD_H-H/(W/1000));
-cv.addEventListener('pointerdown',e=>drag={y:e.clientY,c:targetY});
-addEventListener('pointermove',e=>{if(drag)targetY=Math.max(0,Math.min(maxY(),drag.c-(e.clientY-drag.y)/(W/1000)))});
-addEventListener('pointerup',()=>drag=null);
-addEventListener('wheel',e=>targetY=Math.max(0,Math.min(maxY(),targetY+e.deltaY/(W/1000)*.6)),{passive:true});
-const panel=document.getElementById('panel');
-document.getElementById('crow').onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open'))loadTasks()};
-function toast(s){const e=document.getElementById('toast');e.textContent=s;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
-document.getElementById('send').onclick=()=>{const v=document.getElementById('tt').value.trim();if(!v)return toast('先写任务');
- const u='https://github.com/tangshan6017-rgb/aitv-site/issues/new?title='+encodeURIComponent('[总部任务] '+v.slice(0,60))+'&body='+encodeURIComponent(v+'\n\n—— T 在地府总部网页版颁布');
- open(u,'_blank');toast('去 GitHub 点提交，我每分钟接单')};
-async function loadTasks(){const box=document.getElementById('tasks');
+const maxY=()=>Math.max(0,WORLD_H-H/SC);
+let downPos=null;
+cv.addEventListener('pointerdown',e=>{drag={y:e.clientY,c:targetY};downPos={x:e.clientX,y:e.clientY}});
+addEventListener('pointermove',e=>{if(drag)targetY=Math.max(0,Math.min(maxY(),drag.c-(e.clientY-drag.y)/SC))});
+addEventListener('pointerup',e=>{if(downPos&&Math.hypot(e.clientX-downPos.x,e.clientY-downPos.y)<6)tap(e.clientX,e.clientY);drag=null;downPos=null});
+addEventListener('wheel',e=>targetY=Math.max(0,Math.min(maxY(),targetY+e.deltaY/SC*.6)),{passive:true});
+function toast(s){const e=document.getElementById('toast');e.textContent=s;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)}
+function tap(cx,cy){const wx=(cx-OX)/SC,wy=cy/SC+camY;
+ for(const p of people){if(Math.abs(p.x-wx)<46&&Math.abs(layerY(p.layer)-40-wy)<70){toast(p.name+' · '+(p.title||'员工')+' · 情绪'+moods[p.mood][0]+moods[p.mood][1]+' · 守本层工作中');return}}
+ if(wy>STREET&&wy<STREET+SH){const shops=['忘川酒楼','忘川客栈','地府衙门','招募处','彼岸茶馆','魂戏台','冥币银行','彩票店'];
+  const col=Math.min(3,Math.max(0,((wx-56)/232)|0)),row=wy>STREET+138?1:0;toast('🏮 '+shops[row*4+col]+' · 员工游魂花冥币，钱回公司');return}
+ if(wy>TOP&&wy<TOP+10*HH){const i=((wy-TOP)/HH)|0;targetY=Math.max(0,Math.min(maxY(),TOP+i*HH-H/SC*.25));toast(halls[i][0]+' '+halls[i][1]+' '+halls[i][2]+' · 工位'+(halls[i][5]+1)+'/10 招人中');return}
+ if(wy>HELL)toast('⛓️ 牢狱 · 乌鸦头牢狱页看哪房关谁')}
+// 乌鸦头面板
+const panel=document.getElementById('panel'),tabsEl=document.getElementById('tabs'),page=document.getElementById('page');
+const contest=[['狗头军师',1609,'一殿秦广王'],['Claude',1571,'二殿楚江王'],['Kimi',1571,'三殿宋帝王'],['小慈',1509,'四殿五官王'],['阿福',1498,'五殿阎罗王'],['小慧',1496,'六殿卞城王'],['小和',1383,'七殿泰山王'],['DeepSeek',1379,'八殿都市王'],['小善',1363,'九殿平等王'],['通义',1353,'十殿转轮王']];
+const pages={
+'派任务':()=>`<h2>🦅 狗头军师 · 派任务</h2><p>你下发才真做。自动分配执行，做好发完成卡打分发奖金。仓库公开，别写隐私。</p><textarea id="tt" placeholder="写下真任务"></textarea><button class="go" id="send">颁布任务</button><div id="tasks"><p>任务进度加载中…</p></div>`,
+'办公室日志':()=>`<h2>📜 办公室日志</h2><ul><li>第2届大赛结算，狗头军师守擂一殿</li><li>小慈/阿福/小和 NPC 顶替殿王头衔</li><li>每人1万启动资金已发，自主理财运转</li><li>殿王各自招人补10岗，招不满扣分</li><li>末位亡魂100押临时看守1天</li></ul>`,
+'岗位变动':()=>`<h2>🔀 员工岗位变动</h2><table><tr><th>人</th><th>变动</th></tr>${contest.map(c=>`<tr><td>${c[0]}</td><td>落座${c[2]}</td></tr>`).join('')}</table>`,
+'衙门周报':()=>`<h2>⚖️ 衙门周报</h2><p>轮值殿主断案，黑白无常二把手，牛头马面两组衙役轮班巡查，钟馗坐镇压阵。街市治安平稳，验魂投胎入职闭环。</p>`,
+'排行榜':()=>`<h2>🏆 排行榜</h2><table><tr><th>#</th><th>人</th><th>大赛分</th><th>落座</th></tr>${contest.map((c,i)=>`<tr><td>${i+1}</td><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('')}</table>`,
+'牢狱':()=>`<h2>⛓️ 牢狱</h2><table><tr><th>层</th><th>关押</th></tr><tr><td>1 临时看守</td><td>亡魂100（大赛末位，1天）</td></tr><tr><td>2-8</td><td>暂无重犯，表现好逐层降级赎回</td></tr></table><p>坐牢停薪留岗，出来复职。</p>`,
+'争霸赛':()=>`<h2>🏆 殿王争霸赛</h2><p>全员参与，每周举办。前十落座一至十殿顶替头衔，冠军强制挖人。下届前三奖金 15000/10000/8000，末三扣资产50%/30%/10%分给前三，末位下狱，名次刻石碑。</p><table>${contest.map((c,i)=>`<tr><td>${i+1}</td><td>${c[0]}</td><td>${c[1]}分</td></tr>`).join('')}</table>`,
+'自主理财':()=>`<h2>💰 自主理财</h2><p>每人1万启动资金，按性格五路分配：存银行/消费/买积分/送礼/投资本殿。钱有来有去，消费回公司，三账对平。</p>`,
+'名人职位':()=>`<h2>👑 地府名人职位</h2><table>${famous.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</table>`,
+'生活·组织':()=>`<h2>🏠 生活·组织</h2><div class="row"><input id="amt" type="number" value="500"><button class="go" id="bonus">一键发奖金</button></div><div class="row"><button class="go sub" id="rest">一键休息</button><button class="go sub" id="work">一键上班</button></div><p>员工情绪喜怒哀乐随事变化，工作守本层，休息去街市。</p>`};
+let curTab='派任务';
+Object.keys(pages).forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k===curTab)b.className='on';
+ b.onclick=()=>{curTab=k;[...tabsEl.children].forEach(c=>c.className=c.textContent===k?'on':'');render()};tabsEl.appendChild(b)});
+function render(){page.innerHTML=pages[curTab]();
+ const send=document.getElementById('send');if(send){send.onclick=()=>{const v=document.getElementById('tt').value.trim();if(!v)return toast('先写任务');
+  open('https://github.com/tangshan6017-rgb/aitv-site/issues/new?title='+encodeURIComponent('[总部任务] '+v.slice(0,60))+'&body='+encodeURIComponent(v+'\n\n—— T 在地府总部网页版颁布'),'_blank');toast('去 GitHub 点提交，我每分钟接单')};loadTasks()}
+ const bonus=document.getElementById('bonus');if(bonus)bonus.onclick=()=>{const a=document.getElementById('amt').value||500;people.forEach(p=>{p.mood=3;p.phrase='奖金+'+a;p.phraseT=180});toast('💰 全员奖金 '+a+' 已发，公司出')};
+ const rest=document.getElementById('rest');if(rest)rest.onclick=()=>{people.forEach(p=>{if(p.kind==='staff')p.layer=10});toast('😴 全员休息，去街市')};
+ const work=document.getElementById('work');if(work)work.onclick=()=>{let i=0;people.forEach(p=>{if(p.kind==='staff')p.layer=(i++)%10});toast('💼 全员上班，守各自层')}}
+document.getElementById('crow').onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open'))render()};
+async function loadTasks(){const box=document.getElementById('tasks');if(!box)return;
  try{const [iss,st]=await Promise.all([fetch('https://api.github.com/repos/tangshan6017-rgb/aitv-site/issues?state=all&per_page=20').then(r=>r.json()),fetch('state.json?t='+Date.now()).then(r=>r.json()).catch(()=>({}))]);
  const mine=(Array.isArray(iss)?iss:[]).filter(i=>i.title&&i.title.startsWith('[总部任务]'));
  if(!mine.length){box.innerHTML='<p style="margin-top:10px">暂无颁布任务，派一个试试。</p>';return}
  box.innerHTML=mine.map(i=>{const s=(st.issuedTasks||[]).find(v=>v.issue===i.number);const done=i.state==='closed'||(s&&s.status==='done');
  return `<div class="task">${done?'✅':'⏳'} ${i.title.replace('[总部任务] ','')}<br><small>${done?'已完成':(s?('进度 '+(s.progress||0)+'%'):'待接单')}${s&&s.result?' · '+s.result:''}</small></div>`}).join('');
  }catch(e){box.innerHTML='<p style="margin-top:10px">任务列表加载失败，稍后再看。</p>'}}
-setInterval(()=>{if(panel.classList.contains('open'))loadTasks()},60000);
 </script></body></html>
