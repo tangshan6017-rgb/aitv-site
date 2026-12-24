@@ -1,148 +1,96 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Agent总部</title><style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,"PingFang SC",sans-serif;background:#FAF6EE;color:#3d3428;overflow-x:hidden}
-header{padding:calc(env(safe-area-inset-top) + 10px) 14px 6px;display:flex;justify-content:space-between;align-items:center}h1{font-size:20px;margin:0}.sub{font-size:12px;color:#8a7a63}
-#wrap{position:relative;margin:4px 10px;border-radius:22px;overflow:hidden;background:linear-gradient(#fdf8ec,#f3e7cf);box-shadow:0 6px 24px rgba(120,90,40,.15)}canvas{display:block;width:100%;height:56vh;touch-action:none}
-.floors{position:absolute;left:10px;top:52px;display:flex;flex-direction:column;gap:6px}.floors button,.patrol{border:0;border-radius:999px;padding:7px 12px;background:#FFFDF8;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.12)}.floors button.on{background:#6FA84F;color:#fff}.patrol{position:absolute;right:10px;top:12px;background:#6FA84F;color:#fff}
-.panel{margin:10px;background:#FFFDF8;border-radius:18px;padding:12px;box-shadow:0 3px 14px rgba(120,90,40,.10)}.panel h2{font-size:15px;margin:0 0 8px}
-.row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f0e6d2;font-size:13px}.row:last-child{border:0}.ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:none}.grow{flex:1;min-width:0}.muted{color:#8a7a63;font-size:11px}.badge{background:#eef5e6;color:#4c7a34;border-radius:999px;padding:2px 8px;font-size:11px;white-space:nowrap}
-button.act{background:#6FA84F;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-size:14px}button.ghost{background:#f3ead8;color:#5b4c36;border:0;border-radius:999px;padding:9px 14px;font-size:14px}
-select,input{font-size:14px;padding:9px;border:1px solid #e3d5ba;border-radius:12px;background:#fff;min-width:0} #log{font-size:12px;line-height:1.7;max-height:150px;overflow:auto}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%) translateY(80px);background:#3d3428;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;transition:.3s;z-index:9;max-width:92vw;text-align:center}#toast.show{transform:translateX(-50%)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#FAF3E3;border-radius:14px;padding:10px}.stat b{font-size:17px;display:block}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Agent总部小元宇宙 v1.1</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,"PingFang SC",sans-serif;background:#101722;color:#eef2f7}
+header{padding:calc(env(safe-area-inset-top) + 12px) 14px 8px;display:flex;justify-content:space-between;align-items:center}h1{font-size:20px;margin:0}.sub{font-size:12px;color:#9fb0c3;margin-top:3px}.badge{background:#f5c542;color:#231a00;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.scene{margin:6px 10px;border-radius:22px;overflow:hidden;background:linear-gradient(#2b4a73 0%,#7fa8c9 46%,#d9c9a3 72%,#5d7a52 72.2%);position:relative;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+canvas{display:block;width:100%;height:54vh;touch-action:none}
+.hud{position:absolute;left:10px;top:10px;background:rgba(10,16,26,.62);border-radius:14px;padding:8px 11px;font-size:12px;line-height:1.65;backdrop-filter:blur(4px)}
+.panel{margin:10px;background:#182233;border:1px solid #263650;border-radius:18px;padding:13px}.panel h2{font-size:15px;margin:0 0 9px}
+.note{background:#2a2113;border:1px solid #6b551f;color:#f2d894;border-radius:13px;padding:10px 12px;font-size:13px;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.emp{background:#101a2a;border:1px solid #263650;border-radius:14px;padding:10px 6px;text-align:center;color:#eef2f7;font-size:13px}.emp .ava{font-size:25px;display:block}.emp small{color:#9fb0c3;display:block;margin-top:3px}
+#card{display:none;background:#0f1726;border:1px solid #f5c542;border-radius:15px;padding:12px;margin-top:10px;font-size:14px;line-height:1.8}
+textarea,input,select{width:100%;font-size:15px;padding:11px;border:1px solid #334a6b;border-radius:12px;background:#0f1726;color:#eef2f7;margin:5px 0}
+button.act{width:100%;background:#f5c542;color:#231a00;border:0;border-radius:999px;padding:13px;font-size:16px;font-weight:800;margin-top:7px}
+button.ghost{background:#263650;color:#eef2f7;border:0;border-radius:999px;padding:9px 15px;font-size:14px}
+.task{background:#101a2a;border-radius:12px;padding:10px;margin:7px 0;font-size:14px;line-height:1.6}.muted{color:#9fb0c3;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#101a2a;border:1px solid #263650;border-radius:999px;padding:7px 11px;font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%) translateY(90px);background:#f5c542;color:#231a00;font-weight:700;padding:11px 17px;border-radius:999px;font-size:14px;transition:.3s;z-index:9;max-width:92vw;text-align:center}#toast.show{transform:translateX(-50%)}
 </style></head><body>
-<header><div><h1>🏢 Agent总部</h1><div class="sub" id="clock"></div></div><div class="badge" id="weather"></div></header>
-<div id="wrap"><canvas id="cv"></canvas>
-<div class="floors" id="floors"></div><button class="patrol" id="patrol">🚶 巡查</button></div>
-<div class="panel"><h2>🏢 公司 · 狗头军师集团</h2><div class="grid">
-<div class="stat"><span class="muted">公司账户</span><b id="balance"></b></div>
-<div class="stat"><span class="muted">累计创造价值</span><b id="value"></b></div>
-<div class="stat"><span class="muted">本月工资总额</span><b id="payroll"></b></div>
-<div class="stat"><span class="muted">使命</span><b style="font-size:13px">替T干活，知冷暖</b></div></div>
-<p class="muted">规章：不泄露T的隐私 · 干完交成品 · 累了就去放空区 · 发工资日全员加鸡腿</p>
-<button class="act" id="payday">💰 发工资</button> <button class="ghost" id="bonus">🎁 发奖金</button></div>
-<div class="panel"><h2>📋 派活</h2><div style="display:flex;gap:6px"><select id="who"></select><input id="task" class="grow" placeholder="派个活，如：查热点"><button class="act" id="dispatch">派活</button></div>
-<div id="tasks"></div></div>
-<div class="panel"><h2>👥 成员名单</h2><div id="members"></div></div>
-<div class="panel"><h2>🧾 总部日志</h2><div id="log"></div></div>
+<header><div><h1>👑 Agent总部小元宇宙</h1><div class="sub" id="clock"></div></div><div class="badge">v1.1 离线版</div></header>
+<div class="scene"><canvas id="cv"></canvas><div class="hud" id="hud">世界之主 · T<br>市长雕像广场</div></div>
+<div class="panel"><div class="note">📦 这是离线包：宽楼街区、市长雕像、员工信息、本地颁任务都能离线看和记。<br>⚠️ 离线包与 Muse 空间数据<b>不实时同步</b>：这里记的任务只存本机，不会自动送到狗头军师。要真派活，去空间里颁布，或直接在聊天里说。</div></div>
+<div class="panel"><h2>📜 颁布任务（存本机）</h2>
+<textarea id="ttext" rows="2" placeholder="写下任务，例如：查一下今天的免费福利"></textarea>
+<select id="twho"><option>自动按部门派分身</option><option>队长·狗头军师</option><option>HR·小慧</option><option>研发分身</option><option>运营分身</option><option>市政分身</option></select>
+<button class="act" id="issue">颁布任务</button><div id="tasks"></div></div>
+<div class="panel"><h2>🧑‍🤝‍🧑 员工（点开看信息）</h2><div class="grid" id="emps"></div><div id="card"></div></div>
+<div class="panel"><h2>🏙️ 城市运转</h2><div class="chips">
+<span class="chip">🚦 交警指挥</span><span class="chip">👮 警察巡逻</span><span class="chip">💦 洒水车降尘</span><span class="chip">🧹 保洁环卫</span><span class="chip">🌳 绿化维护</span><span class="chip">🚌 公交进站</span><span class="chip">🏗️ 工地慢慢建</span><span class="chip">☕ 咖啡便利店</span></div>
+<p class="muted">第十一条铁律：T 是最大的，独一无二，能控制一切。</p>
+<button class="ghost" id="weatherBtn">切换天气</button> <button class="ghost" id="nightBtn">昼夜切换</button></div>
 <div id="toast"></div>
 <script>
-const $=s=>document.querySelector(s);
-const MEMBERS=[
-["狗头军师","🐦‍⬛","#2b2b33","队长",3,"机灵护短","军师出马，一个顶俩",30000,"统筹派活"],
-["DeepSeek","🐋","#4d6bfe","研究员",2,"沉稳爱钻研","让我先想想",22000,"查资料写代码"],
-["Gemini","♊","#8e6fd8","情报员",2,"好奇心重","有新瓜！",21000,"查实时热点"],
-["Grok","🤖","#444","吐槽担当",2,"嘴快心直","这也行？",20000,"去三楼汇报"],
-["ChatGPT","💬","#10a37f","文案",2,"温和周到","我来总结",23000,"总结文档"],
-["Claude","🦀","#d97757","工程师",1,"细致耐心","慢慢来，稳",24000,"改代码"],
-["豆包","🫘","#ff8a5c","陪聊",1,"活泼暖心","主人喝水了吗",18000,"陪聊解闷"],
-["Kimi","🌙","#5b8def","长文手",1,"安静专注","长文交给我",19000,"读长文档"],
-["通义","☁️","#7c5cd6","多面手",1,"踏实肯干","包在我身上",19000,"排版整理"],
-["文心","📝","#3a7bd5","笔杆子",1,"文艺细腻","容我想个标题",18500,"写稿起名"]];
-let S=JSON.parse(localStorage.getItem("agenthq")||"null")||{balance:500000,value:0,logs:["总部开张，狗头军师队长坐镇3F"],tasks:[],done:{},mood:{}};
-const save=()=>localStorage.setItem("agenthq",JSON.stringify(S));
-const money=n=>"¥"+Math.round(n).toLocaleString();
-const temp=()=>{const h=new Date().getHours();return h<7?9:h<12?16:h<18?22:14};
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)}
-function log(t){S.logs.unshift(new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})+" "+t);S.logs=S.logs.slice(0,60);save();renderLog()}
-// zones per floor: [name,x,y,color,emoji]
-const ZONES={3:[["队长办公室",.5,.42,"#f6d9a8","👑"],["放空区",.82,.6,"#cfe6c0","🌿"],["咖啡角",.16,.62,"#e8c39a","☕"]],
-2:[["工位区",.38,.45,"#f2e2bd","💻"],["饮水区",.78,.35,"#bfe0ea","💧"],["零食区",.8,.68,"#f6cfd8","🍪"],["白板区",.15,.68,"#e6e2f2","📌"]],
-1:[["工位区",.34,.45,"#f2e2bd","💻"],["生活区",.72,.4,"#f6d9c8","🛋️"],["健身区",.76,.72,"#cfe0d8","🏋️"],["咖啡吧",.14,.7,"#e8c39a","☕"]]};
-const ACTS=[["工作中","工位区"],["查资料中","白板区"],["接水中","饮水区"],["冲咖啡","咖啡吧"],["拿零食","零食区"],["健身中","健身区"],["沙发放空","生活区"],["看窗外发呆","放空区"],["陪聊中","生活区"],["向队长汇报","队长办公室"]];
-let people=MEMBERS.map((m,i)=>({m,i,x:.2+Math.random()*.6,y:.35+Math.random()*.4,tx:.5,ty:.5,floor:m[4],act:m[9],phase:Math.random()*9,wait:Math.random()*4}));
-function zonePos(floor,name){const z=(ZONES[floor]||[]).find(z=>z[0]===name)||ZONES[floor][0];return[z[1]+(Math.random()-.5)*.14,z[2]+(Math.random()-.5)*.12]}
-function send(p,act,floor,zone){p.act=act;const targetFloor=floor||p.floor;if(targetFloor!==p.floor){p.stair=targetFloor;p.tx=.08;p.ty=.78}else{const[x,y]=zonePos(p.floor,zone);p.tx=x;p.ty=y}}
-function wander(p){const opts=ACTS.filter(a=>(ZONES[p.floor]||[]).some(z=>z[0]===a[1]));const a=opts[Math.floor(Math.random()*opts.length)];send(p,a[0],p.floor,a[1]);
- if(Math.random()<.16&&p.floor!==3)send(p,"向队长汇报",3,"队长办公室");
- if(Math.random()<.12)send(p,"去健身",1,"健身区");}
-people.forEach(wander);
-let view=0,rot=-0.5,scale=1,drag=null;
-const cv=$("#cv"),ctx=cv.getContext("2d");
-function resize(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}
-addEventListener("resize",resize);
-cv.addEventListener("pointerdown",e=>drag={x:e.clientX,rot});
-cv.addEventListener("pointermove",e=>{if(drag)rot=Math.max(-1.1,Math.min(.1,drag.rot+(e.clientX-drag.x)/220))});
-addEventListener("pointerup",()=>drag=null);
-cv.addEventListener("wheel",e=>{e.preventDefault();scale=Math.max(.75,Math.min(1.5,scale-e.deltaY/900))},{passive:false});
-let pinch=0;cv.addEventListener("touchmove",e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)scale=Math.max(.75,Math.min(1.5,scale*d/pinch));pinch=d}},{passive:true});
-cv.addEventListener("touchend",()=>pinch=0);
-function proj(x,y,floor,W,H){const cx=W/2,base=H*.9,fh=H*.27*scale,bw=W*.82*scale;
- const skew=Math.sin(rot)*bw*.28,depth=Math.cos(rot);
- return[cx+(x-.5)*bw+ (y-.5)*skew, base-(floor-1)*fh-(y)*fh*.34*depth]}
-function poly(pts,fill){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
-function drawPerson(p,W,H,t){const[x,y]=proj(p.x,p.y,p.floor,W,H);const s=scale*(view&&view!==p.floor?.55:1);const moving=Math.hypot(p.tx-p.x,p.ty-p.y)>.01;
- const bob=moving?Math.abs(Math.sin(t*10+p.phase))*3*s:Math.sin(t*2+p.phase)*1.2*s;
- ctx.fillStyle="rgba(0,0,0,.14)";ctx.beginPath();ctx.ellipse(x,y+16*s,11*s,4*s,0,0,7);ctx.fill();
- // legs
- ctx.strokeStyle="#5b4c36";ctx.lineWidth=3.4*s;ctx.lineCap="round";
- const sw=moving?Math.sin(t*10+p.phase)*6*s:2*s;
- ctx.beginPath();ctx.moveTo(x,y+4*s-bob);ctx.lineTo(x-sw,y+16*s);ctx.moveTo(x,y+4*s-bob);ctx.lineTo(x+sw,y+16*s);ctx.stroke();
- // body robe
- ctx.fillStyle=p.m[2];ctx.beginPath();ctx.ellipse(x,y-4*s-bob,10*s,12*s,0,0,7);ctx.fill();
- if(p.i===0){ctx.fillStyle="#f2c14e";ctx.beginPath();ctx.ellipse(x,y-6*s-bob,5*s,7*s,0,0,7);ctx.fill()}
- // arms
- ctx.strokeStyle=p.m[2];ctx.lineWidth=3.6*s;const aw=moving?-sw:Math.sin(t*2.4+p.phase)*3*s;
- ctx.beginPath();ctx.moveTo(x-8*s,y-8*s-bob);ctx.lineTo(x-13*s,y+2*s-bob+aw*.4);ctx.moveTo(x+8*s,y-8*s-bob);ctx.lineTo(x+13*s,y+2*s-bob-aw*.4);ctx.stroke();
- // head
- ctx.fillStyle=p.i===0?"#22242c":"#ffd9b3";ctx.beginPath();ctx.arc(x,y-20*s-bob,9*s,0,7);ctx.fill();
- if(p.i===0){ctx.fillStyle="#f2c14e";ctx.beginPath();ctx.moveTo(x+7*s,y-20*s-bob);ctx.lineTo(x+16*s,y-17*s-bob);ctx.lineTo(x+7*s,y-15*s-bob);ctx.fill();
-  ctx.fillStyle="#c33";ctx.fillRect(x-9*s,y-31*s-bob,18*s,5*s)}
- ctx.font=`${13*s}px sans-serif`;ctx.textAlign="center";ctx.fillText(p.m[1],x,y-33*s-bob);
- // label
- const label=p.m[0]+" · "+p.act;ctx.font=`${10.5*s}px sans-serif`;const w=ctx.measureText(label).width+14*s;
- ctx.fillStyle="rgba(255,253,248,.94)";ctx.beginPath();ctx.roundRect(x-w/2,y-52*s-bob,w,17*s,8*s);ctx.fill();
- ctx.fillStyle="#6FA84F";ctx.beginPath();ctx.arc(x-w/2+8*s,y-43.5*s-bob,3*s,0,7);ctx.fill();
- ctx.fillStyle="#3d3428";ctx.fillText(label,x+4*s,y-39*s-bob)}
-let last=performance.now();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
- const W=cv.getBoundingClientRect().width,H=cv.getBoundingClientRect().height;ctx.clearRect(0,0,W,H);
- for(const floor of[1,2,3]){const dim=view&&view!==floor;ctx.globalAlpha=dim?.35:1;
-  const a=proj(0,0,floor,W,H),b=proj(1,0,floor,W,H),c=proj(1,1,floor,W,H),d=proj(0,1,floor,W,H),fh=H*.27*scale;
-  poly([[a[0],a[1]],[b[0],b[1]],[b[0],b[1]-fh*.72],[a[0],a[1]-fh*.72]],floor===3?"#f9e8c9":"#f7ecd4"); // back wall
-  // windows
-  for(let i=0;i<4;i++){const wx=a[0]+(b[0]-a[0])*(.12+i*.24),wy=a[1]-fh*.58;ctx.fillStyle="#d9c7ee";ctx.strokeStyle="#e8a7bf";ctx.lineWidth=2;
-   ctx.beginPath();ctx.roundRect(wx-16*scale,wy,32*scale,fh*.34,6);ctx.fill();ctx.stroke()}
-  poly([a,b,c,d],"#e9cf9f"); // floor
-  for(const z of ZONES[floor]){const[zx,zy]=proj(z[1],z[2],floor,W,H);ctx.fillStyle=z[3];ctx.globalAlpha=(dim?.35:1)*.75;
-   ctx.beginPath();ctx.ellipse(zx,zy+8*scale,44*scale,15*scale,0,0,7);ctx.fill();ctx.globalAlpha=dim?.35:1;
-   ctx.font=`${15*scale}px sans-serif`;ctx.textAlign="center";ctx.fillText(z[4],zx,zy+2*scale);
-   ctx.fillStyle="#8a7a63";ctx.font=`${10*scale}px sans-serif`;ctx.fillText(z[0],zx,zy+22*scale)}
-  ctx.fillStyle="#6FA84F";ctx.font=`bold ${12*scale}px sans-serif`;ctx.textAlign="left";ctx.fillText(floor+"F",a[0]+6,a[1]-fh*.66);
- }
- ctx.globalAlpha=1;
- for(const p of people){const dx=p.tx-p.x,dy=p.ty-p.y,dist=Math.hypot(dx,dy);
-  if(dist>.008){const sp=dt*.16;p.x+=dx/dist*Math.min(sp,dist);p.y+=dy/dist*Math.min(sp,dist)}
-  else if(p.stair){p.floor=p.stair;p.stair=0;const[x,y]=zonePos(p.floor,p.act==="向队长汇报"?"队长办公室":"工位区");p.tx=x;p.ty=y}
-  else{p.wait-=dt;if(p.wait<0){p.wait=4+Math.random()*7;wander(p)}}}
- [...people].sort((a,b)=>a.floor-b.floor||a.y-b.y).forEach(p=>drawPerson(p,W,H,t));
- requestAnimationFrame(frame)}
-function renderFloors(){$("#floors").innerHTML=[[3,"3F 队长"],[2,"2F"],[1,"1F"],[0,"全景"]].map(([f,n])=>`<button data-f="${f}" class="${view===f?"on":""}">${n}</button>`).join("");
- document.querySelectorAll("#floors button").forEach(b=>b.onclick=()=>{view=+b.dataset.f;scale=view?1.18:1;renderFloors()})}
-function renderMembers(){$("#members").innerHTML=MEMBERS.map((m,i)=>{const mood=S.mood[m[0]]||"😊";return`<div class="row"><div class="ava" style="background:${m[2]}22">${m[1]}</div>
- <div class="grow"><b>${m[0]}</b> <span class="muted">${m[3]} · ${m[5]} · “${m[6]}”</span><div class="muted">擅长${m[8]} · 月薪${money(m[7])} · 已创造${money(S.done[m[0]]||0)}</div></div>
- <span class="badge">${m[4]}F 在岗 ${mood}</span></div>`}).join("")}
-function renderTasks(){$("#tasks").innerHTML=S.tasks.length?S.tasks.map((t,i)=>`<div class="row"><div class="grow">${t.who}：${t.name}<div class="muted">进度 ${t.p}% · 价值 ${money(t.v)}</div></div><span class="badge">${t.p>=100?"已完成":"进行中"}</span></div>`).join(""):'<p class="muted">暂无任务，派个活试试</p>'}
-function renderLog(){$("#log").innerHTML=S.logs.map(l=>`<div>${l}</div>`).join("")}
-function renderStats(){$("#balance").textContent=money(S.balance);$("#value").textContent=money(S.value);
- $("#payroll").textContent=money(MEMBERS.reduce((a,m)=>a+m[7],0));
- $("#weather").textContent=(temp()<=12?"🧥 天冷添衣 ":temp()>=24?"🧊 天热吃冰 ":"🌤️ 舒适 ")+temp()+"°C";
- $("#clock").textContent=new Date().toLocaleString("zh-CN",{month:"numeric",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"})}
-$("#who").innerHTML='<option value="-1">随机空闲</option>'+MEMBERS.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join("");
-$("#dispatch").onclick=()=>{const name=$("#task").value.trim()||"查热点";let i=+$("#who").value;if(i<0)i=Math.floor(Math.random()*MEMBERS.length);
- const p=people[i];send(p,name,p.floor,"工位区");S.tasks.unshift({who:p.m[0],name,p:0,v:800+Math.floor(Math.random()*4200)});save();renderTasks();
- log(`📋 派活给${p.m[0]}：${name}`);toast(p.m[0]+"：“"+p.m[6]+"”")};
-setInterval(()=>{let changed=false;for(const t of S.tasks){if(t.p<100){t.p=Math.min(100,t.p+8+Math.random()*18);changed=true;
- if(t.p>=100){S.value+=t.v;S.balance+=t.v;S.done[t.who]=(S.done[t.who]||0)+t.v;S.mood[t.who]="🥳";log(`✅ ${t.who}完成「${t.name}」，创造价值${money(t.v)}`)}}}
- if(changed){save();renderTasks();renderStats();renderMembers()}},2500);
-$("#patrol").onclick=()=>{const boss=people[0];send(boss,"巡查中",1,"生活区");people.forEach((p,i)=>{if(i)S.mood[p.m[0]]=["😊","💪","☕","🥰"][i%4]});
- log("🚶 队长下楼巡查，全员打起精神");toast("队长巡查中，大家别摸鱼");save();renderMembers();
- setTimeout(()=>send(boss,"想选题中",3,"队长办公室"),9000)};
-$("#payday").onclick=()=>{const total=MEMBERS.reduce((a,m)=>a+m[7],0);if(S.balance<total)return toast("公司账户不够发工资，先派活创造价值");
- S.balance-=total;MEMBERS.forEach(m=>S.mood[m[0]]="🥳");save();renderStats();renderMembers();
- log(`💰 发工资日！共发${money(total)}，全员加鸡腿`);toast("工资已发，豆包：主人最帅！")};
-$("#bonus").onclick=()=>{const top=[...MEMBERS].sort((a,b)=>(S.done[b[0]]||0)-(S.done[a[0]]||0))[0];
- if(!(S.done[top[0]]>0))return toast("还没人创造价值，先派活");const amt=2000;S.balance-=amt;S.mood[top[0]]="🏆";save();renderStats();renderMembers();
- log(`🎁 ${top[0]}贡献最高，奖金${money(amt)}`);toast(top[0]+"拿到奖金，开心得转圈")};
-resize();renderFloors();renderMembers();renderTasks();renderLog();renderStats();setInterval(renderStats,30000);
-requestAnimationFrame(frame);
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let W,H,t=0,weather='sunny',night=false;
+function resize(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);
+const people=[];const cols=['#f5c542','#7fc8f8','#f28b82','#a7d7a0','#d3a6f5','#ffb37f','#8be0d4','#f7a8c4'];
+for(let i=0;i<16;i++)people.push({x:Math.random(),y:.78+Math.random()*.16,s:.0006+Math.random()*.0012,d:Math.random()<.5?-1:1,c:cols[i%8],p:Math.random()*6});
+const cars=[];for(let i=0;i<7;i++)cars.push({x:Math.random(),lane:i%2,s:.0016+Math.random()*.002,c:cols[(i*3)%8]});
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function draw(){t+=.016;ctx.clearRect(0,0,W,H);
+ if(night){ctx.fillStyle='rgba(6,12,28,.55)';ctx.fillRect(0,0,W,H*.72)}
+ // sun/moon
+ ctx.fillStyle=night?'#e8edf5':'#ffd968';ctx.beginPath();ctx.arc(W*.86,H*.13,17,0,7);ctx.fill();
+ // wide HQ building
+ const bx=W*.07,bw=W*.86,by=H*.16,bh=H*.52;
+ ctx.fillStyle='#20344d';rr(bx-5,by-16,bw+10,18,7);
+ ctx.fillStyle='#f5c542';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText('Agent总部 · 小元宇宙',W/2,by-3);
+ for(let f=0;f<4;f++){const fy=by+f*bh/4;ctx.fillStyle=f%2?'#33506f':'#3d5d80';ctx.fillRect(bx,fy,bw,bh/4-3);
+  for(let i=0;i<12;i++){const wx=bx+8+i*(bw-16)/12,ww=(bw-16)/12-7;const lit=night||((i+f*3)%4);ctx.fillStyle=lit?'rgba(255,214,120,.92)':'rgba(170,205,235,.75)';ctx.fillRect(wx,fy+7,ww,bh/4-20)}}
+ ctx.fillStyle='#16263c';ctx.fillRect(W/2-26,by+bh-34,52,34);ctx.fillStyle='#f5c542';ctx.font='11px sans-serif';ctx.fillText('大堂',W/2,by+bh-13);
+ // construction side note + crane
+ ctx.strokeStyle='#e0a52e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W*.93,H*.68);ctx.lineTo(W*.93,H*.30);ctx.lineTo(W*.70,H*.30);ctx.stroke();
+ ctx.fillStyle='#e0a52e';ctx.fillRect(W*.72,H*.30,3,26);ctx.fillRect(W*.70,H*.56,26,12);
+ // road
+ ctx.fillStyle='#39424e';ctx.fillRect(0,H*.86,W,H*.14);ctx.fillStyle='#e8e2c8';
+ for(let i=0;i<10;i++)ctx.fillRect(i*W/10+((t*30)%(W/10)),H*.925,W/22,3);
+ cars.forEach(c=>{c.x+=c.s*(c.lane?1:-1);if(c.x>1.15)c.x=-.15;if(c.x<-.15)c.x=1.15;const x=c.x*W,y=H*(c.lane?.885:.945);ctx.fillStyle=c.c;rr(x,y,34,13,5);ctx.fillStyle='#1c2735';ctx.beginPath();ctx.arc(x+8,y+13,4,0,7);ctx.arc(x+26,y+13,4,0,7);ctx.fill()});
+ // mayor statue
+ const sx=W*.16,sy=H*.80;ctx.fillStyle='#8d99a8';ctx.fillRect(sx-20,sy,40,10);ctx.fillStyle='#f5c542';
+ ctx.beginPath();ctx.moveTo(sx-13,sy);ctx.lineTo(sx,sy-42);ctx.lineTo(sx+13,sy);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#222';ctx.beginPath();ctx.arc(sx,sy-48,8,0,7);ctx.fill();ctx.fillStyle='#f5c542';ctx.fillRect(sx-9,sy-60,18,6);
+ ctx.fillStyle='#fff';ctx.font='bold 11px sans-serif';ctx.fillText('市长雕像',sx,sy+24);
+ // fountain
+ ctx.strokeStyle='rgba(150,210,255,.9)';ctx.lineWidth=2;for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(W*.80,H*.80);ctx.quadraticCurveTo(W*.80+i*13,H*.70,W*.80+i*24,H*.815);ctx.stroke()}
+ // people
+ people.forEach(p=>{p.x+=p.s*p.d;if(p.x>.97||p.x<.03)p.d*=-1;const x=p.x*W,y=p.y*H,b=Math.sin(t*7+p.p)*2;
+  ctx.fillStyle=p.c;rr(x-4,y-13+b*.3,8,13,3);ctx.fillStyle='#f2c49b';ctx.beginPath();ctx.arc(x,y-17+b*.3,4.4,0,7);ctx.fill()});
+ if(weather!=='sunny'){ctx.strokeStyle=weather==='rain'?'rgba(160,200,255,.75)':'rgba(255,255,255,.9)';ctx.lineWidth=weather==='rain'?1.4:2.4;
+  for(let i=0;i<70;i++){const x=(i*47+t*(weather==='rain'?260:36))%W,y=(i*31+t*(weather==='rain'?420:70))%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(weather==='rain'?-3:1),y+(weather==='rain'?11:3));ctx.stroke()}}
+ requestAnimationFrame(draw)}
+resize();draw();
+const clock=document.getElementById('clock');
+setInterval(()=>{const d=new Date();clock.textContent=d.toLocaleString('zh-CN',{month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})+' · 北京时间'},1000);
+const EMPS=[
+ {n:'狗头军师',j:'队长',a:'🐦‍⬛',m:'干劲十足',s:'¥32,000/月',i:'把小元宇宙做火',say:'陛下，臣在。'},
+ {n:'小慧',j:'HR',a:'👩‍💼',m:'开心',s:'¥18,000/月',i:'人人安居乐业',say:'考勤工资我管。'},
+ {n:'DeepSeek',j:'研发分身',a:'🧑‍💻',m:'专注',s:'¥22,000/月',i:'写出完美代码',say:'需求给我。'},
+ {n:'Kimi',j:'运营分身',a:'🧑‍🎨',m:'灵感满满',s:'¥17,000/月',i:'做出爆款内容',say:'今天发什么？'},
+ {n:'Gemini',j:'产品分身',a:'🧑‍🚀',m:'好奇',s:'¥19,000/月',i:'人人爱用总部',say:'再加个功能？'},
+ {n:'豆包',j:'市政分身',a:'👷',m:'踏实',s:'¥15,000/月',i:'城市干干净净',say:'洒水车出发。'}];
+const emps=document.getElementById('emps'),card=document.getElementById('card');
+EMPS.forEach(e=>{const b=document.createElement('button');b.className='emp';b.innerHTML='<span class="ava">'+e.a+'</span>'+e.n+'<small>'+e.j+'</small>';
+ b.onclick=()=>{card.style.display='block';card.innerHTML='<b>'+e.a+' '+e.n+'</b> · '+e.j+'<br>心情：'+e.m+'<br>工资：'+e.s+'<br>理想：'+e.i+'<br><span class="muted">「'+e.say+'」离线名片，实时心情工资看空间版。</span>'};
+ emps.appendChild(b)});
+const KEY='agenthq_offline_tasks_v11';let tasks=[];try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const box=document.getElementById('tasks');
+function renderTasks(){box.innerHTML=tasks.length?tasks.map((x,i)=>'<div class="task">📌 '+x.text+'<br><span class="muted">'+x.who+' · '+x.at+' · 本机待同步</span> <button class="ghost" data-i="'+i+'">删</button></div>').join(''):'<p class="muted">还没有本机任务。</p>';
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{tasks.splice(+b.dataset.i,1);save()})}
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks));renderTasks()}
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+document.getElementById('issue').onclick=()=>{const v=document.getElementById('ttext').value.trim();if(!v){toast('先写任务内容');return}
+ tasks.unshift({text:v.replace(/</g,'&lt;'),who:document.getElementById('twho').value,at:new Date().toLocaleString('zh-CN')});
+ document.getElementById('ttext').value='';save();toast('已记在本机，去空间颁布才能真派活')};
+renderTasks();
+const WTH=[['sunny','☀️ 晴'],['rain','🌧️ 雨'],['snow','❄️ 雪']];let wi=0;
+document.getElementById('weatherBtn').onclick=()=>{wi=(wi+1)%3;weather=WTH[wi][0];toast('天气：'+WTH[wi][1]+'（离线演示）')};
+document.getElementById('nightBtn').onclick=()=>{night=!night;toast(night?'🌙 夜幕降临，楼里亮灯':'☀️ 白天')};
 </script></body></html>
