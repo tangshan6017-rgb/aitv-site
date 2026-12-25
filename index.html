@@ -1115,8 +1115,13 @@ let lastNavIdx=0;
 const viewScroll = {};   /* keep-alive: remember each tab's scroll, restore on return */
 const viewDirty = {cat:true, list:true, mine:true};
 function show(v){
-  if (v === curView && $('#v-' + v).classList.contains('on')){ window.scrollTo({top:0, behavior:'smooth'}); return; }
+  if (v === curView && $('#v-' + v).classList.contains('on')){
+    if (v === 'list' && viewDirty.list){ renderLists(); viewDirty.list = false; }
+    if (v === 'mine' && viewDirty.mine){ renderMine(); viewDirty.mine = false; }
+    if (v === 'cat' && viewDirty.cat){ renderCats(); viewDirty.cat = false; }
+    window.scrollTo({top:0, behavior:'smooth'}); return; }
   viewScroll[curView] = window.scrollY;
+  const _ap = document.getElementById('acctPanel'); if (_ap) _ap.hidden = true;
   curView = v;
   document.querySelectorAll('.view').forEach(el => el.classList.remove('on'));
   const sec = $('#v-' + v); sec.classList.add('on');
@@ -1277,7 +1282,7 @@ async function doSearch(){
   try { const sk = 'sessions_' + (typeof user === 'function' ? (user() || 'guest') : 'guest');
     const ss = store.get(sk, []).filter(x => !(x.q === raw && x.mode === mode));
     ss.unshift({q: raw, mode, kw, at: Date.now()}); store.set(sk, ss.slice(0, 50)); } catch(e){}
-  show('search');
+  show('search'); window.scrollTo(0,0); viewScroll.search = 0;
   $('#results').innerHTML = `<h3>正在搜「${esc(kw)}」…</h3>` + Array(5).fill('<div class="skelrow"><div class="skel"></div><div style="flex:1"><div class="skelline" style="width:55%"></div><div class="skelline" style="width:35%"></div><div class="skelline" style="width:70%"></div></div></div>').join('');
   const settled = await Promise.allSettled(searchSources().map(async s => {
     if (s.kind === 'dp') return dpSearch(kw);
@@ -2090,7 +2095,7 @@ addEventListener('pagehide', () => { if (current && playStarted) saveHistory(); 
 const user = () => store.get('session', null);
 const uid = () => user() || 'guest';
 function listKey(kind){ return kind + '_' + uid(); }
-function getList(kind){ return store.get(listKey(kind), []); }
+function getList(kind){ const v = store.get(listKey(kind), []); return Array.isArray(v) ? v : []; }
 function snapshot(m){ return {name:m.name, year:m.year, pic:m.pic, type:m.type, area:m.area, remarks:m.remarks, adult:isAdultItem(m), variants:m.variants}; }
 function visibleSaved(kind){ return visibleItems(getList(kind)); }
 function visibleCount(kind){ return visibleSaved(kind).length; }
@@ -2269,7 +2274,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v5.3 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v5.4 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2301,10 +2306,11 @@ function openAuth(){
   const doAuth = register => {
     const name = $('#lu').value.trim(), pw = $('#lp').value;
     if (!name || pw.length < 4) return toast('用户名必填，密码至少 4 位');
+    if (register && /^(guest|constructor|toString|__proto__|prototype)$/i.test(name)) return toast('这个用户名不能用，换一个');
     const sq = $('#lq') ? $('#lq').value.trim() : '', sa = $('#la') ? $('#la').value : '';
     if (register && (!!sq !== !!normAns(sa))) return toast('密保问题和答案要一起填，或都不填');
     const users = store.get('users', {});
-    const rec = users[name], recHash = typeof rec === 'string' ? rec : (rec && rec.h);
+    const rec = Object.prototype.hasOwnProperty.call(users, name) ? users[name] : null, recHash = typeof rec === 'string' ? rec : (rec && rec.h);
     if (register){
       if (rec) return toast('这个用户名已注册，直接登录');
       users[name] = {h: hash(pw), at: Date.now()};
@@ -2726,6 +2732,7 @@ $('#dFav').addEventListener('contextmenu', e => {
   if (c8Enabled() && current) addToList(current, 'midnight');
 });
 renderAcctMod();
+try { updateAnnounce(); } catch(e){}
 loadHome();
 /* idle prefetch: category map + movie ranking, so first tap into 分类/排行榜 is instant */
 (function(){
