@@ -81,6 +81,30 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .officeCard{position:relative;border:1px solid #c9973f88;border-radius:14px;overflow:hidden;cursor:pointer;padding:0;background:#2c1c0e;text-align:left}
 .officeCard img{width:100%;height:74px;object-fit:cover;display:block}
 .officeCard span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#ffe9a8;font-size:13px;font-weight:700;padding:14px 9px 6px}
+
+.eastStage{position:relative;height:350px;border:1px solid #c9973f;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#120b04}
+.eastStage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.eastStage .big{position:absolute;left:50%;bottom:0;transform:translateX(-58%);height:100%;width:64%;object-fit:cover;object-position:top center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.eastStage .bubble{bottom:auto;top:38px;left:10px;right:86px;max-height:34%}
+.eastCards{position:absolute;right:8px;top:38px;display:flex;flex-direction:column;gap:7px;z-index:4}
+.eastCard{width:62px;padding:0;border:2px solid #c9973f88;border-radius:12px;overflow:hidden;background:rgba(20,12,4,.85);cursor:pointer;color:#ffe9b0}
+.eastCard img{width:100%;height:64px;object-fit:cover;object-position:top;display:block}
+.eastCard span{display:block;font-size:10.5px;padding:2px 1px;white-space:nowrap;overflow:hidden}
+.eastCard.on{border-color:#ffd700;box-shadow:0 0 0 2px #7a1f1f,0 0 14px #ffd70099}
+.eastName{position:absolute;left:12px;bottom:10px;z-index:4;background:rgba(0,0,0,.68);border:1px solid #ffd70088;color:#ffe9a8;border-radius:12px;padding:5px 12px}
+.eastName b{font-size:17px}.eastName small{display:block;opacity:.85;font-size:11px}
+
+/* 场景全屏：进场景面板铺满，功能好施展 */
+#panel:has(.scene,.eastStage,.officeGrid){left:0;right:0;top:0;bottom:0;max-height:100%;height:100%;border-radius:0;border:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+#panel:has(.scene,.eastStage,.officeGrid)::before{display:none}
+.scene{height:56dvh;min-height:340px}
+.scene>img{height:100%}
+.scene .bubble{bottom:104px;font-size:14px}
+.actor .face svg{width:64px;height:64px}
+.actor.speaking .face svg{width:78px;height:78px}
+.eastStage{height:64dvh;min-height:420px}
+.eastCard{width:68px}.eastCard img{height:78px}
+.officeCard img{height:110px}
 .route{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.route span{padding:4px 8px;border-radius:99px;background:#2c1c0e;border:1px solid #8a642866;font-size:12px}.route span.on{background:#7a1f1f;border-color:#ffd700;color:#ffe9a8}
 </style></head><body>
 <header><b>🏯 Agent总部</b><span class="pill" id="worldPill">陆地 · 洪武都城</span><span class="seg"><button id="segLand" class="on" onclick="setWorld('land')">都城</button><button id="segHell" onclick="setWorld('hell')">地府</button></span></header>
@@ -427,6 +451,20 @@ function sceneHtml(img,title,people,bubble,speaking){
   return `<div class="actor${name===speaking?' speaking':''}" onclick="scenePick('${name}')"><div class="face">${portrait(n,name===speaking?54:44)}</div><div class="nm">${esc(name.replace('（T）',''))}</div></div>`}).join('');
  return `<div class="scene"><img src="${img}" alt="${esc(title)}"><div class="shade"></div><div class="sceneTitle">${esc(title)}</div>
  ${bubble?`<div class="bubble">${bubble}</div>`:''}${title.includes('上朝')?'<div class="danmaku" id="danmaku"></div>':''}<div class="actors">${actors}</div></div>`}
+
+function realPortrait(n){if(n.name.includes('朱标'))return 'portraits/prince.jpg';
+ if(n.faction==='后宫'||n.name==='马皇后'||/妃|绣娘|老板娘/.test(n.role||''))return 'portraits/female.jpg';
+ if(n.kind==='commoner')return 'portraits/commoner.jpg';
+ if(/将军|国公|侯|指挥使|先锋|水军|守将|宿卫|海防/.test(n.role||''))return 'portraits/general.jpg';
+ if(['宋濂','刘伯温','章溢','叶琛','陶安','刘三吾','方孝孺'].includes(n.name))return 'portraits/scholar.jpg';
+ return 'portraits/official.jpg'}
+function eastStageHtml(people,bubble,speaking){
+ const list=[...new Set(people.filter(Boolean))].slice(0,5);
+ const cur=list.includes(speaking)?speaking:list[1]||list[0];const cn=personByName(cur);
+ const cards=list.map(name=>{const n=personByName(name);return `<button class="eastCard${name===cur?' on':''}" onclick="scenePick('${name}')"><img src="${realPortrait(n)}" alt="${esc(name)}"><span>${esc(name.replace('（T）',''))}</span></button>`}).join('');
+ return `<div class="eastStage"><img class="bg" src="east.jpg" alt="太子东宫"><div class="sceneTitle">太子东宫 · 室内</div><img class="big" src="${realPortrait(cn)}" alt="${esc(cur)}">
+ ${bubble?`<div class="bubble">${bubble}</div>`:''}<div class="eastCards">${cards}</div>
+ <div class="eastName"><b>${esc(cur.replace('（T）',''))}</b><small>${esc(cn.role||'')} · 点右边小卡切换人物</small></div></div>`}
 function sceneTalkHtml(placeholder){return `<div class="sceneTalk"><input id="sceneInput" placeholder="${placeholder||'在场景里跟他说话…'}" maxlength="90" onkeydown="if(event.key==='Enter')sceneTalk()"><button onclick="sceneTalk()">说话</button></div>
 <p style="font-size:11.5px;opacity:.7;margin:2px 0">点场景里的人选对话对象；回话全走AI大脑（接了真大模型就走真模型，没接走本地大脑）。</p>`}
 function scenePick(name){curScene.who=name;const o=OFFICES.find(x=>x.id===curScene.id);
@@ -683,8 +721,8 @@ function eastPanel(){
  ${cur.status==='present'?`<button class="alt" onclick="dismissSummon()">退下回府</button>`:''}</div>`:'<p>东宫暂无召见之人。太子在东宫班差，选人传唤来问话或交办差事。</p>';
  const tasks=(S.eastTasks||[]).slice(0,8).map((t,i)=>`<div class="row"><span>${esc(t.name)}：${esc(t.task)}</span><b>${t.status==='done'?'已复命 ✅':'进度'+t.progress+'%'}${t.status==='doing'?` <button class="alt" style="min-height:30px;padding:2px 8px" onclick="pushEastTask(${i})">督办</button>`:''}</b></div>`).join('');
  if(curScene.id!=='east')curScene={id:'east',who:(cur?cur.name:'宋濂'),bubble:''};
- if(cur&&cur.status==='present')curScene.who=cur.name;
- P(sceneHtml('east.jpg','太子东宫 · 班差',['朱标（T）',cur?cur.name:'宋濂','刘伯温'],curScene.bubble||(cur&&cur.reply?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:'<b>太子朱标：</b>本宫在东宫班差，传谁来问话？'),curScene.who)+sceneTalkHtml('在东宫跟'+curScene.who+'说话…')+`<h2>🏯 太子东宫 · 班差传唤</h2>
+ if(cur&&cur.status==='present'&&!['朱标（T）',cur.name,'刘伯温'].includes(curScene.who))curScene.who=cur.name;
+ P(eastStageHtml(['朱标（T）',cur?cur.name:'宋濂','刘伯温'],curScene.bubble||(cur&&cur.reply?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:'<b>太子朱标：</b>本宫在东宫班差，传谁来问话？'),curScene.who)+sceneTalkHtml('在东宫跟'+curScene.who+'说话…')+`<h2>🏯 太子东宫 · 班差传唤</h2>
  <p style="font-size:12.5px;opacity:.85">太子朱标（T）在东宫监国班差。传唤大臣勋贵百姓到东宫问话、交办差事，人会真走到东宫跪见回话。规矩：父皇母后不能传唤、只能请安；后妃宫禁不私传。${night?'🌙 夜里传唤要开宫门报备，内侍提灯引路。':''}</p>
  ${curHtml}
  <p><b>传唤谁</b></p>
