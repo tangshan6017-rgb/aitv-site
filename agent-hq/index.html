@@ -166,13 +166,13 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
 <div class="bar"><button onclick="show('chat')">💬 世界聊天</button><button onclick="show('officials')">👑 高官会议</button><button onclick="show('system')">📢 系统播报</button><button onclick="toggleNight()">🌙 昼夜</button></div>
 <script>
-const LAND=[{"name": "朱元璋", "role": "太祖皇帝 · 坐镇批示", "office": "奉天殿", "title": "太祖皇帝", "faction": "皇室", "wallet": 50000, "mood": 72, "jealousy": 5, "scope": "宫内", "kind": "figure"}, {"name": "马皇后", "role": "孝慈高皇后", "office": "坤宁宫", "title": "孝慈高皇后", "faction": "皇室", "wallet": 20100, "mood": 89, "jealousy": 3, "scope": "宫内", "kind": "figure"}, {"name": "朱标（T）", "role": "皇太子 · 监国理政", "office": "东宫", "title": "皇太子", "faction": "皇室", "wallet": 30000, "mood": 86, "jealousy": 0, "scope": "宫内", "kind": "figure"}, {"name": "朱棣", "role": "四皇子 · 待封藩", "office": "皇子府", "title": "四皇子", "faction": "皇室", "wallet": 25000, "mood": 68, "jealousy": 45, "scope": "皇城", "kind": "figure"}, {"name": "李善长", "role": "韩国公 · 淮西领袖", "office": "韩国公府", "title": "韩国公", "faction": "淮西派", "wallet": 28000, "mood": 64, "jealousy": 55, "scope": "皇城", "kind": "figure"}, {"name": "刘伯温", "role": "诚意伯 · 浙东派", "office": "诚意伯府", "title": "诚意伯", "faction": "浙东派", "wallet": 12000, "mood": 70, "jealousy": 20, "scope": "皇城", "kind": "figure"}, {"name": "徐达", "role": "魏国公 · 大将军", "office": "魏国公府", "title": "魏国公", "faction": "勋贵", "wallet": 26000, "mood": 76, "jealousy": 8, "scope": "皇城", "kind": "figure"}, {"name": "常遇春", "role": "鄂国公 · 先锋大将", "office": "鄂国公府", "title": "鄂国公", "faction": "勋贵", "wallet": 22000, "mood": 78, "jealousy": 25, "scope": "皇城", "kind": "figure"}, {"name": "胡惟庸", "role": "中书省丞相", "office": "中书省", "title": "中书丞相", "faction": "淮西派", "wallet": 24000, "mood": 62, "jealousy": 70, "scope": "皇城", "kind": "figure"}, {"name": "蓝玉", "role": "凉国公 · 捕鱼儿海大捷", "office": "凉国公府", "title": "凉国公", "faction": "淮西派", "wallet": 21000, "mood": 67, "jealousy": 60, "scope": "皇城", "kind": "figure"}, {"name": "詹同", "role": "吏部尚书", "office": "吏部尚书", "title": "", "faction": "文臣", "wallet": 9000, "mood": 71, "jealousy": 30, "scope": "皇城", "kind": "official"}, {"name": "杨思义", "role": "户部尚书", "office": "户部尚书", "title": "", "faction": "文臣", "wallet": 9500, "mood": 69, "jealousy": 28, "scope": "皇城", "kind": "official"}, {"name": "陶安", "role": "礼部尚书", "office": "礼部尚书", "title": "", "faction": "浙东派", "wallet": 8000, "mood": 74, "jealousy": 18, "scope": "皇城", "kind": "official"}, {"name": "单安仁", "role": "兵部尚书", "office": "兵部尚书", "title": "", "faction": "淮西派", "wallet": 8800, "mood": 70, "jealousy": 35, "scope": "皇城", "kind": "official"}, {"name": "吴琳", "role": "刑部尚书", "office": "刑部尚书", "title": "", "faction": "文臣", "wallet": 8200, "mood": 69, "jealousy": 31, "scope": "皇城", "kind": "official"}, {"name": "汪广洋", "role": "工部尚书", "office": "工部尚书", "title": "", "faction": "淮西派", "wallet": 8600, "mood": 65, "jealousy": 42, "scope": "皇城", "kind": "official"}, {"name": "陈宁", "role": "都察院左都御史", "office": "都察院左都御史", "title": "", "faction": "文臣", "wallet": 7800, "mood": 63, "jealousy": 38, "scope": "皇城", "kind": "official"}, {"name": "毛骧", "role": "锦衣卫指挥使", "office": "锦衣卫指挥使", "title": "", "faction": "皇室", "wallet": 9200, "mood": 60, "jealousy": 48, "scope": "皇城", "kind": "official"}, {"name": "宋濂", "role": "通政使 · 翰林学士承旨", "office": "通政使", "title": "", "faction": "浙东派", "wallet": 7600, "mood": 79, "jealousy": 12, "scope": "皇城", "kind": "official"}, {"name": "汤和", "role": "信国公 · 开国功臣", "office": "信国公府", "title": "信国公", "faction": "淮西派", "wallet": 20000, "mood": 74, "jealousy": 20, "scope": "皇城", "kind": "figure"}, {"name": "邓愈", "role": "卫国公 · 开国功臣", "office": "卫国公府", "title": "卫国公", "faction": "淮西派", "wallet": 19000, "mood": 72, "jealousy": 18, "scope": "皇城", "kind": "figure"}, {"name": "冯胜", "role": "宋国公 · 开国功臣", "office": "宋国公府", "title": "宋国公", "faction": "淮西派", "wallet": 21000, "mood": 66, "jealousy": 40, "scope": "皇城", "kind": "figure"}, {"name": "傅友德", "role": "颍国公 · 开国功臣", "office": "颍国公府", "title": "颍国公", "faction": "淮西派", "wallet": 20000, "mood": 70, "jealousy": 22, "scope": "皇城", "kind": "figure"}, {"name": "沐英", "role": "西平侯 · 镇守云南", "office": "西平侯府", "title": "西平侯", "faction": "淮西派", "wallet": 18000, "mood": 73, "jealousy": 15, "scope": "皇城", "kind": "figure"}, {"name": "廖永忠", "role": "德庆侯 · 水军名将", "office": "德庆侯府", "title": "德庆侯", "faction": "淮西派", "wallet": 15000, "mood": 68, "jealousy": 35, "scope": "皇城", "kind": "figure"}, {"name": "华云龙", "role": "淮安侯 · 北平守将", "office": "淮安侯府", "title": "淮安侯", "faction": "淮西派", "wallet": 13000, "mood": 67, "jealousy": 30, "scope": "皇城", "kind": "figure"}, {"name": "耿炳文", "role": "长兴侯 · 老将", "office": "长兴侯府", "title": "长兴侯", "faction": "淮西派", "wallet": 14000, "mood": 71, "jealousy": 16, "scope": "皇城", "kind": "figure"}, {"name": "郭英", "role": "武定侯 · 宿卫", "office": "武定侯府", "title": "武定侯", "faction": "淮西派", "wallet": 13500, "mood": 72, "jealousy": 14, "scope": "皇城", "kind": "figure"}, {"name": "吴良", "role": "江阴侯 · 镇江阴", "office": "江阴侯府", "title": "江阴侯", "faction": "淮西派", "wallet": 12000, "mood": 74, "jealousy": 13, "scope": "皇城", "kind": "figure"}, {"name": "吴祯", "role": "靖海侯 · 海防", "office": "靖海侯府", "title": "靖海侯", "faction": "淮西派", "wallet": 12500, "mood": 71, "jealousy": 17, "scope": "皇城", "kind": "figure"}, {"name": "赵庸", "role": "南雄侯", "office": "南雄侯府", "title": "南雄侯", "faction": "淮西派", "wallet": 13000, "mood": 65, "jealousy": 38, "scope": "皇城", "kind": "figure"}, {"name": "王弼", "role": "定远侯", "office": "定远侯府", "title": "定远侯", "faction": "淮西派", "wallet": 12800, "mood": 67, "jealousy": 34, "scope": "皇城", "kind": "figure"}, {"name": "曹震", "role": "景川侯", "office": "景川侯府", "title": "景川侯", "faction": "淮西派", "wallet": 12600, "mood": 65, "jealousy": 36, "scope": "皇城", "kind": "figure"}, {"name": "张翼", "role": "鹤庆侯", "office": "鹤庆侯府", "title": "鹤庆侯", "faction": "淮西派", "wallet": 12200, "mood": 65, "jealousy": 33, "scope": "皇城", "kind": "figure"}, {"name": "朱寿", "role": "舳舻侯", "office": "舳舻侯府", "title": "舳舻侯", "faction": "淮西派", "wallet": 12100, "mood": 67, "jealousy": 31, "scope": "皇城", "kind": "figure"}, {"name": "李新", "role": "崇山侯 · 营造", "office": "崇山侯府", "title": "崇山侯", "faction": "淮西派", "wallet": 12400, "mood": 67, "jealousy": 29, "scope": "皇城", "kind": "figure"}, {"name": "李文忠", "role": "曹国公 · 朱元璋外甥", "office": "曹国公府", "title": "曹国公", "faction": "淮西派", "wallet": 22000, "mood": 71, "jealousy": 19, "scope": "皇城", "kind": "figure"}, {"name": "杨宪", "role": "中书省左丞", "office": "中书省", "title": "", "faction": "浙东派", "wallet": 11000, "mood": 60, "jealousy": 52, "scope": "皇城", "kind": "official"}, {"name": "涂节", "role": "御史中丞", "office": "御史台", "title": "", "faction": "文臣", "wallet": 9000, "mood": 61, "jealousy": 47, "scope": "皇城", "kind": "official"}, {"name": "刘三吾", "role": "翰林学士", "office": "翰林院", "title": "", "faction": "文臣", "wallet": 8800, "mood": 70, "jealousy": 26, "scope": "皇城", "kind": "official"}, {"name": "章溢", "role": "御史中丞 · 浙东四先生", "office": "御史台", "title": "", "faction": "浙东派", "wallet": 9200, "mood": 73, "jealousy": 15, "scope": "皇城", "kind": "official"}, {"name": "叶琛", "role": "行省参政 · 浙东四先生", "office": "行省", "title": "", "faction": "浙东派", "wallet": 8600, "mood": 71, "jealousy": 14, "scope": "皇城", "kind": "official"}, {"name": "郭宁妃", "role": "宁妃 · 郭英之妹", "office": "后宫", "title": "郭宁妃", "faction": "后宫", "wallet": 15000, "mood": 72, "jealousy": 30, "scope": "宫内", "kind": "figure"}, {"name": "李淑妃", "role": "淑妃", "office": "后宫", "title": "李淑妃", "faction": "后宫", "wallet": 14000, "mood": 70, "jealousy": 34, "scope": "宫内", "kind": "figure"}, {"name": "胡充妃", "role": "充妃", "office": "后宫", "title": "胡充妃", "faction": "后宫", "wallet": 13500, "mood": 69, "jealousy": 36, "scope": "宫内", "kind": "figure"}, {"name": "达定妃", "role": "定妃", "office": "后宫", "title": "达定妃", "faction": "后宫", "wallet": 13000, "mood": 71, "jealousy": 28, "scope": "宫内", "kind": "figure"}, {"name": "郭惠妃", "role": "惠妃 · 郭子兴幼女", "office": "后宫", "title": "郭惠妃", "faction": "后宫", "wallet": 14500, "mood": 73, "jealousy": 29, "scope": "宫内", "kind": "figure"}, {"name": "胡顺妃", "role": "顺妃", "office": "后宫", "title": "胡顺妃", "faction": "后宫", "wallet": 12800, "mood": 68, "jealousy": 35, "scope": "宫内", "kind": "figure"}, {"name": "韩妃", "role": "韩妃", "office": "后宫", "title": "韩妃", "faction": "后宫", "wallet": 12000, "mood": 70, "jealousy": 27, "scope": "宫内", "kind": "figure"}, {"name": "余妃", "role": "余妃", "office": "后宫", "title": "余妃", "faction": "后宫", "wallet": 11800, "mood": 69, "jealousy": 26, "scope": "宫内", "kind": "figure"}, {"name": "杨妃", "role": "杨妃", "office": "后宫", "title": "杨妃", "faction": "后宫", "wallet": 11500, "mood": 68, "jealousy": 25, "scope": "宫内", "kind": "figure"}, {"name": "周妃", "role": "周妃", "office": "后宫", "title": "周妃", "faction": "后宫", "wallet": 11200, "mood": 67, "jealousy": 24, "scope": "宫内", "kind": "figure"}, {"name": "赵贵妃", "role": "贵妃", "office": "后宫", "title": "赵贵妃", "faction": "后宫", "wallet": 14200, "mood": 71, "jealousy": 32, "scope": "宫内", "kind": "figure"}, {"name": "葛丽妃", "role": "丽妃", "office": "后宫", "title": "葛丽妃", "faction": "后宫", "wallet": 11000, "mood": 68, "jealousy": 23, "scope": "宫内", "kind": "figure"}, {"name": "王掌柜", "role": "茶馆掌柜", "office": "西市茶馆", "title": "", "faction": "市井百姓", "wallet": 1552, "mood": 68, "jealousy": 22, "scope": "都城", "kind": "commoner"}, {"name": "李铁匠", "role": "铁匠", "office": "东市铁匠铺", "title": "", "faction": "市井百姓", "wallet": 1242, "mood": 72, "jealousy": 15, "scope": "都城", "kind": "commoner"}, {"name": "张渔翁", "role": "渔翁", "office": "北湖渔船", "title": "", "faction": "市井百姓", "wallet": 543, "mood": 80, "jealousy": 6, "scope": "都城", "kind": "commoner"}, {"name": "刘绣娘", "role": "绣娘", "office": "南关厢绣坊", "title": "", "faction": "市井百姓", "wallet": 1035, "mood": 78, "jealousy": 25, "scope": "都城", "kind": "commoner"}, {"name": "陈药铺", "role": "药铺郎中", "office": "西市药铺", "title": "", "faction": "市井百姓", "wallet": 348, "mood": 74, "jealousy": 10, "scope": "都城", "kind": "commoner"}, {"name": "赵屠户", "role": "屠户", "office": "东市肉铺", "title": "", "faction": "市井百姓", "wallet": 1714, "mood": 70, "jealousy": 18, "scope": "都城", "kind": "commoner"}, {"name": "孙书生", "role": "赶考书生", "office": "贡院街", "title": "", "faction": "市井百姓", "wallet": 865, "mood": 66, "jealousy": 40, "scope": "都城", "kind": "commoner"}, {"name": "周船家", "role": "船家", "office": "护城河渡口", "title": "", "faction": "市井百姓", "wallet": 1893, "mood": 73, "jealousy": 9, "scope": "都城", "kind": "commoner"}, {"name": "吴织户", "role": "织户", "office": "南关厢织坊", "title": "", "faction": "市井百姓", "wallet": 604, "mood": 73, "jealousy": 19, "scope": "都城", "kind": "commoner"}, {"name": "郑脚夫", "role": "脚夫", "office": "南门石桥", "title": "", "faction": "市井百姓", "wallet": 604, "mood": 64, "jealousy": 24, "scope": "都城", "kind": "commoner"}, {"name": "钱账房", "role": "钱庄账房", "office": "东市钱庄", "title": "", "faction": "市井百姓", "wallet": 475, "mood": 69, "jealousy": 36, "scope": "都城", "kind": "commoner"}, {"name": "冯厨子", "role": "酒楼厨子", "office": "西市酒楼", "title": "", "faction": "市井百姓", "wallet": 1257, "mood": 77, "jealousy": 14, "scope": "都城", "kind": "commoner"}, {"name": "褚更夫", "role": "更夫", "office": "中轴御道", "title": "", "faction": "市井百姓", "wallet": 678, "mood": 62, "jealousy": 8, "scope": "都城", "kind": "commoner"}, {"name": "卫花匠", "role": "花匠", "office": "北湖花圃", "title": "", "faction": "市井百姓", "wallet": 1500, "mood": 78, "jealousy": 7, "scope": "都城", "kind": "commoner"}, {"name": "蒋货郎", "role": "货郎", "office": "棋盘街坊", "title": "", "faction": "市井百姓", "wallet": 1381, "mood": 77, "jealousy": 27, "scope": "都城", "kind": "commoner"}, {"name": "沈塾师", "role": "私塾先生", "office": "东城私塾", "title": "", "faction": "市井百姓", "wallet": 1298, "mood": 79, "jealousy": 16, "scope": "都城", "kind": "commoner"}, {"name": "韩木匠", "role": "木匠", "office": "西城木作坊", "title": "", "faction": "市井百姓", "wallet": 642, "mood": 72, "jealousy": 13, "scope": "都城", "kind": "commoner"}, {"name": "杨瓦匠", "role": "瓦匠", "office": "南关厢窑场", "title": "", "faction": "市井百姓", "wallet": 704, "mood": 68, "jealousy": 19, "scope": "都城", "kind": "commoner"}, {"name": "秦猎户", "role": "猎户", "office": "青山脚下", "title": "", "faction": "市井百姓", "wallet": 897, "mood": 74, "jealousy": 11, "scope": "都城", "kind": "commoner"}, {"name": "尤陶匠", "role": "陶匠", "office": "东市陶坊", "title": "", "faction": "市井百姓", "wallet": 450, "mood": 73, "jealousy": 16, "scope": "都城", "kind": "commoner"}, {"name": "许酒肆", "role": "酒肆老板娘", "office": "西市酒肆", "title": "", "faction": "市井百姓", "wallet": 1763, "mood": 76, "jealousy": 30, "scope": "都城", "kind": "commoner"}, {"name": "何豆腐", "role": "豆腐坊主", "office": "南关厢豆腐坊", "title": "", "faction": "市井百姓", "wallet": 1744, "mood": 73, "jealousy": 12, "scope": "都城", "kind": "commoner"}, {"name": "吕裁缝", "role": "裁缝", "office": "东城裁缝铺", "title": "", "faction": "市井百姓", "wallet": 487, "mood": 70, "jealousy": 27, "scope": "都城", "kind": "commoner"}, {"name": "田农户", "role": "农户", "office": "城外田野", "title": "", "faction": "市井百姓", "wallet": 865, "mood": 75, "jealousy": 5, "scope": "都城", "kind": "commoner"}];
+const LAND=[{"name": "朱元璋", "role": "太祖皇帝 · 坐镇批示", "office": "奉天殿", "title": "太祖皇帝", "faction": "皇室", "wallet": 50000, "mood": 72, "jealousy": 5, "scope": "宫内", "kind": "figure"}, {"name": "马皇后", "role": "孝慈高皇后", "office": "坤宁宫", "title": "孝慈高皇后", "faction": "皇室", "wallet": 20100, "mood": 89, "jealousy": 3, "scope": "宫内", "kind": "figure"}, {"name": "朱标（T）", "role": "皇太子 · 监国理政", "office": "东宫", "title": "皇太子", "faction": "皇室", "wallet": 30000, "mood": 86, "jealousy": 0, "scope": "宫内", "kind": "figure"}, {"name": "朱棣", "role": "四皇子 · 待封藩", "office": "皇子府", "title": "四皇子", "faction": "皇室", "wallet": 25000, "mood": 68, "jealousy": 45, "scope": "皇城", "kind": "figure"}, {"name": "李善长", "role": "韩国公 · 淮西领袖", "office": "韩国公府", "title": "韩国公", "faction": "淮西派", "wallet": 28000, "mood": 64, "jealousy": 55, "scope": "皇城", "kind": "figure"}, {"name": "刘伯温", "role": "诚意伯 · 浙东派", "office": "诚意伯府", "title": "诚意伯", "faction": "浙东派", "wallet": 12000, "mood": 70, "jealousy": 20, "scope": "皇城", "kind": "figure"}, {"name": "徐达", "role": "魏国公 · 大将军", "office": "魏国公府", "title": "魏国公", "faction": "勋贵", "wallet": 26000, "mood": 76, "jealousy": 8, "scope": "皇城", "kind": "figure"}, {"name": "常遇春", "role": "鄂国公 · 先锋大将", "office": "鄂国公府", "title": "鄂国公", "faction": "勋贵", "wallet": 22000, "mood": 78, "jealousy": 25, "scope": "皇城", "kind": "figure"}, {"name": "胡惟庸", "role": "中书省丞相", "office": "中书省", "title": "中书丞相", "faction": "淮西派", "wallet": 24000, "mood": 62, "jealousy": 70, "scope": "皇城", "kind": "figure"}, {"name": "蓝玉", "role": "凉国公 · 先锋骁将", "office": "凉国公府", "title": "凉国公", "faction": "淮西派", "wallet": 21000, "mood": 67, "jealousy": 60, "scope": "皇城", "kind": "figure"}, {"name": "詹同", "role": "吏部尚书", "office": "吏部尚书", "title": "", "faction": "文臣", "wallet": 9000, "mood": 71, "jealousy": 30, "scope": "皇城", "kind": "official"}, {"name": "杨思义", "role": "户部尚书", "office": "户部尚书", "title": "", "faction": "文臣", "wallet": 9500, "mood": 69, "jealousy": 28, "scope": "皇城", "kind": "official"}, {"name": "陶安", "role": "礼部尚书", "office": "礼部尚书", "title": "", "faction": "浙东派", "wallet": 8000, "mood": 74, "jealousy": 18, "scope": "皇城", "kind": "official"}, {"name": "单安仁", "role": "兵部尚书", "office": "兵部尚书", "title": "", "faction": "淮西派", "wallet": 8800, "mood": 70, "jealousy": 35, "scope": "皇城", "kind": "official"}, {"name": "吴琳", "role": "刑部尚书", "office": "刑部尚书", "title": "", "faction": "文臣", "wallet": 8200, "mood": 69, "jealousy": 31, "scope": "皇城", "kind": "official"}, {"name": "汪广洋", "role": "工部尚书", "office": "工部尚书", "title": "", "faction": "淮西派", "wallet": 8600, "mood": 65, "jealousy": 42, "scope": "皇城", "kind": "official"}, {"name": "陈宁", "role": "都察院左都御史", "office": "都察院左都御史", "title": "", "faction": "文臣", "wallet": 7800, "mood": 63, "jealousy": 38, "scope": "皇城", "kind": "official"}, {"name": "毛骧", "role": "锦衣卫指挥使", "office": "锦衣卫指挥使", "title": "", "faction": "皇室", "wallet": 9200, "mood": 60, "jealousy": 48, "scope": "皇城", "kind": "official"}, {"name": "宋濂", "role": "通政使 · 翰林学士承旨", "office": "通政使", "title": "", "faction": "浙东派", "wallet": 7600, "mood": 79, "jealousy": 12, "scope": "皇城", "kind": "official"}, {"name": "汤和", "role": "信国公 · 开国功臣", "office": "信国公府", "title": "信国公", "faction": "淮西派", "wallet": 20000, "mood": 74, "jealousy": 20, "scope": "皇城", "kind": "figure"}, {"name": "邓愈", "role": "卫国公 · 开国功臣", "office": "卫国公府", "title": "卫国公", "faction": "淮西派", "wallet": 19000, "mood": 72, "jealousy": 18, "scope": "皇城", "kind": "figure"}, {"name": "冯胜", "role": "宋国公 · 开国功臣", "office": "宋国公府", "title": "宋国公", "faction": "淮西派", "wallet": 21000, "mood": 66, "jealousy": 40, "scope": "皇城", "kind": "figure"}, {"name": "傅友德", "role": "颍国公 · 开国功臣", "office": "颍国公府", "title": "颍国公", "faction": "淮西派", "wallet": 20000, "mood": 70, "jealousy": 22, "scope": "皇城", "kind": "figure"}, {"name": "沐英", "role": "西平侯 · 宿卫亲军", "office": "西平侯府", "title": "西平侯", "faction": "淮西派", "wallet": 18000, "mood": 73, "jealousy": 15, "scope": "皇城", "kind": "figure"}, {"name": "廖永忠", "role": "德庆侯 · 水军名将", "office": "德庆侯府", "title": "德庆侯", "faction": "淮西派", "wallet": 15000, "mood": 68, "jealousy": 35, "scope": "皇城", "kind": "figure"}, {"name": "华云龙", "role": "淮安侯 · 北伐宿将", "office": "淮安侯府", "title": "淮安侯", "faction": "淮西派", "wallet": 13000, "mood": 67, "jealousy": 30, "scope": "皇城", "kind": "figure"}, {"name": "耿炳文", "role": "长兴侯 · 老将", "office": "长兴侯府", "title": "长兴侯", "faction": "淮西派", "wallet": 14000, "mood": 71, "jealousy": 16, "scope": "皇城", "kind": "figure"}, {"name": "郭英", "role": "武定侯 · 宿卫", "office": "武定侯府", "title": "武定侯", "faction": "淮西派", "wallet": 13500, "mood": 72, "jealousy": 14, "scope": "皇城", "kind": "figure"}, {"name": "吴良", "role": "江阴侯 · 镇江阴", "office": "江阴侯府", "title": "江阴侯", "faction": "淮西派", "wallet": 12000, "mood": 74, "jealousy": 13, "scope": "皇城", "kind": "figure"}, {"name": "吴祯", "role": "靖海侯 · 海防", "office": "靖海侯府", "title": "靖海侯", "faction": "淮西派", "wallet": 12500, "mood": 71, "jealousy": 17, "scope": "皇城", "kind": "figure"}, {"name": "赵庸", "role": "南雄侯", "office": "南雄侯府", "title": "南雄侯", "faction": "淮西派", "wallet": 13000, "mood": 65, "jealousy": 38, "scope": "皇城", "kind": "figure"}, {"name": "王弼", "role": "定远侯", "office": "定远侯府", "title": "定远侯", "faction": "淮西派", "wallet": 12800, "mood": 67, "jealousy": 34, "scope": "皇城", "kind": "figure"}, {"name": "曹震", "role": "景川侯", "office": "景川侯府", "title": "景川侯", "faction": "淮西派", "wallet": 12600, "mood": 65, "jealousy": 36, "scope": "皇城", "kind": "figure"}, {"name": "张翼", "role": "鹤庆侯", "office": "鹤庆侯府", "title": "鹤庆侯", "faction": "淮西派", "wallet": 12200, "mood": 65, "jealousy": 33, "scope": "皇城", "kind": "figure"}, {"name": "朱寿", "role": "舳舻侯", "office": "舳舻侯府", "title": "舳舻侯", "faction": "淮西派", "wallet": 12100, "mood": 67, "jealousy": 31, "scope": "皇城", "kind": "figure"}, {"name": "李新", "role": "崇山侯 · 营造", "office": "崇山侯府", "title": "崇山侯", "faction": "淮西派", "wallet": 12400, "mood": 67, "jealousy": 29, "scope": "皇城", "kind": "figure"}, {"name": "李文忠", "role": "曹国公 · 朱元璋外甥", "office": "曹国公府", "title": "曹国公", "faction": "淮西派", "wallet": 22000, "mood": 71, "jealousy": 19, "scope": "皇城", "kind": "figure"}, {"name": "杨宪", "role": "中书省左丞", "office": "中书省", "title": "", "faction": "浙东派", "wallet": 11000, "mood": 60, "jealousy": 52, "scope": "皇城", "kind": "official"}, {"name": "涂节", "role": "御史中丞", "office": "御史台", "title": "", "faction": "文臣", "wallet": 9000, "mood": 61, "jealousy": 47, "scope": "皇城", "kind": "official"}, {"name": "刘三吾", "role": "翰林学士", "office": "翰林院", "title": "", "faction": "文臣", "wallet": 8800, "mood": 70, "jealousy": 26, "scope": "皇城", "kind": "official"}, {"name": "章溢", "role": "御史中丞 · 浙东四先生", "office": "御史台", "title": "", "faction": "浙东派", "wallet": 9200, "mood": 73, "jealousy": 15, "scope": "皇城", "kind": "official"}, {"name": "叶琛", "role": "行省参政 · 浙东四先生", "office": "行省", "title": "", "faction": "浙东派", "wallet": 8600, "mood": 71, "jealousy": 14, "scope": "皇城", "kind": "official"}, {"name": "郭宁妃", "role": "宁妃 · 郭英之妹", "office": "后宫", "title": "郭宁妃", "faction": "后宫", "wallet": 15000, "mood": 72, "jealousy": 30, "scope": "宫内", "kind": "figure"}, {"name": "李淑妃", "role": "淑妃", "office": "后宫", "title": "李淑妃", "faction": "后宫", "wallet": 14000, "mood": 70, "jealousy": 34, "scope": "宫内", "kind": "figure"}, {"name": "胡充妃", "role": "充妃", "office": "后宫", "title": "胡充妃", "faction": "后宫", "wallet": 13500, "mood": 69, "jealousy": 36, "scope": "宫内", "kind": "figure"}, {"name": "达定妃", "role": "定妃", "office": "后宫", "title": "达定妃", "faction": "后宫", "wallet": 13000, "mood": 71, "jealousy": 28, "scope": "宫内", "kind": "figure"}, {"name": "郭惠妃", "role": "惠妃 · 郭子兴幼女", "office": "后宫", "title": "郭惠妃", "faction": "后宫", "wallet": 14500, "mood": 73, "jealousy": 29, "scope": "宫内", "kind": "figure"}, {"name": "胡顺妃", "role": "顺妃", "office": "后宫", "title": "胡顺妃", "faction": "后宫", "wallet": 12800, "mood": 68, "jealousy": 35, "scope": "宫内", "kind": "figure"}, {"name": "韩妃", "role": "韩妃", "office": "后宫", "title": "韩妃", "faction": "后宫", "wallet": 12000, "mood": 70, "jealousy": 27, "scope": "宫内", "kind": "figure"}, {"name": "余妃", "role": "余妃", "office": "后宫", "title": "余妃", "faction": "后宫", "wallet": 11800, "mood": 69, "jealousy": 26, "scope": "宫内", "kind": "figure"}, {"name": "杨妃", "role": "杨妃", "office": "后宫", "title": "杨妃", "faction": "后宫", "wallet": 11500, "mood": 68, "jealousy": 25, "scope": "宫内", "kind": "figure"}, {"name": "周妃", "role": "周妃", "office": "后宫", "title": "周妃", "faction": "后宫", "wallet": 11200, "mood": 67, "jealousy": 24, "scope": "宫内", "kind": "figure"}, {"name": "赵贵妃", "role": "贵妃", "office": "后宫", "title": "赵贵妃", "faction": "后宫", "wallet": 14200, "mood": 71, "jealousy": 32, "scope": "宫内", "kind": "figure"}, {"name": "葛丽妃", "role": "丽妃", "office": "后宫", "title": "葛丽妃", "faction": "后宫", "wallet": 11000, "mood": 68, "jealousy": 23, "scope": "宫内", "kind": "figure"}, {"name": "王掌柜", "role": "茶馆掌柜", "office": "西市茶馆", "title": "", "faction": "市井百姓", "wallet": 1552, "mood": 68, "jealousy": 22, "scope": "都城", "kind": "commoner"}, {"name": "李铁匠", "role": "铁匠", "office": "东市铁匠铺", "title": "", "faction": "市井百姓", "wallet": 1242, "mood": 72, "jealousy": 15, "scope": "都城", "kind": "commoner"}, {"name": "张渔翁", "role": "渔翁", "office": "北湖渔船", "title": "", "faction": "市井百姓", "wallet": 543, "mood": 80, "jealousy": 6, "scope": "都城", "kind": "commoner"}, {"name": "刘绣娘", "role": "绣娘", "office": "南关厢绣坊", "title": "", "faction": "市井百姓", "wallet": 1035, "mood": 78, "jealousy": 25, "scope": "都城", "kind": "commoner"}, {"name": "陈药铺", "role": "药铺郎中", "office": "西市药铺", "title": "", "faction": "市井百姓", "wallet": 348, "mood": 74, "jealousy": 10, "scope": "都城", "kind": "commoner"}, {"name": "赵屠户", "role": "屠户", "office": "东市肉铺", "title": "", "faction": "市井百姓", "wallet": 1714, "mood": 70, "jealousy": 18, "scope": "都城", "kind": "commoner"}, {"name": "孙书生", "role": "赶考书生", "office": "贡院街", "title": "", "faction": "市井百姓", "wallet": 865, "mood": 66, "jealousy": 40, "scope": "都城", "kind": "commoner"}, {"name": "周船家", "role": "船家", "office": "护城河渡口", "title": "", "faction": "市井百姓", "wallet": 1893, "mood": 73, "jealousy": 9, "scope": "都城", "kind": "commoner"}, {"name": "吴织户", "role": "织户", "office": "南关厢织坊", "title": "", "faction": "市井百姓", "wallet": 604, "mood": 73, "jealousy": 19, "scope": "都城", "kind": "commoner"}, {"name": "郑脚夫", "role": "脚夫", "office": "南门石桥", "title": "", "faction": "市井百姓", "wallet": 604, "mood": 64, "jealousy": 24, "scope": "都城", "kind": "commoner"}, {"name": "钱账房", "role": "钱庄账房", "office": "东市钱庄", "title": "", "faction": "市井百姓", "wallet": 475, "mood": 69, "jealousy": 36, "scope": "都城", "kind": "commoner"}, {"name": "冯厨子", "role": "酒楼厨子", "office": "西市酒楼", "title": "", "faction": "市井百姓", "wallet": 1257, "mood": 77, "jealousy": 14, "scope": "都城", "kind": "commoner"}, {"name": "褚更夫", "role": "更夫", "office": "中轴御道", "title": "", "faction": "市井百姓", "wallet": 678, "mood": 62, "jealousy": 8, "scope": "都城", "kind": "commoner"}, {"name": "卫花匠", "role": "花匠", "office": "北湖花圃", "title": "", "faction": "市井百姓", "wallet": 1500, "mood": 78, "jealousy": 7, "scope": "都城", "kind": "commoner"}, {"name": "蒋货郎", "role": "货郎", "office": "棋盘街坊", "title": "", "faction": "市井百姓", "wallet": 1381, "mood": 77, "jealousy": 27, "scope": "都城", "kind": "commoner"}, {"name": "沈塾师", "role": "私塾先生", "office": "东城私塾", "title": "", "faction": "市井百姓", "wallet": 1298, "mood": 79, "jealousy": 16, "scope": "都城", "kind": "commoner"}, {"name": "韩木匠", "role": "木匠", "office": "西城木作坊", "title": "", "faction": "市井百姓", "wallet": 642, "mood": 72, "jealousy": 13, "scope": "都城", "kind": "commoner"}, {"name": "杨瓦匠", "role": "瓦匠", "office": "南关厢窑场", "title": "", "faction": "市井百姓", "wallet": 704, "mood": 68, "jealousy": 19, "scope": "都城", "kind": "commoner"}, {"name": "秦猎户", "role": "猎户", "office": "青山脚下", "title": "", "faction": "市井百姓", "wallet": 897, "mood": 74, "jealousy": 11, "scope": "都城", "kind": "commoner"}, {"name": "尤陶匠", "role": "陶匠", "office": "东市陶坊", "title": "", "faction": "市井百姓", "wallet": 450, "mood": 73, "jealousy": 16, "scope": "都城", "kind": "commoner"}, {"name": "许酒肆", "role": "酒肆老板娘", "office": "西市酒肆", "title": "", "faction": "市井百姓", "wallet": 1763, "mood": 76, "jealousy": 30, "scope": "都城", "kind": "commoner"}, {"name": "何豆腐", "role": "豆腐坊主", "office": "南关厢豆腐坊", "title": "", "faction": "市井百姓", "wallet": 1744, "mood": 73, "jealousy": 12, "scope": "都城", "kind": "commoner"}, {"name": "吕裁缝", "role": "裁缝", "office": "东城裁缝铺", "title": "", "faction": "市井百姓", "wallet": 487, "mood": 70, "jealousy": 27, "scope": "都城", "kind": "commoner"}, {"name": "田农户", "role": "农户", "office": "城外田野", "title": "", "faction": "市井百姓", "wallet": 865, "mood": 75, "jealousy": 5, "scope": "都城", "kind": "commoner"}, {"name": "周娘子", "role": "茶馆娘子", "office": "河畔茶馆", "title": "", "faction": "市井百姓", "wallet": 920, "mood": 76, "jealousy": 10, "scope": "都城", "kind": "commoner"}, {"name": "林娘子", "role": "布庄娘子", "office": "东市布庄", "title": "", "faction": "市井百姓", "wallet": 1100, "mood": 74, "jealousy": 12, "scope": "都城", "kind": "commoner"}, {"name": "苏娘子", "role": "药铺娘子", "office": "西市药铺", "title": "", "faction": "市井百姓", "wallet": 860, "mood": 78, "jealousy": 6, "scope": "都城", "kind": "commoner"}, {"name": "陈娘子", "role": "酒楼娘子", "office": "秦淮酒楼", "title": "", "faction": "市井百姓", "wallet": 1250, "mood": 75, "jealousy": 14, "scope": "都城", "kind": "commoner"}, {"name": "赵娘子", "role": "夜市摊娘子", "office": "秦淮夜市", "title": "", "faction": "市井百姓", "wallet": 780, "mood": 77, "jealousy": 8, "scope": "都城", "kind": "commoner"}, {"name": "沈娘子", "role": "绣坊娘子", "office": "南关厢绣坊", "title": "", "faction": "市井百姓", "wallet": 990, "mood": 79, "jealousy": 7, "scope": "都城", "kind": "commoner"}];
 let S;try{S=JSON.parse(localStorage.getItem('hqweb')||'{}')}catch(e){S={}} if(!S||typeof S!=='object')S={};S.treasury??=274900;S.year??=1;S.evidence??=43;S.chat??=[];S.sys??=["洪武开朝，百官列班奉天殿","锦衣卫立案查胡惟庸，证据43/100"];
 // 存档清洗：旧档/坏档/云导入字段类型不对也不白屏
 const _num=(v,d)=>Number.isFinite(+v)?+v:d,_arr=v=>Array.isArray(v)?v:[],_obj=v=>(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
 S.treasury=_num(S.treasury,274900);S.year=Math.max(1,Math.floor(_num(S.year,1)));S.day=Math.min(364,Math.max(0,Math.floor(_num(S.day,0))));S.evidence=Math.min(100,Math.max(0,_num(S.evidence,43)));S.prestige=Math.min(100,Math.max(0,_num(S.prestige,60)));S.strife=Math.min(100,Math.max(0,_num(S.strife,38)));S.shadowEv=Math.min(100,Math.max(0,_num(S.shadowEv,20)));
 S.chat=_arr(S.chat);S.sys=_arr(S.sys);S.offChat=_arr(S.offChat);S.courtDone=_arr(S.courtDone);S.jinyiLog=_arr(S.jinyiLog);S.shadowLog=_arr(S.shadowLog);S.brainLog=_arr(S.brainLog);S.eastTasks=_arr(S.eastTasks);S.summonLog=_arr(S.summonLog);
-S.done=_obj(S.done);S.llm=_obj(S.llm);S.war=_obj(S.war);S.eco=_obj(S.eco);S.harem=_obj(S.harem);S.qinhuai=_obj(S.qinhuai);S.cloud=_obj(S.cloud);S.brains=_obj(S.brains);
+S.done=_obj(S.done);S.doneSpan=_obj(S.doneSpan);S.llm=_obj(S.llm);S.war=_obj(S.war);S.eco=_obj(S.eco);S.harem=_obj(S.harem);S.qinhuai=_obj(S.qinhuai);S.cloud=_obj(S.cloud);S.brains=_obj(S.brains);
 if(!Number.isFinite(S.lastReal)||S.lastReal<=0)S.lastReal=Date.now();
 delete S.throneEnd;if(Array.isArray(S.sys))S.sys=S.sys.filter(m=>!/王座|地府|十殿|殿王/.test(m));S.done??={};S.llm??={mode:'relay',endpoint:'',model:'虚拟中转真模型',key:''};if(S.llm.mode==='local'&&!S.llm.userLocal){S.llm.mode='relay';S.llm.model='虚拟中转真模型'}
 S.war??={stage:0,troops:120000,grain:80,morale:72,intel:40,log:['洪武元年，徐达常遇春奉旨北伐，兵出南京。']};
@@ -180,7 +180,7 @@ S.qinhuai??={heat:52,log:['秦淮河灯火初上，画舫酒楼茶馆夜市开�
 S.eco??={tax:10,prices:{粮价:32,布价:18,盐价:26,茶价:41,铁价:55},shops:24,log:['东市西市开市，物价平稳。']};
 S.harem??={favor:{},support:{'朱标（T）':72,'朱棣':38,'朱樉':30,'朱棡':28},east:45,log:['马皇后坐镇坤宁宫，后宫安稳；东宫是正统。']};
 S.cloud.url??='';S.cloud.token??='';S.prestige??=60;S.war.stage??=0;S.war.troops??=120000;S.war.grain??=80;S.war.morale??=72;S.war.intel??=40;S.war.log=_arr(S.war.log);S.qinhuai.heat??=52;S.qinhuai.log=_arr(S.qinhuai.log);S.eco.tax??=10;S.eco.prices=_obj(S.eco.prices);['粮价','布价','盐价','茶价','铁价'].forEach(k=>S.eco.prices[k]=_num(S.eco.prices[k],30));S.eco.shops=Math.min(80,_num(S.eco.shops,24));S.eco.log=_arr(S.eco.log);S.harem.favor=_obj(S.harem.favor);S.harem.support=_obj(S.harem.support);[['朱标（T）',72],['朱棣',38],['朱樉',30],['朱棡',28]].forEach(([k,v])=>S.harem.support[k]=_num(S.harem.support[k],v));S.harem.east??=45;S.harem.log=_arr(S.harem.log);S.llm.mode??='relay';
-S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const dayKey=k=>k+S.year+'_'+(S.day||0);const onceDay=k=>{const key=dayKey(k);if(S.done[key])return false;S.done[key]=1;return true};
+S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const dayKey=k=>k+S.year+'_'+(S.day||0);const onceDay=k=>{const key=dayKey(k);if(S.done[key])return false;S.done[key]=1;return true};const absDay=()=>S.year*365+(S.day||0);const onceSpan=(k,days)=>{S.doneSpan=S.doneSpan||{};const now=absDay();if(S.doneSpan[k]!=null&&now-S.doneSpan[k]<days)return false;S.doneSpan[k]=now;return true};const MONTH_DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];function monthDom(day){let d=Math.max(0,Math.min(364,day||0));for(let m=0;m<12;m++){if(d<MONTH_DAYS[m])return{month:m+1,dom:d+1};d-=MONTH_DAYS[m]}return{month:12,dom:31}}
 const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.slice(0,12);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
 let night=(new Date().getHours()>=21||new Date().getHours()<5);document.body.classList.toggle('night',night);
@@ -191,18 +191,18 @@ iconsR.innerHTML=FEATURES.slice(10).map(f=>`<button onclick="show('${f[0]}')">${
 function gameNow(){const mins=(Date.now()-(S.lastReal||Date.now()))/60000;const add=Math.floor(mins);
  if(add>0){S.lastReal=(S.lastReal||Date.now())+add*60000;advanceDays(add)}
  const frac=((Date.now()-(S.lastReal||Date.now()))/60000)%1;const hour=frac*24;
- return {day:S.day||0,hour,month:Math.min(12,Math.floor((S.day||0)/30)+1),dom:Math.min(30,(S.day||0)%30+1)}}
+ const md=monthDom(S.day||0);return {day:S.day||0,hour,month:md.month,dom:md.dom}}
 function advanceDays(n){const cap=Math.min(n,3650);let taxGain=0;
  for(let i=0;i<cap;i++){S.day=(S.day||0)+1;
   if(S.day>=365){S.day=0;S.year++;S.courtDone=[];
    const ev=(typeof HISTORY!=='undefined'&&HISTORY[S.year])||'天下渐安，史书续写。';
    S.sys.unshift('洪武'+S.year+'年到：'+ev)}
-  if(S.day%30===0&&S.eco){const g=Math.round(S.eco.shops*S.eco.tax*2.2);taxGain+=g;S.treasury+=g;
-   Object.keys(S.eco.prices).forEach(k=>{S.eco.prices[k]=Math.max(5,Math.round(S.eco.prices[k]*(0.92+Math.random()*0.16)))})}
-  if(S.war&&S.war.stage>0&&S.war.stage<7&&S.day%10===0)S.war.grain=Math.max(0,S.war.grain-1);
+  if(monthDom(S.day).dom===MONTH_DAYS[monthDom(S.day).month-1]&&S.eco){const g=Math.round(S.eco.shops*S.eco.tax*2.2);taxGain+=g;S.treasury+=g;
+   const _base={'粮价':32,'布价':18,'盐价':26,'茶价':41,'铁价':55};Object.keys(S.eco.prices).forEach(k=>{const b=_base[k]||30;S.eco.prices[k]=Math.max(5,Math.round(S.eco.prices[k]+(b-S.eco.prices[k])*0.18+(Math.random()-0.5)*b*0.12))})}
+  if(S.war&&S.war.stage>0&&S.war.stage<7&&S.day%5===0)S.war.grain=Math.max(0,S.war.grain-1);
   if(typeof opsDaily==='function')opsDaily();
  }
- if(taxGain)S.sys.unshift('市井月税入国库+'+taxGain.toLocaleString()+'两（游戏时间推进）');
+ Object.keys(S.done).forEach(k=>{const m=/_(\d+)$/.exec(k);const y=/^(\d+)_/.exec(k.slice(k.search(/\d/)));if(m&&S.year*365+(S.day||0)-((parseInt((k.match(/(\d+)_(\d+)$/)||[])[1])||S.year)*365+(+m[1]))>400)delete S.done[k]});if(taxGain)S.sys.unshift('市井月税入国库+'+taxGain.toLocaleString()+'两（游戏时间推进）');
  if(n>0)save()}
 function clock(){const g=gameNow();const shi=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"][Math.floor(((g.hour+1)%24)/2)];
  const ke=Math.floor((g.hour%2)*4)+1;
@@ -217,7 +217,7 @@ function hash(str){let h=2166136261;for(const c of str){h^=c.codePointAt(0);h=Ma
 const traj={};let trajLast=Date.now(),trajChipAt=0,summonArrive=null;const tagEls={};
 function courtOn(){try{return typeof court!=='undefined'&&!!court.on}catch(e){return false}}
 function spread(n,b,rx,ry){return [b[0]+(hash(n.name+'px')-.5)*2*rx,b[1]+(hash(n.name+'py')-.5)*2*ry]}
-function isCourtier(n){return n.kind!=='commoner'&&n.faction!=='后宫'&&n.name!=='马皇后'}
+function isCourtier(n){return n.kind!=='commoner'&&n.faction!=='后宫'&&n.name!=='马皇后'&&n.name!=='朱棣'&&!n.child}
 function homePlace(n){
  const fixed={'朱元璋':[[52,35],'乾清宫'],'马皇后':[[54,37],'坤宁宫'],'朱标（T）':[[46,37],'东宫'],'朱棣':[[63,34],'皇子府'],
  '李善长':[[30,70],'韩国公府'],'刘伯温':[[70,68],'诚意伯府'],'徐达':[[34,76],'魏国公府'],'常遇春':[[26,64],'鄂国公府'],
@@ -262,31 +262,33 @@ function qhDest(n,placeId,mode){
 function qhPick(n){
  if(n.kind==='commoner')return hash(n.name+'qhp'+S.day)<0.6?'yeshi':'chaguan';
  if(n.faction==='文臣'||n.faction==='浙东派'||['宋濂','刘伯温','刘三吾','章溢','叶琛'].includes(n.name))return 'chaguan';
- if(n.name==='朱棣'||n.faction==='勋贵')return 'jiulou';
+ if(n.faction==='勋贵')return 'jiulou';
  return hash(n.name+'qhp'+S.day)<0.5?'jiulou':'huafang'}
 function qhGoes(n,threshold){return hash(n.name+'qhgo'+S.day)<threshold}
 function scheduleFor(n,h){
  const s=hash(n.name+'stag')*0.9; // 错峰出发，不一窝蜂
+ if(n.child){const q=homePlace(n);if(h>=7&&h<16)return {mode:'home',x:q.x,y:q.y,place:'家中私塾',key:'school',arriveLabel:'在家中读书习字，年幼不入朝不逛夜市'};return {mode:'home',...q,key:'home',arriveLabel:'在家中歇息'}}
+ if(n.name==='朱棣'){if(h>=6&&h<17){const q=spread(n,[63,34],1.6,1.2);return {mode:'palace',x:q[0],y:q[1],place:'皇子府',key:'study',arriveLabel:'在皇子府读书习武，年幼未就藩'}}const q=homePlace(n);return {mode:'home',...q,key:'home'}}
  if(n.name==='褚更夫'){if(h>=19||h<5){const pts=[[50,46],[50,60],[50,74],[38,62],[62,62]];
    const k=Math.floor(Date.now()/9000)%pts.length;return {mode:'patrol',x:pts[k][0],y:pts[k][1],place:'中轴御道',key:'patrol'+k}}
   const q=homePlace(n);return {mode:'home',...q,key:'home',arriveLabel:'白天在家补觉，夜里打更'}}
- if(n.name==='毛骧'&&(h>=20||h<4)){const pts=[[40,66],[44,72],[36,72],[40,60]];
+ if(n.name==='毛骧'&&(h>=20||h<4)&&(S.day%2===0)){const pts=[[40,66],[44,72],[36,72],[40,60]];
   const k=Math.floor(Date.now()/9000)%pts.length;return {mode:'patrol',x:pts[k][0],y:pts[k][1],place:'胡府外围',key:'patrol'+k}}
  if(n.faction==='后宫'||n.name==='马皇后'){
   if(h<6+s||h>=19){const q=homePlace(n);return {mode:'home',...q,key:'home'}}
   if(h<8+s){const q=spread(n,[54,37],2,1.2);return {mode:'palace',x:q[0],y:q[1],place:'坤宁宫',key:'qing an',arriveLabel:'在坤宁宫向马皇后请安'}}
-  const q=spread(n,[58,32],2.5,1.8);return {mode:'palace',x:q[0],y:q[1],place:'御花园',key:'garden',arriveLabel:'在御花园散步理宫务'}}
+  if((h>=9+s&&h<11+s)||(h>=15+s&&h<17+s)){const q=spread(n,[58,32],2.5,1.8);return {mode:'palace',x:q[0],y:q[1],place:'御花园',key:'garden',arriveLabel:'在御花园散步理宫务'}}const q=homePlace(n);return {mode:'home',...q,key:'home',arriveLabel:'在'+q.place+'理宫务歇息'}}
  if(n.kind==='commoner'){
   if(QH_STAFF[n.name]&&h>=5.5+s&&h<21.2){const q=workPlace(n);return {mode:'work',...q,key:'work-qh',arriveLabel:'在'+q.place+'招呼客人，热闹得很'}}
-  if(h>=5.5+s&&h<18+s){const q=workPlace(n);return {mode:'work',...q,key:'work'}}
-  if(h>=18+s&&h<21.2&&qhGoes(n,0.5))return qhDest(n,qhPick(n));
+  if(h>=5.5+s&&h<18+s&&((S.day+Math.floor(hash(n.name+'rest')*10))%10!==0)){const q=workPlace(n);return {mode:'work',...q,key:'work'}}
+  if(h>=18+s&&h<20.6&&qhGoes(n,0.35))return qhDest(n,qhPick(n));
   const q=homePlace(n);return {mode:'home',...q,key:'home'}}
  // 朝臣：卯时赶赴皇宫上朝 -> 衙门上班 -> 傍晚秦淮市井/回家 -> 夜里回家
  if(h>=4.2+s&&h<8+s){const q=courtPlace(n);return {mode:'court',...q,key:'court'}}
  if(h>=8+s&&h<17+s){const q=workPlace(n);
   return {mode:'work',...q,key:'work',arriveLabel:n.name==='朱元璋'?'在御书房批奏章，看锦衣卫密报':n.name.includes('朱标')?'在东宫监国理政，批阅奏章':''}}
  if(n.name==='毛骧'&&h>=17&&h<20)return {...qhDest(n,'yeshi','patrol'),arriveLabel:'便衣巡秦淮夜市，盯着往来官员百姓'};
- if(h>=17+s&&h<20.6&&!['朱元璋'].includes(n.name)&&!n.name.includes('朱标')&&qhGoes(n,0.55))return qhDest(n,qhPick(n));
+ if(h>=17+s&&h<20.6&&!['朱元璋'].includes(n.name)&&!n.name.includes('朱标')&&qhGoes(n,0.28))return qhDest(n,qhPick(n));
  const q=homePlace(n);return {mode:'home',...q,key:'home'}}
 function desiredFor(n,h){
  const _et=(S.eastTasks||[]).find(t=>t.name===n.name&&['leaving','doing','returning','reporting'].includes(t.phase));
@@ -434,7 +436,7 @@ function brainOf(n){
  if(!S.brains[n.name]){
   const h=k=>Math.round(25+hash(n.name+k)*70);
   const t=TRAIT0[n.name]||[h('amb'),h('loy'),h('gre'),h('cou'),h('wis'),h('kin')];
-  const goal=GOAL0[n.name]||(n.faction==='后宫'?'在后宫站稳，讨皇帝皇后欢心':n.kind==='commoner'?'营生兴旺，日子越过越好，少交点税':'升官保位，在派系里站稳脚跟');
+  const goal=GOAL0[n.name]||(n.child?'读书习字，平安长大':n.faction==='后宫'?'在后宫站稳，讨皇帝皇后欢心':n.kind==='commoner'?'营生兴旺，日子越过越好，少交点税':'升官保位，在派系里站稳脚跟');
   const seed=n.name==='胡惟庸'?'锦衣卫在查我，账目要藏好':n.name==='朱棣'?'大哥是太子，我只能等封藩':'洪武开国，跟着陛下太子有前程';
   S.brains[n.name]={traits:{野心:t[0],忠诚:t[1],贪心:t[2],胆量:t[3],才智:t[4],仁心:t[5]},goal,goalProg:Math.round(hash(n.name+'g')*40),mem:[seed],facts:[],rel:{'朱标（T）':n.kind==='commoner'?65:50},dialogue:[],act:'',actAt:0,decisions:0};
  }
@@ -515,7 +517,7 @@ function brainReply(n,msg,ctx){
  else if(n.name==='蓝玉')core='殿下给臣兵马粮草，臣扫清残元！徐达太稳，机会不等人。';
  else if(n.name==='杨思义')core='国库现银'+S.treasury.toLocaleString()+'两。秋粮入库，免欠税是休养生息，户部账目殿下随时可查。';
  else if(n.name==='陈宁')core='都察院弹劾汪广洋受贿证据确凿。贪风不肃，国库再满也漏。';
- else if(/俸禄|品级|升官|考核|京察/.test(m))core='臣现居'+gradeName(rankOf(n).grade)+'，月俸'+(rankOf(n).grade>=0?SALARY[rankOf(n).grade]:0)+'两，京察考核'+rankOf(n).score+'分。'+(rankOf(n).score>=80?'臣自认勤勉，盼殿下擢升。':rankOf(n).score<=35?'臣惶恐，怕被贬降。':'升降全凭殿下与陛下圣裁。');
+ else if(/俸禄|品级|升官|考核|京察/.test(m))core='臣现居'+gradeName(rankOf(n).grade)+'，月俸'+(rankOf(n).grade>=0?SALARY[rankOf(n).grade]:0)+'两，考满考核'+rankOf(n).score+'分。'+(rankOf(n).score>=80?'臣自认勤勉，盼殿下擢升。':rankOf(n).score<=35?'臣惶恐，怕被贬降。':'升降全凭殿下与陛下圣裁。');
  else if(/天气|下雨|旱|涝|灾|瘟疫/.test(m))core='今日'+ensureOps().weather.cur+'。'+(ensureOps().weather.disaster!=='无'?ensureOps().weather.disaster+'未退，百姓盼赈济，殿下开仓最得民心。':(ensureOps().weather.cur==='晴'?'风调雨顺，是盛世之象。':'天有不测，地方已报备，殿下放心。'));
  else if(/地方|州府|赋税|民心/.test(m)){const p=ensureOps().provinces.slice().sort((a,b)=>a.loyalty-b.loyalty)[0];core='地方十二府，'+p.name+'民心最低（忠诚'+p.loyalty+'）。赋税月入国库，灾年减半，减税安民是长策。'}
  else if(/军队|卫所|兵力|调兵/.test(m)){const w=ensureOps().army.weis.slice().sort((a,b)=>a.grain-b.grain)[0];core='卫所八处，'+w.name+'粮草最紧（'+w.grain+'），'+w.commander+'驻'+w.place+'。拨粮练兵，边关才稳。'}
@@ -565,8 +567,8 @@ function brainDecide(n){
  else if(r<.45&&rivals.length&&t.野心>55){const a=rivals[Math.floor(Math.random()*rivals.length)];b.rel[a.name]=Math.max(0,relOf(n,a.name)-5);a.jealousy=Math.min(100,a.jealousy+2);brainRemember(a,n.name+'暗中排挤我');act='暗中排挤'+a.name}
  else if(r<.7){b.goalProg=Math.min(100,b.goalProg+Math.round(2+t.才智/25));act='推进自己的目标：'+b.goal+'（'+b.goalProg+'%）';
    if(b.goalProg>=100){b.goalProg=55;S.sys.unshift(n.name+'目标达成一程：'+b.goal);brainRemember(n,'目标达成一程：'+b.goal);chat='这一步，总算走成了。'}}
- else if(n.kind==='commoner'){const earn=Math.round((Math.random()-.35)*120);n.wallet=Math.max(0,n.wallet+earn);act=(earn>=0?'营生赚钱+':'营生亏了')+earn+'两';chat=earn>40?'今天生意不错，盼太子轻点税。':''}
- else if(t.贪心>70){n.wallet+=300;act='私下收了一笔孝敬，银子落袋';}
+ else if(n.kind==='commoner'){const earn=Math.round((Math.random()-.4)*60);n.wallet=Math.max(0,n.wallet+earn);act=(earn>=0?'营生赚钱+':'营生亏了')+earn+'两';chat=earn>40?'今天生意不错，盼太子轻点税。':''}
+ else if(t.贪心>70&&n.kind!=='commoner'){n.wallet+=120;if(Math.random()<.25)S.evidence=Math.min(100,S.evidence+1);act='私下收了一笔孝敬，银子落袋（有被盯上的风险）';}
  else{n.mood=Math.max(0,Math.min(100,n.mood+Math.round((Math.random()-.45)*8)));act='处理'+n.office+'事务，心情有起伏';chat=t.忠诚>85?'陛下太子圣明，臣等用心办差。':''}
  b.act=act;b.actAt=Date.now();b.decisions=(b.decisions||0)+1;brainRemember(n,'我决定：'+act);
  S.brainLog.unshift(`${n.name}自主决策：${act}`);S.brainLog=S.brainLog.slice(0,40);
@@ -613,38 +615,38 @@ function powerAct(name,kind,auto){
  const t=brainOf(n).traits;let txt='',amt=0;
  const spend=(a)=>{a=Math.min(a,pw.cap);if(S.treasury<a)return 0;S.treasury-=a;return a};
  if(kind==='money'){
-   if(name==='杨思义'&&Math.random()<.55){amt=1800+Math.round(Math.random()*2200);S.treasury+=amt;txt='户部追缴欠税、盘点盐引，国库+'+amt.toLocaleString()+'两'}
-   else if(name==='毛骧'){const v=pickTarget(n,'greedy');amt=Math.min(pw.cap,Math.max(300,Math.round(v.wallet*.12)));v.wallet-=amt;S.treasury+=amt;v.mood=Math.max(0,v.mood-6);txt='锦衣卫查抄'+v.name+'一笔小贪，赃银'+amt.toLocaleString()+'两入国库'}
+   if(name==='杨思义'&&Math.random()<.55){amt=700+Math.round(Math.random()*1100);S.treasury+=amt;txt='户部追缴欠税、盘点盐引，国库+'+amt.toLocaleString()+'两'}
+   else if(name==='毛骧'){const v=pickTarget(n,'greedy');amt=Math.min(1500,Math.max(200,Math.round(v.wallet*.06)));v.wallet-=amt;S.treasury+=amt;v.mood=Math.max(0,v.mood-6);txt='锦衣卫查抄'+v.name+'一笔小贪，赃银'+amt.toLocaleString()+'两入国库'}
    else{amt=spend(1200+Math.round(Math.random()*pw.cap*.6));if(!amt)return '国库不足，'+name+'调不了钱。';
      const skim=t.贪心>=65?Math.round(amt*.15):0;n.wallet+=skim;txt=name+'以'+pw.post+'实权调拨国库'+amt.toLocaleString()+'两办'+(name==='胡惟庸'?'中书省政务':name==='汪广洋'?'营造工程':'本部事务')+(skim?'（暗中截留'+skim+'两落私囊）':'，账目留档')}
  }else if(kind==='people'){
    const a=pickTarget(n,'ally'),r=pickTarget(n,'rival');
    brainOf(n).rel[a.name]=Math.min(100,relOf(n,a.name)+6);brainOf(a).rel[name]=Math.min(100,relOf(a,name)+5);
    a.mood=Math.min(100,a.mood+4);if(r)r.jealousy=Math.min(100,r.jealousy+3);
-   brainRemember(a,name+'用实权提拔调动了我');S.prestige=Math.min(100,S.prestige+1);
+   brainRemember(a,name+'用实权提拔调动了我');
    txt=name+'行'+pw.post+'调人权：提拔调动'+a.name+'到要害位置'+(r?'，'+r.name+'被晾在一边心生嫉妒':'');
  }else if(kind==='doc'){
    const titles={胡惟庸:'六部奏请批红',杨宪:'中书协批文书',詹同:'官员考核文书',杨思义:'赋税减免文书',陶安:'科举礼制文书',吴琳:'刑狱复核文书',陈宁:'监察奏本',宋濂:'奏章封驳/转呈',刘三吾:'拟诏文稿',李善长:'参议朝政文书'};
    const blocked=name!=='宋濂'&&Math.random()<.12;
    P.docs.unshift({from:name,title:titles[name]||label,status:blocked?'被通政使宋濂封驳':'已批行生效',year:S.year});
    if(blocked){P.influence.宋濂=Math.min(100,(P.influence.宋濂||54)+2);txt=name+'批的「'+(titles[name]||label)+'」被通政使宋濂封驳，退回重拟——批文权也不是一言堂'}
-   else{amt=spend(600+Math.round(Math.random()*1800));S.prestige=Math.min(100,S.prestige+1);
+   else{amt=spend(300+Math.round(Math.random()*900));
      txt=name+'以'+pw.post+'批文权批行「'+(titles[name]||label)+'」，已生效执行'+(amt?'，国库拨'+amt.toLocaleString()+'两':'')}
  }else if(kind==='impeach'){
    const v=name==='陈宁'&&Math.random()<.5?LAND.find(x=>x.name==='汪广洋'):pickTarget(n,'greedy');
-   const fine=Math.min(pw.cap,Math.max(400,Math.round(v.wallet*.15)));v.wallet-=fine;S.treasury+=fine;
+   const fine=brainOf(v).traits.贪心>=55?Math.min(1500,Math.max(200,Math.round(v.wallet*.08))):0;v.wallet-=fine;S.treasury+=fine;
    P.influence[v.name]=Math.max(0,(P.influence[v.name]||40)-8);v.mood=Math.max(0,v.mood-8);v.jealousy=Math.min(100,v.jealousy+4);
-   if(v.name==='胡惟庸')S.evidence=Math.min(100,S.evidence+4);
+   if(v.name==='胡惟庸')S.evidence=Math.min(100,S.evidence+2);
    brainRemember(v,name+'弹劾了我，罚银'+fine+'两');
-   txt=name+'行弹劾权参劾'+v.name+'贪墨，罚银'+fine.toLocaleString()+'两入国库，'+v.name+'权势-8'+(v.name==='胡惟庸'?'，胡案证据+4':'');
+   txt=fine?name+'行弹劾权参劾'+v.name+'贪墨，经核查罚银'+fine.toLocaleString()+'两入国库，'+v.name+'权势-8':name+'弹劾'+v.name+'，核查无实据，驳回不罚银（弹劾须有据）'+(v.name==='胡惟庸'?'，胡案证据+4':'');
  }else if(kind==='arrest'){
-   S.evidence=Math.min(100,S.evidence+3);S.strife=Math.min(100,S.strife+1);
+   S.evidence=Math.min(100,S.evidence+1);S.strife=Math.min(100,S.strife+1);
    txt='毛骧行锦衣卫缉拿权：夜捕胡府递话者审讯，胡案证据+3，内纷争+1';
  }else if(kind==='military'){
    amt=spend(1500+Math.round(Math.random()*2500));S.war.grain=Math.min(100,S.war.grain+6);S.war.morale=Math.min(100,S.war.morale+3);
    txt=name+'行调兵权：调卫所兵马粮草赴边，北伐粮草+6、士气+3'+(amt?'，国库拨'+amt.toLocaleString()+'两':'（国库紧，只调存粮）');
  }else if(kind==='trial'){
-   const v=pickTarget(n,'greedy');const fine=Math.min(pw.cap,Math.max(400,Math.round(v.wallet*.12)));
+   const v=pickTarget(n,'greedy');const fine=brainOf(v).traits.贪心>=55?Math.min(1200,Math.max(200,Math.round(v.wallet*.06))):0;
    v.wallet-=fine;S.treasury+=fine;S.evidence=Math.min(100,S.evidence+2);v.mood=Math.max(0,v.mood-6);
    txt='吴琳行刑部审案权：严审'+v.name+'贪案，罚银'+fine.toLocaleString()+'两入国库，胡案证据+2';
  }else if(kind==='works'){
@@ -705,14 +707,14 @@ function powerPanel(){const PW=ensurePower();
 const OFFICES=[
  {id:'court',name:'奉天殿 · 上朝',img:'court3.jpg',head:'朱元璋',staff:['朱标（T）','胡惟庸','徐达','刘伯温'],desc:'皇帝升座，太子侍立监国，百官列班奏事。',fn:'开朝',go:"show('court')"},
  {id:'east',name:'太子东宫',img:'east.jpg',head:'朱标（T）',staff:['宋濂','刘伯温'],desc:'太子监国班差，传唤大臣问话交办。',fn:'传唤问话',go:"show('east')"},
- {id:'zhongshu',name:'中书省',img:'yamen.jpg',head:'胡惟庸',staff:['杨宪','李善长'],desc:'总领政务，丞相坐镇——权势最盛，也最招疑。',fn:'查中书账目',act:()=>{S.evidence=Math.min(100,S.evidence+4);return '调中书省账目核对，缺口对不上，胡案证据+4。'}},
+ {id:'zhongshu',name:'中书省',img:'yamen.jpg',head:'胡惟庸',staff:['杨宪','李善长'],desc:'总领政务，丞相坐镇——权势最盛，也最招疑。',fn:'查中书账目',act:()=>{S.evidence=Math.min(100,S.evidence+2);return '调中书省账目核对，缺口对不上，胡案证据+4。'}},
  {id:'libu',name:'吏部',img:'yamen.jpg',head:'詹同',staff:['刘三吾'],desc:'铨选官员，补缺任官。',fn:'补齐缺官',act:()=>{S.prestige=Math.min(100,S.prestige+3);return '吏部铨选补官，各府缺员渐齐，威望+3。'}},
  {id:'hubu',name:'户部',img:'yamen.jpg',head:'杨思义',staff:['王掌柜'],desc:'国库钱粮、赋税户口。',fn:'盘国库',act:()=>{return '户部盘库：国库现银'+S.treasury.toLocaleString()+'两，秋粮入库。'}},
  {id:'libu2',name:'礼部',img:'hanlin.jpg',head:'陶安',staff:['宋濂'],desc:'礼制科举，教化天下。',fn:'议科举礼制',act:()=>{S.prestige=Math.min(100,S.prestige+2);return '礼部议定科举礼制，读书人归心，威望+2。'}},
  {id:'bingbu',name:'兵部',img:'yamen.jpg',head:'单安仁',staff:['徐达','常遇春'],desc:'卫所军户、北伐粮草调度。',fn:'调边军粮草',act:()=>{S.war.grain=Math.min(100,S.war.grain+8);return '兵部调度粮草赴边，北伐粮草+8。'}},
- {id:'xingbu',name:'刑部',img:'jinyi.jpg',head:'吴琳',staff:['陈宁'],desc:'刑狱律法，贪官审理。',fn:'严审贪案',act:()=>{S.evidence=Math.min(100,S.evidence+3);return '刑部严审贪案卷宗，胡案证据+3。'}},
+ {id:'xingbu',name:'刑部',img:'jinyi.jpg',head:'吴琳',staff:['陈宁'],desc:'刑狱律法，贪官审理。',fn:'严审贪案',act:()=>{S.evidence=Math.min(100,S.evidence+1);return '刑部严审贪案卷宗，胡案证据+3。'}},
  {id:'gongbu',name:'工部',img:'yamen.jpg',head:'汪广洋',staff:['李新'],desc:'营造水利，城墙码头。',fn:'修城墙码头',act:()=>{if(S.treasury<4000)return '国库不足，工部请先拨款。';S.treasury-=4000;S.eco.shops=Math.min(80,S.eco.shops+2);return '工部修缮城墙码头，国库-4000两，商铺+2。'}},
- {id:'duchayuan',name:'都察院',img:'hanlin.jpg',head:'陈宁',staff:['涂节','章溢'],desc:'监察弹劾，肃清贪风。',fn:'弹劾贪官',act:()=>{S.evidence=Math.min(100,S.evidence+5);return '都察院上弹劾奏本，贪风受挫，胡案证据+5。'}},
+ {id:'duchayuan',name:'都察院',img:'hanlin.jpg',head:'陈宁',staff:['涂节','章溢'],desc:'监察弹劾，肃清贪风。',fn:'弹劾贪官',act:()=>{S.evidence=Math.min(100,S.evidence+2);return '都察院上弹劾奏本，贪风受挫，胡案证据+5。'}},
  {id:'hanlin',name:'翰林院',img:'hanlin.jpg',head:'宋濂',staff:['刘三吾','陶安'],desc:'修史修律，太子讲读。',fn:'听讲读',act:()=>{S.prestige=Math.min(100,S.prestige+3);return '翰林讲读《大明律》，太子威望+3。'}},
  {id:'jinyi',name:'锦衣卫镇抚司',img:'jinyi.jpg',head:'毛骧',staff:['胡惟庸'],desc:'查案缉拿，案卷密档。暗影卫不在此列，无人知晓。',fn:'去案卷',go:"show('jinyi')"},
  {id:'harem',name:'坤宁宫 · 后宫',img:'east.jpg',head:'马皇后',staff:['郭宁妃','赵贵妃'],desc:'皇后坐镇，后妃请安，夺嫡暗流。',fn:'去后宫',go:"show('harem')"}];
@@ -788,7 +790,7 @@ function officePanel(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
  P(sceneHtml(o.img,o.name,people,bubble,curScene.who)+
  `<p style="font-size:13px;opacity:.9">${esc(o.desc)}</p>
  <div class="row"><span>坐镇</span><b>${esc(o.head)} · ${esc(head.role||'')}</b></div>
- <div class="row"><span>正在干什么</span><b>${esc(activity(head))}</b></div>
+ <div class="row"><span>正在干什么</span><b>${esc(activity(head))}</b></div><div class="row"><span>坐镇是否在场</span><b>${trajPlace(head)}</b></div>
  <div class="quick"><button onclick="officeAct('${o.id}')">${esc(o.fn)}</button><button class="alt" onclick="showPerson('${o.head}')">看${esc(o.head)}档案</button><button class="alt" onclick="officesPanel()">← 全部衙门</button></div>
  ${powerHtml(head)}${sceneTalkHtml('在'+o.name+'跟'+curScene.who+'说话…')}`)}
 function officeAct(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
@@ -801,7 +803,7 @@ function showPerson(name){const n=LAND.find(x=>x.name===name);
  const act=activity(n),now=new Date();
  curScene={id:'person',who:n.name,bubble:''};const _off=OFFICES.find(o=>o.head===n.name||(o.staff||[]).includes(n.name));P(sceneHtml(_off?_off.img:(n.faction==='后宫'?'east.jpg':n.kind==='commoner'?'city.jpg':'yamen.jpg'),n.name+' · '+n.office,[n.name],`<b>${esc(n.name)}：</b>${esc(brainThink(n))}`,n.name)+`<div class="portrait"><img loading="lazy" decoding="async" src="${realPortrait(n)}" alt="${esc(n.name)}立绘"></div><h2>${n.name}</h2><div class="row"><span>🔴 实时状态</span><b>${act}</b></div><div class="row"><span>当前位置</span><b>${esc(trajPlace(n))}</b></div><div class="row"><span>更新时间</span><b>${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} 实时</b></div><div class="row"><span>身份</span><b>${n.role||''}</b></div><div class="row"><span>府邸衙门</span><b>${n.office||''}</b></div><div class="row"><span>称号</span><b>${n.title||'无'}</b></div><div class="row"><span>派系</span><b>${n.faction||''}</b></div><div class="row"><span>银两</span><b>${(n.wallet||0).toLocaleString()}两</b></div><div class="row"><span>心情/嫉妒</span><b>${n.mood} / ${n.jealousy}</b></div>${opsPersonHtml(n)}${summonBtn(n)}${powerHtml(n)}${brainHtml(n)}`)}
 
-const CHAT0=[["吴良","市井清清冷冷，盼太子免市税。"],["朱棣","燕王府部务繁忙，朝堂还算安稳。"],["涂节","遇见景川侯头顶金光，心里酸…"],["郭宁妃","国库274,900两，贪风未肃。"]];
+const CHAT0=[["吴良","市井清清冷冷，盼太子免市税。"],["朱棣","大哥监国，我在皇子府读书习武。"],["涂节","景川侯曹震又受赏，心里酸…"],["郭宁妃","宫里用度要省着，贪风未肃。"]];
 function show(k){
  if(k==='court')courtPanel();
  else if(k==='offices')officesPanel();
@@ -810,9 +812,9 @@ function show(k){
  else if(k==='exam')examPanel();
  else if(k==='ops')opsPanel();
  else if(k==='jinyi')jinyiPanel();
- else if(k==='feast')P(`<h2>赐宴群臣</h2><p>${S.done['feast'+S.year]?'今年大宴已设，群臣酒后真言已记入系统播报。':'酒后吐真言：嫉妒、银窖、党争、皇子练兵。'}</p>${S.done['feast'+S.year]?'':'<button onclick="doFeast()">设大宴</button>'}`);
+ else if(k==='feast')P(`<h2>赐宴群臣</h2><p>${'每月至多一宴，酒后吐真言：嫉妒、银窖、党争。'}</p>${'<button onclick="doFeast()">设大宴</button>'}`);
  else if(k==='honor')P(`<h2>封爵授勋</h2><p>${S.honored?'刘伯温已晋诚意侯，名册称号已升级。':'刘伯温诚意伯→诚意侯，称号顶头顶升级。'}</p>${S.honored?'':'<button onclick="doHonor()">封爵</button>'}`);
- else if(k==='tour')P(`<h2>太子巡游都城</h2><p>${S.done['tour'+S.year]?'今年已巡游东市，献宝已入国库。':'东市西市南关厢北湖，百姓跪迎商家献宝。'}</p>${S.done['tour'+S.year]?'':'<button onclick="doTour()">巡游东市</button>'}`);
+ else if(k==='tour')P(`<h2>太子巡游都城</h2><p>${'每月至多巡游一次，东市西市南关厢北湖，百姓跪迎。'}</p>${'<button onclick="doTour()">巡游东市</button>'}`);
  else if(k==='fief')P(`<h2>藩王就藩</h2>${[["朱棣","燕藩·北平","未封王"],["朱樉","秦藩·西安","未登场"],["朱棡","晋藩·太原","未登场"]].map(x=>`<div class="row"><span>${x[0]} ${x[1]}</span><b>${x[2]}</b></div>`).join('')}<button onclick="act('锦衣卫暗查燕藩兵力疑心。')">暗查燕藩</button>`);
  else if(k==='history'){const ev=HISTORY[S.year]||'天下渐安，休养生息，史书续写新章（无后限）。';P(`<h2>历史推演 · 洪武${S.year}年</h2><p>${ev}</p><p>生死抉择节点到时先报太子拍板，逾时按史实。</p><button onclick="advanceYear()">推进一年</button>`)}
  else if(k==='gate')P(`<h2>宫禁报备</h2><p>出宫领牙牌、验牌合符、限时归宫销牌。后妃宫人默认不出宫。</p><div class="row"><span>牙牌状态</span><b>${S.gatePass?'已领牌 · 在外':'未领牌 · 在宫内'}</b></div><button onclick="doGate()">${S.gatePass?'归宫销牌':'报备领牌'}</button>`);
@@ -839,8 +841,8 @@ const MEMORIALS=[
  ["蓝玉","凉国公","奏：请率军北伐，扫清残元。",-15000,"勇是勇，先备粮。太子你看？"],
  ["毛骧","锦衣卫指挥使","密奏：胡惟庸府夜会淮西诸将。",0,"知道了。继续盯着，别打草惊蛇。"],
  ["李善长","韩国公","奏：请厚赏开国功臣，赐田赐宅。",-10000,"赏可以，田不能侵民。减半。"],
- ["宋濂","翰林学士","奏：请修《大明律》，明法度。",-1500,"准。法立了，贪官才怕。"],
- ["詹同","吏部尚书","奏：各府缺官，请铨选补任。",-1000,"准。太子监国，你来定人选。"],
+ ["宋濂","翰林学士","奏：请修《大明律》，明法度。",-70,"准。法立了，贪官才怕。"],
+ ["詹同","吏部尚书","奏：各府缺官，请铨选补任。",-300,"准。太子监国，你来定人选。"],
  ["单安仁","兵部尚书","奏：卫所屯田请减军户徭役。",-4000,"准。军户也是百姓。"]];
 // 朱元璋倾向：[决定, 强弱, 理由, 国库系数] 按其性格——重农休养、恨贪恨结党、疑扩权、边事先备粮
 const ZHU_LEAN={
@@ -869,31 +871,31 @@ function dailyMemorials(){
  const prov=ops?ops.provinces.slice().sort((a,b)=>a.loyalty-b.loyalty)[0]:null;
  const wei=ops?ops.army.weis.slice().sort((a,b)=>a.grain-b.grain)[0]:null;
  const pool=[
-  ["杨思义","户部尚书",`奏：今日国库现银${S.treasury.toLocaleString()}两，各府赋税陆续入库，请核准今日拨付六部经费。`,-1200,"准。账目要清，一文不许糊涂。",["准","中","国库账目他最上心，拨付可以，贪墨不行。",1]],
-  ["徐达","魏国公",`奏：北边哨探回报，残元小股骑兵在边外游荡，请增派夜巡哨骑。`,-900,"准。哨骑加派，边关耳目不能瞎。",["准","强","边关是命门，哨探先行他从不含糊。",1]],
+  ["杨思义","户部尚书",`奏：今日国库现银${S.treasury.toLocaleString()}两，各府赋税陆续入库，请核准今日拨付六部经费。`,-80,"准。账目要清，一文不许糊涂。",["准","中","国库账目他最上心，拨付可以，贪墨不行。",1]],
+  ["徐达","魏国公",`奏：北边哨探回报，残元小股骑兵在边外游荡，请增派夜巡哨骑。`,-70,"准。哨骑加派，边关耳目不能瞎。",["准","强","边关是命门，哨探先行他从不含糊。",1]],
   ["毛骧","锦衣卫指挥使",`密奏：胡案证据现${S.evidence}/100，昨夜胡府又有客到，名单已记下。`,0,"知道了。继续盯着，别打草惊蛇。",["留中","强","密奏只进不出，继续盯着不打草惊蛇。",0]],
   ["陈宁","左都御史",`弹劾：有小吏借市税之名多收摊银，请严查今日市集账目。`,700,"查！多收一文，罚他十文。",["准","强","贪官是他最恨的，小吏也不放过。",1]],
   ["刘伯温","诚意伯",`奏：${prov?prov.name+'民心'+prov.loyalty+'，为各府最低，':'地方民心有起伏，'}请减免一成杂税安民。`,-1500,"准。民心比银子金贵。",["准","强","出身农家，最恨逼税逼反百姓。",1]],
-  ["詹同","吏部尚书",`奏：今日铨选候补官员三人，履历已呈，请太子定夺任用。`,-300,"准。太子监国，你来定人选，朕看结果。",["准","中","缺官要补，人选让太子练手定。",1]],
-  ["陶安","礼部尚书",`奏：贡院街书生云集，请增设讲学席位，安读书人之心。`,-500,"准。读书人要用起来。",["准","中","开科取士充实朝班，他乐见读书人入朝。",1]],
-  ["单安仁","兵部尚书",wei?`奏：${wei.name}粮草${wei.grain}，为各卫最低，请今日调粮补给。`:`奏：卫所粮草请按月核发，勿误军心。`,-1100,"准。粮草先行，边关不能饿着。",["准","强","军户也是百姓，粮草不能断。",1]],
+  ["詹同","吏部尚书",`奏：今日铨选候补官员三人，履历已呈，请太子定夺任用。`,-60,"准。太子监国，你来定人选，朕看结果。",["准","中","缺官要补，人选让太子练手定。",1]],
+  ["陶安","礼部尚书",`奏：贡院街书生云集，请增设讲学席位，安读书人之心。`,-80,"准。读书人要用起来。",["准","中","开科取士充实朝班，他乐见读书人入朝。",1]],
+  ["单安仁","兵部尚书",wei?`奏：${wei.name}粮草${wei.grain}，为各卫最低，请今日调粮补给。`:`奏：卫所粮草请按月核发，勿误军心。`,-90,"准。粮草先行，边关不能饿着。",["准","强","军户也是百姓，粮草不能断。",1]],
   ["吴琳","刑部尚书",`奏：刑部积案十余件，多为田宅纠纷，请限期十日审结。`,200,"准。案子拖着，百姓就骂朝廷。",["准","中","法度要明，积案要清。",1]],
-  ["汪广洋","工部尚书",`奏：城墙东段砖石松动，请拨款修缮，免得雨季塌方。`,-1300,"准。城墙是脸面，也是命。",["准","中","营造可以，账目须清。",1]],
+  ["汪广洋","工部尚书",`奏：城墙东段砖石松动，请拨款修缮，免得雨季塌方。`,-90,"准。城墙是脸面，也是命。",["准","中","营造可以，账目须清。",1]],
   ["宋濂","翰林学士",`奏：《大明律》今日又成一卷，请颁行各府衙门张贴。`,-400,"准。法立了，贪官才怕。",["准","强","立《大明律》明法度，正合他治贪的路子。",1]],
-  ["胡惟庸","中书丞相",`奏：中书省今日政务繁重，请增派书吏十人协理文书。`,-600,"哼。书吏也要增？先留中，朕看看。",["留中","强","中书省扩人，他疑心是结党扩权，先压着看。",0]],
-  ["李善长","韩国公",`奏：淮西老功臣多有旧伤，请太医定期巡诊，以安功臣之心。`,-800,"准。功臣的伤，是替大明受的。",["准","中","赏功臣可以，但不能侵民。",0.5]],
-  ["蓝玉","凉国公",`奏：京营操练已毕，请准臣率部出城演武，震慑宵小。`,-700,"勇是勇，演武可以，出征先备粮。",["留中","中","他怕蓝玉冒进，先压着。",0]],
+  ["胡惟庸","中书丞相",`奏：中书省今日政务繁重，请增派书吏十人协理文书。`,-100,"哼。书吏也要增？先留中，朕看看。",["留中","强","中书省扩人，他疑心是结党扩权，先压着看。",0]],
+  ["李善长","韩国公",`奏：淮西老功臣多有旧伤，请太医定期巡诊，以安功臣之心。`,-120,"准。功臣的伤，是替大明受的。",["准","中","赏功臣可以，但不能侵民。",0.5]],
+  ["蓝玉","凉国公",`奏：京营操练已毕，请准臣率部出城演武，震慑宵小。`,-120,"勇是勇，演武可以，出征先备粮。",["留中","中","他怕蓝玉冒进，先压着。",0]],
   ["杨思义","户部尚书",`奏：市井粮价${S.eco&&S.eco.prices?S.eco.prices.粮价:32}文，盐价${S.eco&&S.eco.prices?S.eco.prices.盐价:26}文，请开常平仓平价。`,-1000,"准。粮价稳，天下稳。",["准","强","休养生息是他的本意。",1]],
   ["陈宁","左都御史",`奏：都察院今日查访秦淮市集，摊税账目有出入，请派员复核。`,500,"查。市井的账，也一文不能贪。",["准","强","贪风不肃，国库再满也漏。",1]]];
  // 经典大奏轮换进每日朝会（金额按日常规模折算，不天天掏空国库）
- const classic=MEMORIALS.map(m=>[m[0],m[1],m[2],Math.round(m[3]*0.15),m[4],null]);
+ const classic=(S.day%30<3)?MEMORIALS.map(m=>[m[0],m[1],m[2],Math.round(m[3]*0.06),m[4],null]):[]; // 经典大奏只在月初大朝轮换，日常奏事金额小
  const all=pool.concat(classic);
  const picked=[],used=new Set();
  for(let i=0;picked.length<5&&i<60;i++){
   const m=all[Math.floor(rnd(i)*all.length)];
   const key=m[0]+m[2].slice(0,14);
   if(used.has(key))continue;used.add(key);picked.push(m)}
- return picked}
+ return picked.map(m=>[m[0],m[1],m[2],Math.round(m[3]*0.25),m[4],m[5]])} // 日常朝会是例行拨付，金额按日常规模，不天天掏空国库
 function courtTodayLeft(){
  const key=courtDayKey()+'-';
  return dailyMemorials().filter(m=>!S.courtDone.includes(key+m[0]+m[2].slice(0,14)))}
@@ -921,7 +923,7 @@ function moveToCourt(){
  const cc=document.getElementById('courtCount');if(cc)cc.textContent='百官正往奉天殿列班…';
 }
 function startCourt(){
- if(court.on)return;
+ if(court.on)return;const _h=gameNow().hour;if(_h>=21||_h<4){feed('sys','🌙 夜深宫禁，百官已归府歇息。明日卯时再朝（游戏时间约1分钟一天）。');return}
  // 清掉旧的一年一次记录与过往日期，只留最近7天
  const _abs=S.year*365+(S.day||0);
  S.courtDone=(S.courtDone||[]).filter(k=>{const m=/^d(\d+)-/.exec(k);return m&&_abs-(+m[1])<7});
@@ -1008,15 +1010,15 @@ function jinyiPanel(){evidenceTick();
  ${S.shadowVerdict?'<p><b style="color:#ffd700">最终范本已呈：胡惟庸结党藏银属实，另有暗窖一处；锦衣卫内递话者已锁定。此档只存皇帝太子处，永不外泄。</b></p>':`<button onclick="shadowPush()">暗影卫密查</button> <button class="alt" onclick="shadowVerdict()">呈最终范本</button>`}
  <p style="margin-top:10px"><b>密档</b>（不进世界聊天、不进系统播报）</p>
  ${S.shadowLog.map(x=>`<div class="msg">🌑 ${x[0]} · ${esc(x[1])}</div>`).join('')}`)}
-function pushCase(){if(S.raided)return;const roll=hash('case'+Date.now());
+function pushCase(){if(S.raided)return;if(!onceSpan('pushCase',3)){jlog('查案须循序取证，三日后再推进，免得打草惊蛇。');save();show('jinyi');return}const roll=hash('case'+Date.now());
  if(S.strife>=60&&roll<0.4){S.evidence=Math.max(0,S.evidence-6);S.strife=Math.min(100,S.strife+6);jlog('内斗泄密：有人给胡府递话，证据被销毁一部分（-6），纷争加剧。')}
- else{S.evidence=Math.min(100,S.evidence+12);S.strife=Math.min(100,S.strife+4);jlog('推进查案，证据+12。镇抚司与千户所争功，纷争+4。')}
+ else{S.evidence=Math.min(100,S.evidence+7);S.strife=Math.min(100,S.strife+3);jlog('推进查案，证据+7。镇抚司与千户所争功，纷争+3。')}
  S.evidenceAt=Date.now();save();show('jinyi')}
-function purgeJinyi(){if(S.strife<20){jlog('太子整顿锦衣卫，内部已无大纷争。');save();show('jinyi');return}
+function purgeJinyi(){if(!onceSpan('purgeJinyi',7)){jlog('刚整顿过，七日后再整顿，免得人心惶惶。');save();show('jinyi');return}if(S.strife<20){jlog('太子整顿锦衣卫，内部已无大纷争。');save();show('jinyi');return}
  S.strife=Math.max(0,S.strife-25);jlog('太子整顿锦衣卫，申斥争功递话者，纷争-25。');save();show('jinyi')}
-function shadowPush(){if(S.shadowVerdict)return;S.shadowEv=Math.min(100,S.shadowEv+16);
+function shadowPush(){if(S.shadowVerdict)return;if(!onceSpan('shadowPush',7)){slog('暗查须潜伏，七日后再动，免得暴露。');save();show('jinyi');return}S.shadowEv=Math.min(100,S.shadowEv+12);
  const finds=['摸清胡府暗窖位置','截获淮西结党名单一份','查实锦衣卫内递话者身份','核对中书省账目，真账在手','盯住胡惟庸夜会诸将，记下时辰人名'];
- slog('密查进展+16：'+finds[Math.floor(hash('sh'+S.shadowEv+Date.now())*finds.length)]+'。无人察觉。');
+ slog('密查进展+12：'+finds[Math.floor(hash('sh'+S.shadowEv+Date.now())*finds.length)]+'。无人察觉。');
  save();show('jinyi')}
 function shadowVerdict(){if(S.shadowEv<60){slog('太子索最终范本，暗影卫回：暗查'+S.shadowEv+'/60，还差'+(60-S.shadowEv)+'，不敢妄呈。');save();show('jinyi');return}
  S.shadowVerdict=true;S.strife=Math.max(0,S.strife-30);
@@ -1026,7 +1028,7 @@ function shadowVerdict(){if(S.shadowEv<60){slog('太子索最终范本，暗影�
 
 // ===== 太子东宫班差 · 传唤人 =====
 let summonPick='';
-function canSummon(n){return n&&n.name!=='朱元璋'&&n.name!=='马皇后'&&!n.name.includes('朱标')&&n.faction!=='后宫'&&!activeErrand(n.name)}
+function canSummon(n){return n&&!n.child&&n.name!=='朱元璋'&&n.name!=='马皇后'&&!n.name.includes('朱标')&&n.faction!=='后宫'&&!activeErrand(n.name)}
 function summonBtn(n){
  if(!canSummon(n))return `<p style="font-size:12px;opacity:.75">${n.name==='朱元璋'||n.name==='马皇后'?'父皇母后不能传唤，太子只能去请安奏对。':n.faction==='后宫'?'后妃宫禁森严，太子不私传。':'太子本人就在东宫班差。'}</p>`;
  const _ae=activeErrand(n.name);if(_ae)return `<p style="font-size:12px">🧾 正在办太子差事：${esc(errandStage(_ae))}（${_ae.progress}%）</p><button onclick="show('east')">🏯 去东宫看差事进度</button>`;
@@ -1094,11 +1096,11 @@ function startEastErrand(n,taskText){
 function errandEffect(t){
  if(t.effectDone)return t.result;t.effectDone=true;
  const n=personByName(t.name),task=t.task;let r='';
- if(/胡惟庸|查|贪|账|证据|结党/.test(task)&&!/国库|税/.test(task)){const g=3+Math.round(hash(t.id)*4);S.evidence=Math.min(100,S.evidence+g);r='查得实据，胡案证据+'+g+'（现'+S.evidence+'/100），相关账册已封存带回'}
- else if(/国库|税|银|钱|粮价/.test(task)){const g=1500+Math.round(hash(t.id)*2500);S.treasury+=g;r='盘清账目追回欠银，国库+'+g.toLocaleString()+'两（现'+S.treasury.toLocaleString()+'两）'}
+ if(/胡惟庸|查|贪|账|证据|结党/.test(task)&&!/国库|税/.test(task)){const g=n.kind==='commoner'?0:2+Math.round(hash(t.id)*3);S.evidence=Math.min(100,S.evidence+g);r='查得实据，胡案证据+'+g+'（现'+S.evidence+'/100），相关账册已封存带回'}
+ else if(/国库|税|银|钱|粮价/.test(task)){const g=n.kind==='commoner'?200+Math.round(hash(t.id)*400):800+Math.round(hash(t.id)*1500);S.treasury+=g;r='盘清账目追回欠银，国库+'+g.toLocaleString()+'两（现'+S.treasury.toLocaleString()+'两）'}
  else if(/兵|边关|北伐|粮草|卫所|军/.test(task)){S.war.grain=Math.min(100,S.war.grain+6);S.war.morale=Math.min(100,S.war.morale+3);r='卫所粮草册核清，边军粮草+6、士气+3'}
- else if(/市|百姓|秦淮|商|摊|民情/.test(task)){S.prestige=Math.min(100,S.prestige+3);S.eco.shops=Math.min(80,S.eco.shops+1);r='走访街坊问清民情，太子威望+3，商铺+1，百姓念太子好'}
- else if(/修|城墙|码头|水利|营造/.test(task)){S.eco.shops=Math.min(80,S.eco.shops+2);r='工程勘看完毕已开工，商铺+2，工期账目清楚'}
+ else if(/市|百姓|秦淮|商|摊|民情/.test(task)){S.prestige=Math.min(100,S.prestige+1);r='走访街坊问清民情，太子威望+1，百姓念太子好'}
+ else if(/修|城墙|码头|水利|营造/.test(task)){r='工程勘看完毕已开工，工期账目清楚（营造须时日，不一日添商铺）'}
  else if(/科举|读书|状元|修律|礼制/.test(task)){S.prestige=Math.min(100,S.prestige+3);r='章程议定卷宗齐备，太子威望+3，读书人归心'}
  else{S.prestige=Math.min(100,S.prestige+2);r='逐项核对办妥，文书齐全，太子威望+2'}
  n.mood=Math.min(100,n.mood+3);
@@ -1169,7 +1171,7 @@ function summonReply(n,type,topic){
  if(type==='交办差事')return `臣领命。「${t||'殿下交办之事'}」臣这就去办，办妥回东宫复命，绝不误事。`;
  return `臣在${n.office}办差，${n.faction}上下还算安稳。${t?'殿下所问「'+t+'」，臣如实回禀，不敢欺瞒。':'殿下有何吩咐，臣知无不言。'}`}
 function doSummon(){
- if(S.summon)return;
+ if(S.summon)return;const _h=gameNow().hour;if(_h>=22||_h<4){S.sys.unshift('🌙 夜深宫禁，东宫不夜召大臣，明日再传。');save();show('east');return}
  const sel=document.getElementById('summonSel'),name=sel?sel.value:summonPick;
  const n=LAND.find(x=>x.name===name);if(!canSummon(n))return;
  const type=document.getElementById('summonType').value;
@@ -1190,7 +1192,7 @@ function doSummon(){
     const pb=document.querySelector('.panelBody h2');if(pb&&/太子东宫/.test(pb.textContent)&&panel.style.display!=='none')eastPanel()}},3500)}
   if(type==='训诫'){n.mood=Math.max(0,n.mood-6);n.jealousy=Math.max(0,n.jealousy-3)}
   S.sys.unshift(`太子传唤${name}到东宫${type}，已跪见回话`);save();refreshTraj();
-  if(panel.style.display!=='none')show('east')};setTimeout(()=>{if(summonArrive)summonArrive()},14000)}
+  if(panel.style.display!=='none')show('east')};setTimeout(()=>{if(summonArrive&&S.summon&&S.summon.status==='coming')S.sys.unshift(name+'路远未到东宫，仍在路上（看地图圆点），不瞬移。')},14000)}
 function dismissSummon(){if(!S.summon)return;const name=S.summon.name;
  if(S.summon.type==='复命'&&S.summon.errandId){const t=(S.eastTasks||[]).find(x=>x.id===S.summon.errandId);
   if(t){t.phase='done';t.status='done';t.progress=100;S.sys.unshift('✅ 太子听完'+name+'复命「'+t.task+'」，差事办结，他退下回衙门')}}
@@ -1208,19 +1210,19 @@ function raid(){if(S.raided){act('胡惟庸府已抄过，案卷封存，不能�
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function sendChat(k='chat'){const v=ci.value.trim();if(!v)return;const arr=k==='officials'?S.offChat:S.chat;arr.push(['太子朱标（圣旨）',v]);
  const mentioned=LAND.find(x=>v.includes(x.name.replace('（T）',''))&&!x.name.includes('朱标'));
- const responder=mentioned||(/税|市|百姓/.test(v)?LAND.find(x=>x.kind==='commoner'):/贪|查|账/.test(v)?LAND.find(x=>x.name==='陈宁'):LAND[Math.floor(Math.random()*20)+3]);
+ const _pool=k==='officials'?LAND.filter(x=>x.kind==='official'||x.kind==='figure'&&x.faction!=='后宫'&&x.name!=='朱元璋'):LAND.filter(x=>!x.child&&x.name!=='朱元璋'&&x.faction!=='后宫');const responder=(mentioned&&_pool.includes(mentioned))?mentioned:(/税|市|百姓/.test(v)&&k!=='officials'?LAND.find(x=>x.kind==='commoner'&&!x.child):/贪|查|账/.test(v)?LAND.find(x=>x.name==='陈宁'):_pool[Math.floor(Math.random()*_pool.length)]);
  if(responder)arr.push([responder.name,await askBrain(responder,v,'世界聊天')]);
  const second=LAND.find(x=>x!==responder&&x.jealousy>=55&&Math.random()<.6);if(second&&k==='chat')arr.push([second.name,await askBrain(second,'太子刚在世界聊天说：「'+v+'」你怎么看？结合你与太子之前的对话回。','世界聊天',{userMsg:v})]);
  arr.push(['群臣','臣等领旨！']);save();show(k)}
-const HISTORY={1:'洪武元年：大明开国，定都南京，北伐中原。',2:'洪武二年：常遇春卒于北伐途中——生死抉择报太子。',3:'洪武三年：大封功臣，李善长韩国公、徐达魏国公。',4:'洪武四年：朱棣封燕王，就藩北平筹备。',10:'洪武十年：朱允炆降生——生死抉择报太子。',13:'洪武十三年：胡惟庸案发——保不保，太子拍板。',15:'洪武十五年：马皇后病重——生死抉择报太子。',25:'洪武二十五年：太子朱标病重——命运节点，太子自决。',26:'洪武二十六年：蓝玉案——保不保，太子拍板。',31:'洪武三十一年：朱元璋驾崩，立储之争——太子拍板。',32:'洪武三十二年：靖难之役将起——改不改走向，太子拍板。'};
-function advanceYear(){S.year++;S.day=0;S.lastReal=Date.now();S.courtDone=[];const ev=HISTORY[S.year]||'天下渐安，史书续写。';S.sys.unshift('历史推进至洪武'+S.year+'年：'+ev);save();clock();show('history')}
-function evidenceTick(){if(S.raided)return;const now=Date.now();if(!S.evidenceAt){S.evidenceAt=now;save();return}const add=Math.floor((now-S.evidenceAt)/600000)*3;if(add>0){S.evidence=Math.min(100,S.evidence+add);S.evidenceAt=now;save()}}
+const HISTORY={1:'洪武元年：大明开国，定都南京，北伐中原。',2:'洪武二年：常遇春卒于北伐途中——生死抉择报太子。',3:'洪武三年：大封功臣与诸王，李善长韩国公、徐达魏国公，朱棣封燕王（尚在京读书，未就藩）。',4:'洪武四年：诸王在京受教，藩地营建筹备。',13:'洪武十三年：胡惟庸案发、罢中书省——保不保，太子拍板；燕王就藩北平。',10:'洪武十年：朱允炆降生——生死抉择报太子。',15:'洪武十五年：马皇后病重——生死抉择报太子。',25:'洪武二十五年：太子朱标病重——命运节点，太子自决。',26:'洪武二十六年：蓝玉案——保不保，太子拍板。',31:'洪武三十一年：朱元璋驾崩，立储之争——太子拍板。',32:'洪武三十二年：靖难之役将起——改不改走向，太子拍板。'};
+function advanceYear(){advanceDays(365);S.lastReal=Date.now();const ev=HISTORY[S.year]||'天下渐安，史书续写。';S.sys.unshift('历史推进一整年至洪武'+S.year+'年'+monthDom(S.day).month+'月：'+ev+'（俸禄赋税科举灾害婚丧均已逐日结算）');S.sys=S.sys.slice(0,60);save();clock();show('history')}
+function evidenceTick(){if(S.raided)return;const now=absDay();if(S.evidenceDay==null){S.evidenceDay=now;save();return}const add=Math.min(3,Math.floor(Math.max(0,now-S.evidenceDay)/10));if(add>0){S.evidence=Math.min(65,S.evidence+add);S.evidenceDay+=add*10;save()}}
 function doExam(){if(S.done['exam'+S.year])return;const names=['练子宁','黄子澄','齐泰','方孝孺','解缙'];S.scholar=names[Math.floor(hash('exam'+S.year)*names.length)];if(act('殿试放榜：状元'+S.scholar+'钦点入朝班，琼林宴国库-1000两。',-1000)){S.done['exam'+S.year]=1;save()}}
-async function doFeast(){if(S.done['feast'+S.year])return;if(!act('赐宴大宴，酒后吐真言，国库-6000两。',-6000))return;S.done['feast'+S.year]=1;LAND.forEach(n=>{if(n.jealousy>40)n.jealousy=Math.min(100,n.jealousy+2)});save();
+async function doFeast(){if(!onceSpan('feast',30))return;if(!act('赐宴大宴，酒后吐真言，国库-6000两。',-6000))return;LAND.forEach(n=>{if(n.jealousy>40)n.jealousy=Math.min(100,n.jealousy+2)});save();
  for(const nm of ['胡惟庸','蓝玉','李善长']){const n=personByName(nm);const r=await askBrain(n,'酒过三巡，说句真心话','赐宴',{record:false});S.sys.unshift('赐宴酒后真言 · '+nm+'：'+r)}save()}
 function doHonor(){if(S.honored)return;S.honored=true;const lb=LAND.find(n=>n.name==='刘伯温');lb.title='诚意侯';lb.role='诚意侯 · 浙东派';save();act('封爵授勋：刘伯温晋诚意侯，称号已升级，旁人嫉妒微升。')}
-function doTour(){if(S.done['tour'+S.year])return;if(act('巡游东市，百姓跪迎，商家献宝入国库+3000两。',3000)){S.done['tour'+S.year]=1;save()}}
-function doGate(){S.gatePass=!S.gatePass;save();act(S.gatePass?'报备领牙牌成功，门卫验牌放行，限时归宫。':'归宫销牌，门卫合符无误。')}
+function doTour(){if(!onceSpan('tourCity',30)){act('太子巡游每月至多一次，莫扰民。');return}if(S.treasury<1000){act('国库不足，巡游仪仗需1000两。');return}S.treasury-=1000;S.prestige=Math.min(100,S.prestige+2);act('巡游东市，百姓跪迎，仪仗-1000两，威望+2（商家献宝不入国库，还之于民）。');save()}
+function doGate(){if(S.gatePass&&S.gateDay!=null&&absDay()-S.gateDay>=1){S.gatePass=false;save();act('牙牌已逾一日自动失效，须重新报备领牌。');return}S.gatePass=!S.gatePass;S.gateDay=S.gatePass?absDay():null;save();act(S.gatePass?'报备领牙牌成功，门卫验牌放行，一日内归宫销牌。':'归宫销牌，门卫合符无误。')}
 
 // ===== 六项：真大模型大脑 / 立绘 / 北伐 / 经济市井 / 后宫夺嫡 / 云存档 + 地图地标 =====
 function portrait(n,size=84){return `<img class="faceImg" src="${avatarSrc(n)}" alt="${esc(n.name)}" loading="lazy">`}
@@ -1266,18 +1268,18 @@ function warPanel(){const w=S.war;P(`<h2>🗡️ 北伐战争 · 徐达常遇春
  <div class="quick"><button onclick="warAct('grain')">筹粮草(-8000两)</button><button onclick="warAct('train')">练兵提士气</button><button onclick="warAct('scout')">驿站探军情</button>
  <button onclick="warAct('advance')">⚔️ 出征推进</button><button class="alt" onclick="warAct('raid')">蓝玉奇袭(险)</button><button class="alt" onclick="warAct('rest')">休整</button></div>
  ${w.log.slice(0,8).map(x=>`<div class="msg">🗡️ ${esc(x)}</div>`).join('')}`)}
-function warAct(a){const w=S.war;if(['grain','train','scout','rest'].includes(a)&&!onceDay('war'+a)){act('今日已办过，明日（游戏时间）再来。');return}const log=t=>{w.log.unshift('洪武'+S.year+'年 '+t);w.log=w.log.slice(0,20);S.sys.unshift('北伐：'+t)};
+function warAct(a){const w=S.war;if((a==='advance'&&!onceSpan('warAdvance',10))||(a==='raid'&&!onceSpan('warRaid',15))){act('大军行军攻城须时日，'+(a==='raid'?'奇袭十五日':'推进十日')+'内只能一次，先筹粮探军情。');return}if(['grain','train','scout','rest'].includes(a)&&!onceDay('war'+a)){act('今日已办过，明日（游戏时间）再来。');return}const log=t=>{w.log.unshift('洪武'+S.year+'年 '+t);w.log=w.log.slice(0,20);S.sys.unshift('北伐：'+t)};
  if(a==='grain'){if(w.grain>=100){act('粮草已满，不用再筹。');return}if(S.treasury<8000){act('国库不足，筹不了粮。');return}S.treasury-=8000;w.grain=Math.min(100,w.grain+25);log('户部筹粮送前线，粮草+25，国库-8000两。')}
- else if(a==='train'){w.morale=Math.min(100,w.morale+8);log('徐达军营练兵，士气+8。蓝玉嫌慢，常遇春请为先锋。')}
+ else if(a==='train'){if(S.treasury<2000){act('国库不足，练兵需2000两犒军。');return}S.treasury-=2000;w.morale=Math.min(100,w.morale+5);log('徐达军营练兵-2000两，士气+5。蓝玉嫌慢，常遇春请为先锋。')}
  else if(a==='scout'){w.intel=Math.min(100,w.intel+15);log('驿站快马探得残元动向，军情+15。')}
- else if(a==='rest'){w.morale=Math.min(100,w.morale+5);w.troops=Math.min(160000,w.troops+3000);log('大军休整补兵3000，士气+5。')}
+ else if(a==='rest'){if(S.treasury<3000){act('国库不足，休整补兵需3000两。');return}S.treasury-=3000;w.morale=Math.min(100,w.morale+4);w.troops=Math.min(140000,w.troops+1500);log('大军休整补兵1500-3000两，士气+4。')}
  else if(a==='advance'||a==='raid'){if(w.stage>=WAR_ROUTE.length-1){log('已打到捕鱼儿海，北伐大捷，残元远遁。');save();show('war');return}
   if(w.grain<15){log('粮草不足15，出征被徐达拦下：先筹粮。');save();show('war');return}
   const power=w.morale+w.intel+(a==='raid'?25:0)+Math.random()*40;w.grain-=12;
-  if(power>105){w.stage++;const loss=Math.round(2000+Math.random()*5000);w.troops=Math.max(20000,w.troops-loss);const loot=6000+Math.round(Math.random()*9000);S.treasury+=loot;w.morale=Math.min(100,w.morale+6);
+  if(power>105){w.stage++;const loss=Math.round(2000+Math.random()*5000);w.troops=Math.max(20000,w.troops-loss);const loot=2500+Math.round(Math.random()*4500);S.treasury+=loot;w.morale=Math.min(100,w.morale+6);
    log((a==='raid'?'蓝玉奇袭得手':'常遇春先锋破阵，徐达稳扎稳打')+'，攻下'+WAR_ROUTE[w.stage]+'！折兵'+loss+'，缴获入国库+'+loot+'两。');
    brainRemember(LAND.find(x=>x.name==='蓝玉'),'北伐攻下'+WAR_ROUTE[w.stage]+'，我立了功')}
-  else{const loss=Math.round(6000+Math.random()*9000);w.troops=Math.max(20000,w.troops-loss);w.morale=Math.max(20,w.morale-10);
+  else{const loss=Math.round(4000+Math.random()*6000);w.troops=Math.max(20000,w.troops-loss);w.morale=Math.max(20,w.morale-10);
    log('进军'+WAR_ROUTE[w.stage+1]+'遇伏受挫，折兵'+loss+'，退回'+WAR_ROUTE[w.stage]+'。徐达：稳住，先探军情筹粮。')}}
  save();clock();show('war')}
 
@@ -1285,7 +1287,7 @@ function warAct(a){const w=S.war;if(['grain','train','scout','rest'].includes(a)
 function qhPresent(placeId){
  const q=qhById(placeId);
  const here=LAND.filter(n=>{const t=trajOf(n);return t.place===q.name&&!trajMoving(t)});
- const names=[...new Set([q.head,...(q.staff||[]),...here.map(n=>n.name)])];
+ const names=[...new Set(here.map(n=>n.name))];
  return {q,here,names}}
 function qinhuaiPanel(placeId){placeId=placeId||'yeshi';
  const {q,here,names}=qhPresent(placeId);placeId=q.id;
@@ -1370,10 +1372,10 @@ function marketPanel(){const e=S.eco;curScene={id:'market',who:'王掌柜',bubbl
  <button onclick="ecoAct('open')">开市招商(-5000)</button><button onclick="ecoAct('dock')">修码头(-6000)</button><button class="alt" onclick="ecoAct('relief')">赈灾平粮价(-7000)</button></div>
  <p style="font-size:12px;opacity:.75">游戏时间每月自动收市税、物价涨跌（真实1分钟=洪武1天）。</p>
  ${e.log.slice(0,8).map(x=>`<div class="msg">🏪 ${esc(x)}</div>`).join('')}`)}
-function ecoAct(a){const e=S.eco;if(!onceDay('eco'+a)){act('今日已办过，明日（游戏时间）再来。');return}const log=t=>{e.log.unshift('洪武'+S.year+'年 '+t);e.log=e.log.slice(0,20);S.sys.unshift('市井：'+t)};
+function ecoAct(a){const e=S.eco;if((a==='cut'||a==='raise')&&!onceSpan('ecoTax',30)){act('市税一月至多调整一次，朝令夕改百姓无所适从。');return}if(!['cut','raise'].includes(a)&&!onceDay('eco'+a)){act('今日已办过，明日（游戏时间）再来。');return}const log=t=>{e.log.unshift('洪武'+S.year+'年 '+t);e.log=e.log.slice(0,20);S.sys.unshift('市井：'+t)};
  const spend=(amt,fn)=>{if(S.treasury<amt){act('国库不足，办不了。');return false}S.treasury-=amt;fn();return true};
  if(a==='cut'){e.tax=Math.max(3,e.tax-2);LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.min(100,n.mood+4));log('太子减市税至'+e.tax+'%，百姓称颂，商铺渐旺。')}
- else if(a==='raise'){if(e.tax>=25){log('市税已到上限25%，再加百姓要造反了。');save();clock();show('market');return}e.tax=Math.min(25,e.tax+2);S.treasury+=4000;log('市税加至'+e.tax+'%，国库+4000两，百姓怨声渐起。');LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.max(0,n.mood-4))}
+ else if(a==='raise'){if(e.tax>=25){log('市税已到上限25%，再加百姓要造反了。');save();clock();show('market');return}e.tax=Math.min(25,e.tax+2);log('市税加至'+e.tax+'%，下月起多收（不即时进账），百姓怨声渐起。');LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.max(0,n.mood-4))}
  else if(a==='open'){if(!spend(5000,()=>{e.shops=Math.min(80,e.shops+4)}))return;log('东市西市招商，商铺+4，国库-5000两。')}
  else if(a==='dock'){if(!spend(6000,()=>{e.shops=Math.min(80,e.shops+3);e.prices.茶价=Math.max(8,e.prices.茶价-6)}))return;log('护城河码头修缮，商船往来，茶价回落。')}
  else if(a==='relief'){if(!spend(7000,()=>{e.prices.粮价=Math.max(10,e.prices.粮价-12)}))return;log('开仓赈灾平抑粮价，百姓跪谢太子。');LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.min(100,n.mood+6))}
@@ -1389,7 +1391,7 @@ function haremPanel(){const hm=S.harem;const consorts=LAND.filter(n=>n.faction==
  <button onclick="haremAct('east')">培植东宫</button><button class="alt" onclick="haremAct('spy')">暗查夺嫡暗流</button></div>
  <p><b>后妃恩宠</b></p>${consorts.slice().sort((a,b)=>hm.favor[b.name]-hm.favor[a.name]).slice(0,6).map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${avatarByName(n.name)}${n.name}</span><b>恩宠${hm.favor[n.name]} · 嫉妒${n.jealousy}</b></div>`).join('')}
  ${hm.log.slice(0,8).map(x=>`<div class="msg">🌸 ${esc(x)}</div>`).join('')}`)}
-function haremAct(a){const hm=S.harem;if(!onceDay('harem'+a)){act('今日已办过，明日（游戏时间）再来。');return}const log=t=>{hm.log.unshift('洪武'+S.year+'年 '+t);hm.log=hm.log.slice(0,20)};
+function haremAct(a){const hm=S.harem;const _span={queen:7,calm:30,east:30,spy:7}[a]||7;if(!onceSpan('harem'+a,_span)){act('此事不能天天办，过些日子再来。');return}const log=t=>{hm.log.unshift('洪武'+S.year+'年 '+t);hm.log=hm.log.slice(0,20)};
  if(a==='queen'){hm.support['朱标（T）']=Math.min(100,hm.support['朱标（T）']+3);log('太子给马皇后请安，母后夸太子孝顺，东宫支持+3。')}
  else if(a==='calm'){if(S.treasury<3000){act('国库不足。');return}S.treasury-=3000;LAND.filter(n=>n.faction==='后宫').forEach(n=>{n.jealousy=Math.max(0,n.jealousy-5);hm.favor[n.name]=Math.min(100,(hm.favor[n.name]||40)+2)});log('太子赏赐各宫，后妃嫉妒-5，后宫暂安。')}
  else if(a==='east'){hm.east=Math.min(100,hm.east+6);hm.support['朱标（T）']=Math.min(100,hm.support['朱标（T）']+2);hm.support['朱棣']=Math.max(0,hm.support['朱棣']-1);log('东宫招贤纳士，根基+6。朱棣在皇子府默默练武。')}
@@ -1465,7 +1467,7 @@ const LANDMARKS=[
  {name:'翰林院',icon:'',x:38,y:66,office:'hanlin',desc:'修史修律，太子讲读。',fn:'进翰林院'},
  {name:'锦衣卫',icon:'',x:62,y:66,office:'jinyi',desc:'锦衣卫镇抚司，查案缉拿。',fn:'进镇抚司'},
  {name:'城门',icon:'🏯',x:50,y:80,desc:'都城南门，守军盘查进出，夜里落锁。',fn:'盘查城门',act:()=>{S.strife=Math.max(0,S.strife-3);return '城门盘查严密，查获可疑递话者，锦衣卫纷争-3。'}},
- {name:'护城河桥',icon:'🌉',x:50,y:96,desc:'护城河石桥，进出都城必经，商旅往来。',fn:'修桥通商',act:()=>{S.eco.shops+=1;return '石桥修缮，商旅顺畅，商铺+1。'}},
+ {name:'护城河桥',icon:'🌉',x:50,y:96,desc:'护城河石桥，进出都城必经，商旅往来。',fn:'修桥通商',act:()=>{S.eco.shops=Math.min(80,S.eco.shops+1);return '石桥修缮，商旅顺畅，商铺+1。'}},
  {name:'太庙',icon:'🛕',x:28,y:32,desc:'供奉祖宗，皇帝太子祭祖之地。',fn:'祭祖',act:()=>{S.prestige=Math.min(100,S.prestige+5);return '太子随皇帝祭祖，威望+5，百官肃然。'}},
  {name:'钟鼓楼',icon:'🔔',x:50,y:61,desc:'晨钟暮鼓，报时定更，全城听令。',fn:'敲钟报时',act:()=>{return '钟鼓齐鸣：'+document.getElementById('clock').textContent}},
  {name:'集市',icon:'🏪',x:19,y:70,desc:'东市西市，百姓买卖，物价税收都在这。',fn:'去市井',act:()=>{setTimeout(()=>show('market'),50);return '太子微服逛集市，看物价听民声。'}},
@@ -1480,9 +1482,9 @@ const LANDMARKS=[
  {name:'驿站',icon:'🐎',x:82,y:82,desc:'驿站快马，军情奏报昼夜传递。',fn:'探军情',act:()=>{S.war.intel=Math.min(100,S.war.intel+8);return '驿站快马送来边关军情，军情+8。'}}];
 function showLandmark(name){const L=LANDMARKS.find(x=>x.name===name);if(!L)return;if(L.office){if(L.office==='court')courtPanel();else if(L.office==='east')eastPanel();else if(L.office==='harem')show('harem');else if(L.office==='jinyi')jinyiPanel();else officePanel(L.office);return}if(L.qh){qinhuaiPanel(L.qh);return}
  P(`<h2>${L.icon} ${L.name}</h2><p>${L.desc}</p><button onclick="landmarkAct('${L.name}')">${L.fn}</button>`)}
-function landmarkAct(name){const L=LANDMARKS.find(x=>x.name===name);const key='lm'+name+S.year+'_'+(S.day||0);
- if(S.done[key]){P(`<h2>${L.icon} ${L.name}</h2><p>今天已办过，明天（游戏时间）再来。</p><button onclick="showLandmark('${name}')">返回</button>`);return}
- S.done[key]=1;const t=L.act();S.sys.unshift(L.name+'：'+t);save();clock();
+function landmarkAct(name){const L=LANDMARKS.find(x=>x.name===name);
+ if(!onceSpan('lm'+name,7)){P(`<h2>${L.icon} ${L.name}</h2><p>此地七日内已办过，莫反复扰民，下周再来。</p><button onclick="showLandmark('${name}')">返回</button>`);return}
+ const t=L.act();S.sys.unshift(L.name+'：'+t);save();clock();
  P(`<h2>${L.icon} ${L.name}</h2><p>${esc(t)}</p><div class="row"><span>威望/国库</span><b>${S.prestige} · ${S.treasury.toLocaleString()}两</b></div>`)}
 
 
@@ -1505,26 +1507,27 @@ function ensureOps(){
  S.ops=(S.ops&&typeof S.ops==='object'&&!Array.isArray(S.ops))?S.ops:{};const O=S.ops;const _A=v=>Array.isArray(v)?v:[],_O=v=>(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  O.ranks??={};O.salary??={lastMonth:-1,log:[],paid:{},totalPaid:0};O.family??={couples:[],children:[],log:[],mourning:[]};
  O.provinces??=[['应天府',92,4200,86],['苏州府',88,5100,74],['凤阳府',64,2600,90],['北平府',58,2400,70],['西安府',66,2900,76],['太原府',61,2500,72],['开封府',70,3100,73],['济南府',68,3000,75],['武昌府',72,3300,77],['成都府',75,3400,79],['杭州府',85,4600,78],['广州府',80,3900,71]].map(x=>({name:x[0],pop:x[1],taxBase:x[2],loyalty:x[3],disaster:'无',governor:''}));
- O.army??={weis:[['京营卫',42000,78,72,'徐达','南京'],['燕山卫',26000,74,64,'朱棣','北平'],['大同卫',22000,71,58,'冯胜','山西'],['西安卫',20000,70,60,'傅友德','陕西'],['辽东卫',18000,69,52,'蓝玉','辽东'],['云南卫',16000,72,55,'沐英','云南'],['水军卫',14000,73,66,'廖永忠','长江'],['锦衣卫',6000,80,80,'毛骧','南京']].map(x=>({name:x[0],troops:x[1],morale:x[2],grain:x[3],commander:x[4],place:x[5]})),log:['卫所制立：军户屯田，战时调兵。']};
- O.exam??={stage:'乡试',year:0,candidates:[],log:['科举开考：乡试→会试→殿试，三年一轮（游戏内每年一轮）。'],graduates:[]};
+ O.army??={weis:[['京营卫',42000,78,72,'徐达','南京'],['燕山卫',26000,74,64,'华云龙','北平'],['大同卫',22000,71,58,'冯胜','山西'],['西安卫',20000,70,60,'傅友德','陕西'],['辽东卫',18000,69,52,'耿炳文','辽东'],['成都卫',16000,72,55,'汤和','成都'],['水军卫',14000,73,66,'廖永忠','长江'],['锦衣卫',6000,80,80,'毛骧','南京']].map(x=>({name:x[0],troops:x[1],morale:x[2],grain:x[3],commander:x[4],place:x[5]})),log:['卫所制立：军户屯田，战时调兵。']};
+ O.exam??={stage:'乡试',year:0,candidates:[],log:['科举：乡试→会试→殿试，三年一轮，洪武二年秋首开乡试。'],graduates:[]};
  O.factions??={'淮西派':{power:72,unity:66},'浙东派':{power:48,unity:74},'文臣':{power:45,unity:58},'勋贵':{power:63,unity:60},'皇室':{power:90,unity:88}};
  O.factionLog??=[];O.weather??={cur:'晴',log:['洪武开国，风调雨顺。'],disaster:'无',relief:0};
  O.gov??={memorials:[],memLog:['通政司立：天下奏折经通政司入内，太子监国批阅，朱元璋主批。'],tourLog:[],tourCount:0,
   salt:{level:1,iron:1,sea:0,smuggle:35,log:['盐铁专卖立：官盐官铁，私盐私铁严查。海贸未开。']},
-  clan:{members:[['朱樉','秦王','西安',62],['朱棡','晋王','太原',65],['朱棣','燕王','北平',58],['朱橚','周王','开封',70],['朱桢','楚王','武昌',72],['朱榑','齐王','青州',60]].map(x=>({name:x[0],title:x[1],fief:x[2],loyalty:x[3],support:50,inCapital:false})),log:['宗室分封：诸王就藩，岁禄由朝廷发，入京须报备。'],arrived:0},
+  clan:{members:[['朱樉','二皇子','西安（待封）',62],['朱棡','三皇子','太原（待封）',65],['朱棣','四皇子','北平（待封）',58],['朱橚','五皇子','开封（待封）',70],['朱桢','六皇子','武昌（待封）',72],['朱榑','七皇子','青州（待封）',60]].map(x=>({name:x[0],title:x[1],fief:x[2],loyalty:x[3],support:50,inCapital:false})),log:['宗室分封：诸王就藩，岁禄由朝廷发，入京须报备。'],arrived:0},
   rite:{level:1,log:['礼制立：太庙、天地、社稷三大祭，礼部主之。'],last:''},
   courier:{stations:12,speed:50,log:['驿站立：南京至各府驿路通，军情急报八百里加急。'],urgent:[]},
   map:{routes:[['应天府','苏州府'],['苏州府','杭州府'],['应天府','凤阳府'],['凤阳府','开封府'],['开封府','西安府'],['应天府','武昌府'],['武昌府','成都府'],['杭州府','广州府'],['北平府','济南府'],['济南府','开封府'],['太原府','西安府'],['北平府','太原府']].map(x=>({a:x[0],b:x[1],level:1,prog:Math.random()})),marches:[],log:['版图立：十二府归大明，商路通南北，卫所镇四方。'],sel:'应天府'}};
  O.ranks=_O(O.ranks);O.salary=_O(O.salary);O.salary.log=_A(O.salary.log);O.salary.paid=_O(O.salary.paid);O.family=_O(O.family);O.family.couples=_A(O.family.couples);O.family.children=_A(O.family.children);O.family.log=_A(O.family.log);O.family.mourning=_A(O.family.mourning);
  if(!Array.isArray(O.provinces)||!O.provinces.length)O.provinces=undefined,O.provinces=[['应天府',92,4200,86],['苏州府',88,5100,74],['凤阳府',64,2600,90],['北平府',58,2400,70],['西安府',66,2900,76],['太原府',61,2500,72],['开封府',70,3100,73],['济南府',68,3000,75],['武昌府',72,3300,77],['成都府',75,3400,79],['杭州府',85,4600,78],['广州府',80,3900,71]].map(x=>({name:x[0],pop:x[1],taxBase:x[2],loyalty:x[3],disaster:'无',governor:''}));
- O.army=_O(O.army);if(!Array.isArray(O.army.weis)||!O.army.weis.length)O.army.weis=[['京营卫',42000,78,72,'徐达','南京'],['燕山卫',26000,74,64,'朱棣','北平'],['大同卫',22000,71,58,'冯胜','山西'],['西安卫',20000,70,60,'傅友德','陕西'],['辽东卫',18000,69,52,'蓝玉','辽东'],['云南卫',16000,72,55,'沐英','云南'],['水军卫',14000,73,66,'廖永忠','长江'],['锦衣卫',6000,80,80,'毛骧','南京']].map(x=>({name:x[0],troops:x[1],morale:x[2],grain:x[3],commander:x[4],place:x[5]}));O.army.log=_A(O.army.log);
+ O.army=_O(O.army);if(!Array.isArray(O.army.weis)||!O.army.weis.length)O.army.weis=[['京营卫',42000,78,72,'徐达','南京'],['燕山卫',26000,74,64,'华云龙','北平'],['大同卫',22000,71,58,'冯胜','山西'],['西安卫',20000,70,60,'傅友德','陕西'],['辽东卫',18000,69,52,'耿炳文','辽东'],['成都卫',16000,72,55,'汤和','成都'],['水军卫',14000,73,66,'廖永忠','长江'],['锦衣卫',6000,80,80,'毛骧','南京']].map(x=>({name:x[0],troops:x[1],morale:x[2],grain:x[3],commander:x[4],place:x[5]}));O.army.log=_A(O.army.log);
+ O.army.weis.forEach(w=>{if(w.name==='燕山卫'&&w.commander==='朱棣')w.commander='华云龙';if(w.name==='云南卫'){w.name='成都卫';w.place='成都';if(w.commander==='沐英')w.commander='汤和'}if(w.name==='辽东卫'&&w.commander==='蓝玉')w.commander='耿炳文'});
  O.exam=_O(O.exam);O.exam.stage=O.exam.stage||'乡试';O.exam.candidates=_A(O.exam.candidates);O.exam.graduates=_A(O.exam.graduates);O.exam.log=_A(O.exam.log);
  O.factions=_O(O.factions);['淮西派','浙东派','文臣','勋贵','皇室'].forEach(f=>{O.factions[f]=_O(O.factions[f]);O.factions[f].power??=50;O.factions[f].unity??=60});
  O.factionLog=_A(O.factionLog);O.weather=_O(O.weather);O.weather.cur=O.weather.cur||'晴';O.weather.log=_A(O.weather.log);O.weather.disaster=O.weather.disaster||'无';
  O.gov=_O(O.gov);const G=O.gov;G.memorials=_A(G.memorials).filter(m=>m&&typeof m==='object');G.memLog=_A(G.memLog);G.tourLog=_A(G.tourLog);G.tourCount=_num(G.tourCount,0);
  G.salt=_O(G.salt);G.salt.level=Math.max(1,Math.min(5,_num(G.salt.level,1)));G.salt.iron=Math.max(1,Math.min(5,_num(G.salt.iron,1)));G.salt.sea=Math.max(0,Math.min(3,_num(G.salt.sea,0)));G.salt.smuggle=Math.max(0,Math.min(100,_num(G.salt.smuggle,35)));G.salt.log=_A(G.salt.log);
  G.clan=_O(G.clan);if(!Array.isArray(G.clan.members)||!G.clan.members.length)G.clan.members=[['朱樉','秦王','西安',62],['朱棡','晋王','太原',65],['朱棣','燕王','北平',58],['朱橚','周王','开封',70],['朱桢','楚王','武昌',72],['朱榑','齐王','青州',60]].map(x=>({name:x[0],title:x[1],fief:x[2],loyalty:x[3],support:50,inCapital:false}));
- G.clan.members.forEach(m=>{m.loyalty=Math.max(0,Math.min(100,_num(m.loyalty,60)));m.support=Math.max(0,Math.min(100,_num(m.support,50)))});G.clan.log=_A(G.clan.log);G.clan.arrived=_num(G.clan.arrived,0);
+ G.clan.members.forEach(m=>{m.loyalty=Math.max(0,Math.min(100,_num(m.loyalty,60)));m.support=Math.max(0,Math.min(100,_num(m.support,50)));if(S.year<3&&/王$/.test(m.title||'')){m.title=m.name==='朱棣'?'四皇子':'皇子';if(!/待封/.test(m.fief||''))m.fief=(m.fief||'')+'（待封）'}});G.clan.log=_A(G.clan.log);G.clan.arrived=_num(G.clan.arrived,0);
  G.rite=_O(G.rite);G.rite.level=Math.max(1,Math.min(5,_num(G.rite.level,1)));G.rite.log=_A(G.rite.log);G.rite.last=G.rite.last||'';
  G.courier=_O(G.courier);G.courier.stations=Math.max(1,Math.min(30,_num(G.courier.stations,12)));G.courier.speed=Math.max(0,Math.min(100,_num(G.courier.speed,50)));G.courier.log=_A(G.courier.log);G.courier.urgent=_A(G.courier.urgent).filter(u=>u&&typeof u==='object');
  G.map=_O(G.map);if(!Array.isArray(G.map.routes)||!G.map.routes.length)G.map.routes=[['应天府','苏州府'],['苏州府','杭州府'],['应天府','凤阳府'],['凤阳府','开封府'],['开封府','西安府'],['应天府','武昌府'],['武昌府','成都府'],['杭州府','广州府'],['北平府','济南府'],['济南府','开封府'],['太原府','西安府'],['北平府','太原府']].map(x=>({a:x[0],b:x[1],level:1,prog:Math.random()}));
@@ -1540,75 +1543,81 @@ function opsInit(){const O=ensureOps();
  // 俸禄累计回填钱包（LAND是静态基数，存档只记累计）
  if(!S.landDyn)Object.entries(O.salary.paid).forEach(([name,amt])=>{const n=LAND.find(x=>x.name===name);if(n)n.wallet+=amt});
  // 子嗣与科举毕业生回填名册
- O.family.children.forEach(c=>{if(!LAND.find(x=>x.name===c.name))LAND.push({name:c.name,role:c.parents+'之子',office:'都城',title:'',faction:'市井百姓',wallet:300,mood:80,jealousy:5,scope:'都城',kind:'commoner'})});
+ O.family.children.forEach(c=>{if(!LAND.find(x=>x.name===c.name))LAND.push({name:c.name,role:c.parents+'之'+(c.sex||'子'),office:'家中',title:'',faction:'市井百姓',wallet:0,mood:80,jealousy:5,scope:'都城',kind:'commoner',child:true,bornAbs:c.bornAbs||0})});
  O.exam.graduates.forEach(g=>{if(!LAND.find(x=>x.name===g.name))LAND.push({name:g.name,role:'进士 · '+g.rank,office:'翰林院',title:'',faction:'文臣',wallet:2000,mood:82,jealousy:20,scope:'皇城',kind:'official'})});
  if(!O.ranks['朱标（T）'])O.ranks['朱标（T）']={grade:-1,score:100,merit:0,demerit:0};
  save()}
 // --- 每日推进：天气/灾害/地方/婚丧（advanceDays里逐日调用） ---
-function opsDaily(){const O=ensureOps();const month=Math.min(12,Math.floor((S.day||0)/30)+1);
+function opsDaily(){const O=ensureOps();const month=monthDom(S.day||0).month;evidenceTick();
  // 天气
  const pool=month>=11||month<=1?['晴','晴','阴','雪','雪','大风']:month>=6&&month<=8?['晴','晴','雨','暴雨','酷暑','旱']:month>=3&&month<=5?['晴','晴','晴','雨','阴','大风']:['晴','晴','晴','阴','雨','旱'];
  O.weather.cur=pool[Math.floor(Math.random()*pool.length)];
- if(O.weather.cur==='暴雨'&&Math.random()<.35){const p=O.provinces[Math.floor(Math.random()*O.provinces.length)];p.disaster='水灾';p.loyalty=Math.max(0,p.loyalty-6);O.weather.disaster=p.name+'水灾';opsLog('🌧️ '+p.name+'暴雨成灾，田庐被淹，地方请赈。')}
- else if(O.weather.cur==='旱'&&Math.random()<.3){const p=O.provinces[Math.floor(Math.random()*O.provinces.length)];p.disaster='旱灾';p.loyalty=Math.max(0,p.loyalty-5);O.weather.disaster=p.name+'旱灾';opsLog('☀️ '+p.name+'久旱无雨，秋粮堪忧，请开仓平粜。')}
- else if(Math.random()<.012){const p=O.provinces[Math.floor(Math.random()*O.provinces.length)];p.disaster='瘟疫';p.pop=Math.max(20,p.pop-4);p.loyalty=Math.max(0,p.loyalty-8);O.weather.disaster=p.name+'瘟疫';opsLog('🦠 '+p.name+'起瘟疫，太医院请派医官、设药局。')}
- else if(O.weather.disaster!=='无'&&Math.random()<.2){O.weather.disaster='无';O.provinces.forEach(p=>p.disaster='无');opsLog('🌤️ 灾情渐退，地方报平安。')}
+ if(O.weather.cur==='暴雨'&&Math.random()<.18){const p=O.provinces[Math.floor(Math.random()*O.provinces.length)];p.disaster='水灾';p.disasterDays=20+Math.floor(Math.random()*25);p.loyalty=Math.max(0,p.loyalty-4);O.weather.disaster=p.name+'水灾';opsLog('🌧️ '+p.name+'暴雨成灾，田庐被淹，地方请赈。')}
+ else if(O.weather.cur==='旱'&&Math.random()<.15){const p=O.provinces[Math.floor(Math.random()*O.provinces.length)];p.disaster='旱灾';p.disasterDays=30+Math.floor(Math.random()*40);p.loyalty=Math.max(0,p.loyalty-4);O.weather.disaster=p.name+'旱灾';opsLog('☀️ '+p.name+'久旱无雨，秋粮堪忧，请开仓平粜。')}
+ else if(Math.random()<.0012){const p=O.provinces[Math.floor(Math.random()*O.provinces.length)];p.disaster='瘟疫';p.disasterDays=25+Math.floor(Math.random()*30);p.pop=Math.max(20,p.pop-2);p.loyalty=Math.max(0,p.loyalty-6);O.weather.disaster=p.name+'瘟疫';opsLog('🦠 '+p.name+'起瘟疫，太医院请派医官、设药局。')}
+ O.provinces.forEach(p=>{if(p.disaster!=='无'){p.disasterDays=(p.disasterDays||20)-1;if(p.disasterDays<=0){opsLog('🌤️ '+p.name+p.disaster+'渐退，地方报平安。');p.disaster='无'}}});O.weather.disaster=(O.provinces.find(p=>p.disaster!=='无')||{}).name?O.provinces.find(p=>p.disaster!=='无').name+O.provinces.find(p=>p.disaster!=='无').disaster:'无';
  if(O.weather.cur==='雨'||O.weather.cur==='暴雨')S.eco.prices.粮价=Math.min(90,S.eco.prices.粮价+1);
  if(O.weather.cur==='晴'&&Math.random()<.3)S.eco.prices.粮价=Math.max(8,S.eco.prices.粮价-1);
  // 地方忠诚自然漂移：税重降、灾降
- if(S.day%10===0)O.provinces.forEach(p=>{p.loyalty=Math.max(0,Math.min(100,p.loyalty+(p.disaster==='无'?1:-2)+(S.eco.tax>14?-1:0)))});
- // 月结：俸禄 + 地方赋税（每月30日）
- if(S.day%30===0)opsMonthly(month);
- // 京察考核：每季（90天）
- if(S.day%90===0&&S.day>0)opsEval();
+ if(S.day%10===0)O.provinces.forEach(p=>{const eq=72-(S.eco.tax-10)*2-(p.disaster==='无'?0:18);p.loyalty=Math.max(0,Math.min(100,p.loyalty+Math.sign(eq-p.loyalty)))})
+ // 月结：俸禄 + 地方赋税（每月初一结算上月）
+ if(monthDom(S.day).dom===MONTH_DAYS[month-1])opsMonthly(month);
+ // 考满：三年一考（明制考满三年、京察六年），不是每季升降
+ if(S.day===364&&S.year%3===0)opsEval();
  // 科举按月推进
  opsExamDaily(month);
  // 婚丧子嗣：低频真实发生
- if(Math.random()<.02)opsFamilyEvent();
+ if(Math.random()<.008)opsFamilyEvent(); factionDaily();
  govDaily(month);
 }
-function opsMonthly(month){const O=ensureOps();const mk=S.year*12+month;if(O.salary.lastMonth===mk)return;O.salary.lastMonth=mk;
+function opsMonthly(month){const O=ensureOps();const mk=S.year*12+month;if(O.salary.lastMonth===mk)return;O.salary.lastMonth=mk;S.prestige=Math.max(0,Math.min(100,(S.prestige||60)+Math.sign(60-(S.prestige||60))));O.provinces.forEach(p=>{if(p.disaster==='无')p.pop=Math.min(160,+(p.pop*1.001).toFixed(1))});if(S.war)S.war.intel=Math.max(10,(S.war.intel||40)-3);if(S.harem&&S.harem.support){S.harem.support['朱标（T）']=Math.max(0,Math.min(100,S.harem.support['朱标（T）']+Math.sign(70+(S.harem.east||45)/10-S.harem.support['朱标（T）'])));['朱棣','朱樉','朱棡'].forEach(k=>{if(S.harem.support[k]!=null)S.harem.support[k]=Math.max(0,Math.min(100,S.harem.support[k]+Math.sign(32-S.harem.support[k])))})}
  // 地方赋税入国库
  let tax=0;O.provinces.forEach(p=>{const g=Math.round(p.taxBase*(p.loyalty/100)*(p.disaster==='无'?1:.45)*(S.eco.tax/10));tax+=g});
  S.treasury+=tax;
  // 俸禄：国库发，入各人钱包；国库不足则欠俸怨气
- let bill=0;const payees=LAND.filter(n=>rankOf(n).grade>=0&&n.kind!=='commoner');
- payees.forEach(n=>bill+=SALARY[rankOf(n).grade]);
+ let bill=0;const payees=LAND.filter(n=>rankOf(n).grade>=0&&n.kind!=='commoner'&&n.faction!=='后宫'&&n.name!=='朱棣');
+ payees.forEach(n=>bill+=SALARY[rankOf(n).grade]);bill+=LAND.filter(n=>n.faction==='后宫').length*120+300; // 后妃份例+皇子岁禄单列
  if(S.treasury>=bill){S.treasury-=bill;payees.forEach(n=>{const amt=SALARY[rankOf(n).grade];n.wallet+=amt;O.salary.paid[n.name]=(O.salary.paid[n.name]||0)+amt;n.mood=Math.min(100,n.mood+1)});
   O.salary.totalPaid+=bill;O.salary.log.unshift(`洪武${S.year}年${month}月：地方赋税入国库+${tax.toLocaleString()}两；百官俸禄发放-${bill.toLocaleString()}两（${payees.length}人）。`)}
  else{payees.forEach(n=>{n.mood=Math.max(0,n.mood-6);n.jealousy=Math.min(100,n.jealousy+3)});
   O.salary.log.unshift(`洪武${S.year}年${month}月：国库空虚欠俸！百官怨气渐生。地方赋税+${tax.toLocaleString()}两。`);opsLog('⚠️ 国库不足，本月欠俸，百官怨气渐生。')}
  O.salary.log=O.salary.log.slice(0,24);
  // 军队月耗粮、士气漂移
- O.army.weis.forEach(w=>{w.grain=Math.max(0,w.grain-1);
-  if(w.grain<30&&S.treasury>=2000){S.treasury-=2000;w.grain=Math.min(100,w.grain+25);O.army.log.unshift('洪武'+S.year+'年'+month+'月：户部自动调粮'+w.name+'-2000两，粮草'+w.grain+'。');O.army.log=O.army.log.slice(0,16)}
-  w.morale=Math.max(0,Math.min(100,w.morale+(w.grain>40?1:-3)))});
+ O.army.weis.forEach(w=>{w.grain=Math.max(0,w.grain-Math.max(1,Math.round(w.troops/12000)));
+  const _gc=Math.round(w.troops/14);if(w.grain<30&&S.treasury>=_gc){S.treasury-=_gc;w.grain=Math.min(100,w.grain+25);O.army.log.unshift('洪武'+S.year+'年'+month+'月：户部自动调粮'+w.name+'-'+_gc+'两，粮草'+w.grain+'。');O.army.log=O.army.log.slice(0,16)}
+  w.morale=Math.max(0,Math.min(100,w.morale+Math.sign((w.grain>40?76:58)-w.morale)))});
  govMonthly(month);
 }
 function opsEval(){const O=ensureOps();let up=[],down=[];
  LAND.filter(n=>rankOf(n).grade>=0&&n.kind!=='commoner').forEach(n=>{const r=rankOf(n),b=brainOf(n);
   r.score=Math.max(0,Math.min(100,Math.round(r.score*.6+(b.traits.才智*.25+b.traits.忠诚*.2-b.traits.贪心*.2+(b.decisions||0)*.3+44)*.4)));
-  if(r.score>=82&&r.grade>0&&Math.random()<.5){r.grade--;r.merit++;up.push(n.name+'升'+gradeName(r.grade));n.mood=Math.min(100,n.mood+8)}
+  if(r.score>=85&&r.grade>2&&Math.random()<.35){r.grade--;r.merit++;up.push(n.name+'升'+gradeName(r.grade));n.mood=Math.min(100,n.mood+8)}
   else if(r.score<=32&&r.grade<17&&Math.random()<.5){r.grade++;r.demerit++;down.push(n.name+'降'+gradeName(r.grade));n.mood=Math.max(0,n.mood-8);n.jealousy=Math.min(100,n.jealousy+5)}});
- if(up.length||down.length)opsLog('📋 京察考核：'+(up.length?'升迁 '+up.slice(0,4).join('、'):'')+(down.length?'；贬降 '+down.slice(0,4).join('、'):'')+'。')}
-function opsFamilyEvent(){const O=ensureOps();const r=Math.random();
- const singles=LAND.filter(n=>n.kind==='commoner'&&!O.family.couples.flat().includes(n.name));
- if(r<.4&&singles.length>=2){const a=singles[Math.floor(Math.random()*singles.length)];let b=singles[Math.floor(Math.random()*singles.length)];if(a===b)return;
-  O.family.couples.push([a.name,b.name]);a.mood=Math.min(100,a.mood+10);b.mood=Math.min(100,b.mood+10);
+ if(up.length||down.length)opsLog('📋 三年考满考核：'+(up.length?'升迁 '+up.slice(0,4).join('、'):'')+(down.length?'；贬降 '+down.slice(0,4).join('、'):'')+'。')}
+function opsFamilyEvent(){const O=ensureOps();const r=Math.random();const now=absDay();
+ const FEM=['刘绣娘','许酒肆','吴织户','周娘子','林娘子','苏娘子','陈娘子','赵娘子','沈娘子'];
+ const singles=LAND.filter(n=>n.kind==='commoner'&&!n.child&&!O.family.couples.flat().includes(n.name));
+ if(r<.35&&singles.length>=2){const women=singles.filter(n=>FEM.includes(n.name)),men=singles.filter(n=>!FEM.includes(n.name));
+  if(!women.length||!men.length)return;const a=men[Math.floor(Math.random()*men.length)],b=women[Math.floor(Math.random()*women.length)];
+  O.family.couples.push([a.name,b.name]);O.family.since=O.family.since||{};O.family.since[a.name+'|'+b.name]=now;
+  a.mood=Math.min(100,a.mood+10);b.mood=Math.min(100,b.mood+10);
   O.family.log.unshift(`洪武${S.year}年：${a.name}与${b.name}成婚，秦淮河边摆酒，街坊道贺。`);S.sys.unshift('💍 '+a.name+'与'+b.name+'成婚。')}
- else if(r<.75&&O.family.couples.length&&O.family.children.length<24){const c=O.family.couples[Math.floor(Math.random()*O.family.couples.length)];
-  const surnames='赵钱孙李周吴郑王冯陈';const name=c[0][0]+'小'+['安','平','康','宁','福','禄','寿','喜'][Math.floor(Math.random()*8)]+O.family.children.length;
-  O.family.children.push({name,parents:c.join('、'),born:S.year});
-  LAND.push({name,role:c.join('、')+'之子',office:'都城',title:'',faction:'市井百姓',wallet:300,mood:80,jealousy:5,scope:'都城',kind:'commoner'});
-  O.family.log.unshift(`洪武${S.year}年：${c.join('与')}添丁，取名${name}。`);S.sys.unshift('👶 '+c.join('与')+'添丁：'+name+'。')}
- else{const elders=LAND.filter(n=>n.kind==='commoner');const e=elders[Math.floor(Math.random()*elders.length)];if(!e)return;
-  O.family.mourning.unshift(e.name);O.family.mourning=O.family.mourning.slice(0,24);e.mood=Math.max(0,e.mood-15);
-  O.family.log.unshift(`洪武${S.year}年：${e.name}家有丧事，街坊帮衬，守孝三月。`);S.sys.unshift('🕯️ '+e.name+'家有丧事，守孝三月。')}
+ else if(r<.7&&O.family.couples.length&&O.family.children.length<24){
+  const ready=O.family.couples.filter(c=>{const since=(O.family.since||{})[c.join('|')]||0;const last=(O.family.lastChild||{})[c.join('|')]||0;return now-since>=270&&now-last>=540});
+  if(!ready.length)return;const c=ready[Math.floor(Math.random()*ready.length)];
+  O.family.lastChild=O.family.lastChild||{};O.family.lastChild[c.join('|')]=now;
+  const sex=Math.random()<.5?'子':'女';const name=c[0][0]+'小'+['安','平','康','宁','福','禄','寿','喜'][Math.floor(Math.random()*8)]+O.family.children.length;
+  O.family.children.push({name,parents:c.join('、'),born:S.year,bornAbs:now,sex});
+  LAND.push({name,role:c.join('、')+'之'+sex,office:'家中',title:'',faction:'市井百姓',wallet:0,mood:80,jealousy:5,scope:'都城',kind:'commoner',child:true,bornAbs:now});
+  O.family.log.unshift(`洪武${S.year}年：${c.join('与')}添丁，取名${name}（婴孩在家中抚养，不入朝不营生）。`);S.sys.unshift('👶 '+c.join('与')+'添丁：'+name+'。')}
+ else{const elders=LAND.filter(n=>n.kind==='commoner'&&!n.child);const e=elders[Math.floor(Math.random()*elders.length)];if(!e||O.family.mourning.includes(e.name))return;
+  O.family.mourning.unshift(e.name);O.family.mourning=O.family.mourning.slice(0,24);e.mood=Math.max(0,e.mood-12);
+  O.family.log.unshift(`洪武${S.year}年：${e.name}家有丧事（家中长辈过世），街坊帮衬，守孝三月。`);S.sys.unshift('🕯️ '+e.name+'家有丧事，守孝三月。')}
  O.family.log=O.family.log.slice(0,24)}
 // --- 科举全程：乡试(8月)→会试(2月)→殿试(3月)，自动推进，也可手动 ---
-const EXAM_NAMES=['练子宁','黄子澄','齐泰','解缙','杨士奇','杨荣','金幼孜','胡广','蹇义','夏原吉','吴溥','曾棨','周述','陈循','刘球','于谦','王直','陈文','彭时','商辂'];
+const EXAM_NAMES=['吴伯宗','郭翀','吴公达','杨自立','赵文昌','钱士衡','孙惟贤','李景隆文','周彦清','郑子实','王守仁文','陈敬之','刘彦章','张伯玉','徐子敬','沈文渊','韩子明','朱彦实','何子清','罗文质']; // 洪武初年考生（不用未出生后世名臣冒充）
 function opsExamDaily(month){const O=ensureOps(),E=O.exam;
- if(month===8&&E.stage!=='乡试已毕'&&E.year!==S.year){E.year=S.year;E.stage='乡试已毕';
+ if(month===8&&S.year%3===2&&E.stage!=='乡试已毕'&&E.year!==S.year){E.year=S.year;E.stage='乡试已毕';
   E.candidates=EXAM_NAMES.slice().sort(()=>Math.random()-.5).slice(0,12).map(nm=>({name:nm,score:40+Math.round(Math.random()*55),from:O.provinces[Math.floor(Math.random()*O.provinces.length)].name}));
   E.log.unshift(`洪武${S.year}年秋：各省乡试放榜，举人${E.candidates.length}名入京候会试。`);S.sys.unshift('📜 乡试放榜，'+E.candidates.length+'名举人入京。')}
  if(month===2&&E.stage==='乡试已毕'){E.stage='会试已毕';E.candidates.sort((a,b)=>b.score+Math.random()*20-(a.score+Math.random()*20));E.candidates=E.candidates.slice(0,6);
@@ -1619,13 +1628,13 @@ function opsExamDaily(month){const O=ensureOps(),E=O.exam;
 function examPanel(){const O=ensureOps(),E=O.exam;
  P(`<h2>📜 科举全程 · 洪武${S.year}年</h2>
  <div class="row"><span>当前阶段</span><b>${E.stage}</b></div>
- <div class="row"><span>流程</span><b>乡试（八月）→ 会试（二月）→ 殿试（三月钦点）</b></div>
+ <div class="row"><span>流程</span><b>三年一轮：乡试（洪武二/五/八…年八月）→ 次年会试（二月）→ 殿试（三月钦点）</b></div>
  ${E.candidates.length?'<p><b>候考举子/贡士</b></p>'+E.candidates.map((c,i)=>`<div class="row"><span>${c.name} · ${c.from}</span><b>文才${c.score}${E.stage==='殿试待钦点'&&i<3?` <button style="min-height:28px;padding:2px 10px" onclick="examPick('${c.name}')">钦点状元</button>`:''}</b></div>`).join(''):'<p>暂无候考举子，等八月乡试。</p>'}
  ${E.stage==='殿试待钦点'?'<p>太子钦点状元，其余贡士同进士入翰林院，琼林宴国库-1000两。</p>':''}
  <div class="quick"><button onclick="examFast()">⏩ 推进一程（手动）</button><button onclick="show('ops')">🎮 运营总览</button></div>
  <p><b>科举日志</b></p>${E.log.map(x=>`<div class="msg">${esc(x)}</div>`).join('')}
  ${E.graduates.length?'<p><b>历届进士</b></p>'+E.graduates.slice(-8).map(g=>`<div class="row"><span>${g.name}</span><b>${g.rank} · 洪武${g.year}年</b></div>`).join(''):''}`)}
-function examFast(){const O=ensureOps(),E=O.exam;if(S.done['exam'+S.year]&&E.stage==='乡试'&&!E.candidates.length){E.log.unshift('洪武'+S.year+'年科举已放榜，明年再开科。');save();examPanel();return}
+function examFast(){const O=ensureOps(),E=O.exam;const _m=monthDom(S.day).month;const _due=(E.stage==='乡试'&&_m===8&&S.year%3===2)||(E.stage==='乡试已毕'&&_m===2)||(E.stage==='会试已毕'&&_m===3);if(!_due&&E.stage!=='殿试待钦点'){E.log.unshift('科举有定期：乡试八月、会试二月、殿试三月，三年一轮，不能催考乱了规矩。现洪武'+S.year+'年'+_m+'月，候期。');save();examPanel();return}if(S.done['exam'+S.year]&&E.stage==='乡试'&&!E.candidates.length){E.log.unshift('洪武'+S.year+'年科举已放榜，三年一轮，下一轮乡试在洪武'+(S.year+(2-S.year%3+3)%3||S.year+3)+'年八月。');save();examPanel();return}
  if(E.stage==='乡试'||!E.candidates.length){E.year=S.year;E.stage='乡试已毕';
   E.candidates=EXAM_NAMES.slice().sort(()=>Math.random()-.5).slice(0,12).map(nm=>({name:nm,score:40+Math.round(Math.random()*55),from:O.provinces[Math.floor(Math.random()*O.provinces.length)].name}));
   E.log.unshift(`洪武${S.year}年：太子催考，乡试提前放榜，举人${E.candidates.length}名。`)}
@@ -1637,18 +1646,18 @@ function examPick(name,silent){const O=ensureOps(),E=O.exam;if(!E.candidates.len
  let _rk=0;E.candidates.forEach(c=>{const rank=c.name===name?'状元':['榜眼','探花'][_rk++]||'同进士';
   if(!E.graduates.find(g=>g.name===c.name)){E.graduates.push({name:c.name,rank,year:S.year});
    if(!LAND.find(x=>x.name===c.name))LAND.push({name:c.name,role:'进士 · '+rank,office:'翰林院',title:'',faction:'文臣',wallet:2000,mood:82,jealousy:20,scope:'皇城',kind:'official'});
-   O.ranks[c.name]={grade:rank==='状元'?8:10,score:70,merit:1,demerit:0}}});
+   O.ranks[c.name]={grade:rank==='状元'?11:12,score:70,merit:1,demerit:0}}});
  E.log.unshift(`洪武${S.year}年殿试放榜：状元${name}钦点入朝班，琼林宴-1000两。`);
  opsLog('🎓 殿试放榜：状元'+name+'，进士入翰林院。');
  E.candidates=[];E.stage='乡试';S.done['exam'+S.year]=1;save();if(!silent)examPanel()}
 // --- 每40秒轮转：党争/军队/地方事件（brainTick里调用） ---
-function opsTick(){const O=ensureOps();govTick();const r=Math.random();
+function factionDaily(){const O=ensureOps();if(O.factionDay===absDay())return;O.factionDay=absDay();const r=Math.random();
  // 党争：势力消长、结盟、背叛
  const fs=Object.keys(O.factions);
  fs.forEach(f=>{const members=LAND.filter(n=>n.faction===f);const avg=members.length?members.reduce((s,n)=>s+(brainOf(n).traits.野心+brainOf(n).traits.才智)/2,0)/members.length:50;
-  if(Math.random()<.35)O.factions[f].power=Math.max(5,Math.min(98,O.factions[f].power+(avg>=64?1:avg<=48?-1:(Math.random()<.5?1:-1))));
-  O.factions[f].unity=Math.max(5,Math.min(98,O.factions[f].unity+(Math.random()<.25?(Math.random()<.5?1:-1):0)))});
- if(r<.16){const a=fs[Math.floor(Math.random()*fs.length)];let b=fs[Math.floor(Math.random()*fs.length)];if(a!==b){
+  const _fb={'淮西派':72,'浙东派':48,'文臣':45,'勋贵':63,'皇室':90}[f]||50;if(Math.random()<.3)O.factions[f].power=Math.max(5,Math.min(98,O.factions[f].power+Math.sign(_fb+(avg-60)/4-O.factions[f].power)));
+  O.factions[f].unity=Math.max(5,Math.min(98,O.factions[f].unity+(Math.random()<.2?Math.sign(62-O.factions[f].unity):0)))});
+ if(r<.05){const a=fs[Math.floor(Math.random()*fs.length)];let b=fs[Math.floor(Math.random()*fs.length)];if(a!==b){
   const ally=Math.random()<.5;O.factions[a].power=Math.min(98,O.factions[a].power+(ally?2:-2));O.factions[b].power=Math.max(5,O.factions[b].power+(ally?1:-2));
   const ma=LAND.filter(n=>n.faction===a&&n.kind!=='commoner'),mb=LAND.filter(n=>n.faction===b&&n.kind!=='commoner');
   if(ma.length&&mb.length){const x=ma[Math.floor(Math.random()*ma.length)],y=mb[Math.floor(Math.random()*mb.length)];
@@ -1662,6 +1671,7 @@ function opsTick(){const O=ensureOps();govTick();const r=Math.random();
   if(p.loyalty<45)opsLog('🏮 '+p.name+'民心不稳（忠诚'+p.loyalty+'），地方官请减税安民。');
   else if(p.disaster!=='无')opsLog('🏮 '+p.name+p.disaster+'未退，百姓盼朝廷赈济。')}
  save()}
+function opsTick(){govTick();const O=ensureOps();if(O.opsTickDay!==absDay()){O.opsTickDay=absDay();const w=O.army.weis[Math.floor(Math.random()*O.army.weis.length)];if(w.grain<25)opsLog('⚔️ '+w.name+'粮草告急（'+w.grain+'），'+w.commander+'请朝廷拨粮。');const p=O.provinces[Math.floor(Math.random()*O.provinces.length)];if(p.loyalty<45)opsLog('🏮 '+p.name+'民心不稳（忠诚'+p.loyalty+'），地方官请减税安民。')}save()}
 // --- 运营总览面板（八系统栏目） ---
 let opsView='all';
 function opsPanel(v){const switching=!!v;if(v)opsView=v;const O=ensureOps();
@@ -1673,7 +1683,7 @@ function opsPanel(v){const switching=!!v;if(v)opsView=v;const O=ensureOps();
   `<div class="quick"><button onclick="opsPartyAct('淮西派','浙东派')">离间淮西浙东（-2000）</button><button onclick="opsPartyAct('浙东派','淮西派')">扶浙东压淮西（-2000）</button></div>`+
   O.factionLog.slice(0,5).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
  if(opsView==='all'||opsView==='rank'){const officials=LAND.filter(n=>rankOf(n).grade>=0&&n.kind!=='commoner').sort((a,b)=>rankOf(a).grade-rankOf(b).grade||rankOf(b).score-rankOf(a).score);
-  h+=`<p><b>📋 官职品级（京察每季升降，月俸随品级）</b></p>`+(opsView==='all'?officials.slice(0,10):officials).map(n=>{const r=rankOf(n);return `<div class="row"><span onclick="showPerson('${n.name}')">${avatarByName(n.name)}${n.name} · ${esc(n.role)}</span><b>${gradeName(r.grade)} · 考核${r.score} · 月俸${SALARY[r.grade]}两 <button style="min-height:24px;padding:1px 8px" onclick="opsPromote('${n.name}',-1)">升</button><button style="min-height:24px;padding:1px 8px" onclick="opsPromote('${n.name}',1)">降</button></b></div>`}).join('')}
+  h+=`<p><b>📋 官职品级（考满三年升降，月俸随品级）</b></p>`+(opsView==='all'?officials.slice(0,10):officials).map(n=>{const r=rankOf(n);return `<div class="row"><span onclick="showPerson('${n.name}')">${avatarByName(n.name)}${n.name} · ${esc(n.role)}</span><b>${gradeName(r.grade)} · 考核${r.score} · 月俸${SALARY[r.grade]}两 <button style="min-height:24px;padding:1px 8px" onclick="opsPromote('${n.name}',-1)">升</button><button style="min-height:24px;padding:1px 8px" onclick="opsPromote('${n.name}',1)">降</button></b></div>`}).join('')}
  if(opsView==='all'||opsView==='salary')h+=`<p><b>💰 俸禄</b></p><div class="row"><span>累计发放</span><b>${O.salary.totalPaid.toLocaleString()}两</b></div>`+O.salary.log.slice(0,6).map(x=>`<div class="msg">${esc(x)}</div>`).join('')+
   `<div class="quick"><button onclick="opsBonus()">普赏百官一月俸（国库出）</button></div>`;
  if(opsView==='all'||opsView==='family')h+=`<p><b>💍 婚丧子嗣</b></p><div class="row"><span>夫妻</span><b>${O.family.couples.length}对</b></div><div class="row"><span>子嗣</span><b>${O.family.children.length}人（已入名册）</b></div><div class="row"><span>守孝</span><b>${O.family.mourning.slice(-3).join('、')||'无'}</b></div>`+O.family.log.slice(0,6).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
@@ -1682,30 +1692,30 @@ function opsPanel(v){const switching=!!v;if(v)opsView=v;const O=ensureOps();
  h+=govPanelHtml(O);
  if(opsView==='exam')h+=`<p><b>📜 科举</b> 阶段：${O.exam.stage}</p><button onclick="examPanel()">进科举全程面板</button>`+O.exam.log.slice(0,6).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
  P(h);if(switching){const b=panel.querySelector('.panelBody');if(b)b.scrollTop=0}}
-function opsPromote(name,d){const O=ensureOps(),r=O.ranks[name];if(!r||r.grade<0)return;
+function opsPromote(name,d){const O=ensureOps(),r=O.ranks[name];if(!r||r.grade<0)return;if(!onceSpan('promote'+name,90)){opsLog(name+'品级九十日内已动过，升降须有考满依据，不能朝令夕改。');save();opsPanel();return}
  r.grade=Math.max(0,Math.min(17,r.grade+d));if(d<0)r.merit++;else r.demerit++;
  const n=LAND.find(x=>x.name===name);if(n){n.mood=Math.max(0,Math.min(100,n.mood+(d<0?10:-10)));n.jealousy=Math.min(100,n.jealousy+(d<0?2:6));brainRemember(n,'太子'+(d<0?'擢升':'贬降')+'我为'+gradeName(r.grade))}
  opsLog((d<0?'⬆️ 太子擢升 ':'⬇️ 太子贬降 ')+name+'为'+gradeName(r.grade)+'，月俸'+SALARY[r.grade]+'两。');save();opsPanel()}
-function opsBonus(){const O=ensureOps();let bill=0;const payees=LAND.filter(n=>rankOf(n).grade>=0&&n.kind!=='commoner');
+function opsBonus(){if(!onceSpan('opsBonus',30)){opsLog('普赏一月至多一次，国库经不起天天赏。');save();opsPanel();return}const O=ensureOps();let bill=0;const payees=LAND.filter(n=>rankOf(n).grade>=0&&n.kind!=='commoner'&&n.faction!=='后宫'&&n.name!=='朱棣');
  payees.forEach(n=>bill+=SALARY[rankOf(n).grade]);if(S.treasury<bill){P('<h2>国库不足</h2><p>普赏需'+bill.toLocaleString()+'两。</p>');return}
  S.treasury-=bill;payees.forEach(n=>{const amt=SALARY[rankOf(n).grade];n.wallet+=amt;O.salary.paid[n.name]=(O.salary.paid[n.name]||0)+amt;n.mood=Math.min(100,n.mood+6)});
  O.salary.totalPaid+=bill;opsLog('🎁 太子普赏百官一月俸，共'+bill.toLocaleString()+'两，群臣山呼。');save();opsPanel()}
-function opsRelief(){const O=ensureOps();if(S.treasury<5000){P('<h2>国库不足</h2><p>赈灾需5000两。</p>');return}
- S.treasury-=5000;let hit=0;O.provinces.forEach(p=>{if(p.disaster!=='无'){p.loyalty=Math.min(100,p.loyalty+12);p.disaster='无';hit++}});
+function opsRelief(){const O=ensureOps();if(!O.provinces.some(p=>p.disaster!=='无')){opsLog('天下无灾，不必开仓赈灾，粮仓留着备荒。');save();opsPanel();return}if(!onceSpan('opsRelief',7)){opsLog('赈灾粮刚发下，七日后看灾情再议。');save();opsPanel();return}if(S.treasury<5000){P('<h2>国库不足</h2><p>赈灾需5000两。</p>');return}
+ S.treasury-=5000;let hit=0;O.provinces.forEach(p=>{if(p.disaster!=='无'){p.loyalty=Math.min(100,p.loyalty+8);p.disasterDays=Math.max(0,(p.disasterDays||20)-15);if(p.disasterDays<=0)p.disaster='无';hit++}});
  O.weather.disaster='无';O.weather.relief++;S.prestige=Math.min(100,(S.prestige||60)+4);
  opsLog('🌾 太子开仓赈灾-5000两，'+(hit?hit+'府灾情缓解':'无灾区，粮仓充实民心')+'，威望涨。');save();opsPanel()}
-function opsPray(){S.prestige=Math.min(100,(S.prestige||60)+3);opsLog('🛕 太子祭天祈福，百官随祭，威望+3。');save();opsPanel()}
-function opsPartyAct(up,down){const O=ensureOps();if(S.treasury<2000){P('<h2>国库不足</h2><p>需2000两活动经费。</p>');return}
+function opsPray(){if(!onceSpan('opsPray',30)){opsLog('祭天祈福一月一次即可，诚心不在频次。');save();opsPanel();return}S.prestige=Math.min(100,(S.prestige||60)+2);opsLog('🛕 太子祭天祈福，百官随祭，威望+2。');save();opsPanel()}
+function opsPartyAct(up,down){const O=ensureOps();if(!onceSpan('partyAct',30)){opsLog('朝局动作一月一次，太频繁反露痕迹。');save();opsPanel();return}if(S.treasury<2000){P('<h2>国库不足</h2><p>需2000两活动经费。</p>');return}
  S.treasury-=2000;O.factions[up].power=Math.min(98,O.factions[up].power+4);O.factions[down].power=Math.max(5,O.factions[down].power-4);O.factions[down].unity=Math.max(5,O.factions[down].unity-5);
  opsLog('🗡️ 太子暗中扶'+up+'压'+down+'，朝局天平倾斜。');save();opsPanel()}
-function opsProvAct(i,kind){const O=ensureOps(),p=O.provinces[i];
+function opsProvAct(i,kind){const O=ensureOps(),p=O.provinces[i];if(!onceSpan('prov'+kind+i,30)){opsLog(p.name+'本月已'+(kind==='relief'?'赈济':'加征')+'过，一月一次，地方经不起折腾。');save();opsPanel();return}
  if(kind==='relief'){if(S.treasury<2000){P('<h2>国库不足</h2>');return}S.treasury-=2000;p.loyalty=Math.min(100,p.loyalty+10);p.disaster='无';opsLog('🌾 赈济'+p.name+'-2000两，民心回升。')}
- else{const g=Math.round(p.taxBase*.5);S.treasury+=g;p.loyalty=Math.max(0,p.loyalty-8);opsLog('💰 '+p.name+'加征赋税+'+g.toLocaleString()+'两，地方怨声渐起。')}
+ else{const g=Math.round(p.taxBase*.35);S.treasury+=g;p.loyalty=Math.max(0,p.loyalty-10);p.pop=Math.max(20,+(p.pop*0.995).toFixed(1));opsLog('💰 '+p.name+'加征赋税+'+g.toLocaleString()+'两，地方怨声渐起。')}
  save();opsPanel()}
-function opsArmyAct(i,kind){const O=ensureOps(),w=O.army.weis[i];
+function opsArmyAct(i,kind){const O=ensureOps(),w=O.army.weis[i];if(kind!=='move'&&!onceSpan('army'+kind+i,7)){opsLog(w.name+'七日内已办过此事，军务须时日。');save();opsPanel();return}
  if(kind==='grain'){if(S.treasury<3000){P('<h2>国库不足</h2>');return}S.treasury-=3000;w.grain=Math.min(100,w.grain+30);w.morale=Math.min(100,w.morale+4);O.army.log.unshift('拨粮'+w.name+'-3000两，粮草'+w.grain+'。')}
- else if(kind==='train'){w.morale=Math.min(100,w.morale+6);w.troops+=500;O.army.log.unshift(w.name+'练兵募兵，兵力'+w.troops.toLocaleString()+'，士气'+w.morale+'。')}
- else{const places=['南京','北平','山西','陕西','辽东','云南','长江','河南'];w.place=places[(places.indexOf(w.place)+1)%places.length];w.morale=Math.max(0,w.morale-2);O.army.log.unshift(w.name+'调防至'+w.place+'，'+w.commander+'领军开拔。')}
+ else if(kind==='train'){if(S.treasury<1500){P('<h2>国库不足</h2><p>练兵募兵需1500两。</p>');return}S.treasury-=1500;w.morale=Math.min(100,w.morale+4);w.troops=Math.min(60000,w.troops+300);O.army.log.unshift(w.name+'练兵募兵-1500两，兵力'+w.troops.toLocaleString()+'，士气'+w.morale+'。')}
+ else{const places=['应天府','北平府','太原府','西安府','济南府','武昌府','杭州府','开封府'];const dest=places[(places.indexOf(w.place+'府')+1+places.length)%places.length];if(typeof startMarch==='function'&&startMarch(w.name,dest,false)){return}O.army.log.unshift(w.name+'调防令已下，行军须时日，不瞬移。')}
  opsLog('⚔️ '+O.army.log[0]);save();opsPanel()}
 function opsPersonHtml(n){const O=ensureOps(),r=rankOf(n);
  const fam=O.family.couples.find(c=>c.includes(n.name));const kids=O.family.children.filter(c=>c.parents.includes(n.name));
@@ -1738,18 +1748,18 @@ function genMemorial(){const G=govOf();const officials=LAND.filter(n=>rankOf(n).
  else if(G.salt.smuggle>=60&&Math.random()<.6)topic=['请查私盐','私盐势头'+G.salt.smuggle+'，盐价失控，请严查盐枭。',1500,2500,'准'];
  else topic=MEM_TOPICS[Math.floor(Math.random()*MEM_TOPICS.length)];
  const id='m'+S.year+'_'+(S.day||0)+'_'+Math.floor(Math.random()*1e6);
- G.memorials.unshift({id,from:from.name,title:topic[0],body:topic[1],cost:topic[2],gain:topic[3],lean:topic[4],status:'待批',day:S.day||0});
+ G.memorials.unshift({id,from:from.name,title:topic[0],body:topic[1],cost:topic[2],gain:topic[3],lean:topic[4],status:'待批',day:S.day||0,absDay:absDay()});
  G.memorials=G.memorials.slice(0,12);
  S.sys.unshift('📜 新奏折：'+from.name+'《'+topic[0]+'》，朱元璋倾向'+topic[4]+'，候太子批阅（运营·奏折）。')}
 function memorialAct(id,act){const G=govOf();const m=G.memorials.find(x=>x.id===id);if(!m||m.status!=='待批')return;
  const author=LAND.find(n=>n.name===m.from);
  if(act==='approve'){if(S.treasury<m.cost){P('<h2>国库不足</h2><p>批准《'+esc(m.title)+'》需'+m.cost.toLocaleString()+'两。</p>');return}
-  S.treasury-=m.cost;S.treasury+=m.gain;m.status='已准';
-  if(/赈|灾|免税|减税/.test(m.title)){ensureOps().provinces.forEach(p=>{if(p.disaster!=='无'){p.loyalty=Math.min(100,p.loyalty+6);p.disaster='无'}});ensureOps().weather.disaster='无';S.prestige=Math.min(100,(S.prestige||60)+2)}
+  S.treasury-=m.cost;const _gain=Math.round(m.gain*0.4);S.treasury+=_gain;m.status='已准';m.gain=_gain; // 进项须时日，先入四成，余者月结
+  if(/赈|灾|免税|减税/.test(m.title)){ensureOps().provinces.forEach(p=>{if(p.disaster!=='无'){p.loyalty=Math.min(100,p.loyalty+5);p.disasterDays=Math.max(0,(p.disasterDays||20)-12);if(p.disasterDays<=0)p.disaster='无'}});S.prestige=Math.min(100,(S.prestige||60)+2)}
   if(/私盐/.test(m.title))G.salt.smuggle=Math.max(0,G.salt.smuggle-12);
   if(/海贸/.test(m.title))G.salt.sea=Math.min(3,G.salt.sea+1);
   if(/驿站/.test(m.title)){G.courier.stations=Math.min(30,G.courier.stations+2);G.courier.speed=Math.min(100,G.courier.speed+6)}
-  if(/边粮|练京营/.test(m.title))ensureOps().army.weis.forEach(w=>{w.grain=Math.min(100,w.grain+8);w.morale=Math.min(100,w.morale+2)});
+  if(/边粮|练京营/.test(m.title))ensureOps().army.weis.forEach(w=>{w.grain=Math.min(100,w.grain+4);w.morale=Math.min(100,w.morale+1)});
   if(author){author.mood=Math.min(100,author.mood+6);brainOf(author).rel['朱标（T）']=Math.min(100,relOf(author,'朱标（T）')+5);brainRemember(author,'太子批准我《'+m.title+'》')}
   govLog(G.memLog,'✅ 太子批准'+m.from+'《'+m.title+'》'+(m.cost?'，国库-'+m.cost.toLocaleString()+'两':'')+(m.gain?'，进项+'+m.gain.toLocaleString()+'两':'')+'。')}
  else if(act==='reject'){m.status='已驳';
@@ -1760,15 +1770,15 @@ function memorialAct(id,act){const G=govOf();const m=G.memorials.find(x=>x.id===
  save();opsPanel()}
 function tourProvAct(i){const O=ensureOps(),G=O.gov,p=O.provinces[i];if(!p)return;
  if(S.treasury<1500){P('<h2>国库不足</h2><p>微服巡游需1500两盘缠护卫。</p>');return}
- if(!onceDay('govtour')){P('<h2>今日已微服</h2><p>太子今日已下地方，明日（游戏时间）再去，莫累坏身子。</p><button onclick="opsPanel(\'tourprov\')">返回</button>');return}
- S.treasury-=1500;G.tourCount++;p.loyalty=Math.min(100,p.loyalty+6);S.prestige=Math.min(100,(S.prestige||60)+2);
+ if(!onceSpan('govtour',7)){P('<h2>微服须时日</h2><p>太子下地方往返须时日，七日内只能一次，莫累坏身子也莫扰民。</p><button onclick="opsPanel(\'tourprov\')">返回</button>');return}
+ const _tc=1200+Math.round(Math.hypot(...provXY(p.name).map((v,i)=>v-[77,58][i]))*35);if(S.treasury<_tc){P('<h2>国库不足</h2><p>微服'+p.name+'往返仪仗需'+_tc+'两。</p>');return}S.treasury-=_tc;G.tourCount++;p.loyalty=Math.min(100,p.loyalty+4);S.prestige=Math.min(100,(S.prestige||60)+1);
  let extra='';
- if(p.disaster!=='无'){p.disaster='无';O.weather.disaster='无';extra='当场开仓赈灾，灾情缓解。'}
- else if(Math.random()<.45){const rec=2000+Math.round(Math.random()*4000);S.treasury+=rec;S.evidence=Math.min(100,(S.evidence||0)+3);extra='查出地方官贪墨，抄没'+rec.toLocaleString()+'两入国库，胡案证据+3。'}
+ if(p.disaster!=='无'){p.disasterDays=Math.max(0,(p.disasterDays||20)-15);if(p.disasterDays<=0)p.disaster='无';extra='当场开仓赈灾，灾情缓解（非一日全退）。'}
+ else if(Math.random()<.3){const rec=1200+Math.round(Math.random()*2500);S.treasury+=rec;extra='查出地方官贪墨，抄没'+rec.toLocaleString()+'两入国库（地方贪墨与胡案无关，不充证据）。'}
  else extra='百姓跪迎，商家献宝，民心大振。';
- govLog(G.tourLog,'🚶 太子微服巡游'+p.name+'，忠诚+6，威望+2。'+extra);
+ govLog(G.tourLog,'🚶 太子微服巡游'+p.name+'，忠诚+4，威望+1。'+extra);
  save();opsPanel()}
-function saltAct(kind){const G=govOf(),salt=G.salt;
+function saltAct(kind){const G=govOf(),salt=G.salt;if(kind!=='crack'&&!onceSpan('saltUp'+kind,30)){P('<h2>扩建须时日</h2><p>盐场铁冶市舶扩建一月至多一级，工匠灶户跟不上。</p><button onclick="opsPanel(\'salt\')">返回</button>');return}
  const costs={salt:4000+salt.level*3000,iron:3500+salt.iron*2500,sea:6000+salt.sea*5000,crack:2000};
  if(kind==='crack'){if(S.treasury<costs.crack){P('<h2>国库不足</h2><p>严查私盐需2000两。</p>');return}
   if(!onceDay('saltcrack')){P('<h2>今日已查</h2><p>巡盐御史今日已出，明日再查。</p><button onclick="opsPanel(\'salt\')">返回</button>');return}
@@ -1780,66 +1790,66 @@ function saltAct(kind){const G=govOf(),salt=G.salt;
   S.treasury-=costs[kind];
   if(kind==='salt'){salt.level++;S.eco.prices.盐价=Math.max(8,S.eco.prices.盐价-2);govLog(salt.log,'🧂 官盐专卖扩至'+salt.level+'级- '+costs[kind].toLocaleString()+'两，盐价回落，月入涨。')}
   else if(kind==='iron'){salt.iron++;ensureOps().army.weis.forEach(w=>w.morale=Math.min(100,w.morale+2));govLog(salt.log,'⛏️ 官铁冶炼扩至'+salt.iron+'级-'+costs[kind].toLocaleString()+'两，军械足，卫所士气+2。')}
-  else{salt.sea++;S.eco.shops=Math.min(80,S.eco.shops+3);govLog(salt.log,'⛵ 市舶海贸开至'+salt.sea+'级-'+costs[kind].toLocaleString()+'两，商船抽分，商铺+3。')}}
+  else{salt.sea++;S.eco.shops=Math.min(80,S.eco.shops+2);S.prestige=Math.max(0,(S.prestige||60)-3);govLog(salt.log,'⛵ 市舶海贸开至'+salt.sea+'级-'+costs[kind].toLocaleString()+'两，商船抽分，商铺+2。朱元璋素行海禁，太子开海贸威望-3，朝臣议论。')}}
  save();opsPanel()}
-function clanAct(i,kind){const G=govOf(),m=G.clan.members[i];if(!m)return;
+function clanAct(i,kind){const G=govOf(),m=G.clan.members[i];if(!m)return;if(kind!=='summon'&&!onceSpan('clan'+kind+i,30)){P('<h2>宗室事一月一次</h2><p>赏赐申饬不能天天来，诸皇子尚幼，在京读书。</p><button onclick="opsPanel(\'clan\')">返回</button>');return}
  if(kind==='summon'){if(m.inCapital){P('<h2>已在京</h2><p>'+m.title+m.name+'正在京中。</p><button onclick="opsPanel(\'clan\')">返回</button>');return}
   if(S.treasury<1000){P('<h2>国库不足</h2><p>召诸王进京需1000两仪仗。</p>');return}
-  S.treasury-=1000;m.inCapital=true;m.loyalty=Math.min(100,m.loyalty+8);m.support=Math.min(100,m.support+6);G.clan.arrived++;
+  S.treasury-=1000;m.inCapital=true;m.loyalty=Math.min(100,m.loyalty+4);m.support=Math.min(100,m.support+3);G.clan.arrived++;
   const n=LAND.find(x=>x.name===m.name);if(n){n.mood=Math.min(100,n.mood+6);brainRemember(n,'太子召我进京面圣')}
-  govLog(G.clan.log,'👑 召'+m.title+m.name+'自'+m.fief+'进京面圣，忠诚+8，东宫支持+6。')}
+  govLog(G.clan.log,'👑 召'+m.title+m.name+'入宫面圣（尚幼在京读书，未就藩），忠诚+4，东宫支持+3。')}
  else if(kind==='reward'){if(S.treasury<2000){P('<h2>国库不足</h2><p>赏赐宗室需2000两。</p>');return}
-  S.treasury-=2000;m.loyalty=Math.min(100,m.loyalty+10);m.support=Math.min(100,m.support+5);
-  govLog(G.clan.log,'🎁 太子赏赐'+m.title+m.name+'岁禄外加恩-2000两，忠诚+10。')}
- else{m.loyalty=Math.max(0,m.loyalty-6);m.support=Math.max(0,m.support-3);S.prestige=Math.min(100,(S.prestige||60)+2);
+  S.treasury-=2000;m.loyalty=Math.min(100,m.loyalty+5);m.support=Math.min(100,m.support+3);
+  govLog(G.clan.log,'🎁 太子赏赐'+m.title+m.name+'-2000两，忠诚+5。')}
+ else{m.loyalty=Math.max(0,m.loyalty-4);m.support=Math.max(0,m.support-2);S.prestige=Math.min(100,(S.prestige||60)+1);
   const n=LAND.find(x=>x.name===m.name);if(n){n.mood=Math.max(0,n.mood-8);brainRemember(n,'太子申饬我，藩地行事须收敛')}
   govLog(G.clan.log,'⚠️ 太子申饬'+m.title+m.name+'藩地不法，立威朝野，威望+2，其忠诚-6。')}
  save();opsPanel()}
 function riteAct(kind){const G=govOf();
  if(S.treasury<3000){P('<h2>国库不足</h2><p>大祭需3000两仪仗祭品。</p>');return}
- if(!onceDay('rite'+kind)){P('<h2>今日已祭</h2><p>'+kind+'今日已行大祭，明日再议。</p><button onclick="opsPanel(\'rite\')">返回</button>');return}
- S.treasury-=3000;G.rite.last=kind;S.prestige=Math.min(100,(S.prestige||60)+4);
+ if(!onceSpan('rite'+kind,90)){P('<h2>大祭有定期</h2><p>'+kind+'一季至多一次大祭，礼有定期，不能天天祭。</p><button onclick="opsPanel(\'rite\')">返回</button>');return}
+ S.treasury-=3000;G.rite.last=kind;S.prestige=Math.min(100,(S.prestige||60)+2);
  ensureOps().provinces.forEach(p=>p.loyalty=Math.min(100,p.loyalty+1));
  let extra='';
- if(kind==='祭天地'&&(ensureOps().weather.disaster!=='无')&&Math.random()<.6){ensureOps().weather.disaster='无';ensureOps().provinces.forEach(p=>p.disaster='无');extra='祭后灾情渐退，百姓称太子德感天地。'}
+ if(kind==='祭天地'&&(ensureOps().weather.disaster!=='无')){extra='祭后百姓心安，赈灾还须开仓实办，灾情不因祭祀一日全退。'}
  if(kind==='祭太庙'){G.clan.members.forEach(m=>m.loyalty=Math.min(100,m.loyalty+3));extra='宗室随祭，诸王忠诚+3。'}
  if(kind==='祭社稷'){S.eco.prices.粮价=Math.max(8,S.eco.prices.粮价-2);extra='祈丰年，粮价回落。'}
  if(Math.random()<.3&&G.rite.level<5){G.rite.level++;extra+='礼制升至'+G.rite.level+'级。'}
- govLog(G.rite.log,'🛕 太子'+kind+'大典-3000两，百官随祭，威望+4，天下忠诚+1。'+extra);
+ govLog(G.rite.log,'🛕 太子'+kind+'大典-3000两，百官随祭，威望+2，天下忠诚+1。'+extra);
  save();opsPanel()}
 function courierAct(kind){const G=govOf(),c=G.courier;
- if(kind==='expand'){if(c.stations>=30){P('<h2>驿站已满</h2><p>驿站已达30处上限。</p><button onclick="opsPanel(\'courier\')">返回</button>');return}
+ if(kind==='expand'){if(!onceSpan('courierExpand',30)){P('<h2>驿站营建须时日</h2><p>一月至多增设一处。</p><button onclick="opsPanel(\'courier\')">返回</button>');return}if(c.stations>=30){P('<h2>驿站已满</h2><p>驿站已达30处上限。</p><button onclick="opsPanel(\'courier\')">返回</button>');return}
   if(S.treasury<2500){P('<h2>国库不足</h2><p>增设驿站需2500两。</p>');return}
   S.treasury-=2500;c.stations++;c.speed=Math.min(100,c.speed+4);
   govLog(c.log,'🐎 增设驿站至'+c.stations+'处-2500两，驿路通达'+c.speed+'。')}
  else if(kind==='dispatch'){if(!c.urgent.length){P('<h2>无急报</h2><p>暂无急报压驿。</p><button onclick="opsPanel(\'courier\')">返回</button>');return}
   if(S.treasury<800){P('<h2>国库不足</h2><p>八百里加急需800两驿马。</p>');return}
   S.treasury-=800;const u=c.urgent.shift();S.war.intel=Math.min(100,(S.war.intel||40)+6);
-  const w=ensureOps().army.weis.find(x=>x.name===u.wei);if(w){w.grain=Math.min(100,w.grain+10);w.morale=Math.min(100,w.morale+3)}
+  const w=ensureOps().army.weis.find(x=>x.name===u.wei);if(w){w.morale=Math.min(100,w.morale+2)} // 加急送的是军令，不是粮草瞬移
   govLog(c.log,'🚨 八百里加急派送《'+u.title+'》-800两，军情+6'+(w?'，'+w.name+'粮草士气回升':'')+'。')}
  else{if(!onceDay('courierinspect')){P('<h2>今日已巡</h2><p>驿丞今日已巡查驿路，明日再巡。</p><button onclick="opsPanel(\'courier\')">返回</button>');return}
   c.speed=Math.min(100,c.speed+3);G.salt.smuggle=Math.max(0,G.salt.smuggle-3);
   govLog(c.log,'🔎 太子巡查驿路，通达+3，顺手查获私盐，私盐势头-3。')}
  save();opsPanel()}
 function govDaily(month){const G=govOf();
- if(G.memorials.filter(m=>m.status==='待批').length<3&&Math.random()<.55)genMemorial();
- if(Math.random()<.10&&G.courier.urgent.length<4){const w=ensureOps().army.weis[Math.floor(Math.random()*ensureOps().army.weis.length)];
+ if(G.memorials.filter(m=>m.status==='待批').length<3&&Math.random()<.4)genMemorial();
+ if(Math.random()<.05&&G.courier.urgent.length<4){const w=ensureOps().army.weis[Math.floor(Math.random()*ensureOps().army.weis.length)];
   const titles=['边关烽火','残元南窥','卫所请粮','地方急报','盐枭聚众'];
   const t=titles[Math.floor(Math.random()*titles.length)];
   G.courier.urgent.unshift({title:t+'（'+w.place+'）',wei:w.name,day:S.day||0});
   S.sys.unshift('🚨 驿站急报：《'+t+'》压驿，候太子加急派送（运营·驿站）。')}
  if((S.day||0)%90===0&&(S.day||0)>0){G.rite.last='四时祭';S.prestige=Math.min(100,(S.prestige||60)+1);
   govLog(G.rite.log,'🛕 四时祭自动举行，礼部主之，威望+1。')}
- if(month===1&&Math.random()<.3){const m=G.clan.members[Math.floor(Math.random()*G.clan.members.length)];
+ if(month===1&&monthDom(S.day).dom<=3&&Math.random()<.3){const m=G.clan.members[Math.floor(Math.random()*G.clan.members.length)];
   if(!m.inCapital){m.inCapital=true;m.loyalty=Math.min(100,m.loyalty+4);G.clan.arrived++;
    govLog(G.clan.log,'👑 '+m.title+m.name+'入京朝贺正旦，忠诚+4。')}}
  mapDaily();
- if(Math.random()<.05){const m=G.clan.members[Math.floor(Math.random()*G.clan.members.length)];
+ if(Math.random()<.02){const m=G.clan.members[Math.floor(Math.random()*G.clan.members.length)];
   m.loyalty=Math.max(0,Math.min(100,m.loyalty+(Math.random()<.5?-2:2)))}}
 function govMonthly(month){const G=govOf();
  const saltGain=Math.max(0,Math.round(G.salt.level*1800+G.salt.iron*1200+G.salt.sea*2500-G.salt.smuggle*20));
  S.treasury+=saltGain;
- G.salt.smuggle=Math.max(0,Math.min(100,G.salt.smuggle+Math.round((Math.random()-.42)*6)+(G.salt.level>=3?-2:1)));
+ G.salt.smuggle=Math.max(0,Math.min(100,G.salt.smuggle+Math.round((38-G.salt.level*5-G.salt.smuggle)*0.12+(Math.random()-.5)*4)));
  const upkeep=G.courier.stations*30;S.treasury=Math.max(0,S.treasury-upkeep);
  const stipend=G.clan.members.length*300;
  if(S.treasury>=stipend){S.treasury-=stipend;G.clan.members.forEach(m=>m.loyalty=Math.min(100,m.loyalty+1))}
@@ -1848,18 +1858,18 @@ function govMonthly(month){const G=govOf();
  G.salt.log=G.salt.log.slice(0,20);
  G.clan.members.forEach(m=>{if(m.inCapital&&Math.random()<.5){m.inCapital=false;G.clan.log.unshift('洪武'+S.year+'年'+month+'月：'+m.title+m.name+'辞行回藩'+m.fief+'。')}});
  G.clan.log=G.clan.log.slice(0,20);mapMonthly()}
-function govTick(){const G=govOf();
+function govTick(){const G=govOf();if(G.tickDay===absDay())return;G.tickDay=absDay();
  const pending=G.memorials.filter(m=>m.status==='待批');
- if(pending.length>=4){const m=pending[pending.length-1];
+ if(pending.length>=4){const m=pending[pending.length-1];if(absDay()-((m.absDay!=null)?m.absDay:absDay())<3)return;
   if(m.lean==='准'&&S.treasury>=m.cost){S.treasury-=m.cost;S.treasury+=m.gain;m.status='朱批已准';
    govLog(G.memLog,'🟡 奏折积压，朱元璋亲批《'+m.title+'》（'+m.from+'），照准施行。')}
   else{m.status='朱批已驳';govLog(G.memLog,'🟡 奏折积压，朱元璋亲批《'+m.title+'》（'+m.from+'），驳回。')}
   G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6))}
- if(G.courier.urgent.length&&Math.random()<.25){const u=G.courier.urgent.pop();
+ if(G.courier.urgent.length&&Math.random()<.5){const u=G.courier.urgent.pop();
   S.war.intel=Math.min(100,(S.war.intel||40)+2);
   govLog(G.courier.log,'🐎 驿站自行派送《'+u.title+'》，军情+2。')}
  mapTick();
- if(Math.random()<.08){const m=G.clan.members[Math.floor(Math.random()*G.clan.members.length)];
+ if(Math.random()<.03){const m=G.clan.members[Math.floor(Math.random()*G.clan.members.length)];
   m.support=Math.max(0,Math.min(100,m.support+(Math.random()<.55?1:-1)))}}
 function govPanelHtml(O){const G=O.gov;let h='';
  if(opsView==='all'||opsView==='memorial'){const pending=G.memorials.filter(m=>m.status==='待批');
@@ -1941,7 +1951,7 @@ function startMarch(weiName,toProv,auto){const O=ensureOps(),G=O.gov;
  if(G.map.marches.find(m=>m.wei===weiName)){if(!auto)P('<h2>已在行军</h2><p>'+esc(weiName)+'正在路上，到了再调。</p><button onclick="opsPanel(\'bigmap\')">返回大地图</button>');return false}
  const from=w.place;const a=WEI_XY[from]||provXY(from),b=PROV_XY[toProv];
  const dist=Math.hypot(b[0]-a[0],b[1]-a[1]);if(dist<3){if(!auto)P('<h2>已驻此地</h2><p>'+esc(weiName)+'就驻在'+esc(toProv)+'一带。</p><button onclick="opsPanel(\'bigmap\')">返回大地图</button>');return false}
- const cost=Math.round(dist*40);
+ const cost=Math.round(dist*90+w.troops/20);
  if(!auto){if(S.treasury<cost){P('<h2>国库不足</h2><p>行军至'+esc(toProv)+'需粮饷'+cost.toLocaleString()+'两。</p>');return false}S.treasury-=cost}
  G.map.marches.push({wei:weiName,from,to:toProv,prog:0,dist});
  govLog(G.map.log,'⚔️ '+weiName+'（'+w.commander+'）自'+from+'行军往'+toProv+(auto?'（军情自动调动）':'，粮饷-'+cost.toLocaleString()+'两')+'。');
@@ -1964,14 +1974,14 @@ function escortAct(){const G=govOf();
  save();opsPanel('bigmap')}
 function selectProv(name){govOf().map.sel=name;save();opsPanel('bigmap')}
 function mapDaily(){const O=ensureOps(),G=O.gov;if(!G.map)return;
- const speed=0.06+G.courier.speed/100*0.08;
+ const speed=0.025+G.courier.speed/100*0.035; // 大军日行数十里，南京至北平须月余
  G.map.marches=G.map.marches.filter(m=>{m.prog+=speed/Math.max(0.35,(m.dist||30)/30);
   if(m.prog>=1){const w=O.army.weis.find(x=>x.name===m.wei);
    if(w){w.place=m.to.replace('府','');w.morale=Math.min(100,w.morale+3)}
    const p=O.provinces.find(x=>x.name===m.to);if(p)p.loyalty=Math.min(100,p.loyalty+3);
    govLog(G.map.log,'🏁 '+m.wei+'行军抵达'+m.to+'，驻防安民，忠诚+3。');return false}
   return true});
- G.map.routes.forEach(r=>{r.prog=(r.prog+0.05+r.level*0.015)%1});
+ G.map.routes.forEach(r=>{r.prog=(r.prog+0.02+r.level*0.008)%1});
  if(Math.random()<.05&&G.salt.smuggle>=65){const r=G.map.routes[Math.floor(Math.random()*G.map.routes.length)];
   govLog(G.map.log,'🐎 商队在'+r.a+'—'+r.b+'遇盐枭劫道，私盐不除商路难安，盼太子护商查盐。')}}
 function mapMonthly(){const O=ensureOps(),G=O.gov;if(!G.map)return;
@@ -2011,10 +2021,10 @@ function bigMapHtml(O){if(opsView!=='bigmap'&&opsView!=='all')return '';
   return `<span class="mapMark" style="left:${x}%;top:${y}%" title="${esc(w.name)} ${esc(w.commander)} 驻${esc(w.place)}">⚔️</span>`}).join('');
  const legend=Object.entries(O.factions).sort((a,b)=>b[1].power-a[1].power).map(([f,v])=>`<span><i style="background:${FACTION_COLOR[f]||'#ccc'}"></i>${f} ${v.power}</span>`).join('');
  const selIdx=O.provinces.indexOf(sel);
- return `<p><b>🗺️ 州府大地图 · 版图势力</b>（色块=派系势力，金虚线=商路🐎商队，红线=行军⚔️卫所，点州府看详情）</p>
+ return `<p><b>🗺️ 州府大地图 · 版图势力</b>（洪武初年版图含正在收复之地；色块=派系影响（非领地），金虚线=商路🐎商队，红线=行军⚔️卫所，点州府看详情）</p>
  <div class="mapLegend">${legend}</div>
  <div class="bigMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${svg}</svg>${nodes}${caravans}${armies}</div>
- <div class="row"><span>${sel.name} · ${PROV_FACTION[sel.name]||''}势力范围</span><b>人口${sel.pop}万 · 忠诚${sel.loyalty} · ${sel.disaster} · 月赋约${Math.round(sel.taxBase*(sel.loyalty/100)*(sel.disaster==='无'?1:.45)).toLocaleString()}两</b></div>
+ <div class="row"><span>${sel.name} · ${PROV_FACTION[sel.name]||''}派系影响</span><b>人口${sel.pop}万 · 忠诚${sel.loyalty} · ${sel.disaster} · 月赋约${Math.round(sel.taxBase*(sel.loyalty/100)*(sel.disaster==='无'?1:.45)).toLocaleString()}两</b></div>
  <div class="quick"><button onclick="tourProvAct(${selIdx})">🚶 微服巡游${sel.name}</button><button onclick="opsProvAct(${selIdx},'relief')">赈济</button><button onclick="opsProvAct(${selIdx},'tax')">加征</button></div>
  <p><b>⚔️ 行军调动</b>（选卫所，行军至${sel.name}，按距离耗粮饷，驿路越通达行军越快）</p>
  <select id="marchWei">${O.army.weis.map(w=>`<option value="${w.name}">${w.name} · ${w.commander} · 驻${w.place} · ${w.troops.toLocaleString()}人</option>`).join('')}</select>
