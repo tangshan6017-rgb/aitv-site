@@ -193,7 +193,7 @@ S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtD
 const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.shadowLog=(S.shadowLog||[]).slice(0,30);if(S.shadow2&&S.shadow2.cases)Object.values(S.shadow2.cases).forEach(c=>{if(c&&Array.isArray(c.findings))c.findings=c.findings.slice(0,12)});if(S.punish){S.punish.log=(S.punish.log||[]).slice(0,40);S.punish.executions=(S.punish.executions||[]).slice(0,30)}S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6));if(S.courtHeld)S.courtHeld=S.courtHeld.slice(0,20);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
 let night=(new Date().getHours()>=21||new Date().getHours()<5);document.body.classList.toggle('night',night);
-const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["desk","📥","奏本"],["offices","🏢","衙门"],["power","⚖️","实权"],["ops","🎮","运营"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["shadow","🌑","暗影卫"],["prison","⛓️","诏狱"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏮","秦淮"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
+const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["desk","📥","奏本"],["world","🌍","引擎"],["offices","🏢","衙门"],["power","⚖️","实权"],["ops","🎮","运营"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["shadow","🌑","暗影卫"],["prison","⛓️","诏狱"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏮","秦淮"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
 iconsL.innerHTML=FEATURES.slice(0,12).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
 iconsR.innerHTML=FEATURES.slice(12).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
 // 游戏时间：真实1分钟=洪武1天，365天=1年≈6小时；时辰昼夜跟转
@@ -209,7 +209,7 @@ function advanceDays(n){const cap=Math.min(n,3650);let taxGain=0;
   if(monthDom(S.day).dom===MONTH_DAYS[monthDom(S.day).month-1]&&S.eco){const g=Math.round(S.eco.shops*S.eco.tax*2.2);taxGain+=g;S.treasury+=g;
    const _base={'粮价':32,'布价':18,'盐价':26,'茶价':41,'铁价':55};Object.keys(S.eco.prices).forEach(k=>{const b=_base[k]||30;S.eco.prices[k]=Math.max(5,Math.round(S.eco.prices[k]+(b-S.eco.prices[k])*0.18+(Math.random()-0.5)*b*0.12))})}
   if(S.war&&S.war.stage>0&&S.war.stage<7&&S.day%5===0)S.war.grain=Math.max(0,S.war.grain-1);
-  if(typeof opsDaily==='function')opsDaily();if(typeof punishDaily==='function')punishDaily();
+  if(typeof opsDaily==='function')opsDaily();if(typeof punishDaily==='function')punishDaily();if(typeof worldDaily==='function')worldDaily();
  }
  Object.keys(S.done).forEach(k=>{const m=/_(\d+)$/.exec(k);const y=/^(\d+)_/.exec(k.slice(k.search(/\d/)));if(m&&S.year*365+(S.day||0)-((parseInt((k.match(/(\d+)_(\d+)$/)||[])[1])||S.year)*365+(+m[1]))>400)delete S.done[k]});if(taxGain)S.sys.unshift('市井月税入国库+'+taxGain.toLocaleString()+'两（游戏时间推进）');
  if(n>0)save()}
@@ -825,6 +825,7 @@ function show(k){
  else if(k==='power')powerPanel();
  else if(k==='east')eastPanel();
  else if(k==='desk')deskPanel();
+ else if(k==='world')worldPanel();
  else if(k==='exam')examPanel();
  else if(k==='ops')opsPanel();
  else if(k==='jinyi')jinyiPanel();
@@ -1652,6 +1653,7 @@ function portrait(n,size=84){return `<img class="faceImg" src="${avatarSrc(n)}" 
 // --- 真大模型 ---
 function brainPanel(){const L=S.llm;P(`<h2>🤖 真大模型大脑</h2>
  <p style="font-size:12.5px;opacity:.85">默认走后台虚拟中转真模型，助手自己维护，T不用填地址不用管。人物按性格/长期记忆/对话历史(最近16轮全带上文)/关系/目标扮演；线路连不上自动换线，再不行回本地大脑并明说。朱元璋是皇帝，T是太子朱标。</p>
+ <div class="row"><span>MegaSeek引擎</span><b id="megaStatus">查线路中…</b></div>
  <div class="row"><span>当前模式</span><b>${L.mode==='relay'?'✅ 后台真模型（默认）':L.mode==='local'?'本地大脑':L.mode==='ollama'?'Ollama':'OpenAI兼容接口'} · ${esc(L.model||'')}</b></div>
  <div class="quick"><button onclick="S.llm={mode:'relay',endpoint:'',model:'虚拟中转真模型',key:''};save();show('brain')">✅ 用后台真模型</button><button class="alt" onclick="testLlm()">测试真模型</button><button class="alt" onclick="S.llm.mode='local';S.llm.userLocal=1;save();show('brain')">切回本地</button></div>
  <details><summary>高级：自己填地址（不用管）</summary>
@@ -1660,7 +1662,7 @@ function brainPanel(){const L=S.llm;P(`<h2>🤖 真大模型大脑</h2>
  <label>模型</label><input id="llmModel" value="${esc(L.model||'')}">
  <label>Key（只存本机）</label><input id="llmKey" type="password" value="${esc(L.key||'')}" placeholder="不用填">
  <div class="quick"><button class="alt" onclick="saveLlm()">保存高级设置</button></div></details>
- <div id="llmTest"></div>`)}
+ <div id="llmTest"></div>`);fetch('https://aitv-site.vercel.app/api/brain').then(r=>r.json()).then(j=>{const e=document.getElementById('megaStatus');if(e)e.textContent=j.megaseek&&j.megaseek.configured?'✅ 已启用首选（每天1亿token）':'待key启用（官网注册关闭中），暂走现有线路'}).catch(()=>{const e=document.getElementById('megaStatus');if(e)e.textContent='线路状态没查到'})}
 function saveLlm(){S.llm={mode:llmMode.value,endpoint:llmEp.value.trim().replace(/\/$/,''),model:llmModel.value.trim()||'虚拟中转真模型',key:llmKey.value.trim(),userLocal:llmMode.value==='local'?1:0};save();show('brain')}
 async function llmReply(n,msg,ctx){const L=S.llm,b=brainOf(n),t=b.traits;
  const rels=Object.entries(b.rel).sort((a,c)=>c[1]-a[1]).slice(0,5).map(x=>x[0]+x[1]).join('、');
@@ -1668,7 +1670,7 @@ async function llmReply(n,msg,ctx){const L=S.llm,b=brainOf(n),t=b.traits;
  const sys=`你扮演明朝洪武年间的${n.name}（${n.role||''}，${n.faction||''}，在${n.office||''}办差）。性格数值：野心${t.野心}忠诚${t.忠诚}贪心${t.贪心}胆量${t.胆量}才智${t.才智}仁心${t.仁心}。你的目标：${b.goal}（进度${b.goalProg||0}%）。心情${n.mood}嫉妒${n.jealousy}银两${n.wallet}。关系亲疏：${rels||'与太子50'}。
 【长期记忆·绝不能忘】${b.facts.length?b.facts.join('；'):'暂无太子交代的要紧事'}
 【近期经历】${b.mem.slice(0,10).join('；')||'无'}
-朱元璋是皇帝，朱标是太子监国，你正对太子说话（场景：${ctx||'对话'}）。下面的对话历史是你与太子真实聊过的话：必须承接上文、记得太子交代与你自己的承诺、称呼与态度前后一致；太子问“记得吗/上次/答应过什么”时具体复述上文原话要点，绝不许说忘了、没聊过、记不清。太子只说“继续/然后呢/怎么办”时接着上一句往下说。贪心高问账目要躲闪撒谎；有人问暗影卫一律装不知道（你确实不知道）。用中文古风短句回话2-4句，不要跳出角色，不要提AI/模型/提示词。当前${gameStamp()}，国库${S.treasury}两，胡惟庸案证据${S.evidence}/100${S.ops&&S.ops.weather?'，天气'+S.ops.weather.cur:''}。你现在：${typeof trajLabel==='function'?trajLabel(n):''}。${_et?'你正领太子差事「'+_et.task+'」：'+errandStage(_et)+'。':''}秦淮河有画舫酒楼茶馆夜市，百姓官员下班会去。`;
+朱元璋是皇帝，朱标是太子监国，你正对太子说话（场景：${ctx||'对话'}）。下面的对话历史是你与太子真实聊过的话：必须承接上文、记得太子交代与你自己的承诺、称呼与态度前后一致；太子问“记得吗/上次/答应过什么”时具体复述上文原话要点，绝不许说忘了、没聊过、记不清。太子只说“继续/然后呢/怎么办”时接着上一句往下说。贪心高问账目要躲闪撒谎；有人问暗影卫一律装不知道（你确实不知道）。用中文古风短句回话2-4句，不要跳出角色，不要提AI/模型/提示词。当前${gameStamp()}，国库${S.treasury}两，胡惟庸案证据${S.evidence}/100${S.ops&&S.ops.weather?'，天气'+S.ops.weather.cur:''}。你现在：${typeof trajLabel==='function'?trajLabel(n):''}。${_et?'你正领太子差事「'+_et.task+'」：'+errandStage(_et)+'。':''}秦淮河有画舫酒楼茶馆夜市，百姓官员下班会去。你的长期目标：${brainPlan(n).long}；近期计划：${brainPlan(n).short}；对太子态度：${brainPlan(n).attitude}。【边界】只能知道你有机会知道的事；不得编造没发生的游戏事件；不得泄露暗影卫/诏狱秘密；你说的话不能直接改变国库官职生死，真要办事须太子下令走流程。`;
  const msgs=[{role:'system',content:sys},...dialogueContext(n,msg),{role:'user',content:msg}];
  const ctl=new AbortController();setTimeout(()=>ctl.abort(),60000);
  let r;
@@ -2733,5 +2735,216 @@ function deskTick(){try{const now=Date.now();let changed=false;
  }catch(e){}}
 
 
-opsInit();applyShadowDead();LAND.forEach(brainOf);migrateEastTasks();dots();setInterval(()=>errandTick(Date.now()),1000);deskSync();setInterval(deskTick,1000);initMapGestures();applyMapView();show('court');setInterval(clock,1000);setInterval(brainTick,40000);setTimeout(brainTick,6000);setTimeout(()=>npcSpeak('chat'),2500);setTimeout(()=>npcSpeak('officials'),7000);setInterval(()=>npcSpeak('chat'),15000);setInterval(()=>npcSpeak('officials'),22000);
+
+// ===== 大明世界运行引擎：人物自主/派系因果/南京市井/事件连续发展，太子介入留长期影响 =====
+// AI(MegaSeek首选,无key走现有真模型线路)只提议事件，须过白名单校验+数值封顶才生效；AI失联本地引擎照常运转。
+function worldOf(){if(!S.world||typeof S.world!=='object'||Array.isArray(S.world))S.world={};
+ const W=S.world;W.events=Array.isArray(W.events)?W.events.filter(e=>e&&typeof e==='object'&&e.title):[];
+ W.log=Array.isArray(W.log)?W.log:[];
+ const cl=(v,d)=>Math.max(0,Math.min(100,Number.isFinite(+v)?+v:d));
+ W.tension=cl(W.tension,35);W.prosperity=cl(W.prosperity,55);W.order=cl(W.order,60);
+ W.lastAbs=Number.isFinite(+W.lastAbs)?+W.lastAbs:-1;W.seq=+W.seq||0;W.aiLine=W.aiLine||'';W.aiAt=+W.aiAt||0;
+ if(!W.city||typeof W.city!=='object')W.city={disputes:0,fire:0,debt:0};
+ return W}
+function brainPlan(n){const b=brainOf(n),t=b.traits;
+ if(!b.plan||typeof b.plan!=='object'){
+  const special={
+   '胡惟庸':['拉拢淮西诸将，坐稳中书省','夜会同党，试探太子口风，掩盖账目','私窖藏银与结党名单','中书省权柄与淮西人脉'],
+   '刘伯温':['明哲保身，暗中匡扶太子','观察胡惟庸动向，择机进言','对浙东同僚的私下告诫','清名与浙东派安危'],
+   '李善长':['保淮西勋贵体面，晚年安稳','调停勋贵与文臣，探皇帝心意','与胡惟庸的旧日往来','韩国公府与淮西老兄弟'],
+   '马皇后':['护朱标周全，稳皇室和睦','关心太子起居，调和父子','后宫各妃的真实心思','皇室亲情与太子地位'],
+   '朱元璋':['江山永固，臣子不得结党','盯中书省与勋贵，磨砺太子','暗影卫密档全貌','大明国祚与朱标历练'],
+   '毛骧':['坐稳锦衣卫，办成胡案','盯胡府夜客，扩线人','线人名单与未呈的密报','锦衣卫权势']};
+  const sp=special[n.name];
+  b.plan=sp?{long:sp[0],short:sp[1],secret:sp[2],interest:sp[3]}
+   :{long:t.野心>70?'往上爬，掌实权':t.仁心>65?'安民保境，留清名':t.贪心>65?'多捞银子，置田宅':'保住官位，平安度日',
+     short:t.野心>65?'结交同党，排挤对手':t.忠诚>70?'勤勉办差，讨太子欢心':'观望朝局，不站错队',
+     secret:t.贪心>60?'私下收过孝敬，账目不清':t.野心>70?'私下与人密议过':'暂无把柄',
+     interest:(n.faction||'自家')+'的体面与自家前程'};
+ }
+ const rel=(b.rel&&b.rel['朱标（T）']!=null)?b.rel['朱标（T）']:50;
+ b.plan.attitude=rel>=70?'亲近太子':rel>=55?'敬重太子':rel>=40?'观望':rel>=25?'疏远戒备':'心怀怨望';
+ return b.plan}
+function worldActors(){return LAND.filter(n=>!n.name.includes('朱标')&&!n.child&&!isDead(n)&&!isAway(n))}
+function worldLog(t){const W=worldOf();W.log.unshift(gameStamp()+' '+t);W.log=W.log.slice(0,40)}
+function worldClampFx(e){ // AI/本地事件数值一律封顶，AI一句话改不了国库官职生死
+ e.heat=Math.max(1,Math.min(10,Math.round(+e.heat||5)));
+ return e}
+const WORLD_KINDS=['拉拢结党','试探太子','掩盖证据','进言安民','弹劾攻讦','争权排挤','皇室关怀','皇帝疑心','街坊纠纷','商铺涨价','欠债讨债','火灾隐患','市井喜丧'];
+function worldPickActor(){const pool=worldActors();if(!pool.length)return null;
+ const important=pool.filter(n=>['胡惟庸','刘伯温','李善长','马皇后','朱元璋','毛骧','徐达','蓝玉','陈宁','杨宪'].includes(n.name));
+ const r=Math.random();
+ if(r<0.45&&important.length)return important[Math.floor(Math.random()*important.length)];
+ if(r<0.75){const off=pool.filter(n=>n.kind!=='commoner');return off[Math.floor(Math.random()*off.length)]}
+ return pool[Math.floor(Math.random()*pool.length)]}
+function worldKindFor(n){const b=brainOf(n),t=b.traits;
+ if(n.name==='马皇后')return '皇室关怀';
+ if(n.name==='朱元璋')return '皇帝疑心';
+ if(n.kind==='commoner')return ['街坊纠纷','商铺涨价','欠债讨债','火灾隐患','市井喜丧'][Math.floor(Math.random()*5)];
+ if((n.name==='胡惟庸'||t.贪心>65)&&(S.evidence||0)>25&&Math.random()<0.5)return '掩盖证据';
+ if(t.野心>68)return Math.random()<0.5?'拉拢结党':'争权排挤';
+ if(t.仁心>65)return '进言安民';
+ if(t.胆量>60&&Math.random()<0.4)return '弹劾攻讦';
+ return Math.random()<0.5?'试探太子':'拉拢结党'}
+function worldSpawn(src,preset){const W=worldOf();
+ const actor=preset&&preset.actor?LAND.find(x=>x.name===preset.actor):worldPickActor();
+ if(!actor||isDead(actor)||isAway(actor))return null;
+ const kind=preset&&WORLD_KINDS.includes(preset.kind)?preset.kind:worldKindFor(actor);
+ let target=preset&&preset.target?LAND.find(x=>x.name===preset.target&&x!==actor):null;
+ if(!target){const pool=worldActors().filter(x=>x!==actor);
+  const same=pool.filter(x=>x.faction===actor.faction&&x.kind===actor.kind);
+  const rival=pool.filter(x=>x.faction!==actor.faction&&x.kind!=='commoner');
+  const pick=(kind==='拉拢结党'||kind==='皇室关怀')&&same.length?same:(kind==='弹劾攻讦'||kind==='争权排挤')&&rival.length?rival:pool;
+  target=pick[Math.floor(Math.random()*pick.length)]||actor}
+ const plan=brainPlan(actor);
+ const T={
+  '拉拢结党':[actor.name+'夜会'+target.name+'拉拢结党',plan.long+'，须先有人脉',actor.name+'在府中设宴，席间与'+target.name+'互称兄弟，约好朝上互相照应','同党渐成气候，朝局暗流涌动'],
+  '试探太子':[actor.name+'借奏事试探太子',plan.short,actor.name+'上奏时话里带话，探太子对'+target.name+'的态度','太子的反应会被他记下，决定下一步站队'],
+  '掩盖证据':[actor.name+'连夜销毁账册',S.evidence>50?'胡案证据已过半，坐不住了':'风声渐紧，先抹痕迹',actor.name+'命心腹烧掉旧账，又让'+target.name+'统一口径','证据可能受损，同党也可能反水'],
+  '进言安民':[actor.name+'上书请安民减负','见地方民心起伏，心里不安',actor.name+'写就奏章，请减杂税、赈灾民，递到东宫','百姓若得实惠，民心回升'],
+  '弹劾攻讦':[actor.name+'弹劾'+target.name,'派系积怨已久，借题发挥',actor.name+'在朝上列'+target.name+'三条罪状，言辞激烈','被弹劾者必反扑，党争升温'],
+  '争权排挤':[actor.name+'排挤'+target.name,'为争实权与太子青眼',actor.name+'暗中调走'+target.name+'的得力属员，架空其衙门','怨气积累，日后可能爆发'],
+  '皇室关怀':['马皇后召太子问安','惦记朱标监国辛苦', '马皇后备了羹汤，问太子近日睡得可好，又提'+target.name+'近况','母子亲情稳固，皇室和睦'],
+  '皇帝疑心':['朱元璋过问中书省账目','皇帝疑心结党，从不放松','朱元璋召'+target.name+'问话，话里敲打中书省','臣子们收敛或更隐蔽，看太子如何应对'],
+  '街坊纠纷':[actor.name+'与'+target.name+'街坊起纠纷','摊位地界积怨',actor.name+'与'+target.name+'在街口吵起来，围观者众','官府若不理，小事变民怨'],
+  '商铺涨价':[actor.name+'铺子涨价引怨','进货价涨，硬扛不住',actor.name+'把货价涨了一成，老主顾骂骂咧咧','物价牵动民心与市税'],
+  '欠债讨债':[actor.name+'上门讨债','欠银拖了数月',actor.name+'堵在'+target.name+'门口讨债，街坊围看','债主债户都不好过，治安承压'],
+  '火灾隐患':[actor.office+'走水隐患','天干物燥，柴房堆满',actor.name+'发现'+actor.office+'后院冒烟，众人提水扑救','虚惊一场或酿成大火，看处置'],
+  '市井喜丧':[actor.name+'家办喜丧事','街坊人情往来',actor.name+'家'+(Math.random()<0.5?'娶亲摆酒，街坊道贺':'老人过世，邻里帮衬丧事'),'市井烟火气，民心温度']}[kind];
+ const ev=worldClampFx({id:++W.seq,title:(preset&&preset.title?String(preset.title).slice(0,40):T[0]),
+  actor:actor.name,target:target.name,kind,cause:(preset&&preset.cause?String(preset.cause).slice(0,90):T[1]),
+  process:(preset&&preset.process?String(preset.process).slice(0,120):T[2]),
+  next:(preset&&preset.next?String(preset.next).slice(0,90):T[3]),
+  stage:0,status:'进行中',born:absDay(),due:absDay()+2+Math.floor(Math.random()*3),
+  heat:kind==='掩盖证据'||kind==='皇帝疑心'?8:actor.kind==='commoner'?3:6,src:src||'本地引擎'});
+ W.events.unshift(ev);W.events=W.events.slice(0,30);
+ brainRemember(actor,'我起了个头：'+ev.title);
+ if(target!==actor)brainRemember(target,actor.name+'的事牵扯到我：'+ev.title);
+ if(ev.heat>=6)S.sys.unshift('🌍 '+ev.title+'（起因：'+ev.cause+'）');
+ worldLog(ev.title+'——'+ev.process);
+ return ev}
+function worldApplyStage(ev){const W=worldOf();
+ const actor=LAND.find(x=>x.name===ev.actor),target=LAND.find(x=>x.name===ev.target);
+ const relFx=(n,other,d)=>{if(n&&other){const b=brainOf(n);b.rel[other.name]=Math.max(0,Math.min(100,relOf(n,other.name)+d))}};
+ if(ev.stage===0){ev.stage=1;ev.due=absDay()+2+Math.floor(Math.random()*3);
+  const react={'拉拢结党':'同党私下串供，口径渐齐','试探太子':'他把太子的态度记在心里，回去与人商议',
+   '掩盖证据':Math.random()<0.5?'同党心虚，有人想出卖他保命':'账册烧了大半，线人扑空',
+   '进言安民':'奏章在六部传看，有人赞有人讥','弹劾攻讦':'被弹劾者上书自辩，反咬一口',
+   '争权排挤':'被排挤者告到东宫，怨气公开化','皇室关怀':'后宫传话，太子仁孝之名渐起',
+   '皇帝疑心':'百官收敛，胡府夜客明显减少','街坊纠纷':'里长调解，双方都不服',
+   '商铺涨价':'老主顾转去别家，铺子冷清','欠债讨债':'债户躲债，债主扬言告官',
+   '火灾隐患':'火扑灭了，烧掉半间柴房','市井喜丧':'街坊人情更浓，邻里走动多了'}[ev.kind]||'各方作出反应';
+  ev.process+='；'+react;worldLog(ev.title+'后续：'+react);
+  if(actor&&target){relFx(actor,target,ev.kind==='拉拢结党'?6:-5);relFx(target,actor,ev.kind==='拉拢结党'?5:-4);
+   target.mood=Math.max(0,Math.min(100,target.mood+(ev.kind==='皇室关怀'?6:-4)));
+   brainRemember(target,ev.title+'，我心里有数了')}
+  if(ev.kind==='掩盖证据'&&Math.random()<0.5){S.evidence=Math.max(0,(S.evidence||0)-1);worldLog('掩盖见效，胡案证据-1，现'+S.evidence)}
+  if(ev.kind==='弹劾攻讦'||ev.kind==='争权排挤')W.tension=Math.min(100,W.tension+3);
+  return}
+ // stage1 -> 了结结算(封顶)
+ ev.stage=2;ev.status='已了结';
+ const settle={'拉拢结党':()=>{W.tension+=2;return '小圈子成形，朝局紧张+2'},
+  '试探太子':()=>{if(actor)relFx(actor,{name:'朱标（T）'},2);return '他摸清了太子脾气，态度微妙变化'},
+  '掩盖证据':()=>{if(Math.random()<0.5){S.evidence=Math.min(100,(S.evidence||0)+2);return '同党反水供出线索，证据+2'}return '痕迹抹净，这条线暂时断了'},
+  '进言安民':()=>{W.prosperity+=2;S.prestige=Math.min(100,(S.prestige||60)+1);return '减负见效，南京繁荣+2，太子威望+1'},
+  '弹劾攻讦':()=>{W.tension+=2;if(target)target.jealousy=Math.min(100,target.jealousy+5);return '两败俱伤，党争未平'},
+  '争权排挤':()=>{W.tension+=2;return '衙门运转受阻，怨气留待日后'},
+  '皇室关怀':()=>{S.prestige=Math.min(100,(S.prestige||60)+1);return '皇室和睦，太子威望+1'},
+  '皇帝疑心':()=>{W.tension=Math.max(0,W.tension-2);return '敲打见效，臣子收敛，紧张-2'},
+  '街坊纠纷':()=>{W.order-=1;return '纠纷未解，治安-1'},
+  '商铺涨价':()=>{W.prosperity-=1;return '物价怨气，繁荣-1'},
+  '欠债讨债':()=>{W.order-=1;W.city.debt++;return '债务纠纷记入街坊账'},
+  '火灾隐患':()=>{const c=Math.min(600,S.treasury);S.treasury-=c;W.city.fire++;return '官府出银'+c+'两修缮防火'},
+  '市井喜丧':()=>{W.prosperity+=1;return '市井烟火，繁荣+1'}}[ev.kind];
+ const out=settle?settle():'事态平息';
+ W.tension=Math.max(0,Math.min(100,W.tension));W.prosperity=Math.max(0,Math.min(100,W.prosperity));W.order=Math.max(0,Math.min(100,W.order));
+ ev.result=out;worldLog(ev.title+'了结：'+out);
+ if(ev.heat>=6)S.sys.unshift('🌍 '+ev.title+'了结：'+out);
+ if(actor)brainRemember(actor,ev.title+'了结：'+out);
+ // 因果链：了结可能引出下一件
+ if(Math.random()<0.35&&W.events.filter(e=>e.status==='进行中').length<4){
+  const chain=worldSpawn('因果链');if(chain)chain.cause='由「'+ev.title+'」引出：'+chain.cause}}
+function worldDaily(){try{const W=worldOf(),abs=absDay();
+ if(W.lastAbs<0){W.lastAbs=abs;worldSpawn('本地引擎');worldSpawn('本地引擎');return}
+ const gap=abs-W.lastAbs;if(gap<=0)return;
+ for(let i=0;i<Math.min(gap,5);i++){
+  W.events.filter(e=>e.status==='进行中'&&abs>=e.due).slice(0,3).forEach(worldApplyStage);
+  if(W.events.filter(e=>e.status==='进行中').length<4&&Math.random()<0.6)worldSpawn('本地引擎');
+  // 南京城市自运转：向均值回归+市井温度
+  W.prosperity+=(55-W.prosperity)*0.02+(Math.random()-0.5)*1.2;
+  W.order+=(60-W.order)*0.02+(Math.random()-0.5)*1.2;
+  W.tension+=(35-W.tension)*0.02+(Math.random()-0.5)*1.5;
+  W.prosperity=Math.max(0,Math.min(100,W.prosperity));W.order=Math.max(0,Math.min(100,W.order));W.tension=Math.max(0,Math.min(100,W.tension));
+ }
+ W.lastAbs=abs;
+ W.events=W.events.filter(e=>e.status==='进行中').concat(W.events.filter(e=>e.status!=='进行中').slice(0,8));
+}catch(e){}}
+function worldAct(id,mode){const W=worldOf(),ev=W.events.find(e=>e.id===id);
+ if(!ev||ev.status!=='进行中'){act('此事已了结或不存在。');return}
+ const actor=LAND.find(x=>x.name===ev.actor);
+ const relPrince=d=>{if(actor){const b=brainOf(actor);b.rel['朱标（T）']=Math.max(0,Math.min(100,(b.rel['朱标（T）']??50)+d));
+  brainFact(actor,gameStamp()+'太子对「'+ev.title+'」'+(d>0?'支持了我':'敲打了我')+'，我记下了')}};
+ if(mode==='support'){relPrince(6);ev.process+='；太子表态支持，'+ev.actor+'底气大增';
+  if(ev.kind==='进言安民'){W.prosperity=Math.min(100,W.prosperity+2)}worldLog('太子支持：'+ev.title)}
+ else if(mode==='stop'){relPrince(-6);W.tension=Math.max(0,W.tension-2);
+  ev.process+='；太子下令制止，'+ev.actor+'表面收敛';worldLog('太子制止：'+ev.title)}
+ else if(mode==='investigate'){const c=Math.min(300,S.treasury);S.treasury-=c;
+  if(ev.kind==='掩盖证据'||ev.kind==='拉拢结党'){S.evidence=Math.min(100,(S.evidence||0)+1);
+   ev.process+='；东宫派查（-'+c+'两），查到新线索，证据+1'}
+  else ev.process+='；东宫派查（-'+c+'两），底细摸清大半';
+  relPrince(-3);worldLog('太子派查：'+ev.title)}
+ else{ev.process+='；太子未介入，任其发展';worldLog('太子未介入：'+ev.title)}
+ ev.due=Math.min(ev.due,absDay()+1);save();clock();worldPanel()}
+let worldAiBusy=false;
+async function worldAi(){if(worldAiBusy)return;worldAiBusy=true;
+ const el=document.getElementById('worldAiMsg');if(el)el.innerHTML='<p>AI推演中…（MegaSeek优先，无key走现有真模型线路）</p>';
+ const W=worldOf();
+ const tops=['胡惟庸','刘伯温','李善长','马皇后','朱元璋','毛骧'].map(nm=>LAND.find(x=>x.name===nm)).filter(Boolean)
+  .map(n=>n.name+'('+n.faction+',目标:'+brainPlan(n).long+',近期:'+brainPlan(n).short+',对太子:'+brainPlan(n).attitude+')').join('；');
+ const ongoing=W.events.filter(e=>e.status==='进行中').map(e=>e.title).join('；')||'无';
+ const sys='你是洪武大明世界运行引擎，只提议事件不决定数值。朱元璋是皇帝，朱标是太子。人物只能做符合其身份年龄的事，不得编造已发生事件，不得泄露暗影卫/诏狱秘密。只输出JSON，不要解释。';
+ const user='当前'+gameStamp()+'，国库'+S.treasury+'两，胡案证据'+S.evidence+'/100，朝局紧张'+Math.round(W.tension)+'，南京繁荣'+Math.round(W.prosperity)+'，治安'+Math.round(W.order)+'。重要人物：'+tops+'。进行中事件：'+ongoing+'。请生成2个接下来数日自然发生的事件，kind只能从['+WORLD_KINDS.join(',')+']选，actor/target必须是真实在册人物名。输出格式：{"events":[{"title":"...","actor":"...","target":"...","kind":"...","cause":"起因","process":"过程","next":"后续影响","heat":5}]}';
+ try{
+  const ctl=new AbortController();const _wt=setTimeout(()=>ctl.abort(),70000);
+  const r=await fetch('https://aitv-site.vercel.app/api/brain',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({task:'world',messages:[{role:'system',content:sys},{role:'user',content:user}]}),signal:ctl.signal});
+  clearTimeout(_wt);const j=await r.json().catch(()=>({}));if(!r.ok||!j.text)throw new Error(j.error||('中转返回'+r.status));
+  const m=String(j.text).match(/\{[\s\S]*\}/);if(!m)throw new Error('AI没按JSON回');
+  const parsed=JSON.parse(m[0]);const list=Array.isArray(parsed.events)?parsed.events.slice(0,2):[];
+  let made=0;list.forEach(p=>{if(p&&LAND.some(x=>x.name===p.actor)&&WORLD_KINDS.includes(p.kind)){
+   if(worldSpawn('AI推演·'+(j.line||'真模型'),p))made++}});
+  if(!made)throw new Error('AI事件过不了校验');
+  W.aiLine=j.line||'真模型';W.aiAt=Date.now();
+  worldLog('AI推演生成'+made+'件事件（线路：'+W.aiLine+(j.quotaRemaining!=null?'，MegaSeek今日剩余额度'+j.quotaRemaining:'')+'）');
+  save();worldPanel();
+ }catch(e){const ev=worldSpawn('本地引擎');
+  worldLog('AI推演没连上（'+(e.message||e)+'），本地引擎已生成：'+(ev?ev.title:'无'));
+  save();worldPanel();
+  const el2=document.getElementById('worldAiMsg');if(el2)el2.innerHTML='<div class="msg">AI没连上：'+esc(e.message||String(e))+'。本地引擎已照常生成事件，世界不停转。</div>'}
+ worldAiBusy=false}
+function worldPanel(){worldDaily();const W=worldOf();
+ const ongoing=W.events.filter(e=>e.status==='进行中'),done=W.events.filter(e=>e.status!=='进行中');
+ const bar=v=>'<div class="bar2"><i style="width:'+Math.round(v)+'%"></i></div>';
+ const evHtml=e=>`<div class="msg"><b>${esc(e.title)}</b> <span style="opacity:.75">${esc(e.kind)}·第${e.stage+1}阶段·${esc(e.src||'')}</span><br>
+  起因：${esc(e.cause)}<br>过程：${esc(e.process)}<br>后续：${esc(e.next)}${e.result?'<br>结果：'+esc(e.result):''}
+  ${e.status==='进行中'?`<div class="quick"><button onclick="worldAct(${e.id},'support')">支持</button><button class="alt" onclick="worldAct(${e.id},'stop')">制止</button><button class="alt" onclick="worldAct(${e.id},'investigate')">派查(-300两)</button><button class="alt" onclick="worldAct(${e.id},'ignore')">不管</button></div>`:''}</div>`;
+ const tops=['朱元璋','马皇后','胡惟庸','刘伯温','李善长','毛骧','徐达','蓝玉'].map(nm=>LAND.find(x=>x.name===nm)).filter(n=>n&&!isDead(n))
+  .map(n=>{const p=brainPlan(n);return `<div class="row" onclick="showPerson('${n.name}')"><span>${avatarByName(n.name)}${n.name}</span><b>${esc(p.attitude)}</b></div>
+   <p style="font-size:12px;opacity:.85;margin:2px 0 8px">目标：${esc(p.long)}<br>近期计划：${esc(p.short)}<br>利益：${esc(p.interest)}<br>秘密：${(S.evidence||0)>=60&&n.name==='胡惟庸'?esc(p.secret):'未探明（派暗影卫密查）'}</p>`}).join('');
+ P(`<h2>🌍 大明世界运行引擎</h2>
+ <p style="font-size:12.5px;opacity:.85">南京每天自己运转：人物按目标自主行动→事件发生→各方反应→太子介入→留下长期影响。不管它，局势也会自己发展。</p>
+ <div class="row"><span>朝局紧张</span><b>${Math.round(W.tension)}/100</b></div>${bar(W.tension)}
+ <div class="row"><span>南京繁荣</span><b>${Math.round(W.prosperity)}/100</b></div>${bar(W.prosperity)}
+ <div class="row"><span>都城治安</span><b>${Math.round(W.order)}/100</b></div>${bar(W.order)}
+ <div class="row"><span>AI引擎线路</span><b>${W.aiLine?esc(W.aiLine):'MegaSeek待key启用，暂走现有真模型'}</b></div>
+ <div class="quick"><button onclick="worldAi()">🤖 AI推演接下来数日</button><button class="alt" onclick="show('desk')">📥 去奏本批红</button></div>
+ <div id="worldAiMsg"></div>
+ <h3>进行中事件（${ongoing.length}）</h3>${ongoing.length?ongoing.map(evHtml).join(''):'<p>暂无，明日自会发生。</p>'}
+ <h3>重要人物的人生</h3>${tops}
+ <h3>南京市井</h3><div class="row"><span>商铺/市税</span><b>${S.eco?S.eco.shops+'家 · '+S.eco.tax+'%':'—'}</b></div>
+ <div class="row"><span>街坊账</span><b>债务纠纷${W.city.debt||0} · 火灾${W.city.fire||0}</b></div>
+ <h3>世界日志</h3>${W.log.slice(0,12).map(x=>`<div class="msg">🌍 ${esc(x)}</div>`).join('')}
+ ${done.length?'<h3>已了结</h3>'+done.slice(0,4).map(evHtml).join(''):''}`)}
+
+opsInit();applyShadowDead();LAND.forEach(brainOf);migrateEastTasks();dots();setInterval(()=>errandTick(Date.now()),1000);deskSync();setInterval(deskTick,1000);initMapGestures();applyMapView();show('court');setInterval(clock,1000);setInterval(brainTick,40000);setTimeout(brainTick,6000);setTimeout(()=>npcSpeak('chat'),2500);setTimeout(()=>npcSpeak('officials'),7000);setInterval(()=>npcSpeak('chat'),15000);setInterval(()=>npcSpeak('officials'),22000);worldDaily();setInterval(()=>{if(S.llm&&S.llm.mode==='relay'&&!document.hidden)worldAi()},900000);
 </script></body></html>
