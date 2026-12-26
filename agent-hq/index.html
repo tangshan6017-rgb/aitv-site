@@ -17,11 +17,11 @@ button:active{transform:scale(.97)}button.alt{background:#2c1c0e}
 #trajChip{position:absolute;left:52px;bottom:6px;z-index:9;background:rgba(0,0,0,.62);border:1px solid #c9973f66;color:#ffe9b0;border-radius:99px;padding:3px 10px;font-size:11px;white-space:nowrap;pointer-events:none}
 .dot{position:absolute;width:9px;height:9px;border-radius:50%;border:1px solid #fff8;transform:translate(-50%,-50%);cursor:pointer;z-index:3}
 .dot::after{content:"";position:absolute;inset:-9px}
-.tag{position:absolute;transform:translate(-50%,-150%);background:rgba(0,0,0,.62);padding:1px 5px;border-radius:6px;font-size:10px;white-space:nowrap;pointer-events:none;z-index:4}
-.icons{position:absolute;top:48px;left:6px;display:flex;flex-direction:column;gap:5px;z-index:10}
-.icons.r{left:auto;right:6px}
-.icons button{width:40px;height:40px;border-radius:13px;font-size:17px;line-height:1;padding:2px 0;background:rgba(40,24,10,.82);backdrop-filter:blur(3px)}
-.icons small{display:block;font-size:8.5px;margin-top:1px;color:#ffe9b0}
+.tag{position:absolute;transform:translate(-50%,-150%);background:rgba(0,0,0,.55);padding:0 4px;border-radius:6px;font-size:9px;white-space:nowrap;pointer-events:none;z-index:4}
+.icons{position:absolute;top:44px;left:4px;display:flex;flex-direction:column;gap:3px;z-index:10}
+.icons.r{left:auto;right:4px}
+.icons button{width:32px;height:32px;min-height:32px;border-radius:10px;font-size:13px;line-height:1;padding:1px 0;background:rgba(40,24,10,.78);backdrop-filter:blur(3px)}
+.icons small{display:block;font-size:7.5px;margin-top:0;color:#ffe9b0}
 #clock{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:11;background:rgba(0,0,0,.62);padding:5px 10px;border-radius:99px;font-size:12px;color:#ffd97a;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
 .bar{flex:0 0 auto;display:flex;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(23,16,8,.97);border-top:1px solid #c9973f33;z-index:30}
 .bar button{flex:1;white-space:nowrap;padding:6px 2px;font-size:13px;border-radius:12px;min-height:44px}
@@ -54,9 +54,10 @@ progress{width:100%}.hide{display:none}
 .leanBox b{color:#ff8a8a}.leanTag{display:inline-block;background:#8a1f1f;color:#ffe9a8;border:1px solid #ffd700;border-radius:99px;padding:1px 9px;font-weight:700;margin:0 2px}
 #courtBar button.leanBtn{outline:2px solid #ffd700;box-shadow:0 0 0 2px #8a1f1f,0 0 12px #ffd70066;font-weight:700}
 .zhuBtn{width:100%;background:linear-gradient(180deg,#8a1f1f,#5c1212);border:1px solid #ffd700;color:#ffe9a8;border-radius:12px;padding:10px;font-size:14px;font-weight:700;margin:2px 0 6px}
-@media (max-height:700px){.icons{top:46px;gap:4px}.icons button{width:38px;height:38px;font-size:15px}.bar button{min-height:40px;font-size:12px}#panel{max-height:70%}}
-@media (min-width:700px){#mapWrap{width:min(100%,92vh);margin:0 auto}.icons button{width:48px;height:48px}}
-.landmark{position:absolute;transform:translate(-50%,-50%);z-index:5;background:rgba(20,12,4,.78);border:1px solid #ffd70088;color:#ffe9b0;border-radius:99px;padding:2px 7px;font-size:10.5px;white-space:nowrap;cursor:pointer;backdrop-filter:blur(2px)}
+@media (max-height:700px){.icons{top:42px;gap:2px}.icons button{width:30px;height:30px;min-height:30px;font-size:12px}.bar button{min-height:40px;font-size:12px}#panel{max-height:70%}}
+@media (min-width:700px){#mapWrap{width:min(100%,92vh);margin:0 auto}.icons button{width:38px;height:38px;min-height:38px}}
+.landmark{position:absolute;transform:translate(-50%,-50%);z-index:5;background:rgba(20,12,4,.72);border:1px solid #ffd70066;color:#ffe9b0;border-radius:99px;padding:1px 5px;font-size:9px;line-height:1.35;min-height:0;white-space:nowrap;cursor:pointer;backdrop-filter:blur(2px)}
+.landmark.yamen{background:rgba(58,32,8,.82);border-color:#ffb84d99;color:#fff0c0;font-weight:700}
 .landmark:active{transform:translate(-50%,-50%) scale(.95)}
 .portrait{float:left;margin:0 12px 8px 0;border:2px solid #c9973f;border-radius:14px;overflow:hidden;line-height:0;background:#2c1c0e;width:118px;height:148px;box-shadow:0 6px 18px #000a}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
@@ -124,10 +125,10 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .route{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.route span{padding:4px 8px;border-radius:99px;background:#2c1c0e;border:1px solid #8a642866;font-size:12px}.route span.on{background:#7a1f1f;border-color:#ffd700;color:#ffe9a8}
 
 .courtScene{height:calc(100dvh - 112px)!important;min-height:0;border-radius:0;border:0;margin:-10px -10px 0}
-.fnCol{position:absolute;top:50px;z-index:8;display:flex;flex-direction:column;gap:5px}
+.fnCol{position:absolute;top:46px;z-index:8;display:flex;flex-direction:column;gap:3px}
 .fnCol.l{left:6px}.fnCol.r{right:6px}
-.fnCol button{width:40px;height:40px;min-height:40px;border-radius:12px;font-size:16px;line-height:1;padding:2px 0;background:rgba(40,24,10,.84);backdrop-filter:blur(3px)}
-.fnCol small{display:block;font-size:8.5px;margin-top:1px;color:#ffe9b0}
+.fnCol button{width:32px;height:32px;min-height:32px;border-radius:10px;font-size:13px;line-height:1;padding:1px 0;background:rgba(40,24,10,.8);backdrop-filter:blur(3px)}
+.fnCol small{display:block;font-size:7.5px;margin-top:0;color:#ffe9b0}
 .courtStatus{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(0,0,0,.62);border:1px solid #ffd70066;color:#ffe9a8;border-radius:99px;padding:3px 10px;font-size:11px;white-space:nowrap}
 .courtTalk{position:absolute;left:8px;right:8px;bottom:50px;z-index:8;display:flex;gap:5px}
 .courtTalk input{flex:1;min-width:0;padding:7px 10px;font-size:14px;background:rgba(10,5,0,.82)}
@@ -326,8 +327,18 @@ function dots(){const box=document.getElementById('dots');box.innerHTML='';dotEl
   d.onclick=()=>showPerson(name);box.appendChild(d);dotEls.push(d);
   if(imp&&placed.every(q=>Math.abs(q[0]-x)>11||Math.abs(q[1]-y)>6)){placed.push([x,y]);
    const t=document.createElement('div');t.className='tag';t.dataset.for=name;t.style.left=x+'%';t.style.top=y+'%';t.textContent=name.replace('（T）','');box.appendChild(t);tagEls[name]=t}});
- if(typeof LANDMARKS!=='undefined')LANDMARKS.forEach(L=>{const b=document.createElement('button');b.className='landmark';b.style.left=L.x+'%';b.style.top=L.y+'%';b.textContent=L.icon+' '+L.name;b.onclick=()=>showLandmark(L.name);box.appendChild(b)});
+ if(typeof LANDMARKS!=='undefined'){LANDMARKS.forEach(L=>{const b=document.createElement('button');b.className='landmark'+(L.office?' yamen':'');b.style.left=L.x+'%';b.style.top=L.y+'%';b.textContent=(L.icon?L.icon+' ':'')+L.name;b.onclick=()=>showLandmark(L.name);box.appendChild(b)});requestAnimationFrame(spreadLandmarks)}
  tickDots()}
+function spreadLandmarks(){const box=document.getElementById('dots');if(!box)return;const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+ const els=[...box.querySelectorAll('.landmark')];const items=els.map(el=>({el,x:parseFloat(el.style.left)/100*W,y:parseFloat(el.style.top)/100*H,w:el.offsetWidth,h:el.offsetHeight}));
+ for(let pass=0;pass<60;pass++){let moved=false;
+  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];
+   const ox=(a.w+b.w)/2+3-Math.abs(a.x-b.x),oy=(a.h+b.h)/2+3-Math.abs(a.y-b.y);
+   if(ox>0&&oy>0){moved=true;const push=Math.min(ox,oy)/2+0.5;
+    if(ox<oy){const d=a.x<=b.x?-1:1;a.x+=d*push;b.x-=d*push}else{const d=a.y<=b.y?-1:1;a.y+=d*push;b.y-=d*push}}}
+  items.forEach(it=>{it.x=Math.max(it.w/2+38,Math.min(W-it.w/2-38,it.x));it.y=Math.max(it.h/2+34,Math.min(H-it.h/2-22,it.y))});
+  if(!moved)break}
+ items.forEach(it=>{it.el.style.left=(it.x/W*100)+'%';it.el.style.top=(it.y/H*100)+'%'})}
 function drawTrails(){
  const cv=document.getElementById('trailCanvas');if(!cv)return;
  const wrap=document.getElementById('mapWrap'),W=wrap.clientWidth,H=wrap.clientHeight;
@@ -1214,21 +1225,34 @@ async function cloudDown(){S.cloud.url=cloudUrl.value.trim();S.cloud.token=cloud
  catch(e){document.getElementById('cloudMsg').innerHTML='<p>下载失败：'+esc(e.message)+'</p>'}}
 // --- 地图地标 ---
 const LANDMARKS=[
- {name:'城门',icon:'🏯',x:50,y:86,desc:'都城南门，守军盘查进出，夜里落锁。',fn:'盘查城门',act:()=>{S.strife=Math.max(0,S.strife-3);return '城门盘查严密，查获可疑递话者，锦衣卫纷争-3。'}},
- {name:'护城河桥',icon:'🌉',x:50,y:94,desc:'护城河石桥，进出都城必经，商旅往来。',fn:'修桥通商',act:()=>{S.eco.shops+=1;return '石桥修缮，商旅顺畅，商铺+1。'}},
- {name:'太庙',icon:'🛕',x:36,y:36,desc:'供奉祖宗，皇帝太子祭祖之地。',fn:'祭祖',act:()=>{S.prestige=Math.min(100,S.prestige+5);return '太子随皇帝祭祖，威望+5，百官肃然。'}},
- {name:'钟鼓楼',icon:'🔔',x:50,y:60,desc:'晨钟暮鼓，报时定更，全城听令。',fn:'敲钟报时',act:()=>{return '钟鼓齐鸣：'+document.getElementById('clock').textContent}},
- {name:'集市',icon:'🏪',x:24,y:66,desc:'东市西市，百姓买卖，物价税收都在这。',fn:'去市井',act:()=>{setTimeout(()=>show('market'),50);return '太子微服逛集市，看物价听民声。'}},
- {name:'码头',icon:'⛵',x:14,y:82,desc:'护城河码头，商船粮船停靠。',fn:'查粮船',act:()=>{S.war.grain=Math.min(100,S.war.grain+5);return '码头粮船到港，北伐粮草+5。'}},
- {name:'军营',icon:'⚔️',x:78,y:70,desc:'京营驻地，徐达蓝玉练兵之处。',fn:'去北伐',act:()=>{setTimeout(()=>show('war'),50);return '太子巡视军营，军士山呼。'}},
- {name:'皇陵',icon:'⛰️',x:86,y:16,desc:'孝陵所在，祖宗安息，守陵森严。',fn:'拜谒皇陵',act:()=>{S.prestige=Math.min(100,S.prestige+3);return '太子拜谒皇陵，孝名传开，威望+3。'}},
- {name:'寺庙',icon:'🪔',x:83,y:38,desc:'城东古塔寺庙，百姓祈福，香火旺盛。',fn:'祈福',act:()=>{LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.min(100,n.mood+2));return '太子为百姓祈福，民心+2。'}},
- {name:'秦淮画舫',icon:'🛶',x:30,y:90,desc:'画舫挂灯沿河缓行，听曲饮酒。',fn:'上画舫',qh:'huafang'},
- {name:'秦淮酒楼',icon:'🍶',x:42,y:88,desc:'河畔酒楼宴饮请客，酒桌谈朝局。',fn:'进酒楼',qh:'jiulou'},
- {name:'河畔茶馆',icon:'🍵',x:56,y:88,desc:'茶馆听说书议时政，消息最灵通。',fn:'进茶馆',qh:'chaguan'},
- {name:'秦淮夜市',icon:'🏮',x:68,y:90,desc:'夜市摊位连片，百姓逛吃官员微服。',fn:'逛夜市',qh:'yeshi'},
- {name:'驿站',icon:'🐎',x:68,y:84,desc:'驿站快马，军情奏报昼夜传递。',fn:'探军情',act:()=>{S.war.intel=Math.min(100,S.war.intel+8);return '驿站快马送来边关军情，军情+8。'}}];
-function showLandmark(name){const L=LANDMARKS.find(x=>x.name===name);if(!L)return;if(L.qh){qinhuaiPanel(L.qh);return}
+ {name:'奉天殿',icon:'',x:50,y:31,office:'court',desc:'皇帝升座上朝，百官列班。',fn:'上朝'},
+ {name:'东宫',icon:'',x:42,y:40,office:'east',desc:'太子朱标监国班差。',fn:'去东宫'},
+ {name:'坤宁宫',icon:'',x:58,y:40,office:'harem',desc:'马皇后坐镇后宫。',fn:'去后宫'},
+ {name:'吏部',icon:'',x:25,y:51,office:'libu',desc:'铨选官员，补缺任官。',fn:'进吏部'},
+ {name:'中书省',icon:'',x:38,y:51,office:'zhongshu',desc:'丞相胡惟庸坐镇，总领政务。',fn:'进中书省'},
+ {name:'户部',icon:'',x:62,y:51,office:'hubu',desc:'国库钱粮、赋税户口。',fn:'进户部'},
+ {name:'礼部',icon:'',x:75,y:51,office:'libu2',desc:'礼制科举，教化天下。',fn:'进礼部'},
+ {name:'兵部',icon:'',x:25,y:57,office:'bingbu',desc:'卫所军户、北伐粮草调度。',fn:'进兵部'},
+ {name:'刑部',icon:'',x:38,y:57,office:'xingbu',desc:'刑狱律法，贪官审理。',fn:'进刑部'},
+ {name:'工部',icon:'',x:62,y:57,office:'gongbu',desc:'营造水利，城墙码头。',fn:'进工部'},
+ {name:'都察院',icon:'',x:75,y:57,office:'duchayuan',desc:'监察弹劾，肃清贪风。',fn:'进都察院'},
+ {name:'翰林院',icon:'',x:38,y:66,office:'hanlin',desc:'修史修律，太子讲读。',fn:'进翰林院'},
+ {name:'锦衣卫',icon:'',x:62,y:66,office:'jinyi',desc:'锦衣卫镇抚司，查案缉拿。',fn:'进镇抚司'},
+ {name:'城门',icon:'🏯',x:50,y:80,desc:'都城南门，守军盘查进出，夜里落锁。',fn:'盘查城门',act:()=>{S.strife=Math.max(0,S.strife-3);return '城门盘查严密，查获可疑递话者，锦衣卫纷争-3。'}},
+ {name:'护城河桥',icon:'🌉',x:50,y:96,desc:'护城河石桥，进出都城必经，商旅往来。',fn:'修桥通商',act:()=>{S.eco.shops+=1;return '石桥修缮，商旅顺畅，商铺+1。'}},
+ {name:'太庙',icon:'🛕',x:28,y:32,desc:'供奉祖宗，皇帝太子祭祖之地。',fn:'祭祖',act:()=>{S.prestige=Math.min(100,S.prestige+5);return '太子随皇帝祭祖，威望+5，百官肃然。'}},
+ {name:'钟鼓楼',icon:'🔔',x:50,y:61,desc:'晨钟暮鼓，报时定更，全城听令。',fn:'敲钟报时',act:()=>{return '钟鼓齐鸣：'+document.getElementById('clock').textContent}},
+ {name:'集市',icon:'🏪',x:19,y:70,desc:'东市西市，百姓买卖，物价税收都在这。',fn:'去市井',act:()=>{setTimeout(()=>show('market'),50);return '太子微服逛集市，看物价听民声。'}},
+ {name:'码头',icon:'⛵',x:15,y:79,desc:'护城河码头，商船粮船停靠。',fn:'查粮船',act:()=>{S.war.grain=Math.min(100,S.war.grain+5);return '码头粮船到港，北伐粮草+5。'}},
+ {name:'军营',icon:'⚔️',x:81,y:70,desc:'京营驻地，徐达蓝玉练兵之处。',fn:'去北伐',act:()=>{setTimeout(()=>show('war'),50);return '太子巡视军营，军士山呼。'}},
+ {name:'皇陵',icon:'⛰️',x:79,y:14,desc:'孝陵所在，祖宗安息，守陵森严。',fn:'拜谒皇陵',act:()=>{S.prestige=Math.min(100,S.prestige+3);return '太子拜谒皇陵，孝名传开，威望+3。'}},
+ {name:'寺庙',icon:'🪔',x:80,y:36,desc:'城东古塔寺庙，百姓祈福，香火旺盛。',fn:'祈福',act:()=>{LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.min(100,n.mood+2));return '太子为百姓祈福，民心+2。'}},
+ {name:'秦淮画舫',icon:'🛶',x:23,y:89,desc:'画舫挂灯沿河缓行，听曲饮酒。',fn:'上画舫',qh:'huafang'},
+ {name:'秦淮酒楼',icon:'🍶',x:39,y:93,desc:'河畔酒楼宴饮请客，酒桌谈朝局。',fn:'进酒楼',qh:'jiulou'},
+ {name:'河畔茶馆',icon:'🍵',x:56,y:89,desc:'茶馆听说书议时政，消息最灵通。',fn:'进茶馆',qh:'chaguan'},
+ {name:'秦淮夜市',icon:'🏮',x:72,y:93,desc:'夜市摊位连片，百姓逛吃官员微服。',fn:'逛夜市',qh:'yeshi'},
+ {name:'驿站',icon:'🐎',x:82,y:82,desc:'驿站快马，军情奏报昼夜传递。',fn:'探军情',act:()=>{S.war.intel=Math.min(100,S.war.intel+8);return '驿站快马送来边关军情，军情+8。'}}];
+function showLandmark(name){const L=LANDMARKS.find(x=>x.name===name);if(!L)return;if(L.office){if(L.office==='court')courtPanel();else if(L.office==='east')eastPanel();else if(L.office==='harem')show('harem');else if(L.office==='jinyi')jinyiPanel();else officePanel(L.office);return}if(L.qh){qinhuaiPanel(L.qh);return}
  P(`<h2>${L.icon} ${L.name}</h2><p>${L.desc}</p><button onclick="landmarkAct('${L.name}')">${L.fn}</button>`)}
 function landmarkAct(name){const L=LANDMARKS.find(x=>x.name===name);const key='lm'+name+S.year+'_'+(S.day||0);
  if(S.done[key]){P(`<h2>${L.icon} ${L.name}</h2><p>今天已办过，明天（游戏时间）再来。</p><button onclick="showLandmark('${name}')">返回</button>`);return}
