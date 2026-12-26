@@ -384,7 +384,7 @@ function tickDots(){if(document.hidden){trajLast=Date.now();return}
 setInterval(tickDots,100);
 
 function toggleNight(){S.nightOverride=!night;save();clock();setTimeout(()=>{S.nightOverride=null;save();clock()},120000)}
-function P(h){panel.innerHTML='<button class=x onclick="panel.style.display=\'none\'">✕</button><div class=panelBody>'+h+'</div>';panel.style.display='flex';clock()}
+function P(h){const ob=panel.querySelector('.panelBody'),oh=ob?ob.querySelector('h2'):null,nh=(h.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)||[])[1];const keep=(panel.style.display!=='none'&&ob&&oh&&nh&&oh.innerHTML===nh)?ob.scrollTop:0;panel.innerHTML='<button class=x onclick="panel.style.display=\'none\'">✕</button><div class=panelBody>'+h+'</div>';panel.style.display='flex';if(keep){const nb=panel.querySelector('.panelBody');nb.scrollTop=keep;requestAnimationFrame(()=>{nb.scrollTop=keep})}clock()}
 
 function activity(n){
  const _tl=(typeof trajLabel==='function')?trajLabel(n):'';
@@ -1414,7 +1414,7 @@ function opsTick(){const O=ensureOps();const r=Math.random();
  save()}
 // --- 运营总览面板（八系统栏目） ---
 let opsView='all';
-function opsPanel(v){if(v)opsView=v;const O=ensureOps();
+function opsPanel(v){const switching=!!v;if(v)opsView=v;const O=ensureOps();
  const tabs=[['all','🎮总览'],['rank','官职'],['salary','俸禄'],['family','婚丧'],['prov','地方'],['army','军队'],['exam','科举'],['party','党争'],['weather','天气']];
  let h=`<h2>🎮 游戏运营 · 八大系统</h2><div class="quick">${tabs.map(t=>`<button class="${opsView===t[0]?'':'alt'}" onclick="opsPanel('${t[0]}')">${t[1]}</button>`).join('')}</div>`;
  if(opsView==='all'||opsView==='weather')h+=`<p><b>🌦️ 天气灾害</b></p><div class="row"><span>今日天气</span><b>${O.weather.cur}</b></div><div class="row"><span>灾情</span><b>${O.weather.disaster}</b></div>
@@ -1430,32 +1430,32 @@ function opsPanel(v){if(v)opsView=v;const O=ensureOps();
  if(opsView==='all'||opsView==='prov')h+=`<p><b>🏮 地方州府（月赋税入国库，灾年减半）</b></p>`+O.provinces.map((p,i)=>`<div class="row"><span>${p.name} · 人口${p.pop}万</span><b>忠诚${p.loyalty} · ${p.disaster} <button style="min-height:24px;padding:1px 8px" onclick="opsProvAct(${i},'relief')">赈济</button><button style="min-height:24px;padding:1px 8px" onclick="opsProvAct(${i},'tax')">加征</button></b></div>`).join('');
  if(opsView==='all'||opsView==='army')h+=`<p><b>⚔️ 军队卫所</b></p>`+O.army.weis.map((w,i)=>`<div class="row"><span>${w.name} · ${w.commander} · 驻${w.place}</span><b>${w.troops.toLocaleString()}人 士气${w.morale} 粮${w.grain} <button style="min-height:24px;padding:1px 8px" onclick="opsArmyAct(${i},'grain')">拨粮</button><button style="min-height:24px;padding:1px 8px" onclick="opsArmyAct(${i},'train')">练兵</button><button style="min-height:24px;padding:1px 8px" onclick="opsArmyAct(${i},'move')">调防</button></b></div>`).join('')+O.army.log.slice(0,4).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
  if(opsView==='exam')h+=`<p><b>📜 科举</b> 阶段：${O.exam.stage}</p><button onclick="examPanel()">进科举全程面板</button>`+O.exam.log.slice(0,6).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
- P(h)}
+ P(h);if(switching){const b=panel.querySelector('.panelBody');if(b)b.scrollTop=0}}
 function opsPromote(name,d){const O=ensureOps(),r=O.ranks[name];if(!r||r.grade<0)return;
  r.grade=Math.max(0,Math.min(17,r.grade+d));if(d<0)r.merit++;else r.demerit++;
  const n=LAND.find(x=>x.name===name);if(n){n.mood=Math.max(0,Math.min(100,n.mood+(d<0?10:-10)));n.jealousy=Math.min(100,n.jealousy+(d<0?2:6));brainRemember(n,'太子'+(d<0?'擢升':'贬降')+'我为'+gradeName(r.grade))}
- opsLog((d<0?'⬆️ 太子擢升 ':'⬇️ 太子贬降 ')+name+'为'+gradeName(r.grade)+'，月俸'+SALARY[r.grade]+'两。');save();opsPanel('rank')}
+ opsLog((d<0?'⬆️ 太子擢升 ':'⬇️ 太子贬降 ')+name+'为'+gradeName(r.grade)+'，月俸'+SALARY[r.grade]+'两。');save();opsPanel()}
 function opsBonus(){const O=ensureOps();let bill=0;const payees=LAND.filter(n=>rankOf(n).grade>=0&&n.kind!=='commoner');
  payees.forEach(n=>bill+=SALARY[rankOf(n).grade]);if(S.treasury<bill){P('<h2>国库不足</h2><p>普赏需'+bill.toLocaleString()+'两。</p>');return}
  S.treasury-=bill;payees.forEach(n=>{const amt=SALARY[rankOf(n).grade];n.wallet+=amt;O.salary.paid[n.name]=(O.salary.paid[n.name]||0)+amt;n.mood=Math.min(100,n.mood+6)});
- O.salary.totalPaid+=bill;opsLog('🎁 太子普赏百官一月俸，共'+bill.toLocaleString()+'两，群臣山呼。');save();opsPanel('salary')}
+ O.salary.totalPaid+=bill;opsLog('🎁 太子普赏百官一月俸，共'+bill.toLocaleString()+'两，群臣山呼。');save();opsPanel()}
 function opsRelief(){const O=ensureOps();if(S.treasury<5000){P('<h2>国库不足</h2><p>赈灾需5000两。</p>');return}
  S.treasury-=5000;let hit=0;O.provinces.forEach(p=>{if(p.disaster!=='无'){p.loyalty=Math.min(100,p.loyalty+12);p.disaster='无';hit++}});
  O.weather.disaster='无';O.weather.relief++;S.prestige=Math.min(100,(S.prestige||60)+4);
- opsLog('🌾 太子开仓赈灾-5000两，'+(hit?hit+'府灾情缓解':'无灾区，粮仓充实民心')+'，威望涨。');save();opsPanel('weather')}
-function opsPray(){S.prestige=Math.min(100,(S.prestige||60)+3);opsLog('🛕 太子祭天祈福，百官随祭，威望+3。');save();opsPanel('weather')}
+ opsLog('🌾 太子开仓赈灾-5000两，'+(hit?hit+'府灾情缓解':'无灾区，粮仓充实民心')+'，威望涨。');save();opsPanel()}
+function opsPray(){S.prestige=Math.min(100,(S.prestige||60)+3);opsLog('🛕 太子祭天祈福，百官随祭，威望+3。');save();opsPanel()}
 function opsPartyAct(up,down){const O=ensureOps();if(S.treasury<2000){P('<h2>国库不足</h2><p>需2000两活动经费。</p>');return}
  S.treasury-=2000;O.factions[up].power=Math.min(98,O.factions[up].power+4);O.factions[down].power=Math.max(5,O.factions[down].power-4);O.factions[down].unity=Math.max(5,O.factions[down].unity-5);
- opsLog('🗡️ 太子暗中扶'+up+'压'+down+'，朝局天平倾斜。');save();opsPanel('party')}
+ opsLog('🗡️ 太子暗中扶'+up+'压'+down+'，朝局天平倾斜。');save();opsPanel()}
 function opsProvAct(i,kind){const O=ensureOps(),p=O.provinces[i];
  if(kind==='relief'){if(S.treasury<2000){P('<h2>国库不足</h2>');return}S.treasury-=2000;p.loyalty=Math.min(100,p.loyalty+10);p.disaster='无';opsLog('🌾 赈济'+p.name+'-2000两，民心回升。')}
  else{const g=Math.round(p.taxBase*.5);S.treasury+=g;p.loyalty=Math.max(0,p.loyalty-8);opsLog('💰 '+p.name+'加征赋税+'+g.toLocaleString()+'两，地方怨声渐起。')}
- save();opsPanel('prov')}
+ save();opsPanel()}
 function opsArmyAct(i,kind){const O=ensureOps(),w=O.army.weis[i];
  if(kind==='grain'){if(S.treasury<3000){P('<h2>国库不足</h2>');return}S.treasury-=3000;w.grain=Math.min(100,w.grain+30);w.morale=Math.min(100,w.morale+4);O.army.log.unshift('拨粮'+w.name+'-3000两，粮草'+w.grain+'。')}
  else if(kind==='train'){w.morale=Math.min(100,w.morale+6);w.troops+=500;O.army.log.unshift(w.name+'练兵募兵，兵力'+w.troops.toLocaleString()+'，士气'+w.morale+'。')}
  else{const places=['南京','北平','山西','陕西','辽东','云南','长江','河南'];w.place=places[(places.indexOf(w.place)+1)%places.length];w.morale=Math.max(0,w.morale-2);O.army.log.unshift(w.name+'调防至'+w.place+'，'+w.commander+'领军开拔。')}
- opsLog('⚔️ '+O.army.log[0]);save();opsPanel('army')}
+ opsLog('⚔️ '+O.army.log[0]);save();opsPanel()}
 function opsPersonHtml(n){const O=ensureOps(),r=rankOf(n);
  const fam=O.family.couples.find(c=>c.includes(n.name));const kids=O.family.children.filter(c=>c.parents.includes(n.name));
  return `<div class="row"><span>官职品级</span><b>${gradeName(r.grade)}${r.grade>=0?' · 月俸'+SALARY[r.grade]+'两 · 考核'+r.score+' · 功'+(r.merit||0)+'过'+(r.demerit||0):''}</b></div>
