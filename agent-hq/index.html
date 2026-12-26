@@ -133,11 +133,11 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 #approveBar .leanBox{margin:0 0 6px;font-size:12.5px;padding:7px 9px}
 #approveBar .zhuBtn{padding:7px;font-size:13px}
 #approveBar #courtBar button{min-height:36px;font-size:12.5px}
-.courtScene>img{object-position:center 42%}
+.courtScene>img{object-position:center center}.courtScene .shade{height:30%;background:linear-gradient(transparent,rgba(10,5,0,.62))}.courtScene .sceneTitle{font-size:11px;padding:2px 9px;opacity:.92}
 .courtTags{position:absolute;inset:0;z-index:4;pointer-events:none}
-.courtTag{position:absolute;transform:translate(-50%,-50%);background:rgba(20,10,2,.78);border:1px solid #c9973f99;border-radius:7px;color:#ffe9b0;font-size:9px;line-height:1.2;padding:1px 5px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer}
-.courtTag b{display:block;font-size:10px;color:#fff}
-.courtDialogueBox{position:absolute;left:8px;bottom:92px;z-index:7;width:min(52%,270px);background:rgba(26,14,4,.94);border:1.5px solid #c9973f;border-radius:14px;padding:9px 11px;box-shadow:0 6px 20px #000c;font-size:11.5px;line-height:1.4;max-height:17dvh;overflow:auto}
+.courtTag{position:absolute;transform:translate(-50%,-50%);background:rgba(20,10,2,.60);border:1px solid #c9973f77;border-radius:7px;color:#ffe9b0;font-size:8px;line-height:1.15;padding:1px 4px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer;backdrop-filter:blur(1px)}
+.courtTag b{display:block;font-size:9.5px;color:#fff}
+.courtDialogueBox{position:absolute;left:8px;bottom:92px;z-index:7;width:min(46%,240px);background:rgba(26,14,4,.94);border:1.5px solid #c9973f;border-radius:14px;padding:9px 11px;box-shadow:0 6px 20px #000c;font-size:11.5px;line-height:1.4;max-height:17dvh;overflow:auto}
 .courtDialogueBox .ev{padding:4px 0;border-bottom:1px solid #ffffff14}
 .courtFuncs{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;gap:5px;padding:7px;background:linear-gradient(transparent,rgba(8,4,0,.94) 30%)}
 .courtFuncs button{flex:1;min-height:38px;border-radius:11px;font-size:11.5px;padding:3px 1px;background:rgba(40,24,10,.88)}
@@ -633,7 +633,7 @@ function powerPanel(){const PW=ensurePower();
 
 // ===== 场景贴图：上朝/东宫/各大办公单开场景，人物在场景里对话 =====
 const OFFICES=[
- {id:'court',name:'奉天殿 · 上朝',img:'court.jpg',head:'朱元璋',staff:['朱标（T）','胡惟庸','徐达','刘伯温'],desc:'皇帝升座，太子侍立监国，百官列班奏事。',fn:'开朝',go:"show('court')"},
+ {id:'court',name:'奉天殿 · 上朝',img:'court3.jpg',head:'朱元璋',staff:['朱标（T）','胡惟庸','徐达','刘伯温'],desc:'皇帝升座，太子侍立监国，百官列班奏事。',fn:'开朝',go:"show('court')"},
  {id:'east',name:'太子东宫',img:'east.jpg',head:'朱标（T）',staff:['宋濂','刘伯温'],desc:'太子监国班差，传唤大臣问话交办。',fn:'传唤问话',go:"show('east')"},
  {id:'zhongshu',name:'中书省',img:'yamen.jpg',head:'胡惟庸',staff:['杨宪','李善长'],desc:'总领政务，丞相坐镇——权势最盛，也最招疑。',fn:'查中书账目',act:()=>{S.evidence=Math.min(100,S.evidence+4);return '调中书省账目核对，缺口对不上，胡案证据+4。'}},
  {id:'libu',name:'吏部',img:'yamen.jpg',head:'詹同',staff:['刘三吾'],desc:'铨选官员，补缺任官。',fn:'补齐缺官',act:()=>{S.prestige=Math.min(100,S.prestige+3);return '吏部铨选补官，各府缺员渐齐，威望+3。'}},
@@ -782,7 +782,7 @@ function leanText(m){const L=zhuLean(m);const icon=L[0]==='准'?'✅ 准奏':L[0
 const REACT=["百官齐呼：吾皇万岁！","淮西派面面相觑，浙东派暗暗点头。","殿中一片肃静，只听见更漏声。","有人偷瞄胡惟庸脸色，心里嫉妒又害怕。","群臣行礼膜拜，山呼声震殿瓦。"];
 function courtPanel(){
  if(curScene.id!=='court')curScene={id:'court',who:'朱元璋',bubble:''};
- P(sceneHtml('court2.jpg','奉天殿 · 上朝',['朱元璋','朱标（T）','胡惟庸','徐达','刘伯温'],curScene.bubble||'<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',curScene.who));
+ P(sceneHtml('court3.jpg','奉天殿 · 上朝',['朱元璋','朱标（T）','胡惟庸','徐达','刘伯温'],curScene.bubble||'<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',curScene.who));
  const _log=(S.courtLog||[]).slice(-6);if(_log.length)_log.forEach(m=>feed(m[0],m[1],false));else{feed('zhu','<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',false);feed('','<span class="who"><b>胡惟庸</b></span>：臣等候旨。',false);feed('','<span class="who"><b>徐达</b></span>：边军粮草，臣稍后奏报。',false)}
  if(court.on){moveToCourt();const pb=document.getElementById('pauseBtn');if(pb)pb.innerHTML=court.paused?'▶<small>继续</small>':'⏸<small>暂停</small>';if(court.pending)showApprove(court.pending)}
 }
@@ -1446,8 +1446,8 @@ function courtRankOrder(){const pool=LAND.filter(n=>isCourtier(n)&&n.name!=='朱
  return {civil:pool.filter(n=>!isMilitary(n)).sort(byGrade),military:pool.filter(isMilitary).sort(byGrade)}}
 function courtStanding(){const {civil,military}=courtRankOrder();const tags=[];
  const lay=(list,side)=>list.slice(0,12).forEach((n,i)=>{const col=i%3,row=Math.floor(i/3);
-  const x=side==='L'?[14,25,36][col]:[64,75,86][col];const y=47+row*11;
-  tags.push([n.name,gradeName(rankOf(n).grade)+'·'+(n.title||n.role.split('·')[0].trim()),x,y])});
+  const xs=[[21,29,36],[15,25,34],[10,21,31],[7,16,27]][row];const x=side==='L'?xs[2-col]:100-xs[2-col];const y=[42,50,60,72][row];
+  tags.push([n.name,gradeName(rankOf(n).grade),x,y])});
  lay(civil,'L');lay(military,'R');return tags}
 
 opsInit();LAND.forEach(brainOf);dots();show('court');setInterval(clock,1000);setInterval(brainTick,40000);setTimeout(brainTick,6000);
