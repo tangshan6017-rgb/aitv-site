@@ -670,7 +670,7 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
 </div>
 <div class="in" id="detailIn"></div>
 </div>
-<div class="dfoot" id="dfoot"><button class="btn" id="dFav">加入片单</button><button class="btn play" id="dPlay">▶ 立即播放</button></div>
+<div class="dfoot" id="dfoot"><button class="btn" id="dFav" style="flex:1">加入片单</button></div>
 
 <div class="overlay sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="toast" id="toast"></div>
@@ -1699,7 +1699,7 @@ function paintRank(cat, list, ok){
 function openDetail(m, autoplay, resumeEp){
   if (!m || !Array.isArray(m.variants) || !m.variants.length) return toast('这条记录已损坏，重新搜一下吧');
   if (!visibleItem(m)) return;
-  if (autoplay === undefined) autoplay = true; /* v5.1: detail = player on top, synopsis/eps below */
+  autoplay = true; /* v5.6: poster tap = top player immediately, synopsis/eps below, no middle step */
   wantPlay = !!autoplay;
   stopPlayback();
   current = m; curSrcIdx = 0; srcOpen = false;
@@ -1722,7 +1722,6 @@ function openDetail(m, autoplay, resumeEp){
 function syncDetailChrome(){
   const playing = $('#player').classList.contains('on');
   $('#detail').classList.toggle('playing', playing);
-  $('#dPlay').style.display = playing ? 'none' : '';
   /* v4.6: footer bar lives outside #detail; visible iff detail open and no sheet above it */
   const foot = $('#dfoot');
   if (foot) foot.classList.toggle('on',
@@ -1787,7 +1786,6 @@ function renderDetail(){
   if (_synOpen){ const sy = document.getElementById('syn'); if (sy){ sy.classList.add('open'); const sm = document.getElementById('synMore'); if (sm) sm.textContent = '收起'; } }
   $('#detail').scrollTop = _st; /* v5.4: re-render must not bounce synopsis into view */
 }
-$('#dPlay').onclick = () => current && playCurrent(curEpIdx);
 $('#dFav').onclick = () => current && addToList(current, 'fav');
 
 /* ---------- player ---------- */
@@ -1967,13 +1965,9 @@ function stopPlayback(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 function closePlayer(){
-  wantPlay = false;
-  stopPlayback();
-  if ($('#detail').classList.contains('on')){
-    const st = $('#detail').scrollTop;
-    renderDetail(); syncDetailChrome();
-    $('#detail').scrollTop = st; /* stay where user was; synopsis must not pop/jump */
-  }
+  /* v5.6: detail is ONE layer; back exits detail entirely, never lands on synopsis middle page */
+  if (typeof exitDetail === 'function') exitDetail();
+  else { wantPlay = false; stopPlayback(); setDetailOpen(false); }
 }
 /* navigation stack + swipe back: sheet > player > detail > category list > category > home.
    v5.2 state machine: detail is ONE layer (top player + synopsis/eps below).
@@ -2014,10 +2008,9 @@ function goBack(fromGesture){
   if(fromGesture){ if (Date.now() - lastPopAt < 700) return true; /* native back already handled this gesture */
     lastGestureBackAt = Date.now(); }
   if($('#sheet').classList.contains('on')){ sheetBack(); return true; }
-  if($('#detail').classList.contains('on') && $('#player').classList.contains('on')){
-    closePlayer(); lastBackAt = Date.now(); lastBackLayer='player'; return true;
+  if($('#detail').classList.contains('on')){
+    exitDetail(); return true; /* v5.6: one back, straight out */
   }
-  if($('#detail').classList.contains('on')){ exitDetail(); return true; }
   if(curView==='cat' && catBrowse){ const was = pushedCat; exitCatList(); lastBackAt = Date.now(); lastBackLayer='cat'; if(was) navBack(); return true; }
   if(curView!=='home'){ show('home'); lastBackAt = Date.now(); lastBackLayer='home'; return true; }
   return false;
@@ -2037,10 +2030,7 @@ addEventListener('popstate',()=>{
   }
   lastBackAt = Date.now();
   if($('#sheet').classList.contains('on')){closeSheet();}
-  else if($('#detail').classList.contains('on') && $('#player').classList.contains('on')){
-    closePlayer(); history.pushState({aitv:'detail'},''); pushedDetail = true; /* stay on detail */
-  }
-  else if($('#detail').classList.contains('on')){closeDetail();}
+  else if($('#detail').classList.contains('on')){ closeDetail(); /* v5.6: native back exits detail, no synopsis stop */ }
   else if(curView==='cat' && catBrowse){exitCatList();}
   else if(curView!=='home'){show('home');}
 });
@@ -2298,7 +2288,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v5.5 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v5.6 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2543,7 +2533,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v5.5 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v5.6 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2719,7 +2709,7 @@ function openAdmin(){
       if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.5', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.6', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
