@@ -58,7 +58,10 @@ progress{width:100%}.hide{display:none}
 @media (min-width:700px){#mapWrap{width:min(100%,92vh);margin:0 auto}.icons button{width:48px;height:48px}}
 .landmark{position:absolute;transform:translate(-50%,-50%);z-index:5;background:rgba(20,12,4,.78);border:1px solid #ffd70088;color:#ffe9b0;border-radius:99px;padding:2px 7px;font-size:10.5px;white-space:nowrap;cursor:pointer;backdrop-filter:blur(2px)}
 .landmark:active{transform:translate(-50%,-50%) scale(.95)}
-.portrait{float:left;margin:0 10px 6px 0;border:2px solid #c9973f;border-radius:14px;overflow:hidden;line-height:0;background:#2c1c0e}
+.portrait{float:left;margin:0 12px 8px 0;border:2px solid #c9973f;border-radius:14px;overflow:hidden;line-height:0;background:#2c1c0e;width:118px;height:148px;box-shadow:0 6px 18px #000a}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.faceImg{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
+.chatAva{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 14%;vertical-align:-8px;margin-right:6px;border:1.5px solid #c9973f}
 .courtImg{width:100%;border-radius:14px;border:1px solid #c9973f;display:block;margin-bottom:8px}
 .fnGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
 .fnGrid button{min-height:44px;padding:5px 2px;font-size:12px;border-radius:12px}
@@ -72,7 +75,8 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .sceneTitle{position:absolute;top:8px;left:10px;background:rgba(0,0,0,.62);border:1px solid #ffd70088;color:#ffe9a8;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700}
 .actors{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:0 8px}
 .actor{text-align:center;cursor:pointer;flex:0 1 auto}
-.actor .face{border:2px solid #ffd700;border-radius:50%;overflow:hidden;line-height:0;background:#2c1c0e;margin:0 auto;box-shadow:0 3px 10px #000c}
+.actor .face{width:64px;height:64px;border:2px solid #ffd700;border-radius:50%;overflow:hidden;line-height:0;background:#2c1c0e;margin:0 auto;box-shadow:0 3px 10px #000c}
+.actor.speaking .face{width:78px;height:78px}
 .actor .nm{font-size:10.5px;color:#ffe9b0;background:rgba(0,0,0,.65);border-radius:99px;padding:1px 7px;margin-top:2px;white-space:nowrap}
 .actor.speaking .face{border-color:#fff;box-shadow:0 0 0 3px #ffd700,0 0 16px #ffd700aa}
 .bubble{position:absolute;left:10px;right:10px;bottom:86px;background:rgba(255,248,225,.96);color:#2c1c0e;border-radius:14px;padding:8px 11px;font-size:13px;line-height:1.5;box-shadow:0 4px 14px #000a;max-height:38%;overflow:auto}
@@ -622,7 +626,7 @@ function powerHtml(n){const pw=POWERS[n.name];if(!pw)return '';const P=ensurePow
 function powerManual(name,kind){const t=powerAct(name,kind,false);powerPanel();const el=document.getElementById('powerMsg');if(el)el.innerHTML='<p><b>'+esc(t)+'</b></p>'}
 function powerPanel(){const PW=ensurePower();
  const rows=Object.keys(POWERS).sort((a,b)=>(PW.influence[b]||0)-(PW.influence[a]||0)).map(name=>{const pw=POWERS[name],inf=PW.influence[name]||0,sus=(PW.suspended[name]||0)>=powerDay();
-  return `<div class="row"><span><b onclick="showPerson('${name}')">${name}</b> ${esc(pw.post)}<br><small>${pw.acts.map(a=>a[1]).join(' · ')}｜今日${powerUsed(name)}/${pw.quota}${sus?'｜⛔停权中':''}</small></span><b>权势${inf}</b></div>
+  return `<div class="row"><span>${avatarByName(name)}<b onclick="showPerson('${name}')">${name}</b> ${esc(pw.post)}<br><small>${pw.acts.map(a=>a[1]).join(' · ')}｜今日${powerUsed(name)}/${pw.quota}${sus?'｜⛔停权中':''}</small></span><b>权势${inf}</b></div>
   <div class="quick"><button onclick="powerManual('${name}')">催他行使实权</button><button class="alt" onclick="checkPower('${name}','taizi')">太子制衡</button><button class="alt" onclick="checkPower('${name}','emperor')">请皇帝朱批</button>${sus?`<button class="alt" onclick="checkPower('${name}','release')">解除</button>`:''}</div>`}).join('');
  P(`<h2>⚖️ 各职位实权 · 自主行使</h2><div id="powerMsg"></div>
  <p style="font-size:12.5px;opacity:.9">丞相六部尚书都御史锦衣卫指挥使等都有真权限：<b>调钱真动国库、调人真动关系嫉妒、批文真生效（通政使可封驳）、弹劾真罚银降权、缉拿真涨证据</b>。他们每40秒自己轮转行使，不用等你点；权势涨太高皇帝自动朱批制衡，你太子监国也可随时制衡。</p>
@@ -665,12 +669,15 @@ function courtOverlayHtml(speaking,bubble){
  <div id="approveBar"></div><div id="liveFeed" style="display:none"></div>
  <div class="courtTalk"><input id="sceneInput" placeholder="跟${esc(speaking||'朱元璋')}说话…" maxlength="90" onkeydown="if(event.key==='Enter')sceneTalk()"><button onclick="sceneTalk()">说话</button></div>
  <div class="courtFuncs"><button onclick="startCourt()">▶<small>开朝</small></button><button class="alt" onclick="pauseCourt()" id="pauseBtn">⏸<small>暂停</small></button><button class="alt" onclick="court.speed=court.speed>1500?1200:2600;if(court.on){clearInterval(court.timer);court.timer=setInterval(courtTick,court.speed)}feed('sys','播报速度已调。')">⏩<small>变速</small></button><button class="alt" onclick="document.getElementById('sceneInput')?.focus()">💬<small>问答</small></button><button class="alt" onclick="endCourt()">🚪<small>退朝</small></button></div>`}
-function realPortrait(n){if(n.name.includes('朱标'))return 'portraits/prince.jpg';
+const PORTRAITS={'朱元璋':'zhu-yuanzhang','马皇后':'ma-huanghou','朱棣':'zhu-di','李善长':'li-shanchang','刘伯温':'liu-bowen','徐达':'xu-da','常遇春':'chang-yuchun','胡惟庸':'hu-weiyong','蓝玉':'lan-yu','宋濂':'song-lian','陈宁':'chen-ning','毛骧':'mao-xiang','杨思义':'yang-siyi','詹同':'zhan-tong','陶安':'tao-an','单安仁':'shan-anren','吴琳':'wu-lin','汪广洋':'wang-guangyang','汤和':'tang-he','邓愈':'deng-yu','冯胜':'feng-sheng','傅友德':'fu-youde','沐英':'mu-ying','李文忠':'li-wenzhong','耿炳文':'geng-bingwen','郭英':'guo-ying','廖永忠':'liao-yongzhong','郭宁妃':'guo-ningfei','赵贵妃':'zhao-guifei','李淑妃':'li-shufei','郭惠妃':'guo-huifei','胡充妃':'hu-chongfei','杨宪':'yang-xian','涂节':'tu-jie','刘三吾':'liu-sanwu','章溢':'zhang-yi'};
+function realPortrait(n){if(PORTRAITS[n.name])return 'portraits/p-'+PORTRAITS[n.name]+'.jpg';
+ if(n.name.includes('朱标'))return 'portraits/prince.jpg';
  if(n.faction==='后宫'||n.name==='马皇后'||/妃|绣娘|老板娘/.test(n.role||''))return 'portraits/female.jpg';
  if(n.kind==='commoner')return 'portraits/commoner.jpg';
  if(/将军|国公|侯|指挥使|先锋|水军|守将|宿卫|海防/.test(n.role||''))return 'portraits/general.jpg';
  if(['宋濂','刘伯温','章溢','叶琛','陶安','刘三吾','方孝孺'].includes(n.name))return 'portraits/scholar.jpg';
  return 'portraits/official.jpg'}
+function avatarByName(name){const n=LAND.find(x=>x.name===name||x.name.replace('（T）','')===name);return n?`<img class="chatAva" src="${realPortrait(n)}" alt="" loading="lazy">`:''}
 function eastStageHtml(people,bubble,speaking){
  const list=[...new Set(people.filter(Boolean))].slice(0,5);
  const cur=list.includes(speaking)?speaking:list[1]||list[0];const cn=personByName(cur);
@@ -717,7 +724,7 @@ function officeAct(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
 function showPerson(name){const n=LAND.find(x=>x.name===name);
  if(!n){const hn={name,role:'地府成员',office:'地府',faction:'地府',kind:'hell',wallet:0,mood:60,jealousy:30};P(`<div class="portrait">${portrait(hn,84)}</div><h2>${name}</h2><p>地府成员，王座赛参赛中。</p><div class="row"><span>正在干什么</span><b>在地府争王座积分</b></div>`+brainHtml(hn));return}
  const act=activity(n),now=new Date();
- curScene={id:'person',who:n.name,bubble:''};const _off=OFFICES.find(o=>o.head===n.name||(o.staff||[]).includes(n.name));P(sceneHtml(_off?_off.img:(n.faction==='后宫'?'east.jpg':n.kind==='commoner'?'city.jpg':'yamen.jpg'),n.name+' · '+n.office,[n.name],`<b>${esc(n.name)}：</b>${esc(brainThink(n))}`,n.name)+`<h2>${n.name}</h2><div class="row"><span>🔴 实时状态</span><b>${act}</b></div><div class="row"><span>当前位置</span><b>${esc(trajPlace(n))}</b></div><div class="row"><span>更新时间</span><b>${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} 实时</b></div><div class="row"><span>身份</span><b>${n.role||''}</b></div><div class="row"><span>府邸衙门</span><b>${n.office||''}</b></div><div class="row"><span>称号</span><b>${n.title||'无'}</b></div><div class="row"><span>派系</span><b>${n.faction||''}</b></div><div class="row"><span>银两</span><b>${(n.wallet||0).toLocaleString()}两</b></div><div class="row"><span>心情/嫉妒</span><b>${n.mood} / ${n.jealousy}</b></div>${opsPersonHtml(n)}${summonBtn(n)}${powerHtml(n)}${brainHtml(n)}`)}
+ curScene={id:'person',who:n.name,bubble:''};const _off=OFFICES.find(o=>o.head===n.name||(o.staff||[]).includes(n.name));P(sceneHtml(_off?_off.img:(n.faction==='后宫'?'east.jpg':n.kind==='commoner'?'city.jpg':'yamen.jpg'),n.name+' · '+n.office,[n.name],`<b>${esc(n.name)}：</b>${esc(brainThink(n))}`,n.name)+`<div class="portrait"><img src="${realPortrait(n)}" alt="${esc(n.name)}立绘"></div><h2>${n.name}</h2><div class="row"><span>🔴 实时状态</span><b>${act}</b></div><div class="row"><span>当前位置</span><b>${esc(trajPlace(n))}</b></div><div class="row"><span>更新时间</span><b>${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} 实时</b></div><div class="row"><span>身份</span><b>${n.role||''}</b></div><div class="row"><span>府邸衙门</span><b>${n.office||''}</b></div><div class="row"><span>称号</span><b>${n.title||'无'}</b></div><div class="row"><span>派系</span><b>${n.faction||''}</b></div><div class="row"><span>银两</span><b>${(n.wallet||0).toLocaleString()}两</b></div><div class="row"><span>心情/嫉妒</span><b>${n.mood} / ${n.jealousy}</b></div>${opsPersonHtml(n)}${summonBtn(n)}${powerHtml(n)}${brainHtml(n)}`)}
 
 const CHAT0=[["吴良","市井清清冷冷，盼太子免市税。"],["朱棣","燕王府部务繁忙，朝堂还算安稳。"],["涂节","遇见景川侯头顶金光，心里酸…"],["郭宁妃","国库274,900两，贪风未肃。"]];
 function show(k){
@@ -735,10 +742,10 @@ function show(k){
  else if(k==='fief')P(`<h2>藩王就藩</h2>${[["朱棣","燕藩·北平","未封王"],["朱樉","秦藩·西安","未登场"],["朱棡","晋藩·太原","未登场"]].map(x=>`<div class="row"><span>${x[0]} ${x[1]}</span><b>${x[2]}</b></div>`).join('')}<button onclick="act('锦衣卫暗查燕藩兵力疑心。')">暗查燕藩</button>`);
  else if(k==='history'){const ev=HISTORY[S.year]||'天下渐安，休养生息，史书续写新章（无后限）。';P(`<h2>历史推演 · 洪武${S.year}年</h2><p>${ev}</p><p>生死抉择节点到时先报太子拍板，逾时按史实。</p><button onclick="advanceYear()">推进一年</button>`)}
  else if(k==='gate')P(`<h2>宫禁报备</h2><p>出宫领牙牌、验牌合符、限时归宫销牌。后妃宫人默认不出宫。</p><div class="row"><span>牙牌状态</span><b>${S.gatePass?'已领牌 · 在外':'未领牌 · 在宫内'}</b></div><button onclick="doGate()">${S.gatePass?'归宫销牌':'报备领牌'}</button>`);
- else if(k==='roster')P(`<h2>${world==='land'?'陆地名册':'地府名册'}</h2>`+(world==='land'?LAND.map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${n.name}</span><b>${n.title||n.office||''}</b></div>`).join(''):HELL.map(n=>`<div class="row" onclick="showPerson('${n[0]}')"><span>${n[0]}</span><b>${n[1]} · ${n[2].toLocaleString()}冥币</b></div>`).join('')));
+ else if(k==='roster')P(`<h2>${world==='land'?'陆地名册':'地府名册'}</h2>`+(world==='land'?LAND.map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${avatarByName(n.name)}${n.name}</span><b>${n.title||n.office||''}</b></div>`).join(''):HELL.map(n=>`<div class="row" onclick="showPerson('${n[0]}')"><span>${n[0]}</span><b>${n[1]} · ${n[2].toLocaleString()}冥币</b></div>`).join('')));
  else if(k==='throne'){const end=new Date();end.setHours(18,17,0,0);const left=end-Date.now();const st=left>0?`距18:17结算还有${Math.floor(left/3600000)}小时${Math.floor(left%3600000/60000)}分`:'已到18:17结算时辰，冠军分身镶王座、全员膜拜';P(`<h2>地府王座争霸赛</h2><p>全员100人，真实5小时。${st}。王座令生杀令归冠军。</p>${[["小火",1846],["老更",1830],["阿花",1701],["阿差",1691]].map((x,i)=>`<div class="row"><span>${i+1}. ${x[0]}</span><b>${x[1]}分</b></div>`).join('')}`)}
- else if(k==='rank'){const by=(f)=>[...LAND].sort((a,b)=>b[f]-a[f]).slice(0,5).map((n,i)=>`<div class="row"><span>${i+1}. ${n.name}</span><b>${n[f].toLocaleString()}</b></div>`).join('');P(`<h2>排行</h2><p>嫉妒榜</p>${by('jealousy')}<p>银两榜</p>${by('wallet')}`)}
- else if(k==='chat'||k==='officials'){const list=k==='chat'?CHAT0.concat(S.chat):[['胡惟庸','中书省账目，诸位莫要多问。'],['李善长','淮西老兄弟，要抱团。'],['刘伯温','浙东派只求自保。']].concat(S.offChat);P(`<h2>${k==='chat'?'世界聊天':'高官会议'}</h2><p style="font-size:12px;opacity:.75">${k==='chat'?'全员纯聊天':'仅殿王高官可进，普通员工看不到'}</p>`+'<div class=chatList id=chatList>'+list.map(m=>`<div class="msg"><b>${esc(m[0])}</b> ${esc(m[1])}</div>`).join('')+'</div>'+`<div class=compose><input id="ci" placeholder="你发言就是圣旨" onkeydown="if(event.key==='Enter')sendChat('${k}')"><button onclick="sendChat('${k}')">颁旨</button></div>`);requestAnimationFrame(()=>{const c=document.getElementById('chatList');if(c)c.scrollTop=c.scrollHeight})}
+ else if(k==='rank'){const by=(f)=>[...LAND].sort((a,b)=>b[f]-a[f]).slice(0,5).map((n,i)=>`<div class="row"><span>${avatarByName(n.name)}${i+1}. ${n.name}</span><b>${n[f].toLocaleString()}</b></div>`).join('');P(`<h2>排行</h2><p>嫉妒榜</p>${by('jealousy')}<p>银两榜</p>${by('wallet')}`)}
+ else if(k==='chat'||k==='officials'){const list=k==='chat'?CHAT0.concat(S.chat):[['胡惟庸','中书省账目，诸位莫要多问。'],['李善长','淮西老兄弟，要抱团。'],['刘伯温','浙东派只求自保。']].concat(S.offChat);P(`<h2>${k==='chat'?'世界聊天':'高官会议'}</h2><p style="font-size:12px;opacity:.75">${k==='chat'?'全员纯聊天':'仅殿王高官可进，普通员工看不到'}</p>`+'<div class=chatList id=chatList>'+list.map(m=>`<div class="msg">${avatarByName(m[0])}<b>${esc(m[0])}</b> ${esc(m[1])}</div>`).join('')+'</div>'+`<div class=compose><input id="ci" placeholder="你发言就是圣旨" onkeydown="if(event.key==='Enter')sendChat('${k}')"><button onclick="sendChat('${k}')">颁旨</button></div>`);requestAnimationFrame(()=>{const c=document.getElementById('chatList');if(c)c.scrollTop=c.scrollHeight})}
  else if(k==='war')warPanel();
  else if(k==='market')marketPanel();
  else if(k==='harem')haremPanel();
@@ -992,7 +999,7 @@ function doTour(){if(S.done['tour'+S.year])return;if(act('巡游东市，百姓�
 function doGate(){S.gatePass=!S.gatePass;save();act(S.gatePass?'报备领牙牌成功，门卫验牌放行，限时归宫。':'归宫销牌，门卫合符无误。')}
 
 // ===== 六项：真大模型大脑 / 立绘 / 北伐 / 经济市井 / 后宫夺嫡 / 云存档 + 地图地标 =====
-function portrait(n,size=84){const h=hash(n.name),female=n.faction==='后宫'||n.name==='马皇后'||/妃|娘|绣娘|老板娘/.test(n.role||'');
+function portrait(n,size=84){if(n.kind!=='hell')return `<img class="faceImg" src="${realPortrait(n)}" alt="${esc(n.name)}" loading="lazy">`;const h=hash(n.name),female=n.faction==='后宫'||n.name==='马皇后'||/妃|娘|绣娘|老板娘/.test(n.role||'');
  const robe=n.name==='朱元璋'?'#c9973f':n.name.includes('朱标')?'#b8860b':female?'#a34a6b':n.faction==='淮西派'?'#7a1f1f':n.faction==='浙东派'?'#2e5e4e':n.kind==='commoner'?'#6b5a43':n.kind==='hell'?'#334':'#3a4a7a';
  const skin=['#f2c9a0','#e8b88a','#d9a06b'][Math.floor(h*3)],hat=female?'#2c1c0e':n.kind==='commoner'?'#5a4632':'#1a1208';
  const beard=!female&&h>.45&&n.kind!=='commoner';
