@@ -48,6 +48,10 @@ progress{width:100%}.hide{display:none}
 @keyframes blink{50%{opacity:.25}}
 #courtBar{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
 #courtBar button{flex:1;padding:7px 4px;font-size:13px}
+.leanBox{background:#3a0d0d;border:1px solid #ff6b6b88;border-radius:12px;padding:9px 11px;margin:8px 0;font-size:13.5px;line-height:1.55}
+.leanBox b{color:#ff8a8a}.leanTag{display:inline-block;background:#8a1f1f;color:#ffe9a8;border:1px solid #ffd700;border-radius:99px;padding:1px 9px;font-weight:700;margin:0 2px}
+#courtBar button.leanBtn{outline:2px solid #ffd700;box-shadow:0 0 0 2px #8a1f1f,0 0 12px #ffd70066;font-weight:700}
+.zhuBtn{width:100%;background:linear-gradient(180deg,#8a1f1f,#5c1212);border:1px solid #ffd700;color:#ffe9a8;border-radius:12px;padding:10px;font-size:14px;font-weight:700;margin:2px 0 6px}
 @media (max-height:700px){.icons{top:46px;gap:4px}.icons button{width:38px;height:38px;font-size:15px}.bar button{min-height:40px;font-size:12px}#panel{max-height:70%}}
 @media (min-width:700px){#mapWrap{width:min(100%,92vh);margin:0 auto}.icons button{width:48px;height:48px}}</style></head><body>
 <header><b>🏯 Agent总部</b><span class="pill" id="worldPill">陆地 · 洪武都城</span><span class="seg"><button id="segLand" class="on" onclick="setWorld('land')">都城</button><button id="segHell" onclick="setWorld('hell')">地府</button></span></header>
@@ -153,6 +157,23 @@ const MEMORIALS=[
  ["宋濂","翰林学士","奏：请修《大明律》，明法度。",-1500,"准。法立了，贪官才怕。"],
  ["詹同","吏部尚书","奏：各府缺官，请铨选补任。",-1000,"准。太子监国，你来定人选。"],
  ["单安仁","兵部尚书","奏：卫所屯田请减军户徭役。",-4000,"准。军户也是百姓。"]];
+// 朱元璋倾向：[决定, 强弱, 理由, 国库系数] 按其性格——重农休养、恨贪恨结党、疑扩权、边事先备粮
+const ZHU_LEAN={
+ "杨思义":["准","强","出身农家，最恨逼税逼反百姓，休养生息是他的本意。",1],
+ "徐达":["准","强","边关是命门，粮草先行他从不含糊。",1],
+ "胡惟庸":["留中","强","中书省扩属官，他疑心是结党扩权，先压着看。",0],
+ "刘伯温":["准","强","勋贵侵占民田正触他逆鳞，查抄没商量。",1],
+ "陈宁":["准","强","贪官是他最恨的，证据确凿必拿下。",1],
+ "陶安":["准","中","开科取士充实朝班，他乐见读书人入朝。",1],
+ "蓝玉":["留中","中","勇是勇，他怕冒进，先备粮再议北伐。",0],
+ "毛骧":["留中","强","密奏只进不出，继续盯着不打草惊蛇。",0],
+ "李善长":["准","中","赏功臣可以，但赐田侵民不行——他倾向准、赏赐减半。",0.5],
+ "宋濂":["准","强","立《大明律》明法度，正合他治贪的路子。",1],
+ "詹同":["准","中","缺官要补，但人选他想让太子练手定。",1],
+ "单安仁":["准","中","军户也是百姓，减徭役他倾向准。",1]};
+function zhuLean(m){return ZHU_LEAN[m[0]]||["留中","中","他先压着，看太子怎么批。",0]}
+function leanText(m){const L=zhuLean(m);const icon=L[0]==='准'?'✅ 准奏':L[0]==='驳'?'❌ 驳回':'📥 留中不发';
+ return `👑 <b>朱元璋更倾向：</b><span class="leanTag">${icon}</span>（倾向${L[1]}）<br>${L[2]}`}
 const REACT=["百官齐呼：吾皇万岁！","淮西派面面相觑，浙东派暗暗点头。","殿中一片肃静，只听见更漏声。","有人偷瞄胡惟庸脸色，心里嫉妒又害怕。","群臣行礼膜拜，山呼声震殿瓦。"];
 function courtPanel(){
  P(`<h2><span class="liveDot"></span> 奉天殿 · 实时上朝</h2>
@@ -165,7 +186,7 @@ function courtPanel(){
   <button class="alt" onclick="court.speed=court.speed>1500?1200:2600;if(court.on){clearInterval(court.timer);court.timer=setInterval(courtTick,court.speed)}feed('sys','播报速度已调。')">⏩ 变速</button>
   <button class="alt" onclick="endCourt()">散朝</button></div>
  <div id="approveBar"></div>
- <p style="font-size:12px;opacity:.75">奏事轮到你批时，点准/驳/留中；不批则朱元璋朱批。批示影响国库。</p>`);
+ <p style="font-size:12px;opacity:.75">朱元璋是皇帝、主批；太子朱标（T）监国辅批。每道奏事先标注朱元璋更倾向哪个决定（金框），点「朱元璋批复」按他的倾向生效，你也可以附议或劝谏改批；不批，朱批自动生效。批示影响国库。</p>`);
  (S.courtLog||[]).slice(-6).forEach(m=>feed(m[0],m[1],false));
  if(court.on){moveToCourt();const pb=document.getElementById('pauseBtn');if(pb)pb.textContent=court.paused?'▶ 继续':'⏸ 暂停';if(court.pending)showApprove(court.pending)}
 }
@@ -198,28 +219,39 @@ function courtTick(){
  const m=court.queue[court.step++];
  feed('',`<span class="who"><b>${m[0]}</b>（${m[1]}）</span> 出班跪奏：${m[2]}`);
  feed('sys',REACT[Math.floor(Math.random()*REACT.length)]);
- // 一半奏事交T批，一半朱批
- if(Math.random()<0.55){court.pending=m;showApprove(m)}
- else setTimeout(()=>{if(!court.on)return;applyMemorial(m,true,m[4])},1400);
+ feed('zhu',leanText(m));
+ // 朱元璋皇帝主批，太子朱标（T）监国辅批：可附议/劝谏改批，不批则朱批自动生效
+ court.pending=m;showApprove(m);
 }
-function showApprove(m){const b=document.getElementById('approveBar');if(!b)return;
- b.innerHTML=`<div class="row"><span>👑 太子监国批示：${m[0]}之奏</span></div>
- <div id="courtBar"><button onclick="approve('准')">✅ 准奏</button>
- <button class="alt" onclick="approve('驳')">❌ 驳回</button>
- <button class="alt" onclick="approve('留中')">📥 留中不发</button></div>`}
-function approve(v){const m=court.pending;court.pending=null;
+function showApprove(m){const b=document.getElementById('approveBar');if(!b)return;const L=zhuLean(m);
+ const cls=v=>v===L[0]?' class="leanBtn"':' class="alt"';
+ const tag=v=>v===L[0]?' 👑朱元璋倾向':'';
+ b.innerHTML=`<div class="leanBox">${leanText(m)}</div>
+ <button class="zhuBtn" onclick="approve(null,true)">👑 朱元璋批复 · 主批（${L[0]==='准'?'准奏':L[0]==='驳'?'驳回':'留中不发'}）</button>
+ <div class="row"><span>太子朱标（T）监国辅批 · 附议或劝谏改批：${m[0]}之奏</span></div>
+ <div id="courtBar"><button${cls('准')} onclick="approve('准')">✅ 准奏${tag('准')}</button>
+ <button${cls('驳')} onclick="approve('驳')">❌ 驳回${tag('驳')}</button>
+ <button${cls('留中')} onclick="approve('留中')">📥 留中不发${tag('留中')}</button></div>
+ <p style="font-size:12px;opacity:.75">太子不辅批，30秒后朱元璋主批自动生效。</p>`;
+ clearTimeout(court.pendingTimer);
+ court.pendingTimer=setTimeout(()=>{if(court.pending===m)approve(null,true,true)},30000)}
+function approve(v,byZhu,auto){const m=court.pending;if(!m)return;court.pending=null;clearTimeout(court.pendingTimer);const L=zhuLean(m);
  document.getElementById('approveBar').innerHTML='';
- feed('t',`<b>太子朱标（T）监国批示：${v}。</b>群臣领旨。`);
+ if(byZhu){feed('zhu',`<b>朱元璋批复（主批）：</b>${auto?'太子未劝谏，朱批生效——':''}${m[4]}`);
+  applyMemorial(m,L[0]==='准',m[4],Math.round(m[3]*L[3]));return}
+ feed('t',`<b>太子朱标（T）监国辅批：${v}。</b>${v===L[0]?'附议父皇。':'劝谏改批。'}`);
+ feed('zhu',v===L[0]?'<b>朱元璋</b> 点头：太子附议，与朕意合，就这么办。':'<b>朱元璋</b> 沉吟片刻：准太子劝谏，改批。群臣领旨。');
  if(v==='准')applyMemorial(m,true,'太子准奏，照办。');
  else if(v==='驳')applyMemorial(m,false,'太子驳回，此议作罢。');
  else applyMemorial(m,false,'留中不发，日后再议。')}
-function applyMemorial(m,ok,verdict){if(!S.courtDone.includes(S.year+m[0]))S.courtDone.push(S.year+m[0]);save();
- if(ok&&m[3]){S.treasury+=m[3];save();clock()}
- feed(ok?'zhu':'sys',`<b>朱批：</b>${verdict}${ok&&m[3]?`（国库${m[3]>0?'+':''}${m[3].toLocaleString()}两，现${S.treasury.toLocaleString()}两）`:''}`);
+function applyMemorial(m,ok,verdict,amt){if(amt===undefined)amt=m[3];
+ if(!S.courtDone.includes(S.year+m[0]))S.courtDone.push(S.year+m[0]);save();
+ if(ok&&amt){S.treasury+=amt;save();clock()}
+ feed(ok?'zhu':'sys',`<b>朱批：</b>${verdict}${ok&&amt?`（国库${amt>0?'+':''}${amt.toLocaleString()}两，现${S.treasury.toLocaleString()}两）`:''}`);
 }
 function pauseCourt(){court.paused=!court.paused;const b=document.getElementById('pauseBtn');if(b)b.textContent=court.paused?'▶ 继续':'⏸ 暂停';
  feed('sys',court.paused?'⏸ 朝会暂停，百官肃立候旨。':'▶ 朝会继续。')}
-function endCourt(){if(!court.on)return;court.on=false;court.pending=null;clearInterval(court.timer);
+function endCourt(){if(!court.on)return;court.on=false;court.pending=null;clearInterval(court.timer);clearTimeout(court.pendingTimer);
  feed('sys','🔔 散朝。百官行礼，各回衙门府邸。');
  const cs=document.getElementById('courtState');if(cs)cs.textContent='已散朝';
  const ab=document.getElementById('approveBar');if(ab)ab.innerHTML='';
