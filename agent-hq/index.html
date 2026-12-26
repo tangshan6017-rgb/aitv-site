@@ -63,6 +63,7 @@ progress{width:100%}.hide{display:none}
 .fnGrid small{display:block;font-size:9px;opacity:.85;margin-top:2px}
 textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;font-size:13px}
 .bar2{height:9px;background:#0008;border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,#c9973f,#ffd700)}
+.danmaku{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}.dm{position:absolute;right:-60%;white-space:nowrap;background:#000a;color:#ffe9b0;border:1px solid #c9973f66;border-radius:99px;padding:3px 10px;font-size:12.5px;animation:dmFly linear forwards}.dm.thought{color:#bfe3ff;font-style:italic}.dm.zhu{color:#ff9a9a;font-weight:700}@keyframes dmFly{to{transform:translateX(-260vw)}}
 .scene{position:relative;border:1px solid #c9973f;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#120b04}
 .scene>img{width:100%;height:196px;object-fit:cover;display:block}
 .scene .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(10,5,0,.88))}
@@ -425,7 +426,7 @@ function sceneHtml(img,title,people,bubble,speaking){
  const actors=people.filter(Boolean).slice(0,5).map(name=>{const n=personByName(name);
   return `<div class="actor${name===speaking?' speaking':''}" onclick="scenePick('${name}')"><div class="face">${portrait(n,name===speaking?54:44)}</div><div class="nm">${esc(name.replace('（T）',''))}</div></div>`}).join('');
  return `<div class="scene"><img src="${img}" alt="${esc(title)}"><div class="shade"></div><div class="sceneTitle">${esc(title)}</div>
- ${bubble?`<div class="bubble">${bubble}</div>`:''}<div class="actors">${actors}</div></div>`}
+ ${bubble?`<div class="bubble">${bubble}</div>`:''}${title.includes('上朝')?'<div class="danmaku" id="danmaku"></div>':''}<div class="actors">${actors}</div></div>`}
 function sceneTalkHtml(placeholder){return `<div class="sceneTalk"><input id="sceneInput" placeholder="${placeholder||'在场景里跟他说话…'}" maxlength="90" onkeydown="if(event.key==='Enter')sceneTalk()"><button onclick="sceneTalk()">说话</button></div>
 <p style="font-size:11.5px;opacity:.7;margin:2px 0">点场景里的人选对话对象；回话全走AI大脑（接了真大模型就走真模型，没接走本地大脑）。</p>`}
 function scenePick(name){curScene.who=name;const o=OFFICES.find(x=>x.id===curScene.id);
@@ -548,13 +549,14 @@ function courtPanel(){
   <button onclick="startCourt()">▶ 开朝直播</button>
   <button class="alt" onclick="pauseCourt()" id="pauseBtn">⏸ 暂停</button>
   <button class="alt" onclick="court.speed=court.speed>1500?1200:2600;if(court.on){clearInterval(court.timer);court.timer=setInterval(courtTick,court.speed)}feed('sys','播报速度已调。')">⏩ 变速</button>
-  <button class="alt" onclick="endCourt()">散朝</button></div>
+  <button class="alt" onclick="endCourt()">散朝</button><button class="alt" onclick="dmOn=!dmOn;this.textContent=dmOn?'💬 弹幕开':'💬 弹幕关'">💬 弹幕开</button></div>
  <div id="approveBar"></div>
  <p style="font-size:12px;opacity:.75">朱元璋是皇帝、主批；太子朱标（T）监国辅批。每道奏事先标注朱元璋更倾向哪个决定（金框），点「朱元璋批复」按他的倾向生效，你也可以附议或劝谏改批；不批，朱批自动生效。批示影响国库。</p>`);
  (S.courtLog||[]).slice(-6).forEach(m=>feed(m[0],m[1],false));
  if(court.on){moveToCourt();const pb=document.getElementById('pauseBtn');if(pb)pb.textContent=court.paused?'▶ 继续':'⏸ 暂停';if(court.pending)showApprove(court.pending)}
 }
-function feed(cls,html,saveIt=true){const f=document.getElementById('liveFeed');if(!f)return;
+let dmOn=true;function dm(text,cls){if(!dmOn)return;const L=document.getElementById('danmaku');if(!L)return;const d=document.createElement('div');d.className='dm '+(cls||'');d.textContent=text.slice(0,60);d.style.top=(4+Math.random()*38)+'%';d.style.animationDuration=(7+Math.random()*5)+'s';L.appendChild(d);setTimeout(()=>d.remove(),13000)}
+function feed(cls,html,saveIt=true){const f=document.getElementById('liveFeed');if(!f)return;dm(html.replace(/<[^>]+>/g,''),cls==='zhu'?'zhu':'');
  const d=document.createElement('div');d.className='ev '+cls;d.innerHTML=html;f.appendChild(d);f.scrollTop=f.scrollHeight;
  if(saveIt){S.courtLog=(S.courtLog||[]).concat([[cls,html]]).slice(-40);save()}}
 function moveToCourt(){
@@ -574,7 +576,7 @@ function startCourt(){
  const cs=document.getElementById('courtState');if(cs)cs.textContent='上朝直播中';
  feed('sys','🔔 鸣鞭三声，百官入班——看地图，圆点正往奉天殿前列队。');
  moveToCourt();
- court.timer=setInterval(courtTick,court.speed);
+ court.timer=setInterval(courtTick,court.speed);clearInterval(court.dmTimer);court.dmTimer=setInterval(()=>{if(!court.on||court.paused)return;const o=LAND.filter(x=>x.kind==='official');const n=o[Math.floor(Math.random()*o.length)];askBrain(n,'上朝时你心里在想什么？一句心里话','上朝').then(r=>{if(court.on)dm('💭 '+n.name+'：'+r,'thought')})},6000);
  setTimeout(()=>{if(court.on)feed('zhu','<b>朱元璋</b> 升座奉天殿，太子朱标（T）侍立监国。百官山呼万岁，行礼膜拜。')},1200);
 }
 function courtTick(){
@@ -584,7 +586,7 @@ function courtTick(){
  feed('',`<span class="who"><b>${m[0]}</b>（${m[1]}）</span> 出班跪奏：${m[2]}`);
  feed('sys',REACT[Math.floor(Math.random()*REACT.length)]);
  const _rn=personByName(m[0]);const _other=LAND.find(x=>x.name!==m[0]&&x.kind==='official'&&Math.random()<.5);
- if(_other)askBrain(_other,'朝堂上'+m[0]+'刚奏：'+m[2]+' 你怎么看？','上朝').then(r=>{if(court.on)feed('',`<span class="who"><b>${_other.name}</b></span>（心里话）${esc(r)}`)});
+ if(_other)askBrain(_other,'朝堂上'+m[0]+'刚奏：'+m[2]+' 你怎么看？','上朝').then(r=>{if(court.on)feed('',`<span class="who"><b>${_other.name}</b></span>（心里话）${esc(r)}`);dm('💭 '+_other.name+'：'+r,'thought')});
  feed('zhu',leanText(m));
  // 朱元璋皇帝主批，太子朱标（T）监国辅批：可附议/劝谏改批，不批则朱批自动生效
  court.pending=m;showApprove(m);
@@ -617,7 +619,7 @@ function applyMemorial(m,ok,verdict,amt){if(amt===undefined)amt=m[3];
 }
 function pauseCourt(){court.paused=!court.paused;const b=document.getElementById('pauseBtn');if(b)b.textContent=court.paused?'▶ 继续':'⏸ 暂停';
  feed('sys',court.paused?'⏸ 朝会暂停，百官肃立候旨。':'▶ 朝会继续。')}
-function endCourt(){if(!court.on)return;court.on=false;court.pending=null;clearInterval(court.timer);clearTimeout(court.pendingTimer);
+function endCourt(){if(!court.on)return;court.on=false;court.pending=null;clearInterval(court.timer);clearInterval(court.dmTimer);clearTimeout(court.pendingTimer);
  feed('sys','🔔 散朝。百官行礼，各回衙门府邸。');
  const cs=document.getElementById('courtState');if(cs)cs.textContent='已散朝';
  const ab=document.getElementById('approveBar');if(ab)ab.innerHTML='';
