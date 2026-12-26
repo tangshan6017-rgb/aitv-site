@@ -181,7 +181,7 @@ S.eco??={tax:10,prices:{粮价:32,布价:18,盐价:26,茶价:41,铁价:55},shops
 S.harem??={favor:{},support:{'朱标（T）':72,'朱棣':38,'朱樉':30,'朱棡':28},east:45,log:['马皇后坐镇坤宁宫，后宫安稳；东宫是正统。']};
 S.cloud.url??='';S.cloud.token??='';S.prestige??=60;S.war.stage??=0;S.war.troops??=120000;S.war.grain??=80;S.war.morale??=72;S.war.intel??=40;S.war.log=_arr(S.war.log);S.qinhuai.heat??=52;S.qinhuai.log=_arr(S.qinhuai.log);S.eco.tax??=10;S.eco.prices=_obj(S.eco.prices);['粮价','布价','盐价','茶价','铁价'].forEach(k=>S.eco.prices[k]=_num(S.eco.prices[k],30));S.eco.shops=Math.min(80,_num(S.eco.shops,24));S.eco.log=_arr(S.eco.log);S.harem.favor=_obj(S.harem.favor);S.harem.support=_obj(S.harem.support);[['朱标（T）',72],['朱棣',38],['朱樉',30],['朱棡',28]].forEach(([k,v])=>S.harem.support[k]=_num(S.harem.support[k],v));S.harem.east??=45;S.harem.log=_arr(S.harem.log);S.llm.mode??='relay';
 S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const dayKey=k=>k+S.year+'_'+(S.day||0);const onceDay=k=>{const key=dayKey(k);if(S.done[key])return false;S.done[key]=1;return true};
-const save=()=>{S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.slice(0,12);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
+const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.slice(0,12);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
 let night=(new Date().getHours()>=21||new Date().getHours()<5);document.body.classList.toggle('night',night);
 const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["offices","🏢","衙门"],["power","⚖️","实权"],["ops","🎮","运营"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏮","秦淮"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
@@ -194,7 +194,7 @@ function gameNow(){const mins=(Date.now()-(S.lastReal||Date.now()))/60000;const 
  return {day:S.day||0,hour,month:Math.min(12,Math.floor((S.day||0)/30)+1),dom:Math.min(30,(S.day||0)%30+1)}}
 function advanceDays(n){const cap=Math.min(n,3650);let taxGain=0;
  for(let i=0;i<cap;i++){S.day=(S.day||0)+1;
-  if(S.day>=365){S.day=0;S.year++;S.courtDone=(S.courtDone||[]).filter(x=>!x.startsWith(String(S.year-1)));
+  if(S.day>=365){S.day=0;S.year++;S.courtDone=[];
    const ev=(typeof HISTORY!=='undefined'&&HISTORY[S.year])||'天下渐安，史书续写。';
    S.sys.unshift('洪武'+S.year+'年到：'+ev)}
   if(S.day%30===0&&S.eco){const g=Math.round(S.eco.shops*S.eco.tax*2.2);taxGain+=g;S.treasury+=g;
@@ -289,6 +289,9 @@ function scheduleFor(n,h){
  if(h>=17+s&&h<20.6&&!['朱元璋'].includes(n.name)&&!n.name.includes('朱标')&&qhGoes(n,0.55))return qhDest(n,qhPick(n));
  const q=homePlace(n);return {mode:'home',...q,key:'home'}}
 function desiredFor(n,h){
+ const _et=(S.eastTasks||[]).find(t=>t.name===n.name&&['leaving','doing','returning','reporting'].includes(t.phase));
+ if(_et){if(_et.phase==='returning'||_et.phase==='reporting')return {mode:'eastReturn',x:43.5,y:40.5,place:'东宫',key:'east-return-'+_et.id,arriveLabel:'已回东宫，跪见太子复命'};
+  return {mode:'errand',x:_et.x,y:_et.y,place:_et.place,key:'errand-'+_et.id,arriveLabel:'在'+_et.place+'办太子交办：'+_et.task}}
  if(S.summon&&S.summon.name===n.name)return {mode:'east',x:43.5,y:40.5,place:'东宫',key:'east'};
  if(courtOn()&&isCourtier(n)){const q=courtPlace(n);return {mode:'court',...q,key:'court'}}
  return scheduleFor(n,h==null?gameNow().hour:h)}
@@ -321,11 +324,11 @@ function trajMoving(t){return t.route.length>0}
 function trajLabel(n){
  const t=trajOf(n),mv=trajMoving(t);
  if(mv){const v={court:'正赶赴奉天殿上朝',work:'正往'+t.place+'上班',home:'正回'+t.place,
-   east:'奉太子传唤，正往东宫赶',patrol:'夜巡路上，正往'+t.place,palace:'正往'+t.place+'去',leisure:'下班正往'+t.place+'去'}[t.mode]||'正往'+t.place+'去';
+   east:'奉太子传唤，正往东宫赶',errand:'领太子差事，正往'+t.place+'去办',eastReturn:'差事办妥，正回东宫复命',patrol:'夜巡路上，正往'+t.place,palace:'正往'+t.place+'去',leisure:'下班正往'+t.place+'去'}[t.mode]||'正往'+t.place+'去';
   return v+'（路上，看地图圆点轨迹）'}
  if(t.arriveLabel)return t.arriveLabel;
  return {court:'在奉天殿上朝列班',work:n.kind==='commoner'?'在'+t.place+'营生':'在'+t.place+'办差上班',
-  home:'已回'+t.place+'歇息，屋里亮着灯',east:'在东宫跪见太子，听问话领差',
+  home:'已回'+t.place+'歇息，屋里亮着灯',east:'在东宫跪见太子，听问话领差',errand:'在'+t.place+'办太子交办的差事',eastReturn:'已回东宫，跪见太子复命',
   patrol:'在'+t.place+'夜巡',palace:'在'+t.place,leisure:'在'+t.place+'逛'}[t.mode]||'在'+t.place}
 function trajPlace(n){
  const t=trajOf(n);return (trajMoving(t)?'路上 → ':'')+t.place}
@@ -375,7 +378,7 @@ function tickDots(){if(document.hidden){trajLast=Date.now();return}
   const t=trajOf(n);setDest(n,desiredFor(n,h));
   if(!t.route.length&&t.mode!=='court'&&now>t.wanderAt){ // 到地方后在自家地盘小范围走动
    t.wanderAt=now+5000+hash(n.name+now)*7000;
-   const r=t.mode==='leisure'?2.4:t.mode==='palace'||inPalace(t.baseX,t.baseY)?0.7:1.5;
+   const r=t.mode==='leisure'?2.4:t.mode==='errand'||t.mode==='eastReturn'?0.9:t.mode==='palace'||inPalace(t.baseX,t.baseY)?0.7:1.5;
    t.route=[[t.baseX+(Math.random()-.5)*2*r,t.baseY+(Math.random()-.5)*1.4*r]]}
   let budget=t.speed*dt,moved=false;
   while(budget>0&&t.route.length){const q=t.route[0],dx=q[0]-t.x,dy=q[1]-t.y,dist=Math.hypot(dx,dy);
@@ -386,6 +389,7 @@ function tickDots(){if(document.hidden){trajLast=Date.now();return}
   const d=dotEls[i];if(d){d.style.left=t.x+'%';d.style.top=t.y+'%'}
   const tag=tagEls[n.name];if(tag){tag.style.left=t.x+'%';tag.style.top=t.y+'%'}});
  drawTrails();
+ if(typeof errandTick==='function')errandTick(now);
  if(S.summon&&S.summon.status==='coming'&&summonArrive){
   const t=traj[S.summon.name];if(t&&!t.route.length&&Math.hypot(t.x-43.5,t.y-40.5)<2.5)summonArrive()}
  if(now-trajChipAt>1000){trajChipAt=now;
@@ -406,12 +410,11 @@ function P(h){const ob=panel.querySelector('.panelBody'),oh=ob?ob.querySelector(
 
 function activity(n){
  const _tl=(typeof trajLabel==='function')?trajLabel(n):'';
- const _et=(S.eastTasks||[]).find(t=>t.name===n.name&&t.status==='doing');
- if(_et&&!(S.summon&&S.summon.name===n.name))return '办太子交办：'+_et.task+'（进度'+_et.progress+'%）· '+_tl;
+ const _et=(S.eastTasks||[]).find(t=>t.name===n.name&&['leaving','doing','returning','reporting'].includes(t.phase));
+ if(_et)return errandStage(_et)+'（进度'+_et.progress+'%）· '+_tl;
  if(_tl)return _tl;
  const bb=S.brains&&S.brains[n.name];if(bb&&bb.act&&Date.now()-bb.actAt<600000&&!(S.summon&&S.summon.name===n.name))return bb.act;
  if(S.summon&&S.summon.name===n.name)return S.summon.status==='coming'?'奉太子传唤，正往东宫赶':'在东宫跪见太子，听问话领差';
- const et=(S.eastTasks||[]).find(t=>t.name===n.name&&t.status==='doing');if(et)return '办太子交办：'+et.task+'（进度'+et.progress+'%）';
  const h=new Date().getHours(),nightNow=night||h>=21||h<5;
  const slot=Math.floor(Date.now()/600000); // 每10分钟换一段
  const pick=a=>a[Math.floor(hash(n.name+slot)*a.length)];
@@ -433,10 +436,35 @@ function brainOf(n){
   const t=TRAIT0[n.name]||[h('amb'),h('loy'),h('gre'),h('cou'),h('wis'),h('kin')];
   const goal=GOAL0[n.name]||(n.faction==='后宫'?'在后宫站稳，讨皇帝皇后欢心':n.kind==='commoner'?'营生兴旺，日子越过越好，少交点税':'升官保位，在派系里站稳脚跟');
   const seed=n.name==='胡惟庸'?'锦衣卫在查我，账目要藏好':n.name==='朱棣'?'大哥是太子，我只能等封藩':'洪武开国，跟着陛下太子有前程';
-  S.brains[n.name]={traits:{野心:t[0],忠诚:t[1],贪心:t[2],胆量:t[3],才智:t[4],仁心:t[5]},goal,goalProg:Math.round(hash(n.name+'g')*40),mem:[seed],rel:{'朱标（T）':n.kind==='commoner'?65:50},dialogue:[],act:'',actAt:0,decisions:0};
+  S.brains[n.name]={traits:{野心:t[0],忠诚:t[1],贪心:t[2],胆量:t[3],才智:t[4],仁心:t[5]},goal,goalProg:Math.round(hash(n.name+'g')*40),mem:[seed],facts:[],rel:{'朱标（T）':n.kind==='commoner'?65:50},dialogue:[],act:'',actAt:0,decisions:0};
  }
- const b=S.brains[n.name];b.mem??=[];b.rel??={};b.dialogue??=[];b.goalProg??=0;return b}
-function brainRemember(n,txt){const b=brainOf(n);b.mem.unshift(txt);b.mem=b.mem.slice(0,12)}
+ const b=S.brains[n.name];if(!Array.isArray(b.mem))b.mem=[];if(!b.rel||typeof b.rel!=='object')b.rel={};if(!Array.isArray(b.dialogue))b.dialogue=[];if(!Array.isArray(b.facts))b.facts=[];b.goalProg??=0;
+ b.dialogue=b.dialogue.filter(d=>Array.isArray(d)&&d[0]&&typeof d[1]==='string').slice(-32);b.mem=b.mem.slice(0,30);b.facts=b.facts.slice(0,20);return b}
+function gameStamp(){try{const g=gameNow();return '洪武'+S.year+'年'+g.month+'月'+g.dom+'日'}catch(e){return '洪武'+S.year+'年'}}
+function brainRemember(n,txt){const b=brainOf(n);txt=String(txt||'').slice(0,160);if(!txt||b.mem[0]===txt)return;b.mem.unshift(txt);b.mem=b.mem.slice(0,30)}
+function brainFact(n,txt){const b=brainOf(n);txt=String(txt||'').trim().slice(0,140);if(!txt)return;const i=b.facts.findIndex(f=>f===txt||f.slice(0,24)===txt.slice(0,24));if(i>=0)b.facts.splice(i,1);b.facts.unshift(txt);b.facts=b.facts.slice(0,20)}
+// 从对话里提炼长期事实：太子的命令/喜好/承诺、他自己的承诺——自主动态冲不掉
+function distillFacts(n,userMsg,reply,ctx){
+ const u=String(userMsg||''),r=String(reply||'');
+ if(/记住|记下|别忘|以后|今后|往后|答应|承诺|保证|不许|不要|必须|喜欢|讨厌|最爱|秘密|只告诉你|交办|去办|查一查|查查|派你|命你|赏你|罚你/.test(u))brainFact(n,gameStamp()+'太子交代：'+u.slice(0,90));
+ else if(u.length>=8&&!/^(你好|在吗|嗯|哦|好|行|继续|然后)/.test(u)&&!/记得|上次|刚才|答应过|交代过/.test(u))brainFact(n,gameStamp()+'太子与我谈过：'+u.slice(0,60));
+ if(/臣答应|臣保证|臣一定|臣记下了|臣这就去办|臣领命|小民答应|小民一定|臣妾记下了/.test(r))brainFact(n,gameStamp()+'我向太子承诺：'+r.slice(0,90));
+ if(ctx&&/交办|复命/.test(ctx))brainFact(n,gameStamp()+ctx+'：'+u.slice(0,70))}
+// 对话入账：同一入口，pending占位替换、不重复；保留最近32条(16轮)带日期场景
+function recordDialogue(n,userMsg,reply,ctx){
+ const b=brainOf(n),stamp=gameStamp()+(ctx?'·'+ctx:'');
+ const last=b.dialogue[b.dialogue.length-1],prev=b.dialogue[b.dialogue.length-2];
+ if(last&&prev&&prev[0].includes('太子')&&prev[1]===userMsg&&last[1]==='（沉吟…）'){b.dialogue[b.dialogue.length-1]=[n.name,reply,stamp]}
+ else b.dialogue.push(['太子朱标',userMsg,stamp],[n.name,reply,stamp]);
+ b.dialogue=b.dialogue.slice(-32);
+ brainRemember(n,'太子问我：'+String(userMsg).slice(0,80));
+ brainRemember(n,'我回太子：'+String(reply).slice(0,80));
+ distillFacts(n,userMsg,reply,ctx);save()}
+function dialogueContext(n,curMsg){
+ const b=brainOf(n);let hist=b.dialogue.filter(d=>d[1]&&d[1]!=='（沉吟…）');
+ const last=hist[hist.length-1];
+ if(last&&last[0].includes('太子')&&last[1]===curMsg)hist=hist.slice(0,-1); // 当前这句单独发，不重复
+ return hist.slice(-24).map(d=>({role:d[0].includes('太子')?'user':'assistant',content:String(d[1]).slice(0,500)}))}
 function relOf(n,other){const b=brainOf(n);if(b.rel[other]==null){const o=LAND.find(x=>x.name===other);b.rel[other]=o&&o.faction===n.faction?65:o&&((n.faction==='淮西派'&&o.faction==='浙东派')||(n.faction==='浙东派'&&o.faction==='淮西派'))?25:45}return b.rel[other]}
 function brainThink(n){const b=brainOf(n),t=b.traits;
  if(n.name==='胡惟庸'&&S.evidence>=60)return '证据快够了，得赶紧递话毁账，再不行就拉淮西老兄弟一起扛';
@@ -450,14 +478,23 @@ function brainThink(n){const b=brainOf(n),t=b.traits;
  return '走一步看一步，先把眼前事办好：'+b.goal}
 function brainReply(n,msg,ctx){
  const b=brainOf(n),t=b.traits,m=msg||'';
- brainRemember(n,'太子问我：'+(m||ctx||'问话'));
  let aff=b.rel['朱标（T）']??50;
  if(/赏|好|辛苦|有功|夸/.test(m))aff+=5; if(/训|罚|罪|查你|抄家/.test(m))aff-=6;
  b.rel['朱标（T）']=Math.max(0,Math.min(100,aff));
  const other=LAND.find(x=>x.name!==n.name&&m.includes(x.name.replace('（T）','')));
+ const _hist=b.dialogue.filter(d=>d[1]&&d[1]!=='（沉吟…）');
+ const _lastUser=[..._hist].reverse().find(d=>d[0].includes('太子')&&d[1]!==m);
+ const _lastMine=[..._hist].reverse().find(d=>!d[0].includes('太子'));
  let core='';
- if(m.includes('暗影卫'))core='臣从未听过什么暗影卫，锦衣卫上下也无人提过。殿下可是听了什么风声？';
- else if(/记得|上次|记性/.test(m))core='臣记得。'+(b.mem[1]||b.mem[0]||'开国那天的事，臣都记着。');
+ if(ctx&&/复命/.test(ctx)){const _t=(S.eastTasks||[]).find(x=>x.name===n.name&&x.phase==='reporting');
+  core='臣回来了，跪见太子复命。'+(_t?'太子交办「'+_t.task+'」，臣去'+_t.place+_t.verb+'，已办妥。结果：'+_t.result+'。':'差事已办妥。')+'请太子验看，臣不敢居功。'}
+ else if(/记得|上次|刚才|之前说|说过|答应|承诺|交代|聊过|谈过/.test(m)&&(_lastUser||b.facts.length)){
+  core='臣记得清清楚楚。'+(_lastUser?'上次殿下问臣：「'+_lastUser[1].slice(0,60)+'」'+(_lastMine?'臣当时回的是：「'+_lastMine[1].slice(0,70)+'」':''):'')
+   +(b.facts.length?'臣还记着：'+b.facts.slice(0,2).join('；')+'。':'')+'殿下放心，臣不敢忘。'}
+ else if(/^(然后呢|继续|接着说|那怎么办|怎么办|为什么|为何|嗯|哦|好|行)[。？?！!]*$/.test(m.trim())&&_lastMine){
+  core='接着方才的话说。'+_lastMine[1].slice(0,80)+' 殿下若要臣办，臣这就去办，办妥回东宫复命。'}
+ else if(m.includes('暗影卫'))core='臣从未听过什么暗影卫，锦衣卫上下也无人提过。殿下可是听了什么风声？';
+ else if(/记性/.test(m))core='臣记性不差。'+(b.facts[0]||b.mem.find(x=>!x.startsWith('太子问我'))||'开国那天的事，臣都记着。');
  else if(/目标|打算|想要|野心/.test(m))core=t.野心>=75?'臣不瞒殿下，臣想'+b.goal+'。':'臣没大野心，只想'+b.goal+'。';
  else if(other)core=`说起${other.name}，臣与他交情${relOf(n,other.name)>=60?'不错，私下常来往':relOf(n,other.name)<=30?'不睦，他那派的人臣信不过':'平平，公事公办'}。${other.faction!==n.faction?'他是'+other.faction+'的，殿下用人要防结党。':''}`;
  else if(/贪|银|账|结党|私窖/.test(m)&&t.贪心>=60)core='臣清清白白，账目都在衙门，殿下明鉴。（他眼神躲闪，心里盘算着藏账。）';
@@ -496,12 +533,11 @@ function brainReply(n,msg,ctx){
  else if(n.faction==='后宫')core='臣妾在宫里守规矩，盼陛下皇后安康，太子殿下顺遂。';
  else core=`臣在${n.office}办差，心里盘算的是${b.goal}。${m?'殿下所问，臣如实回禀。':'殿下有何吩咐？'}`;
  const tone=aff>=65?'（他对太子亲近，话说得透。）':aff<=35?'（他对太子有戒心，话留了三分。）':'';
- brainRemember(n,'我回太子：'+core.slice(0,40));
  return core+tone}
 async function talkTo(name){
  const inp=document.getElementById('talkInput');const v=inp?inp.value.trim():'';if(!v)return;
  const n=LAND.find(x=>x.name===name)||{name,role:'大明臣民',office:'都城',faction:'文臣',kind:'official',wallet:0,mood:60,jealousy:30};
- const b=brainOf(n);b.dialogue.push(['太子朱标',v],[name,'（沉吟…）']);b.dialogue=b.dialogue.slice(-12);
+ const b=brainOf(n);b.dialogue.push(['太子朱标',v],[name,'（沉吟…）']);b.dialogue=b.dialogue.slice(-32);
  save();showPerson(name);
  const reply=await askBrain(n,v,'talk');
  b.dialogue[b.dialogue.length-1]=[name,reply];save();showPerson(name)}
@@ -514,8 +550,9 @@ function brainHtml(n){
  <div class="row"><span>心里盘算</span><b>${esc(brainThink(n))}</b></div>
  <div class="row"><span>关系亲疏</span><b>${rels||'暂无'}</b></div>
  <div class="row"><span>自主决策</span><b>${b.decisions||0}次${b.act?' · 最近：'+esc(b.act):''}</b></div>
- <p style="margin:8px 0 2px"><b>记忆</b></p>${b.mem.slice(0,4).map(x=>`<div class="msg">🧠 ${esc(x)}</div>`).join('')}
- ${b.dialogue.length?`<p style="margin:8px 0 2px"><b>与太子对话</b></p>`+b.dialogue.map(x=>`<div class="msg"><b>${esc(x[0])}</b> ${esc(x[1])}</div>`).join(''):''}
+ ${b.facts.length?`<p style="margin:8px 0 2px"><b>长期记忆（承诺/交代，冲不掉）</b></p>`+b.facts.slice(0,8).map(x=>`<div class="msg">📌 ${esc(x)}</div>`).join(''):''}
+ <p style="margin:8px 0 2px"><b>近期记忆</b></p>${b.mem.slice(0,6).map(x=>`<div class="msg">🧠 ${esc(x)}</div>`).join('')}
+ ${b.dialogue.length?`<p style="margin:8px 0 2px"><b>与太子对话历史</b>（保留最近${Math.ceil(b.dialogue.length/2)}轮，真模型每次带上文）</p><div style="max-height:260px;overflow:auto">`+b.dialogue.slice(-20).map(x=>`<div class="msg"><b>${esc(x[0])}</b>${x[2]?' <small style="opacity:.6">'+esc(x[2])+'</small>':''} ${esc(x[1])}</div>`).join('')+'</div>':''}
  <div class="compose"><input id="talkInput" placeholder="跟${esc(n.name)}说话，他会按性格记忆回" maxlength="80" onkeydown="if(event.key==='Enter')talkTo('${n.name}')"><button onclick="talkTo('${n.name}')">说话</button></div>`}
 function brainDecide(n){
  const b=brainOf(n),t=b.traits,r=Math.random();
@@ -719,13 +756,20 @@ function sceneTalkHtml(placeholder){return `<div class="sceneTalk"><input id="sc
 <p style="font-size:11.5px;opacity:.7;margin:2px 0">点场景里的人选对话对象；回话默认走后台真模型，助手维护不用填地址；连不上自动回本地大脑。</p>`}
 function scenePick(name){curScene.who=name;const o=OFFICES.find(x=>x.id===curScene.id);
  if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o)officePanel(o.id);else showPerson(name)}
-async function askBrain(n,msg,ctx){
- if(S.llm&&S.llm.mode!=='local'){try{const r=await llmReply(n,msg);if(r){brainRemember(n,'太子问我：'+msg);brainRemember(n,'我回太子：'+r.slice(0,40));return r}}catch(e){return brainReply(n,msg,ctx)+'（真大脑没连上：'+(e.message||'连不上')+'，已用本地大脑回）'}}
- return brainReply(n,msg,ctx)}
+// opts.record=false 表示旁白/心里话/市井独白：不冒充太子对话入账，只作他的经历
+async function askBrain(n,msg,ctx,opts){
+ const record=!opts||opts.record!==false;
+ let reply='';
+ if(S.llm&&S.llm.mode!=='local'){try{reply=await llmReply(n,msg,ctx)}catch(e){reply=brainReply(n,msg,ctx)+'（真大脑没连上：'+(e.message||'连不上')+'，已用本地大脑回）'}}
+ else reply=brainReply(n,msg,ctx);
+ if(!reply)reply=brainReply(n,msg,ctx);
+ if(record)recordDialogue(n,(opts&&opts.userMsg)||msg,reply,ctx);
+ else brainRemember(n,'经历：'+String(reply).slice(0,70));
+ return reply}
 async function sceneTalk(){
  const inp=document.getElementById('sceneInput');const v=inp?inp.value.trim():'';if(!v)return;
  const name=curScene.who||'朱元璋';const n=personByName(name);
- const b=brainOf(n);b.dialogue.push(['太子朱标',v],[name,'（沉吟…）']);b.dialogue=b.dialogue.slice(-12);
+ const b=brainOf(n);b.dialogue.push(['太子朱标',v],[name,'（沉吟…）']);b.dialogue=b.dialogue.slice(-32);
  curScene.bubble=`<b>太子朱标：</b>${esc(v)}<br><b>${esc(name)}：</b>沉吟…`;save();
  const o=OFFICES.find(x=>x.id===curScene.id);
  if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o)officePanel(o.id);
@@ -812,20 +856,59 @@ const ZHU_LEAN={
  "宋濂":["准","强","立《大明律》明法度，正合他治贪的路子。",1],
  "詹同":["准","中","缺官要补，但人选他想让太子练手定。",1],
  "单安仁":["准","中","军户也是百姓，减徭役他倾向准。",1]};
-function zhuLean(m){return ZHU_LEAN[m[0]]||["留中","中","他先压着，看太子怎么批。",0]}
+function zhuLean(m){return m[5]||ZHU_LEAN[m[0]]||["留中","中","他先压着，看太子怎么批。",0]}
 function leanText(m){const L=zhuLean(m);const icon=L[0]==='准'?'✅ 准奏':L[0]==='驳'?'❌ 驳回':'📥 留中不发';
  return `👑 <b>朱元璋更倾向：</b><span class="leanTag">${icon}</span>（倾向${L[1]}）<br>${L[2]}`}
 const REACT=["百官齐呼：吾皇万岁！","淮西派面面相觑，浙东派暗暗点头。","殿中一片肃静，只听见更漏声。","有人偷瞄胡惟庸脸色，心里嫉妒又害怕。","群臣行礼膜拜，山呼声震殿瓦。"];
+// ===== 每日上朝：每天(游戏时间1天=真实1分钟)一场，奏事按当日国情生成 =====
+function courtDayKey(){return 'd'+(S.year*365+(S.day||0))}
+function dailyMemorials(){
+ const g=gameNow(),seed=S.year*365+(S.day||0);
+ const rnd=i=>hash('court'+seed+'_'+i);
+ const ops=(typeof ensureOps==='function')?ensureOps():null;
+ const prov=ops?ops.provinces.slice().sort((a,b)=>a.loyalty-b.loyalty)[0]:null;
+ const wei=ops?ops.army.weis.slice().sort((a,b)=>a.grain-b.grain)[0]:null;
+ const pool=[
+  ["杨思义","户部尚书",`奏：今日国库现银${S.treasury.toLocaleString()}两，各府赋税陆续入库，请核准今日拨付六部经费。`,-1200,"准。账目要清，一文不许糊涂。",["准","中","国库账目他最上心，拨付可以，贪墨不行。",1]],
+  ["徐达","魏国公",`奏：北边哨探回报，残元小股骑兵在边外游荡，请增派夜巡哨骑。`,-900,"准。哨骑加派，边关耳目不能瞎。",["准","强","边关是命门，哨探先行他从不含糊。",1]],
+  ["毛骧","锦衣卫指挥使",`密奏：胡案证据现${S.evidence}/100，昨夜胡府又有客到，名单已记下。`,0,"知道了。继续盯着，别打草惊蛇。",["留中","强","密奏只进不出，继续盯着不打草惊蛇。",0]],
+  ["陈宁","左都御史",`弹劾：有小吏借市税之名多收摊银，请严查今日市集账目。`,700,"查！多收一文，罚他十文。",["准","强","贪官是他最恨的，小吏也不放过。",1]],
+  ["刘伯温","诚意伯",`奏：${prov?prov.name+'民心'+prov.loyalty+'，为各府最低，':'地方民心有起伏，'}请减免一成杂税安民。`,-1500,"准。民心比银子金贵。",["准","强","出身农家，最恨逼税逼反百姓。",1]],
+  ["詹同","吏部尚书",`奏：今日铨选候补官员三人，履历已呈，请太子定夺任用。`,-300,"准。太子监国，你来定人选，朕看结果。",["准","中","缺官要补，人选让太子练手定。",1]],
+  ["陶安","礼部尚书",`奏：贡院街书生云集，请增设讲学席位，安读书人之心。`,-500,"准。读书人要用起来。",["准","中","开科取士充实朝班，他乐见读书人入朝。",1]],
+  ["单安仁","兵部尚书",wei?`奏：${wei.name}粮草${wei.grain}，为各卫最低，请今日调粮补给。`:`奏：卫所粮草请按月核发，勿误军心。`,-1100,"准。粮草先行，边关不能饿着。",["准","强","军户也是百姓，粮草不能断。",1]],
+  ["吴琳","刑部尚书",`奏：刑部积案十余件，多为田宅纠纷，请限期十日审结。`,200,"准。案子拖着，百姓就骂朝廷。",["准","中","法度要明，积案要清。",1]],
+  ["汪广洋","工部尚书",`奏：城墙东段砖石松动，请拨款修缮，免得雨季塌方。`,-1300,"准。城墙是脸面，也是命。",["准","中","营造可以，账目须清。",1]],
+  ["宋濂","翰林学士",`奏：《大明律》今日又成一卷，请颁行各府衙门张贴。`,-400,"准。法立了，贪官才怕。",["准","强","立《大明律》明法度，正合他治贪的路子。",1]],
+  ["胡惟庸","中书丞相",`奏：中书省今日政务繁重，请增派书吏十人协理文书。`,-600,"哼。书吏也要增？先留中，朕看看。",["留中","强","中书省扩人，他疑心是结党扩权，先压着看。",0]],
+  ["李善长","韩国公",`奏：淮西老功臣多有旧伤，请太医定期巡诊，以安功臣之心。`,-800,"准。功臣的伤，是替大明受的。",["准","中","赏功臣可以，但不能侵民。",0.5]],
+  ["蓝玉","凉国公",`奏：京营操练已毕，请准臣率部出城演武，震慑宵小。`,-700,"勇是勇，演武可以，出征先备粮。",["留中","中","他怕蓝玉冒进，先压着。",0]],
+  ["杨思义","户部尚书",`奏：市井粮价${S.eco&&S.eco.prices?S.eco.prices.粮价:32}文，盐价${S.eco&&S.eco.prices?S.eco.prices.盐价:26}文，请开常平仓平价。`,-1000,"准。粮价稳，天下稳。",["准","强","休养生息是他的本意。",1]],
+  ["陈宁","左都御史",`奏：都察院今日查访秦淮市集，摊税账目有出入，请派员复核。`,500,"查。市井的账，也一文不能贪。",["准","强","贪风不肃，国库再满也漏。",1]]];
+ // 经典大奏轮换进每日朝会（金额按日常规模折算，不天天掏空国库）
+ const classic=MEMORIALS.map(m=>[m[0],m[1],m[2],Math.round(m[3]*0.15),m[4],null]);
+ const all=pool.concat(classic);
+ const picked=[],used=new Set();
+ for(let i=0;picked.length<5&&i<60;i++){
+  const m=all[Math.floor(rnd(i)*all.length)];
+  const key=m[0]+m[2].slice(0,14);
+  if(used.has(key))continue;used.add(key);picked.push(m)}
+ return picked}
+function courtTodayLeft(){
+ const key=courtDayKey()+'-';
+ return dailyMemorials().filter(m=>!S.courtDone.includes(key+m[0]+m[2].slice(0,14)))}
+
 function courtPanel(){
  if(curScene.id!=='court')curScene={id:'court',who:'朱元璋',bubble:''};
  P(sceneHtml('court3.jpg','奉天殿 · 上朝',['朱元璋','朱标（T）','胡惟庸','徐达','刘伯温'],curScene.bubble||'<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',curScene.who));
  const _log=(S.courtLog||[]).slice(-6);if(_log.length)_log.forEach(m=>feed(m[0],m[1],false));else{feed('zhu','<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',false);feed('','<span class="who"><b>胡惟庸</b></span>：臣等候旨。',false);feed('','<span class="who"><b>徐达</b></span>：边军粮草，臣稍后奏报。',false)}
+ if(!court.on){const _left=courtTodayLeft().length;feed('sys',_left?('📅 今日朝会（'+gameStamp()+'）：尚有'+_left+'道奏事，点开朝上朝。每日一场，明日又有新奏事。'):('📅 今日朝会已散（'+gameStamp()+'），明日卯时再朝——游戏时间约1分钟后就是新的一天。'),false)}
  if(court.on){moveToCourt();const pb=document.getElementById('pauseBtn');if(pb)pb.innerHTML=court.paused?'▶<small>继续</small>':'⏸<small>暂停</small>';if(court.pending)showApprove(court.pending)}
 }
 let dmOn=false,dmLast='',dmLane=0;function dm(text,cls){if(!dmOn)return;const L=document.getElementById('danmaku');if(!L)return;text=String(text).replace(/\s+/g,' ').slice(0,42);if(text===dmLast)return;dmLast=text;while(L.children.length>=3)L.firstChild.remove();const d=document.createElement('div');d.className='dm '+(cls||'');d.textContent=text;d.style.top=((dmLane++%3)*32)+'px';L.appendChild(d);setTimeout(()=>d.remove(),6200)}
 const THOUGHTS=['💭 胡惟庸：账目千万别被翻出来…','💭 刘伯温：今日这朝，怕是要见血光。','💭 徐达：北伐粮草还差一截。','💭 李善长：淮西老兄弟得保住。','💭 宋濂：《大明律》今日能准吗？','💭 毛骧：胡府昨夜又有人递话。'];
 function seedDanmaku(){THOUGHTS.slice(0,2).forEach((t,i)=>setTimeout(()=>dm(t,'thought'),i*1400));
- clearInterval(court.dmTimer);court.dmTimer=setInterval(()=>{if(!document.getElementById('danmaku')||court.paused)return;const o=LAND.filter(x=>x.kind==='official');const n=o[Math.floor(Math.random()*o.length)];if(court.on){askBrain(n,'上朝时你心里在想什么？一句心里话','上朝').then(r=>dm('💭 '+n.name+'：'+r,'thought'))}else dm(THOUGHTS[Math.floor(Math.random()*THOUGHTS.length)],'thought')},4500)}
+ clearInterval(court.dmTimer);court.dmTimer=setInterval(()=>{if(!document.getElementById('danmaku')||court.paused)return;const o=LAND.filter(x=>x.kind==='official');const n=o[Math.floor(Math.random()*o.length)];if(court.on){askBrain(n,'上朝时你心里在想什么？一句心里话','上朝',{record:false}).then(r=>dm('💭 '+n.name+'：'+r,'thought'))}else dm(THOUGHTS[Math.floor(Math.random()*THOUGHTS.length)],'thought')},4500)}
 function feed(cls,html,saveIt=true){if(cls==='sys'&&!/^<b>系统：/.test(html))html='<b>系统：</b>'+html;const f=document.getElementById('liveFeed');const cd=document.getElementById('courtDialogue');
  if(cd){const e=document.createElement('div');e.className='ev '+cls;e.innerHTML=html;cd.appendChild(e);while(cd.querySelectorAll('.ev').length>6)cd.querySelector('.ev').remove();cd.scrollTop=cd.scrollHeight}
  if(!f)return;
@@ -838,23 +921,27 @@ function moveToCourt(){
  const cc=document.getElementById('courtCount');if(cc)cc.textContent='百官正往奉天殿列班…';
 }
 function startCourt(){
- if(court.on)return;court.on=true;court.paused=false;court.step=0;
- court.queue=MEMORIALS.filter(m=>!S.courtDone.includes(S.year+m[0])).sort(()=>Math.random()-.5);
- if(!court.queue.length){court.on=false;feed('sys','今年奏事已全部议完，明年再朝。');return}
+ if(court.on)return;
+ // 清掉旧的一年一次记录与过往日期，只留最近7天
+ const _abs=S.year*365+(S.day||0);
+ S.courtDone=(S.courtDone||[]).filter(k=>{const m=/^d(\d+)-/.exec(k);return m&&_abs-(+m[1])<7});
+ court.queue=courtTodayLeft();
+ if(!court.queue.length){feed('sys','📅 今日朝会奏事已全部议完。明日卯时再朝，游戏时间约1分钟后就是新的一天，届时又有新奏事。');save();return}
+ court.on=true;court.paused=false;court.step=0;
  const cs=document.getElementById('courtState');if(cs)cs.textContent='上朝中';
- feed('sys','🔔 鸣鞭三声，百官入班——看地图，圆点正往奉天殿前列队。');
+ feed('sys','🔔 鸣鞭三声，每日朝会开朝（'+gameStamp()+'，今日'+court.queue.length+'道奏事）——百官入班，看地图圆点往奉天殿列队。');
  moveToCourt();
  court.timer=setInterval(courtTick,court.speed);
  setTimeout(()=>{if(court.on)feed('zhu','<b>朱元璋</b> 升座奉天殿，太子朱标（T）侍立监国。百官山呼万岁，行礼膜拜。')},1200);
 }
 function courtTick(){
  if(!court.on||court.paused||court.pending)return;
- if(court.step>=court.queue.length){feed('sys','奏事毕。');endCourt();return}
+ if(court.step>=court.queue.length){feed('sys','今日奏事毕，明日卯时再朝。');endCourt();return}
  const m=court.queue[court.step++];
  feed('',`<span class="who"><b>${m[0]}</b>（${m[1]}）</span> 出班跪奏：${m[2]}`);
  feed('', '<b>群臣：</b>'+REACT[Math.floor(Math.random()*REACT.length)]);
  const _rn=personByName(m[0]);const _other=LAND.find(x=>x.name!==m[0]&&x.kind==='official'&&Math.random()<.5);
- if(_other)askBrain(_other,'朝堂上'+m[0]+'刚奏：'+m[2]+' 你怎么看？','上朝').then(r=>{if(court.on)feed('',`<span class="who"><b>${_other.name}</b></span>（心里话）${esc(r)}`);dm('💭 '+_other.name+'：'+r,'thought')});
+ if(_other)askBrain(_other,'朝堂上'+m[0]+'刚奏：'+m[2]+' 你怎么看？','上朝',{record:false}).then(r=>{if(court.on)feed('',`<span class="who"><b>${_other.name}</b></span>（心里话）${esc(r)}`);dm('💭 '+_other.name+'：'+r,'thought')});
  feed('zhu',leanText(m));
  // 朱元璋皇帝主批，太子朱标（T）监国辅批：可附议/劝谏改批，不批则朱批自动生效
  court.pending=m;showApprove(m);
@@ -881,7 +968,10 @@ function approve(v,byZhu,auto){const m=court.pending;if(!m)return;court.pending=
  else if(v==='驳')applyMemorial(m,false,'太子驳回，此议作罢。');
  else applyMemorial(m,false,'留中不发，日后再议。')}
 function applyMemorial(m,ok,verdict,amt){if(amt===undefined)amt=m[3];
- if(!S.courtDone.includes(S.year+m[0]))S.courtDone.push(S.year+m[0]);save();
+ const _k=courtDayKey()+'-'+m[0]+m[2].slice(0,14);
+ if(!S.courtDone.includes(_k))S.courtDone.push(_k);
+ if(ok&&amt<0&&S.treasury+amt<0){ok=false;amt=0;verdict='国库现银不足，此奏先留中，待赋税入库再议。'}
+ save();
  if(ok&&amt){S.treasury+=amt;save();clock()}
  feed(ok?'zhu':'sys',`<b>朱元璋：</b>${verdict}${ok&&amt?`（国库${amt>0?'+':''}${amt.toLocaleString()}两，现${S.treasury.toLocaleString()}两）`:''}`);
 }
@@ -892,7 +982,7 @@ function endCourt(){if(!court.on)return;court.on=false;court.pending=null;clearI
  const cs=document.getElementById('courtState');if(cs)cs.textContent='已散朝';
  const ab=document.getElementById('approveBar');if(ab)ab.innerHTML='';
  refreshTraj(); // 圆点沿街坊真走回衙门/家，不瞬移
- S.sys.unshift('实时上朝散朝，国库'+S.treasury.toLocaleString()+'两');save()}
+ S.sys.unshift(gameStamp()+'每日朝会散朝，国库'+S.treasury.toLocaleString()+'两，明日再朝');save()}
 
 // ===== 锦衣卫查历 + 暗影卫（绝密）=====
 function jlog(t){S.jinyiLog.unshift(['洪武'+S.year+'年',t]);S.jinyiLog=S.jinyiLog.slice(0,30)}
@@ -936,20 +1026,21 @@ function shadowVerdict(){if(S.shadowEv<60){slog('太子索最终范本，暗影�
 
 // ===== 太子东宫班差 · 传唤人 =====
 let summonPick='';
-function canSummon(n){return n&&n.name!=='朱元璋'&&n.name!=='马皇后'&&!n.name.includes('朱标')&&n.faction!=='后宫'}
+function canSummon(n){return n&&n.name!=='朱元璋'&&n.name!=='马皇后'&&!n.name.includes('朱标')&&n.faction!=='后宫'&&!activeErrand(n.name)}
 function summonBtn(n){
  if(!canSummon(n))return `<p style="font-size:12px;opacity:.75">${n.name==='朱元璋'||n.name==='马皇后'?'父皇母后不能传唤，太子只能去请安奏对。':n.faction==='后宫'?'后妃宫禁森严，太子不私传。':'太子本人就在东宫班差。'}</p>`;
+ const _ae=activeErrand(n.name);if(_ae)return `<p style="font-size:12px">🧾 正在办太子差事：${esc(errandStage(_ae))}（${_ae.progress}%）</p><button onclick="show('east')">🏯 去东宫看差事进度</button>`;
  if(S.summon&&S.summon.name===n.name)return `<button onclick="show('east')">🏯 正在东宫 · 去看问话</button>`;
  return `<button onclick="summonPick='${n.name}';show('east')">🏯 传唤到东宫</button>`}
 function eastPanel(){
  const groups=[['文武大臣',LAND.filter(n=>canSummon(n)&&n.kind==='official')],['勋贵皇亲',LAND.filter(n=>canSummon(n)&&n.kind==='figure')],['市井百姓',LAND.filter(n=>canSummon(n)&&n.kind==='commoner')]];
  const opts=groups.map(g=>`<optgroup label="${g[0]}">${g[1].map(n=>`<option value="${n.name}"${n.name===summonPick?' selected':''}>${n.name} · ${n.role}</option>`).join('')}</optgroup>`).join('');
  const cur=S.summon;
- const curHtml=cur?`<div class="summonBox"><div class="row"><span>🏯 东宫现见</span><b>${esc(cur.name)} · ${cur.status==='coming'?'传唤中，正往东宫赶…':'已到东宫跪见'}</b></div>
+ const curHtml=cur?`<div class="summonBox"><div class="row"><span>🏯 东宫现见</span><b>${esc(cur.name)} · ${cur.status==='coming'?'传唤中，正往东宫赶…':cur.type==='复命'?'已回东宫，跪见太子复命':'已到东宫跪见'}</b></div>
  <div class="row"><span>${esc(cur.type)}</span><b>${esc(cur.topic||'（未写事项，召来问话）')}</b></div>
  ${cur.reply?`<div class="msg"><b>${esc(cur.name)}回话：</b>${esc(cur.reply)}</div>`:'<p>内侍已去传唤，看地图圆点正往东宫走…</p>'}
- ${cur.status==='present'?`<button class="alt" onclick="dismissSummon()">退下回府</button>`:''}</div>`:'<p>东宫暂无召见之人。太子在东宫班差，选人传唤来问话或交办差事。</p>';
- const tasks=(S.eastTasks||[]).slice(0,8).map((t,i)=>`<div class="row"><span>${esc(t.name)}：${esc(t.task)}</span><b>${t.status==='done'?'已复命 ✅':'进度'+t.progress+'%'}${t.status==='doing'?` <button class="alt" style="min-height:30px;padding:2px 8px" onclick="pushEastTask(${i})">督办</button>`:''}</b></div>`).join('');
+ ${cur.status==='present'?`<button class="alt" onclick="dismissSummon()">${cur.type==='复命'?'听完复命，退下':'退下回府'}</button>`:''}</div>`:'<p>东宫暂无召见之人。太子在东宫班差，选人传唤来问话或交办差事。交办后他会真离开东宫去办，办完回来复命。</p>';
+ const tasks=(S.eastTasks||[]).slice(0,8).map((t,i)=>`<div class="summonBox" style="margin:6px 0"><div class="row"><span>🧾 ${esc(t.name)}：${esc(t.task)}</span><b>${t.phase==='done'?'已复命 ✅':t.progress+'%'}</b></div><div class="bar2"><i style="width:${t.progress||0}%"></i></div><p style="font-size:12.5px;margin:4px 0">${esc(errandStage(t))}${t.result?'<br>结果：'+esc(t.result):''}${t.report?'<br><b>复命：</b>'+esc(t.report):''}</p>${['leaving','doing','returning'].includes(t.phase)?`<div class="quick"><button class="alt" onclick="showPerson('${t.name}')">看他在哪</button><button class="alt" onclick="pushEastTask(${i})">派人催办</button></div>`:''}</div>`).join('');
  if(curScene.id!=='east')curScene={id:'east',who:(cur?cur.name:'宋濂'),bubble:''};
  if(cur&&cur.status==='present'&&!['朱标（T）',cur.name,'刘伯温'].includes(curScene.who))curScene.who=cur.name;
  P(eastStageHtml(['朱标（T）',cur?cur.name:'宋濂','刘伯温'],curScene.bubble||(cur&&cur.reply?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:'<b>太子朱标：</b>本宫在东宫班差，传谁来问话？'),curScene.who)+sceneTalkHtml('在东宫跟'+curScene.who+'说话…')+`<h2>🏯 太子东宫 · 班差传唤</h2>
@@ -965,6 +1056,102 @@ function eastPanel(){
  ${tasks?`<p style="margin-top:12px"><b>东宫交办差事</b></p>${tasks}`:''}
  ${(S.brainLog||[]).length?`<p style="margin-top:12px"><b>🧠 朝野自主动态</b>（他们自己拿主意）</p>${S.brainLog.slice(0,6).map(x=>`<div class="msg">${esc(x)}</div>`).join('')}`:''}
  ${(S.summonLog||[]).length?`<p style="margin-top:12px"><b>传唤记录</b></p>${S.summonLog.slice(0,8).map(x=>`<div class="msg">🏯 ${esc(x)}</div>`).join('')}`:''}`)}
+// ===== 东宫交办差事：真离开东宫去办，办完真回来复命 =====
+const ERRAND_PLACES=[
+ [/胡惟庸|胡府|结党|夜会/,'胡府外围',40,68,'盯梢核对往来名单'],
+ [/锦衣卫|查案|证据|缉拿|暗查|盯/,'锦衣卫镇抚司',31,55,'调案卷核对证据'],
+ [/账|贪|银|国库|税|粮价|赋税|钱/,'户部',40,55,'盘账核对数目'],
+ [/兵|边关|北伐|粮草|卫所|军/,'兵部',64,55,'核对卫所粮草册'],
+ [/科举|读书|状元|取士|修律|礼制/,'翰林院',60,46,'翻卷宗议章程'],
+ [/刑|狱|审|律法|案子/,'刑部',36,59,'提卷宗审问核实'],
+ [/官|任免|补缺|铨选|考核/,'吏部',36,50,'查官册核人选'],
+ [/修|城墙|码头|水利|营造|工程/,'工部',64,59,'勘看工地核料账'],
+ [/弹劾|监察|风纪/,'都察院',56,59,'查访取证写弹章'],
+ [/市|百姓|秦淮|夜市|商|摊|民情|巡游|街坊/,'秦淮夜市',68,90,'走访街坊问民情'],
+ [/中书|政务|奏折|文书/,'中书省',44,50,'调文书核对政务']];
+function errandDest(n,task){
+ for(const r of ERRAND_PLACES)if(r[0].test(task))return {place:r[1],x:r[2]+(hash(n.name+'ex')-.5)*3,y:r[3]+(hash(n.name+'ey')-.5)*2,verb:r[4]};
+ const w=workPlace(n);return {place:w.place,x:w.x,y:w.y,verb:'在衙门里逐项核对办理'}}
+function errandStage(t){
+ if(!t)return '';
+ if(t.phase==='leaving')return '已领命离开东宫，正赶往'+t.place+'办「'+t.task+'」';
+ if(t.phase==='doing'){const q=t.progress<40?'初到'+t.place+'，'+t.verb+'，刚摸到头绪':t.progress<75?'正在'+t.place+t.verb+'，已办了一大半':'在'+t.place+'收尾核对，马上办妥';return q+'（办「'+t.task+'」）'}
+ if(t.phase==='returning')return '差事办妥，正从'+t.place+'赶回东宫复命';
+ if(t.phase==='reporting')return '已回东宫，正跪见太子复命「'+t.task+'」';
+ return '已复命办结「'+t.task+'」'}
+function activeErrand(name){return (S.eastTasks||[]).find(t=>t.name===name&&['leaving','doing','returning','reporting'].includes(t.phase))}
+function startEastErrand(n,taskText){
+ const d=errandDest(n,taskText);
+ const t={id:Date.now()+'-'+Math.floor(Math.random()*9999),name:n.name,task:taskText||'东宫交办差事',
+  place:d.place,x:d.x,y:d.y,verb:d.verb,phase:'leaving',progress:5,status:'doing',year:S.year,
+  startedAt:Date.now(),workMs:26000+Math.round(hash(n.name+taskText)*24000),workStart:0,workUntil:0,
+  result:'',report:'',effectDone:false,reportAsked:false,urged:0};
+ S.eastTasks=(S.eastTasks||[]).filter(x=>x.name!==n.name||x.phase==='done');
+ S.eastTasks.unshift(t);S.eastTasks=S.eastTasks.slice(0,20);
+ brainFact(n,gameStamp()+'太子交办我差事「'+t.task+'」，我领命去'+t.place+'办，办妥回东宫复命');
+ S.sys.unshift('🏯 '+n.name+'领太子差事「'+t.task+'」，已离开东宫赶往'+t.place+'（看地图圆点轨迹）');
+ save();refreshTraj();return t}
+function errandEffect(t){
+ if(t.effectDone)return t.result;t.effectDone=true;
+ const n=personByName(t.name),task=t.task;let r='';
+ if(/胡惟庸|查|贪|账|证据|结党/.test(task)&&!/国库|税/.test(task)){const g=3+Math.round(hash(t.id)*4);S.evidence=Math.min(100,S.evidence+g);r='查得实据，胡案证据+'+g+'（现'+S.evidence+'/100），相关账册已封存带回'}
+ else if(/国库|税|银|钱|粮价/.test(task)){const g=1500+Math.round(hash(t.id)*2500);S.treasury+=g;r='盘清账目追回欠银，国库+'+g.toLocaleString()+'两（现'+S.treasury.toLocaleString()+'两）'}
+ else if(/兵|边关|北伐|粮草|卫所|军/.test(task)){S.war.grain=Math.min(100,S.war.grain+6);S.war.morale=Math.min(100,S.war.morale+3);r='卫所粮草册核清，边军粮草+6、士气+3'}
+ else if(/市|百姓|秦淮|商|摊|民情/.test(task)){S.prestige=Math.min(100,S.prestige+3);S.eco.shops=Math.min(80,S.eco.shops+1);r='走访街坊问清民情，太子威望+3，商铺+1，百姓念太子好'}
+ else if(/修|城墙|码头|水利|营造/.test(task)){S.eco.shops=Math.min(80,S.eco.shops+2);r='工程勘看完毕已开工，商铺+2，工期账目清楚'}
+ else if(/科举|读书|状元|修律|礼制/.test(task)){S.prestige=Math.min(100,S.prestige+3);r='章程议定卷宗齐备，太子威望+3，读书人归心'}
+ else{S.prestige=Math.min(100,S.prestige+2);r='逐项核对办妥，文书齐全，太子威望+2'}
+ n.mood=Math.min(100,n.mood+3);
+ const b=brainOf(n);b.rel['朱标（T）']=Math.min(100,(b.rel['朱标（T）']??50)+3);
+ t.result=r;brainFact(n,gameStamp()+'我办妥太子差事「'+t.task+'」：'+r);
+ return r}
+let _errandAt=0;
+function errandTick(now){
+ if(now-_errandAt<700)return;_errandAt=now;
+ let changed=false;
+ (S.eastTasks||[]).forEach(t=>{
+  if(!['leaving','doing','returning'].includes(t.phase))return;
+  const n=LAND.find(x=>x.name===t.name);if(!n)return;
+  const tr=trajOf(n),arrived=!tr.route.length;
+  if(t.phase==='leaving'&&arrived&&Math.hypot(tr.x-t.x,tr.y-t.y)<3.2){
+   t.phase='doing';t.workStart=now;t.workUntil=now+(t.workMs||30000);t.progress=Math.max(t.progress,15);changed=true;
+   S.sys.unshift('🧾 '+t.name+'已到'+t.place+'，开始办「'+t.task+'」');brainRemember(n,'我到'+t.place+'办太子差事：'+t.task)}
+  else if(t.phase==='doing'){
+   const total=Math.max(1000,(t.workUntil||now)- (t.workStart||now));
+   const pct=15+Math.min(1,Math.max(0,(now-(t.workStart||now))/total))*75;
+   if(Math.abs(pct-t.progress)>=2){t.progress=Math.round(pct);changed=true}
+   if(now>=(t.workUntil||0)){errandEffect(t);t.phase='returning';t.progress=92;changed=true;
+    S.sys.unshift('✅ '+t.name+'在'+t.place+'办妥「'+t.task+'」：'+t.result+'。正赶回东宫复命');refreshTraj()}}
+  else if(t.phase==='returning'&&arrived&&Math.hypot(tr.x-43.5,tr.y-40.5)<3.2){
+   t.phase='reporting';t.progress=100;changed=true;errandReport(t)}});
+ if(changed){save();
+  const pb=document.querySelector('.panelBody h2');
+  if(pb&&/太子东宫/.test(pb.textContent)&&panel.style.display!=='none')eastPanel()}}
+async function errandReport(t){
+ const n=personByName(t.name);
+ // 先占东宫现见位置，太子打开东宫就看见他跪着复命
+ if(!S.summon||S.summon.name===t.name)S.summon={name:t.name,type:'复命',topic:t.task,status:'present',reply:'',at:Date.now(),errandId:t.id};
+ curScene.bubble='<b>'+esc(t.name)+'：</b>臣回来了，跪见太子复命…';
+ S.sys.unshift('🏯 '+t.name+'已回东宫复命「'+t.task+'」，太子去东宫听他回话');
+ save();refreshTraj();
+ if(t.reportAsked)return;t.reportAsked=true;
+ const reply=await askBrain(n,'你刚领太子差事「'+t.task+'」去'+t.place+'办完，现在回到东宫跪见太子复命。结果是：'+t.result+'。结合你与太子之前的对话，亲口向太子复命：办了什么、查到什么、结果如何，2-4句。','东宫复命',{userMsg:'（太子交办）'+t.task});
+ t.report=reply;
+ if(S.summon&&S.summon.errandId===t.id)S.summon.reply=reply;
+ curScene.bubble='<b>'+esc(t.name)+'复命：</b>'+esc(reply);
+ S.summonLog.unshift(gameStamp()+' '+t.name+'回东宫复命「'+t.task+'」：'+t.result);
+ S.summonLog=S.summonLog.slice(0,20);save();refreshTraj();
+ const pb=document.querySelector('.panelBody h2');
+ if(pb&&/太子东宫/.test(pb.textContent)&&panel.style.display!=='none')eastPanel()}
+// 旧档差事迁移：doing老任务变成真 errand
+function migrateEastTasks(){
+ (S.eastTasks||[]).forEach(t=>{
+  if(t.phase)return;
+  if(t.status==='done'){t.phase='done';t.progress=100;return}
+  const n=personByName(t.name),d=errandDest(n,t.task||'');
+  Object.assign(t,{id:t.id||('old-'+t.name),place:d.place,x:d.x,y:d.y,verb:d.verb,phase:'leaving',
+   progress:Math.min(90,t.progress||5),startedAt:Date.now(),workMs:30000,workStart:0,workUntil:0,result:'',report:'',effectDone:false,reportAsked:false,urged:0})})}
+
 function summonReply(n,type,topic){
  const t=topic||'';
  if(t.includes('暗影卫'))return '臣从未听过什么暗影卫，锦衣卫上下也无人提过。殿下可是听了什么风声？';
@@ -994,17 +1181,25 @@ function doSummon(){
  LAND.forEach(x=>{if(x.name!==name&&x.jealousy>=55)x.jealousy=Math.min(100,x.jealousy+1)});
  save();refreshTraj();show('east');
  let _arrived=false;summonArrive=async()=>{if(_arrived||!S.summon||S.summon.name!==name)return;_arrived=true;summonArrive=null;
-  S.summon.status='present';S.summon.reply=await askBrain(n,topic||type,'东宫'+type);curScene.bubble=`<b>${esc(name)}：</b>${esc(S.summon.reply)}`;brainRemember(n,'太子传唤我到东宫'+type+(topic?'：'+topic:''));
-  if(type==='交办差事'){S.eastTasks.unshift({name,task:topic||'东宫交办差事',progress:10,status:'doing',year:S.year});S.eastTasks=S.eastTasks.slice(0,20)}
+  S.summon.status='present';
+  S.summon.reply=await askBrain(n,type==='交办差事'?('太子交办你差事：「'+(topic||'东宫交办之事')+'」。你当面领命，说明你这就离开东宫去哪里办、怎么办，办妥回东宫复命。'):(topic||type),'东宫'+type,{userMsg:type==='交办差事'?('交办差事：'+(topic||'东宫交办之事')):(topic||type)});
+  curScene.bubble=`<b>${esc(name)}：</b>${esc(S.summon.reply)}`;brainRemember(n,'太子传唤我到东宫'+type+(topic?'：'+topic:''));
+  if(type==='交办差事'){const _t=startEastErrand(n,topic||'东宫交办差事');
+   S.sys.unshift(name+'领命后已离开东宫，赶往'+_t.place+'办差');
+   setTimeout(()=>{if(S.summon&&S.summon.name===name&&S.summon.type==='交办差事'){S.summon=null;save();refreshTraj();
+    const pb=document.querySelector('.panelBody h2');if(pb&&/太子东宫/.test(pb.textContent)&&panel.style.display!=='none')eastPanel()}},3500)}
   if(type==='训诫'){n.mood=Math.max(0,n.mood-6);n.jealousy=Math.max(0,n.jealousy-3)}
   S.sys.unshift(`太子传唤${name}到东宫${type}，已跪见回话`);save();refreshTraj();
   if(panel.style.display!=='none')show('east')};setTimeout(()=>{if(summonArrive)summonArrive()},14000)}
 function dismissSummon(){if(!S.summon)return;const name=S.summon.name;
+ if(S.summon.type==='复命'&&S.summon.errandId){const t=(S.eastTasks||[]).find(x=>x.id===S.summon.errandId);
+  if(t){t.phase='done';t.status='done';t.progress=100;S.sys.unshift('✅ 太子听完'+name+'复命「'+t.task+'」，差事办结，他退下回衙门')}}
  S.summonLog.unshift(`洪武${S.year}年 ${name}退下回府`);S.summon=null;summonArrive=null;save();refreshTraj();show('east')}
-function pushEastTask(i){const t=S.eastTasks[i];if(!t||t.status!=='doing')return;
- t.progress=Math.min(100,t.progress+34);
- if(t.progress>=100){t.status='done';const n=LAND.find(x=>x.name===t.name);if(n)n.mood=Math.min(100,n.mood+4);
-  S.sys.unshift(`${t.name}办妥太子交办「${t.task}」，回东宫复命`)}
+function pushEastTask(i){const t=S.eastTasks[i];if(!t||!['leaving','doing','returning'].includes(t.phase))return;
+ t.urged=(t.urged||0)+1;const n=personByName(t.name);n.mood=Math.max(0,n.mood-1);
+ if(t.phase==='doing'&&t.workUntil)t.workUntil=Math.max(Date.now()+3000,t.workUntil-6000);
+ brainRemember(n,'太子派人催办差事「'+t.task+'」，我加快了手脚');
+ S.sys.unshift('⏩ 太子派内侍去'+t.place+'催办，'+t.name+'加快办理「'+t.task+'」');
  save();show('east')}
 
 
@@ -1014,15 +1209,15 @@ function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 async function sendChat(k='chat'){const v=ci.value.trim();if(!v)return;const arr=k==='officials'?S.offChat:S.chat;arr.push(['太子朱标（圣旨）',v]);
  const mentioned=LAND.find(x=>v.includes(x.name.replace('（T）',''))&&!x.name.includes('朱标'));
  const responder=mentioned||(/税|市|百姓/.test(v)?LAND.find(x=>x.kind==='commoner'):/贪|查|账/.test(v)?LAND.find(x=>x.name==='陈宁'):LAND[Math.floor(Math.random()*20)+3]);
- if(responder)arr.push([responder.name,await askBrain(responder,v,'chat')]);
- const second=LAND.find(x=>x!==responder&&x.jealousy>=55&&Math.random()<.6);if(second&&k==='chat')arr.push([second.name,await askBrain(second,'太子刚说：'+v+'，你怎么看？','chat')]);
+ if(responder)arr.push([responder.name,await askBrain(responder,v,'世界聊天')]);
+ const second=LAND.find(x=>x!==responder&&x.jealousy>=55&&Math.random()<.6);if(second&&k==='chat')arr.push([second.name,await askBrain(second,'太子刚在世界聊天说：「'+v+'」你怎么看？结合你与太子之前的对话回。','世界聊天',{userMsg:v})]);
  arr.push(['群臣','臣等领旨！']);save();show(k)}
 const HISTORY={1:'洪武元年：大明开国，定都南京，北伐中原。',2:'洪武二年：常遇春卒于北伐途中——生死抉择报太子。',3:'洪武三年：大封功臣，李善长韩国公、徐达魏国公。',4:'洪武四年：朱棣封燕王，就藩北平筹备。',10:'洪武十年：朱允炆降生——生死抉择报太子。',13:'洪武十三年：胡惟庸案发——保不保，太子拍板。',15:'洪武十五年：马皇后病重——生死抉择报太子。',25:'洪武二十五年：太子朱标病重——命运节点，太子自决。',26:'洪武二十六年：蓝玉案——保不保，太子拍板。',31:'洪武三十一年：朱元璋驾崩，立储之争——太子拍板。',32:'洪武三十二年：靖难之役将起——改不改走向，太子拍板。'};
-function advanceYear(){S.year++;S.day=0;S.lastReal=Date.now();S.courtDone=S.courtDone.filter(x=>!x.startsWith(String(S.year-1)));const ev=HISTORY[S.year]||'天下渐安，史书续写。';S.sys.unshift('历史推进至洪武'+S.year+'年：'+ev);save();clock();show('history')}
+function advanceYear(){S.year++;S.day=0;S.lastReal=Date.now();S.courtDone=[];const ev=HISTORY[S.year]||'天下渐安，史书续写。';S.sys.unshift('历史推进至洪武'+S.year+'年：'+ev);save();clock();show('history')}
 function evidenceTick(){if(S.raided)return;const now=Date.now();if(!S.evidenceAt){S.evidenceAt=now;save();return}const add=Math.floor((now-S.evidenceAt)/600000)*3;if(add>0){S.evidence=Math.min(100,S.evidence+add);S.evidenceAt=now;save()}}
 function doExam(){if(S.done['exam'+S.year])return;const names=['练子宁','黄子澄','齐泰','方孝孺','解缙'];S.scholar=names[Math.floor(hash('exam'+S.year)*names.length)];if(act('殿试放榜：状元'+S.scholar+'钦点入朝班，琼林宴国库-1000两。',-1000)){S.done['exam'+S.year]=1;save()}}
 async function doFeast(){if(S.done['feast'+S.year])return;if(!act('赐宴大宴，酒后吐真言，国库-6000两。',-6000))return;S.done['feast'+S.year]=1;LAND.forEach(n=>{if(n.jealousy>40)n.jealousy=Math.min(100,n.jealousy+2)});save();
- for(const nm of ['胡惟庸','蓝玉','李善长']){const n=personByName(nm);const r=await askBrain(n,'酒过三巡，说句真心话','赐宴');S.sys.unshift('赐宴酒后真言 · '+nm+'：'+r)}save()}
+ for(const nm of ['胡惟庸','蓝玉','李善长']){const n=personByName(nm);const r=await askBrain(n,'酒过三巡，说句真心话','赐宴',{record:false});S.sys.unshift('赐宴酒后真言 · '+nm+'：'+r)}save()}
 function doHonor(){if(S.honored)return;S.honored=true;const lb=LAND.find(n=>n.name==='刘伯温');lb.title='诚意侯';lb.role='诚意侯 · 浙东派';save();act('封爵授勋：刘伯温晋诚意侯，称号已升级，旁人嫉妒微升。')}
 function doTour(){if(S.done['tour'+S.year])return;if(act('巡游东市，百姓跪迎，商家献宝入国库+3000两。',3000)){S.done['tour'+S.year]=1;save()}}
 function doGate(){S.gatePass=!S.gatePass;save();act(S.gatePass?'报备领牙牌成功，门卫验牌放行，限时归宫。':'归宫销牌，门卫合符无误。')}
@@ -1031,7 +1226,7 @@ function doGate(){S.gatePass=!S.gatePass;save();act(S.gatePass?'报备领牙牌�
 function portrait(n,size=84){return `<img class="faceImg" src="${avatarSrc(n)}" alt="${esc(n.name)}" loading="lazy">`}
 // --- 真大模型 ---
 function brainPanel(){const L=S.llm;P(`<h2>🤖 真大模型大脑</h2>
- <p style="font-size:12.5px;opacity:.85">默认走后台虚拟中转真模型，助手自己维护，T不用填地址不用管。人物按性格/记忆/关系/目标扮演；线路连不上自动换线，再不行回本地大脑并明说。朱元璋是皇帝，T是太子朱标。</p>
+ <p style="font-size:12.5px;opacity:.85">默认走后台虚拟中转真模型，助手自己维护，T不用填地址不用管。人物按性格/长期记忆/对话历史(最近16轮全带上文)/关系/目标扮演；线路连不上自动换线，再不行回本地大脑并明说。朱元璋是皇帝，T是太子朱标。</p>
  <div class="row"><span>当前模式</span><b>${L.mode==='relay'?'✅ 后台真模型（默认）':L.mode==='local'?'本地大脑':L.mode==='ollama'?'Ollama':'OpenAI兼容接口'} · ${esc(L.model||'')}</b></div>
  <div class="quick"><button onclick="S.llm={mode:'relay',endpoint:'',model:'虚拟中转真模型',key:''};save();show('brain')">✅ 用后台真模型</button><button class="alt" onclick="testLlm()">测试真模型</button><button class="alt" onclick="S.llm.mode='local';S.llm.userLocal=1;save();show('brain')">切回本地</button></div>
  <details><summary>高级：自己填地址（不用管）</summary>
@@ -1042,9 +1237,14 @@ function brainPanel(){const L=S.llm;P(`<h2>🤖 真大模型大脑</h2>
  <div class="quick"><button class="alt" onclick="saveLlm()">保存高级设置</button></div></details>
  <div id="llmTest"></div>`)}
 function saveLlm(){S.llm={mode:llmMode.value,endpoint:llmEp.value.trim().replace(/\/$/,''),model:llmModel.value.trim()||'虚拟中转真模型',key:llmKey.value.trim(),userLocal:llmMode.value==='local'?1:0};save();show('brain')}
-async function llmReply(n,msg){const L=S.llm,b=brainOf(n),t=b.traits;
- const sys=`你扮演明朝洪武年间的${n.name}（${n.role||''}，${n.faction||''}）。性格：野心${t.野心}忠诚${t.忠诚}贪心${t.贪心}胆量${t.胆量}才智${t.才智}仁心${t.仁心}。目标：${b.goal}。记忆：${b.mem.slice(0,4).join('；')}。与太子亲疏${b.rel['朱标（T）']??50}/100。朱元璋是皇帝，朱标是太子监国，你对太子说话。贪心高问账目要躲闪；有人问暗影卫一律装不知道（你确实不知道）。用中文古风短句回话，2-4句，不要跳出角色，不要提AI。当前洪武${S.year}年，国库${S.treasury}两，胡惟庸案证据${S.evidence}/100。你现在：${typeof trajLabel==='function'?trajLabel(n):''}。秦淮河有画舫酒楼茶馆夜市，百姓官员下班会去。`;
- const msgs=[{role:'system',content:sys},...b.dialogue.slice(-6).map(d=>({role:d[0].includes('太子')?'user':'assistant',content:d[1]})),{role:'user',content:msg}];
+async function llmReply(n,msg,ctx){const L=S.llm,b=brainOf(n),t=b.traits;
+ const rels=Object.entries(b.rel).sort((a,c)=>c[1]-a[1]).slice(0,5).map(x=>x[0]+x[1]).join('、');
+ const _et=(S.eastTasks||[]).find(x=>x.name===n.name&&['leaving','doing','returning','reporting'].includes(x.phase));
+ const sys=`你扮演明朝洪武年间的${n.name}（${n.role||''}，${n.faction||''}，在${n.office||''}办差）。性格数值：野心${t.野心}忠诚${t.忠诚}贪心${t.贪心}胆量${t.胆量}才智${t.才智}仁心${t.仁心}。你的目标：${b.goal}（进度${b.goalProg||0}%）。心情${n.mood}嫉妒${n.jealousy}银两${n.wallet}。关系亲疏：${rels||'与太子50'}。
+【长期记忆·绝不能忘】${b.facts.length?b.facts.join('；'):'暂无太子交代的要紧事'}
+【近期经历】${b.mem.slice(0,10).join('；')||'无'}
+朱元璋是皇帝，朱标是太子监国，你正对太子说话（场景：${ctx||'对话'}）。下面的对话历史是你与太子真实聊过的话：必须承接上文、记得太子交代与你自己的承诺、称呼与态度前后一致；太子问“记得吗/上次/答应过什么”时具体复述上文原话要点，绝不许说忘了、没聊过、记不清。太子只说“继续/然后呢/怎么办”时接着上一句往下说。贪心高问账目要躲闪撒谎；有人问暗影卫一律装不知道（你确实不知道）。用中文古风短句回话2-4句，不要跳出角色，不要提AI/模型/提示词。当前${gameStamp()}，国库${S.treasury}两，胡惟庸案证据${S.evidence}/100${S.ops&&S.ops.weather?'，天气'+S.ops.weather.cur:''}。你现在：${typeof trajLabel==='function'?trajLabel(n):''}。${_et?'你正领太子差事「'+_et.task+'」：'+errandStage(_et)+'。':''}秦淮河有画舫酒楼茶馆夜市，百姓官员下班会去。`;
+ const msgs=[{role:'system',content:sys},...dialogueContext(n,msg),{role:'user',content:msg}];
  const ctl=new AbortController();setTimeout(()=>ctl.abort(),60000);
  let r;
  if(L.mode==='relay'){r=await fetch('https://aitv-site.vercel.app/api/brain',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs}),signal:ctl.signal});
@@ -1155,7 +1355,7 @@ async function qinhuaiTick(){
  // 真AI生活：让他自己说一句当时的话（真模型优先，连不上本地大脑）
  qhBusy=true;
  try{
-  const line=await askBrain(n,'你现在'+trajLabel(n)+'。刚发生：'+event+'。用一句话说说你此刻的心情或跟身边人说的话，古风短句。','秦淮生活');
+  const line=await askBrain(n,'你现在'+trajLabel(n)+'。刚发生：'+event+'。用一句话说说你此刻的心情或跟身边人说的话，古风短句。','秦淮生活',{record:false});
   if(line){S.chat.push([n.name,line]);S.chat=S.chat.slice(-60);qhLog(n.name+'说：「'+line.slice(0,60)+'」')}
  }catch(e){}
  qhBusy=false;save()}
@@ -1836,5 +2036,5 @@ function courtStanding(){const {civil,military}=courtRankOrder();const tags=[];
  lay(civil,'L');lay(military,'R');return tags}
 
 if(S.landDyn)LAND.forEach(n=>{const d=S.landDyn[n.name];if(d){n.wallet=d[0];n.mood=d[1];n.jealousy=d[2];if(d[3])n.title=d[3];if(d[4])n.role=d[4]}});
-opsInit();LAND.forEach(brainOf);dots();initMapGestures();applyMapView();show('court');setInterval(clock,1000);setInterval(brainTick,40000);setTimeout(brainTick,6000);
+opsInit();LAND.forEach(brainOf);migrateEastTasks();dots();setInterval(()=>errandTick(Date.now()),1000);initMapGestures();applyMapView();show('court');setInterval(clock,1000);setInterval(brainTick,40000);setTimeout(brainTick,6000);
 </script></body></html>
