@@ -36,7 +36,7 @@ button:active{transform:scale(.97)}button.alt{background:#2c1c0e}
 .compose{display:flex;gap:6px;margin-top:8px}
 .compose input{flex:1;min-width:0}
 .compose button{flex:0 0 auto}
-select{width:100%;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;font-size:16px;margin:4px 0 8px}.summonBox{background:#2c1c0e;border:1px solid #c9973f66;border-radius:12px;padding:10px;margin:8px 0}.quick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.quick button{min-height:34px;padding:5px 10px;font-size:13px}input{width:100%;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;font-size:16px}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;font-size:16px;margin:4px 0 8px}.summonBox{background:#2c1c0e;border:1px solid #c9973f66;border-radius:12px;padding:10px;margin:8px 0}.quick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.quick button{min-height:32px;padding:4px 9px;font-size:12px;border-radius:99px}input{width:100%;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .card{background:#2c1c0e;border-radius:12px;padding:10px;font-size:13px}
 progress{width:100%}.hide{display:none}
@@ -117,15 +117,29 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .officeCard img{height:110px}
 .route{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.route span{padding:4px 8px;border-radius:99px;background:#2c1c0e;border:1px solid #8a642866;font-size:12px}.route span.on{background:#7a1f1f;border-color:#ffd700;color:#ffe9a8}
 
-.courtScene{height:88dvh!important;min-height:560px;border-radius:0;border:0;margin:-10px -10px 8px}
+.courtScene{height:calc(100dvh - 112px)!important;min-height:0;border-radius:0;border:0;margin:-10px -10px 0}
+.fnCol{position:absolute;top:50px;z-index:8;display:flex;flex-direction:column;gap:5px}
+.fnCol.l{left:6px}.fnCol.r{right:6px}
+.fnCol button{width:40px;height:40px;min-height:40px;border-radius:12px;font-size:16px;line-height:1;padding:2px 0;background:rgba(40,24,10,.84);backdrop-filter:blur(3px)}
+.fnCol small{display:block;font-size:8.5px;margin-top:1px;color:#ffe9b0}
+.courtStatus{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(0,0,0,.62);border:1px solid #ffd70066;color:#ffe9a8;border-radius:99px;padding:3px 10px;font-size:11px;white-space:nowrap}
+.courtTalk{position:absolute;left:8px;right:8px;bottom:50px;z-index:8;display:flex;gap:5px}
+.courtTalk input{flex:1;min-width:0;padding:7px 10px;font-size:14px;background:rgba(10,5,0,.82)}
+.courtTalk button{flex:0 0 auto;min-height:36px;padding:6px 12px;font-size:13px}
+#approveBar{position:absolute;left:8px;right:8px;bottom:92px;z-index:9;max-height:38dvh;overflow:auto}
+#approveBar:not(:empty){background:rgba(26,14,4,.96);border:1.5px solid #c9973f;border-radius:14px;padding:8px 10px;box-shadow:0 6px 20px #000c}
+#approveBar .leanBox{margin:0 0 6px;font-size:12.5px;padding:7px 9px}
+#approveBar .zhuBtn{padding:7px;font-size:13px}
+#approveBar #courtBar button{min-height:36px;font-size:12.5px}
 .courtScene>img{object-position:center 42%}
 .courtTags{position:absolute;inset:0;z-index:4;pointer-events:none}
 .courtTag{position:absolute;transform:translate(-50%,-50%);background:rgba(20,10,2,.78);border:1px solid #c9973f99;border-radius:7px;color:#ffe9b0;font-size:9px;line-height:1.2;padding:1px 5px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer}
 .courtTag b{display:block;font-size:10px;color:#fff}
-.courtDialogueBox{position:absolute;left:8px;bottom:64px;z-index:7;width:min(46%,240px);background:rgba(26,14,4,.94);border:1.5px solid #c9973f;border-radius:14px;padding:9px 11px;box-shadow:0 6px 20px #000c;font-size:11.5px;line-height:1.4;max-height:13dvh;overflow:auto}
+.courtDialogueBox{position:absolute;left:8px;bottom:92px;z-index:7;width:min(52%,270px);background:rgba(26,14,4,.94);border:1.5px solid #c9973f;border-radius:14px;padding:9px 11px;box-shadow:0 6px 20px #000c;font-size:11.5px;line-height:1.4;max-height:17dvh;overflow:auto}
 .courtDialogueBox .ev{padding:4px 0;border-bottom:1px solid #ffffff14}
 .courtFuncs{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;gap:5px;padding:7px;background:linear-gradient(transparent,rgba(8,4,0,.94) 30%)}
-.courtFuncs button{flex:1;min-height:46px;border-radius:12px;font-size:12px;padding:4px 1px}
+.courtFuncs button{flex:1;min-height:38px;border-radius:11px;font-size:11.5px;padding:3px 1px;background:rgba(40,24,10,.88)}
+.courtFuncs small{display:block;font-size:8.5px;opacity:.85}
 .courtScene .actors{display:none}
 </style></head><body>
 <header><b>🏯 Agent总部</b><span class="pill" id="worldPill">陆地 · 洪武都城</span><span class="seg"><button id="segLand" class="on" onclick="setWorld('land')">都城</button><button id="segHell" onclick="setWorld('hell')">地府</button></span></header>
@@ -477,8 +491,13 @@ function sceneHtml(img,title,people,bubble,speaking){
 function courtOverlayHtml(speaking,bubble){
  const tags=[['胡惟庸','中书丞相',22,54],['李善长','韩国公',17,62],['刘伯温','诚意伯',28,48],['宋濂','通政使',33,57],['詹同','吏部尚书',15,72],['杨思义','户部尚书',30,68],['陶安','礼部尚书',20,80],['汪广洋','工部尚书',36,76],['汤和','信国公',12,54],['邓愈','卫国公',38,63],['冯胜','宋国公',25,84],['李文忠','曹国公',40,52],['徐达','魏国公',78,54],['常遇春','鄂国公',83,62],['陈宁','左都御史',72,48],['毛骧','锦衣卫指挥使',67,57],['单安仁','兵部尚书',85,72],['吴琳','刑部尚书',70,68],['蓝玉','凉国公',80,80],['傅友德','颍国公',64,76],['沐英','西平侯',88,54],['郭英','武定侯',62,63],['耿炳文','长兴侯',75,84],['杨宪','中书左丞',60,52]];
  return `<div class="courtTags">${tags.map(t=>`<div class="courtTag" style="left:${t[2]}%;top:${t[3]}%" onclick="scenePick('${t[0]}')">${t[1]}<b>${t[0]}</b></div>`).join('')}</div>
+ <div class="courtStatus"><span id="courtState">${court.on?'上朝中':'未上朝'}</span> · <span id="courtCount">百官候朝</span></div>
+ <div class="fnCol l"><button onclick="show('east')">🏯<small>东宫</small></button><button onclick="show('jinyi')">🕵️<small>锦衣卫</small></button><button onclick="show('exam')">📜<small>科举</small></button><button onclick="show('war')">🗡️<small>北伐</small></button></div>
+ <div class="fnCol r"><button onclick="show('market')">🏪<small>市井</small></button><button onclick="show('harem')">🌸<small>后宫</small></button><button onclick="show('power')">⚖️<small>赏罚</small></button><button onclick="show('brain')">🤖<small>真大脑</small></button></div>
  <div class="courtDialogueBox" id="courtDialogue">${bubble?`<div class="ev">${bubble}</div>`:''}</div>
- <div class="courtFuncs"><button onclick="startCourt()">📜 批阅奏折</button><button class="alt" onclick="document.getElementById('sceneInput')?.focus()">💬 朝堂问答</button><button class="alt" onclick="show('power')">⚖️ 赏罚百官</button><button class="alt" onclick="show('east')">🏯 东宫</button><button class="alt" onclick="endCourt()">退朝</button></div>`}
+ <div id="approveBar"></div><div id="liveFeed" style="display:none"></div>
+ <div class="courtTalk"><input id="sceneInput" placeholder="跟${esc(speaking||'朱元璋')}说话…" maxlength="90" onkeydown="if(event.key==='Enter')sceneTalk()"><button onclick="sceneTalk()">说话</button></div>
+ <div class="courtFuncs"><button onclick="startCourt()">▶<small>开朝</small></button><button class="alt" onclick="pauseCourt()" id="pauseBtn">⏸<small>暂停</small></button><button class="alt" onclick="court.speed=court.speed>1500?1200:2600;if(court.on){clearInterval(court.timer);court.timer=setInterval(courtTick,court.speed)}feed('sys','播报速度已调。')">⏩<small>变速</small></button><button class="alt" onclick="document.getElementById('sceneInput')?.focus()">💬<small>问答</small></button><button class="alt" onclick="endCourt()">🚪<small>退朝</small></button></div>`}
 function realPortrait(n){if(n.name.includes('朱标'))return 'portraits/prince.jpg';
  if(n.faction==='后宫'||n.name==='马皇后'||/妃|绣娘|老板娘/.test(n.role||''))return 'portraits/female.jpg';
  if(n.kind==='commoner')return 'portraits/commoner.jpg';
@@ -595,30 +614,9 @@ function leanText(m){const L=zhuLean(m);const icon=L[0]==='准'?'✅ 准奏':L[0
 const REACT=["百官齐呼：吾皇万岁！","淮西派面面相觑，浙东派暗暗点头。","殿中一片肃静，只听见更漏声。","有人偷瞄胡惟庸脸色，心里嫉妒又害怕。","群臣行礼膜拜，山呼声震殿瓦。"];
 function courtPanel(){
  if(curScene.id!=='court')curScene={id:'court',who:'朱元璋',bubble:''};
- P(sceneHtml('court2.jpg','奉天殿 · 上朝',['朱元璋','朱标（T）','胡惟庸','徐达','刘伯温'],curScene.bubble||'<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',curScene.who)+sceneTalkHtml('在奉天殿跟'+curScene.who+'说话…')+`
- <div class="fnGrid">
- <button onclick="startCourt()">▶ 开朝<small>百官列班</small></button>
- <button class="alt" onclick="show('east')">🏯 东宫<small>传唤问话</small></button>
- <button class="alt" onclick="show('jinyi')">🕵️ 锦衣卫<small>查案暗影</small></button>
- <button class="alt" onclick="show('exam')">📜 科举<small>钦点状元</small></button>
- <button class="alt" onclick="show('war')">🗡️ 北伐<small>徐达出征</small></button>
- <button class="alt" onclick="show('market')">🏪 市井<small>物价税收</small></button>
- <button class="alt" onclick="show('harem')">🌸 后宫<small>夺嫡暗流</small></button>
- <button class="alt" onclick="show('brain')">🤖 真大脑<small>后台真模型</small></button>
- </div>
- <h2>奉天殿 · 上朝</h2>
- <div class="row"><span>状态</span><b id="courtState">${court.on?'上朝中':'未上朝'}</b></div>
- <div class="row"><span>在场</span><b id="courtCount">百官候朝</b></div>
- <div style="font-size:12px;opacity:.8;margin:4px 0">纯对话框，谁说什么前面加人名，停留看清，不飘走。</div><div id="liveFeed" style="display:none"></div>
- <div id="courtBar">
-  <button onclick="startCourt()">▶ 开朝</button>
-  <button class="alt" onclick="pauseCourt()" id="pauseBtn">⏸ 暂停</button>
-  <button class="alt" onclick="court.speed=court.speed>1500?1200:2600;if(court.on){clearInterval(court.timer);court.timer=setInterval(courtTick,court.speed)}feed('sys','播报速度已调。')">⏩ 变速</button>
-  <button class="alt" onclick="endCourt()">散朝</button></div>
- <div id="approveBar"></div>
- <p style="font-size:12px;opacity:.75">朱元璋是皇帝、主批；太子朱标（T）监国辅批。每道奏事先标注朱元璋更倾向哪个决定（金框），点「朱元璋批复」按他的倾向生效，你也可以附议或劝谏改批；不批，朱批自动生效。批示影响国库。</p>`);
+ P(sceneHtml('court2.jpg','奉天殿 · 上朝',['朱元璋','朱标（T）','胡惟庸','徐达','刘伯温'],curScene.bubble||'<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',curScene.who));
  const _log=(S.courtLog||[]).slice(-6);if(_log.length)_log.forEach(m=>feed(m[0],m[1],false));else{feed('zhu','<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',false);feed('','<span class="who"><b>胡惟庸</b></span>：臣等候旨。',false);feed('','<span class="who"><b>徐达</b></span>：边军粮草，臣稍后奏报。',false)}
- if(court.on){moveToCourt();const pb=document.getElementById('pauseBtn');if(pb)pb.textContent=court.paused?'▶ 继续':'⏸ 暂停';if(court.pending)showApprove(court.pending)}
+ if(court.on){moveToCourt();const pb=document.getElementById('pauseBtn');if(pb)pb.innerHTML=court.paused?'▶<small>继续</small>':'⏸<small>暂停</small>';if(court.pending)showApprove(court.pending)}
 }
 let dmOn=false,dmLast='',dmLane=0;function dm(text,cls){if(!dmOn)return;const L=document.getElementById('danmaku');if(!L)return;text=String(text).replace(/\s+/g,' ').slice(0,42);if(text===dmLast)return;dmLast=text;while(L.children.length>=3)L.firstChild.remove();const d=document.createElement('div');d.className='dm '+(cls||'');d.textContent=text;d.style.top=((dmLane++%3)*32)+'px';L.appendChild(d);setTimeout(()=>d.remove(),6200)}
 const THOUGHTS=['💭 胡惟庸：账目千万别被翻出来…','💭 刘伯温：今日这朝，怕是要见血光。','💭 徐达：北伐粮草还差一截。','💭 李善长：淮西老兄弟得保住。','💭 宋濂：《大明律》今日能准吗？','💭 毛骧：胡府昨夜又有人递话。'];
@@ -687,7 +685,7 @@ function applyMemorial(m,ok,verdict,amt){if(amt===undefined)amt=m[3];
  if(ok&&amt){S.treasury+=amt;save();clock()}
  feed(ok?'zhu':'sys',`<b>朱元璋：</b>${verdict}${ok&&amt?`（国库${amt>0?'+':''}${amt.toLocaleString()}两，现${S.treasury.toLocaleString()}两）`:''}`);
 }
-function pauseCourt(){court.paused=!court.paused;const b=document.getElementById('pauseBtn');if(b)b.textContent=court.paused?'▶ 继续':'⏸ 暂停';
+function pauseCourt(){court.paused=!court.paused;const b=document.getElementById('pauseBtn');if(b)b.innerHTML=court.paused?'▶<small>继续</small>':'⏸<small>暂停</small>';
  feed('sys',court.paused?'⏸ 朝会暂停，百官肃立候旨。':'▶ 朝会继续。')}
 function endCourt(){if(!court.on)return;court.on=false;court.pending=null;clearInterval(court.timer);clearInterval(court.dmTimer);clearTimeout(court.pendingTimer);
  feed('sys','🔔 散朝。百官行礼，各回衙门府邸。');
