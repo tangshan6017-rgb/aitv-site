@@ -146,9 +146,17 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .courtTalk button{flex:0 0 auto;min-height:36px;padding:6px 12px;font-size:13px}
 #approveBar{position:absolute;left:8px;right:8px;bottom:92px;z-index:9;max-height:38dvh;overflow:auto}
 #approveBar:not(:empty){background:rgba(26,14,4,.96);border:1.5px solid #c9973f;border-radius:14px;padding:8px 10px;box-shadow:0 6px 20px #000c}
-#approveBar .leanBox{margin:0 0 6px;font-size:12.5px;padding:7px 9px}
-#approveBar .zhuBtn{padding:7px;font-size:13px}
+#approveBar{max-height:54dvh}
+#approveBar .leanBox{margin:0 0 6px;font-size:12.5px;padding:7px 9px;line-height:1.45}
+#approveBar .zhuBtn{padding:7px;font-size:13px;margin:0 0 4px}
+#approveBar #courtBar{margin:4px 0}
 #approveBar #courtBar button{min-height:36px;font-size:12.5px}
+#approveBar .row{padding:3px 0;font-size:12px;border-bottom:0}
+.memorialBox{background:linear-gradient(180deg,#3a2a10,#241804);border:1.5px solid #ffd700;border-radius:12px;padding:8px 10px;margin:0 0 6px}
+.memorialBox .mHead{color:#ffd97a;font-size:12px;font-weight:700}
+.memorialBox .mBody{font-size:15.5px;line-height:1.5;color:#fff;margin-top:3px}
+.memorialBox .mAmt{font-size:11.5px;color:#ffe9b0;opacity:.9;margin-top:3px}
+.courtScene:has(#approveBar:not(:empty)) .courtDialogueBox{display:none}
 .courtScene>img{object-position:center center}.courtScene .shade{height:30%;background:linear-gradient(transparent,rgba(10,5,0,.62))}.courtScene .sceneTitle{font-size:11px;padding:2px 9px;opacity:.92}
 .courtTags{position:absolute;inset:0;z-index:4;pointer-events:none}
 .courtTag{position:absolute;transform:translate(-50%,-50%);background:rgba(20,10,2,.60);border:1px solid #c9973f77;border-radius:7px;color:#ffe9b0;font-size:8px;line-height:1.15;padding:1px 4px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer;backdrop-filter:blur(1px)}
@@ -171,7 +179,7 @@ let S;try{S=JSON.parse(localStorage.getItem('hqweb')||'{}')}catch(e){S={}} if(!S
 // 存档清洗：旧档/坏档/云导入字段类型不对也不白屏
 const _num=(v,d)=>Number.isFinite(+v)?+v:d,_arr=v=>Array.isArray(v)?v:[],_obj=v=>(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
 S.treasury=_num(S.treasury,274900);S.year=Math.max(1,Math.floor(_num(S.year,1)));S.day=Math.min(364,Math.max(0,Math.floor(_num(S.day,0))));S.evidence=Math.min(100,Math.max(0,_num(S.evidence,43)));S.prestige=Math.min(100,Math.max(0,_num(S.prestige,60)));S.strife=Math.min(100,Math.max(0,_num(S.strife,38)));S.shadowEv=Math.min(100,Math.max(0,_num(S.shadowEv,20)));
-S.chat=_arr(S.chat);S.sys=_arr(S.sys);S.offChat=_arr(S.offChat);S.courtDone=_arr(S.courtDone);S.jinyiLog=_arr(S.jinyiLog);S.shadowLog=_arr(S.shadowLog);S.brainLog=_arr(S.brainLog);S.eastTasks=_arr(S.eastTasks);S.summonLog=_arr(S.summonLog);
+S.courtHeld=_arr(S.courtHeld).filter(h=>h&&typeof h==='object'&&h.name&&h.text).slice(0,20);S.chat=_arr(S.chat);S.sys=_arr(S.sys);S.offChat=_arr(S.offChat);S.courtDone=_arr(S.courtDone);S.jinyiLog=_arr(S.jinyiLog);S.shadowLog=_arr(S.shadowLog);S.brainLog=_arr(S.brainLog);S.eastTasks=_arr(S.eastTasks);S.summonLog=_arr(S.summonLog);
 S.done=_obj(S.done);S.doneSpan=_obj(S.doneSpan);S.llm=_obj(S.llm);S.war=_obj(S.war);S.eco=_obj(S.eco);S.harem=_obj(S.harem);S.qinhuai=_obj(S.qinhuai);S.cloud=_obj(S.cloud);S.brains=_obj(S.brains);
 if(!Number.isFinite(S.lastReal)||S.lastReal<=0)S.lastReal=Date.now();
 delete S.throneEnd;if(Array.isArray(S.sys))S.sys=S.sys.filter(m=>!/王座|地府|十殿|殿王/.test(m));S.done??={};S.llm??={mode:'relay',endpoint:'',model:'虚拟中转真模型',key:''};if(S.llm.mode==='local'&&!S.llm.userLocal){S.llm.mode='relay';S.llm.model='虚拟中转真模型'}
@@ -181,7 +189,7 @@ S.eco??={tax:10,prices:{粮价:32,布价:18,盐价:26,茶价:41,铁价:55},shops
 S.harem??={favor:{},support:{'朱标（T）':72,'朱棣':38,'朱樉':30,'朱棡':28},east:45,log:['马皇后坐镇坤宁宫，后宫安稳；东宫是正统。']};
 S.cloud.url??='';S.cloud.token??='';S.prestige??=60;S.war.stage??=0;S.war.troops??=120000;S.war.grain??=80;S.war.morale??=72;S.war.intel??=40;S.war.log=_arr(S.war.log);S.qinhuai.heat??=52;S.qinhuai.log=_arr(S.qinhuai.log);S.eco.tax??=10;S.eco.prices=_obj(S.eco.prices);['粮价','布价','盐价','茶价','铁价'].forEach(k=>S.eco.prices[k]=_num(S.eco.prices[k],30));S.eco.shops=Math.min(80,_num(S.eco.shops,24));S.eco.log=_arr(S.eco.log);S.harem.favor=_obj(S.harem.favor);S.harem.support=_obj(S.harem.support);[['朱标（T）',72],['朱棣',38],['朱樉',30],['朱棡',28]].forEach(([k,v])=>S.harem.support[k]=_num(S.harem.support[k],v));S.harem.east??=45;S.harem.log=_arr(S.harem.log);S.llm.mode??='relay';
 S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const dayKey=k=>k+S.year+'_'+(S.day||0);const onceDay=k=>{const key=dayKey(k);if(S.done[key])return false;S.done[key]=1;return true};const absDay=()=>S.year*365+(S.day||0);const onceSpan=(k,days)=>{S.doneSpan=S.doneSpan||{};const now=absDay();if(S.doneSpan[k]!=null&&now-S.doneSpan[k]<days)return false;S.doneSpan[k]=now;return true};const MONTH_DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];function monthDom(day){let d=Math.max(0,Math.min(364,day||0));for(let m=0;m<12;m++){if(d<MONTH_DAYS[m])return{month:m+1,dom:d+1};d-=MONTH_DAYS[m]}return{month:12,dom:31}}
-const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.slice(0,12);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
+const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6));if(S.courtHeld)S.courtHeld=S.courtHeld.slice(0,20);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
 let night=(new Date().getHours()>=21||new Date().getHours()<5);document.body.classList.toggle('night',night);
 const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["offices","🏢","衙门"],["power","⚖️","实权"],["ops","🎮","运营"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏮","秦淮"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
@@ -896,15 +904,24 @@ function dailyMemorials(){
   const key=m[0]+m[2].slice(0,14);
   if(used.has(key))continue;used.add(key);picked.push(m)}
  return picked.map(m=>[m[0],m[1],m[2],Math.round(m[3]*0.25),m[4],m[5]])} // 日常朝会是例行拨付，金额按日常规模，不天天掏空国库
+// 留中积压：留中入积压，次日朝会优先再议(每日至多2道)，积压提醒；留中三回或积压满7日朱元璋亲批，不石沉大海
+const heldKeyOf=m=>m[0]+'|'+String(m[2]).slice(0,24);
+function heldList(){S.courtHeld=(Array.isArray(S.courtHeld)?S.courtHeld:[]).filter(h=>h&&h.name&&h.text);return S.courtHeld}
+function heldToM(h){return [h.name,h.title||'',h.text,h.amt||0,h.verdict||'',h.lean||null,{key:h.key,count:h.count||1,firstDay:h.firstDay,dueDay:h.dueDay}]}
+function heldReminder(){const H=heldList();if(!H.length)return '';const today=absDay(),oldest=Math.max(...H.map(h=>today-(h.firstDay!=null?h.firstDay:today))),due=H.filter(h=>(h.dueDay||0)<=today).length;
+ return '📥 留中积压'+H.length+'道'+(oldest>0?'（最久积压'+oldest+'日）':'')+(due?'，今日朝会优先再议'+Math.min(2,due)+'道':'，明日朝会再议')+(H.length>=3?'。积压已多，朱元璋已留意，莫再拖。':'。')}
 function courtTodayLeft(){
- const key=courtDayKey()+'-';
- return dailyMemorials().filter(m=>!S.courtDone.includes(key+m[0]+m[2].slice(0,14)))}
+ const key=courtDayKey()+'-',today=absDay();
+ const due=heldList().filter(h=>(h.dueDay||0)<=today).sort((a,b)=>(a.firstDay||0)-(b.firstDay||0)).slice(0,2).map(heldToM);
+ const dueKeys=new Set(due.map(heldKeyOf));
+ const daily=dailyMemorials().filter(m=>!S.courtDone.includes(key+m[0]+m[2].slice(0,14))&&!dueKeys.has(heldKeyOf(m)));
+ return due.concat(daily).slice(0,Math.max(5,due.length))}
 
 function courtPanel(){
  if(curScene.id!=='court')curScene={id:'court',who:'朱元璋',bubble:''};
  P(sceneHtml('court3.jpg','奉天殿 · 上朝',['朱元璋','朱标（T）','胡惟庸','徐达','刘伯温'],curScene.bubble||'<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',curScene.who));
  const _log=(S.courtLog||[]).slice(-6);if(_log.length)_log.forEach(m=>feed(m[0],m[1],false));else{feed('zhu','<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',false);feed('','<span class="who"><b>胡惟庸</b></span>：臣等候旨。',false);feed('','<span class="who"><b>徐达</b></span>：边军粮草，臣稍后奏报。',false)}
- if(!court.on){const _left=courtTodayLeft().length;feed('sys',_left?('📅 今日朝会（'+gameStamp()+'）：尚有'+_left+'道奏事，点开朝上朝。每日一场，明日又有新奏事。'):('📅 今日朝会已散（'+gameStamp()+'），明日卯时再朝——游戏时间约1分钟后就是新的一天。'),false)}
+ if(!court.on){const _left=courtTodayLeft().length;feed('sys',_left?('📅 今日朝会（'+gameStamp()+'）：尚有'+_left+'道奏事，点开朝上朝。每日一场，明日又有新奏事。'):('📅 今日朝会已散（'+gameStamp()+'），明日卯时再朝——游戏时间约1分钟后就是新的一天。'),false);const _hr=heldReminder();if(_hr)feed('sys',_hr,false)}
  if(court.on){moveToCourt();const pb=document.getElementById('pauseBtn');if(pb)pb.innerHTML=court.paused?'▶<small>继续</small>':'⏸<small>暂停</small>';if(court.pending)showApprove(court.pending)}
 }
 let dmOn=false,dmLast='',dmLane=0;function dm(text,cls){if(!dmOn)return;const L=document.getElementById('danmaku');if(!L)return;text=String(text).replace(/\s+/g,' ').slice(0,42);if(text===dmLast)return;dmLast=text;while(L.children.length>=3)L.firstChild.remove();const d=document.createElement('div');d.className='dm '+(cls||'');d.textContent=text;d.style.top=((dmLane++%3)*32)+'px';L.appendChild(d);setTimeout(()=>d.remove(),6200)}
@@ -929,9 +946,16 @@ function startCourt(){
  S.courtDone=(S.courtDone||[]).filter(k=>{const m=/^d(\d+)-/.exec(k);return m&&_abs-(+m[1])<7});
  court.queue=courtTodayLeft();
  if(!court.queue.length){feed('sys','📅 今日朝会奏事已全部议完。明日卯时再朝，游戏时间约1分钟后就是新的一天，届时又有新奏事。');save();return}
+ // 积压满7日未议：朱元璋亲批清积压(按其倾向)，不无限拖
+ heldList().filter(h=>absDay()-(h.firstDay!=null?h.firstDay:absDay())>=7).slice(0,2).forEach(h=>{const _m=heldToM(h),_L=zhuLean(_m);
+  feed('zhu','<b>朱元璋：</b>'+esc(h.name)+'此奏留中积压已久，朕亲批——'+(_L[0]==='准'?'照准施行。':'此议作罢，勿再拖延。'));
+  applyMemorial(_m,_L[0]==='准','积压亲批，'+(_L[0]==='准'?'照准施行。':'此议作罢。'),_L[0]==='准'?Math.round((h.amt||0)*(_L[3]||1)):0)});
+ court.queue=courtTodayLeft();
+ if(!court.queue.length){feed('sys','📥 留中积压已亲批清完，今日无新奏事，明日卯时再朝。');save();return}
  court.on=true;court.paused=false;court.step=0;
  const cs=document.getElementById('courtState');if(cs)cs.textContent='上朝中';
  feed('sys','🔔 鸣鞭三声，每日朝会开朝（'+gameStamp()+'，今日'+court.queue.length+'道奏事）——百官入班，看地图圆点往奉天殿列队。');
+ const _hr2=heldReminder();if(_hr2)feed('sys',_hr2);
  moveToCourt();
  court.timer=setInterval(courtTick,court.speed);
  setTimeout(()=>{if(court.on)feed('zhu','<b>朱元璋</b> 升座奉天殿，太子朱标（T）侍立监国。百官山呼万岁，行礼膜拜。')},1200);
@@ -951,28 +975,42 @@ function courtTick(){
 function showApprove(m){const b=document.getElementById('approveBar');if(!b)return;const L=zhuLean(m);
  const cls=v=>v===L[0]?' class="leanBtn"':' class="alt"';
  const tag=v=>v===L[0]?' 👑朱元璋倾向':'';
- b.innerHTML=`<div class="leanBox">${leanText(m)}</div>
+ const _amt=m[3]||0,_step=court.queue&&court.queue.length?`今日第${Math.min(court.step||1,court.queue.length)}/${court.queue.length}道 · `:'',_held=m[6]?` · 🔁 留中再议（已留中${m[6].count}回${m[6].firstDay!=null?'，积压'+Math.max(0,absDay()-m[6].firstDay)+'日':''}）`:'';
+ b.innerHTML=`<div class="memorialBox"><div class="mHead">📜 ${_step}${esc(m[0])}（${esc(m[1])}）出班跪奏${_held}</div><div class="mBody">${esc(m[2])}</div><div class="mAmt">${_amt?`准奏后国库${_amt>0?'+':'−'}${Math.abs(_amt).toLocaleString()}两（现${S.treasury.toLocaleString()}两）`:'准奏不动国库银两'}</div></div>
+ <div class="leanBox">${leanText(m)}</div>
  <button class="zhuBtn" onclick="approve(null,true)">👑 朱元璋批复 · 主批（${L[0]==='准'?'准奏':L[0]==='驳'?'驳回':'留中不发'}）</button>
- <div class="row"><span>太子朱标（T）监国辅批 · 附议或劝谏改批：${m[0]}之奏</span></div>
+ <div class="row"><span>太子朱标（T）监国辅批 · 附议或劝谏改批</span></div>
  <div id="courtBar"><button${cls('准')} onclick="approve('准')">✅ 准奏${tag('准')}</button>
  <button${cls('驳')} onclick="approve('驳')">❌ 驳回${tag('驳')}</button>
  <button${cls('留中')} onclick="approve('留中')">📥 留中不发${tag('留中')}</button></div>
  <p style="font-size:12px;opacity:.75">太子不辅批，30秒后朱元璋主批自动生效。</p>`;
- clearTimeout(court.pendingTimer);
+ b.scrollTop=0;clearTimeout(court.pendingTimer);
  court.pendingTimer=setTimeout(()=>{if(court.pending===m)approve(null,true,true)},30000)}
 function approve(v,byZhu,auto){const m=court.pending;if(!m)return;court.pending=null;clearTimeout(court.pendingTimer);const L=zhuLean(m);
  document.getElementById('approveBar').innerHTML='';
  if(byZhu){feed('zhu',`<b>朱元璋批复（主批）：</b>${auto?'太子未劝谏，朱批生效——':''}${m[4]}`);
-  applyMemorial(m,L[0]==='准',m[4],Math.round(m[3]*L[3]));return}
+  applyMemorial(m,L[0]==='准',m[4],Math.round(m[3]*L[3]),L[0]==='留中');return}
  feed('t',`<b>太子朱标（T）监国辅批：${v}。</b>${v===L[0]?'附议父皇。':'劝谏改批。'}`);
  feed('zhu',v===L[0]?'<b>朱元璋</b> 点头：太子附议，与朕意合，就这么办。':'<b>朱元璋</b> 沉吟片刻：准太子劝谏，改批。群臣领旨。');
  if(v==='准')applyMemorial(m,true,'太子准奏，照办。');
  else if(v==='驳')applyMemorial(m,false,'太子驳回，此议作罢。');
- else applyMemorial(m,false,'留中不发，日后再议。')}
-function applyMemorial(m,ok,verdict,amt){if(amt===undefined)amt=m[3];
+ else applyMemorial(m,false,'留中不发，明日朝会再议。',0,true)}
+function applyMemorial(m,ok,verdict,amt,held){if(amt===undefined)amt=m[3];
  const _k=courtDayKey()+'-'+m[0]+m[2].slice(0,14);
  if(!S.courtDone.includes(_k))S.courtDone.push(_k);
- if(ok&&amt<0&&S.treasury+amt<0){ok=false;amt=0;verdict='国库现银不足，此奏先留中，待赋税入库再议。'}
+ if(ok&&amt<0&&S.treasury+amt<0){ok=false;amt=0;held=true;verdict='国库现银不足，此奏先留中，待赋税入库明日再议。'}
+ const _hk=heldKeyOf(m);
+ if(held){const H=heldList(),ex=H.find(h=>h.key===_hk),today=absDay();
+  const count=(ex?ex.count||1:(m[6]&&m[6].count)||0)+1;
+  if(count>=3){ // 留中三回：朱元璋亲批，不再积压
+   S.courtHeld=H.filter(h=>h.key!==_hk);const _L=zhuLean(m),_ok=_L[0]==='准',_amt=_ok?Math.round((m[3]||0)*(_L[3]||1)):0;
+   save();feed('zhu','<b>朱元璋：</b>此奏留中三回了，朕亲批——'+(_ok?'照准施行，勿再拖。':'此议作罢。'));
+   if(_ok&&_amt){if(S.treasury+_amt<0){feed('sys','国库现银不足，亲批亦无银可拨，此奏作罢。');save();return}S.treasury+=_amt;clock()}
+   feed('sys','📥 留中积压已清一道'+(_ok&&_amt?'（国库'+(_amt>0?'+':'')+_amt.toLocaleString()+'两）':'')+'，余积压'+heldList().length+'道。');save();return}
+  if(ex){ex.count=count;ex.dueDay=today+1;ex.amt=m[3]||0;ex.verdict=m[4]||'';ex.lean=m[5]||null}
+  else H.push({key:_hk,name:m[0],title:m[1],text:m[2],amt:m[3]||0,verdict:m[4]||'',lean:m[5]||null,count,firstDay:(m[6]&&m[6].firstDay!=null)?m[6].firstDay:today,dueDay:today+1});
+  save();feed('sys','📥 '+esc(m[0])+'之奏已留中（第'+count+'回），入积压共'+H.length+'道，明日朝会优先再议。');return}
+ S.courtHeld=heldList().filter(h=>h.key!==_hk);
  save();
  if(ok&&amt){S.treasury+=amt;save();clock()}
  feed(ok?'zhu':'sys',`<b>朱元璋：</b>${verdict}${ok&&amt?`（国库${amt>0?'+':''}${amt.toLocaleString()}两，现${S.treasury.toLocaleString()}两）`:''}`);
@@ -1524,7 +1562,7 @@ function ensureOps(){
  O.exam=_O(O.exam);O.exam.stage=O.exam.stage||'乡试';O.exam.candidates=_A(O.exam.candidates);O.exam.graduates=_A(O.exam.graduates);O.exam.log=_A(O.exam.log);
  O.factions=_O(O.factions);['淮西派','浙东派','文臣','勋贵','皇室'].forEach(f=>{O.factions[f]=_O(O.factions[f]);O.factions[f].power??=50;O.factions[f].unity??=60});
  O.factionLog=_A(O.factionLog);O.weather=_O(O.weather);O.weather.cur=O.weather.cur||'晴';O.weather.log=_A(O.weather.log);O.weather.disaster=O.weather.disaster||'无';
- O.gov=_O(O.gov);const G=O.gov;G.memorials=_A(G.memorials).filter(m=>m&&typeof m==='object');G.memLog=_A(G.memLog);G.tourLog=_A(G.tourLog);G.tourCount=_num(G.tourCount,0);
+ O.gov=_O(O.gov);const G=O.gov;G.memorials=_A(G.memorials).filter(m=>m&&typeof m==='object');G.memorials.forEach(m=>{if(m.status==='留中'){m.status='待批';m.holdCount=m.holdCount||1;m.dueDay=absDay()}m.holdCount=_num(m.holdCount,0);m.dueDay=_num(m.dueDay,0)});G.memLog=_A(G.memLog);G.tourLog=_A(G.tourLog);G.tourCount=_num(G.tourCount,0);
  G.salt=_O(G.salt);G.salt.level=Math.max(1,Math.min(5,_num(G.salt.level,1)));G.salt.iron=Math.max(1,Math.min(5,_num(G.salt.iron,1)));G.salt.sea=Math.max(0,Math.min(3,_num(G.salt.sea,0)));G.salt.smuggle=Math.max(0,Math.min(100,_num(G.salt.smuggle,35)));G.salt.log=_A(G.salt.log);
  G.clan=_O(G.clan);if(!Array.isArray(G.clan.members)||!G.clan.members.length)G.clan.members=[['朱樉','秦王','西安',62],['朱棡','晋王','太原',65],['朱棣','燕王','北平',58],['朱橚','周王','开封',70],['朱桢','楚王','武昌',72],['朱榑','齐王','青州',60]].map(x=>({name:x[0],title:x[1],fief:x[2],loyalty:x[3],support:50,inCapital:false}));
  G.clan.members.forEach(m=>{m.loyalty=Math.max(0,Math.min(100,_num(m.loyalty,60)));m.support=Math.max(0,Math.min(100,_num(m.support,50)));if(S.year<3&&/王$/.test(m.title||'')){m.title=m.name==='朱棣'?'四皇子':'皇子';if(!/待封/.test(m.fief||''))m.fief=(m.fief||'')+'（待封）'}});G.clan.log=_A(G.clan.log);G.clan.arrived=_num(G.clan.arrived,0);
@@ -1749,9 +1787,9 @@ function genMemorial(){const G=govOf();const officials=LAND.filter(n=>rankOf(n).
  else topic=MEM_TOPICS[Math.floor(Math.random()*MEM_TOPICS.length)];
  const id='m'+S.year+'_'+(S.day||0)+'_'+Math.floor(Math.random()*1e6);
  G.memorials.unshift({id,from:from.name,title:topic[0],body:topic[1],cost:topic[2],gain:topic[3],lean:topic[4],status:'待批',day:S.day||0,absDay:absDay()});
- G.memorials=G.memorials.slice(0,12);
+ G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6));
  S.sys.unshift('📜 新奏折：'+from.name+'《'+topic[0]+'》，朱元璋倾向'+topic[4]+'，候太子批阅（运营·奏折）。')}
-function memorialAct(id,act){const G=govOf();const m=G.memorials.find(x=>x.id===id);if(!m||m.status!=='待批')return;
+function memorialAct(id,act){const G=govOf();const m=G.memorials.find(x=>x.id===id);if(!m||m.status!=='待批')return;if((m.dueDay||0)>absDay()){opsPanel('memorial');return} // 留中次日才再议，今日不重复批
  const author=LAND.find(n=>n.name===m.from);
  if(act==='approve'){if(S.treasury<m.cost){P('<h2>国库不足</h2><p>批准《'+esc(m.title)+'》需'+m.cost.toLocaleString()+'两。</p>');return}
   S.treasury-=m.cost;const _gain=Math.round(m.gain*0.4);S.treasury+=_gain;m.status='已准';m.gain=_gain; // 进项须时日，先入四成，余者月结
@@ -1765,7 +1803,12 @@ function memorialAct(id,act){const G=govOf();const m=G.memorials.find(x=>x.id===
  else if(act==='reject'){m.status='已驳';
   if(author){author.mood=Math.max(0,author.mood-6);author.jealousy=Math.min(100,author.jealousy+3);brainRemember(author,'太子驳回我《'+m.title+'》')}
   govLog(G.memLog,'❌ 太子驳回'+m.from+'《'+m.title+'》，发还重议。')}
- else{m.status='留中';govLog(G.memLog,'📦 《'+m.title+'》留中不发，'+m.from+'揣测圣意。')}
+ else{m.holdCount=(m.holdCount||0)+1;m.holdDay=absDay();m.dueDay=absDay()+1;
+  if(m.holdCount>=3){ // 留中三回朱元璋亲批清积压
+   if(m.lean==='准'&&S.treasury>=m.cost){S.treasury-=m.cost;S.treasury+=m.gain;m.status='朱批已准';govLog(G.memLog,'🟡 《'+m.title+'》留中三回，朱元璋亲批照准施行（'+m.from+'）。')}
+   else{m.status='朱批已驳';govLog(G.memLog,'🟡 《'+m.title+'》留中三回，朱元璋亲批驳回（'+m.from+'），勿再拖。')}}
+  else{const _heldN=G.memorials.filter(x=>x.status==='待批'&&(x.holdCount||0)>0).length;
+   govLog(G.memLog,'📦 《'+m.title+'》留中不发（第'+m.holdCount+'回），入积压共'+_heldN+'道，明日再议，'+m.from+'揣测圣意。')}}
  G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6));
  save();opsPanel()}
 function tourProvAct(i){const O=ensureOps(),G=O.gov,p=O.provinces[i];if(!p)return;
@@ -1859,7 +1902,7 @@ function govMonthly(month){const G=govOf();
  G.clan.members.forEach(m=>{if(m.inCapital&&Math.random()<.5){m.inCapital=false;G.clan.log.unshift('洪武'+S.year+'年'+month+'月：'+m.title+m.name+'辞行回藩'+m.fief+'。')}});
  G.clan.log=G.clan.log.slice(0,20);mapMonthly()}
 function govTick(){const G=govOf();if(G.tickDay===absDay())return;G.tickDay=absDay();
- const pending=G.memorials.filter(m=>m.status==='待批');
+ const pending=G.memorials.filter(m=>m.status==='待批'&&(m.dueDay||0)<=absDay());
  if(pending.length>=4){const m=pending[pending.length-1];if(absDay()-((m.absDay!=null)?m.absDay:absDay())<3)return;
   if(m.lean==='准'&&S.treasury>=m.cost){S.treasury-=m.cost;S.treasury+=m.gain;m.status='朱批已准';
    govLog(G.memLog,'🟡 奏折积压，朱元璋亲批《'+m.title+'》（'+m.from+'），照准施行。')}
@@ -1873,9 +1916,11 @@ function govTick(){const G=govOf();if(G.tickDay===absDay())return;G.tickDay=absD
   m.support=Math.max(0,Math.min(100,m.support+(Math.random()<.55?1:-1)))}}
 function govPanelHtml(O){const G=O.gov;let h='';
  if(opsView==='all'||opsView==='memorial'){const pending=G.memorials.filter(m=>m.status==='待批');
+  const _held=pending.filter(m=>(m.holdCount||0)>0),_oldest=_held.length?Math.max(..._held.map(m=>absDay()-((m.absDay!=null)?m.absDay:absDay()))):0;
   h+=`<p><b>📜 奏折批阅（通政司入内，朱元璋主批倾向已标注，太子监国批阅；积压4道朱元璋亲批）</b></p>
   <div class="row"><span>待批奏折</span><b>${pending.length}道</b></div>`+
-  (opsView==='all'?pending.slice(0,2):pending).map(m=>`<div class="msg"><b>${esc(m.from)}《${esc(m.title)}》</b> ${esc(m.body)}<br>朱元璋倾向：<b>${m.lean}</b>${m.cost?' · 批准国库-'+m.cost.toLocaleString()+'两':''}${m.gain?' · 进项+'+m.gain.toLocaleString()+'两':''}<br><button style="min-height:28px;padding:2px 12px" onclick="memorialAct('${m.id}','approve')">准</button> <button style="min-height:28px;padding:2px 12px" onclick="memorialAct('${m.id}','reject')">驳</button> <button style="min-height:28px;padding:2px 12px" onclick="memorialAct('${m.id}','hold')">留中</button></div>`).join('')+
+  (_held.length?`<div class="row"><span>📥 留中积压</span><b>${_held.length}道${_oldest>0?' · 最久'+_oldest+'日':''} · 明日再议，留中三回朱批</b></div>`:'')+
+  (opsView==='all'?pending.slice(0,2):pending).map(m=>{const _due=(m.dueDay||0)<=absDay();return `<div class="msg"><b>${esc(m.from)}《${esc(m.title)}》</b>${(m.holdCount||0)>0?' 📥留中'+m.holdCount+'回'+(_due?' · 🔁今日再议':' · 明日再议'):''} ${esc(m.body)}<br>朱元璋倾向：<b>${m.lean}</b>${m.cost?' · 批准国库-'+m.cost.toLocaleString()+'两':''}${m.gain?' · 进项+'+m.gain.toLocaleString()+'两':''}<br>${_due?`<button style="min-height:28px;padding:2px 12px" onclick="memorialAct('${m.id}','approve')">准</button> <button style="min-height:28px;padding:2px 12px" onclick="memorialAct('${m.id}','reject')">驳</button> <button style="min-height:28px;padding:2px 12px" onclick="memorialAct('${m.id}','hold')">留中</button>`:'<span style="opacity:.8">📥 已留中积压，明日再议（今日不重复批）</span>'}</div>`}).join('')+
   (pending.length?'':'<p>案头已清，明日自有新奏折入内。</p>')+
   (opsView==='memorial'?G.memLog.slice(0,8).map(x=>`<div class="msg">${esc(x)}</div>`).join(''):'')}
  if(opsView==='tourprov')h+=`<p><b>🚶 微服巡游地方（每日一次，-1500两，忠诚+6威望+2，或查贪墨抄没）</b></p>
