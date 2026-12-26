@@ -71,9 +71,9 @@ progress{width:100%}.hide{display:none}
 .landmark.yamen{background:rgba(58,32,8,.82);border-color:#ffb84d99;color:#fff0c0;font-weight:700}
 .landmark:active{transform:translate(-50%,-50%) scale(.95)}
 .portrait{float:left;margin:0 12px 8px 0;border:2px solid #c9973f;border-radius:14px;overflow:hidden;line-height:0;background:#2c1c0e;width:118px;height:148px;box-shadow:0 6px 18px #000a}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
-.faceImg{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
-.chatAva{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 14%;vertical-align:-8px;margin-right:6px;border:1.5px solid #c9973f}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;display:block}
+.faceImg{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}
+.chatAva{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 8%;vertical-align:-8px;margin-right:6px;border:1.5px solid #c9973f}
 .courtImg{width:100%;border-radius:14px;border:1px solid #c9973f;display:block;margin-bottom:8px}
 .fnGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
 .fnGrid button{min-height:44px;padding:5px 2px;font-size:12px;border-radius:12px}
@@ -82,35 +82,35 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .bar2{height:9px;background:#0008;border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,#c9973f,#ffd700)}
 .danmaku{position:absolute;top:34px;right:0;width:72%;height:42%;overflow:hidden;pointer-events:none;z-index:6}.dm{position:absolute;left:102%;white-space:nowrap;background:rgba(0,0,0,.72);color:#ffe9b0;border:1px solid #c9973f99;border-radius:99px;padding:4px 11px;font-size:12.5px;animation:dmFly linear forwards;text-shadow:0 1px 2px #000}.dm.thought{color:#bfe3ff;font-style:italic}.dm.zhu{color:#ff9a9a;font-weight:700}@keyframes dmFly{to{transform:translateX(calc(-100% - 78vw))}}.dmLabel{position:absolute;top:8px;right:10px;z-index:7;background:rgba(0,0,0,.65);color:#bfe3ff;border:1px solid #7fb7d988;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}.courtDialogue{position:absolute;left:8px;bottom:92px;width:min(68%,430px);max-height:38%;overflow:auto;z-index:6;background:rgba(10,5,0,.78);border:1px solid #c9973f99;border-radius:14px;padding:7px 10px;backdrop-filter:blur(3px)}.courtDialogue .cdTitle{color:#ffd97a;font-size:12px;font-weight:700;margin-bottom:3px}.courtDialogue .ev{font-size:12.5px;padding:5px 0}
 .scene{position:relative;border:1px solid #c9973f;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#120b04}
-.scene>img{width:100%;height:100%;object-fit:cover;display:block}
+.scene>img{width:100%;height:100%;object-fit:cover;object-position:center 36%;display:block}
 .scene .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(10,5,0,.88))}
-.sceneTitle{position:absolute;top:8px;left:10px;background:rgba(0,0,0,.62);border:1px solid #ffd70088;color:#ffe9a8;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700}
+.sceneTitle{position:absolute;top:8px;left:10px;z-index:6;background:rgba(0,0,0,.62);border:1px solid #ffd70088;color:#ffe9a8;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700}
 .actors{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:0 8px}
 .actor{text-align:center;cursor:pointer;flex:0 1 auto}
-.actor .face{width:64px;height:64px;border:2px solid #ffd700;border-radius:50%;overflow:hidden;line-height:0;background:#2c1c0e;margin:0 auto;box-shadow:0 3px 10px #000c}
-.actor.speaking .face{width:78px;height:78px}
+.actor .face{width:54px;height:54px;border:2px solid #ffd700;border-radius:50%;overflow:hidden;line-height:0;background:#2c1c0e;margin:0 auto;box-shadow:0 3px 10px #000c}
+.actor.speaking .face{width:64px;height:64px}
 .actor .nm{font-size:10.5px;color:#ffe9b0;background:rgba(0,0,0,.65);border-radius:99px;padding:1px 7px;margin-top:2px;white-space:nowrap}
 .actor.speaking .face{border-color:#fff;box-shadow:0 0 0 3px #ffd700,0 0 16px #ffd700aa}
-.bubble{position:absolute;left:10px;right:10px;bottom:86px;background:rgba(255,248,225,.96);color:#2c1c0e;border-radius:14px;padding:8px 11px;font-size:13px;line-height:1.5;box-shadow:0 4px 14px #000a;max-height:38%;overflow:auto}
+.bubble{position:absolute;left:10px;right:10px;bottom:92px;z-index:5;background:rgba(255,248,225,.96);color:#2c1c0e;border-radius:14px;padding:8px 11px;font-size:13px;line-height:1.5;box-shadow:0 4px 14px #000a;max-height:38%;overflow:auto}
 .bubble b{color:#7a1f1f}
 .sceneTalk{display:flex;gap:6px;margin:6px 0}
 .sceneTalk input{flex:1;min-width:0}
 .officeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .officeCard{position:relative;border:1px solid #c9973f88;border-radius:14px;overflow:hidden;cursor:pointer;padding:0;background:#2c1c0e;text-align:left}
-.officeCard img{width:100%;height:74px;object-fit:cover;display:block}
+.officeCard img{width:100%;height:74px;object-fit:cover;object-position:center 34%;display:block}
 .officeCard span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#ffe9a8;font-size:13px;font-weight:700;padding:14px 9px 6px}
 
 .eastStage{position:relative;height:350px;border:1px solid #c9973f;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#120b04}
-.eastStage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
-.eastStage .big{position:absolute;left:50%;bottom:0;transform:translateX(-58%);height:100%;width:64%;object-fit:cover;object-position:top center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.eastStage .bubble{bottom:auto;top:38px;left:10px;right:86px;max-height:34%}
-.eastCards{position:absolute;right:8px;top:38px;display:flex;flex-direction:column;gap:7px;z-index:4}
-.eastCard{width:62px;padding:0;border:2px solid #c9973f88;border-radius:12px;overflow:hidden;background:rgba(20,12,4,.85);cursor:pointer;color:#ffe9b0}
-.eastCard img{width:100%;height:64px;object-fit:cover;object-position:top;display:block}
-.eastCard span{display:block;font-size:10.5px;padding:2px 1px;white-space:nowrap;overflow:hidden}
+.eastStage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 36%;filter:brightness(.62)}
+.eastStage .big{position:absolute;left:37%;bottom:6px;transform:translateX(-50%);height:80%;width:min(54%,250px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 18px rgba(0,0,0,.65));-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
+.eastStage .bubble{bottom:auto;top:44px;left:10px;right:72px;max-height:30%}
+.eastCards{position:absolute;right:6px;top:44px;display:flex;flex-direction:column;gap:5px;z-index:4}
+.eastCard{width:52px;padding:0;border:2px solid #c9973f88;border-radius:12px;overflow:hidden;background:rgba(20,12,4,.85);cursor:pointer;color:#ffe9b0}
+.eastCard img{width:100%;height:50px;object-fit:cover;object-position:50% 8%;display:block}
+.eastCard span{display:block;font-size:10px;padding:2px 1px;white-space:nowrap;overflow:hidden}
 .eastCard.on{border-color:#ffd700;box-shadow:0 0 0 2px #7a1f1f,0 0 14px #ffd70099}
-.eastName{position:absolute;left:12px;bottom:10px;z-index:4;background:rgba(0,0,0,.68);border:1px solid #ffd70088;color:#ffe9a8;border-radius:12px;padding:5px 12px}
-.eastName b{font-size:17px}.eastName small{display:block;opacity:.85;font-size:11px}
+.eastName{position:absolute;left:10px;bottom:8px;z-index:4;max-width:60%;background:rgba(0,0,0,.68);border:1px solid #ffd70088;color:#ffe9a8;border-radius:12px;padding:5px 12px}
+.eastName b{font-size:15px}.eastName small{display:block;opacity:.85;font-size:11px}
 
 /* 场景全屏：进场景面板铺满，功能好施展 */
 #panel:has(.scene,.eastStage,.officeGrid){left:0;right:0;top:0;bottom:0;max-height:100%;height:100%;border-radius:0;border:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
@@ -127,11 +127,11 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .courtScene .actor .face svg{width:48px;height:48px}
 .courtScene .actor.speaking .face svg{width:58px;height:58px}
 .scene>img{height:100%}
-.scene .bubble{bottom:104px;font-size:14px}
-.actor .face svg{width:64px;height:64px}
-.actor.speaking .face svg{width:78px;height:78px}
+.scene .bubble{bottom:94px;font-size:14px;max-height:32%}
+.actor .face svg{width:54px;height:54px}
+.actor.speaking .face svg{width:64px;height:64px}
 .eastStage{height:64dvh;min-height:420px}
-.eastCard{width:68px}.eastCard img{height:78px}
+.eastCard{width:52px}.eastCard img{height:50px}
 .officeCard img{height:110px}
 .route{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.route span{padding:4px 8px;border-radius:99px;background:#2c1c0e;border:1px solid #8a642866;font-size:12px}.route span.on{background:#7a1f1f;border-color:#ffd700;color:#ffe9a8}
 
@@ -190,7 +190,7 @@ body.kb-open .courtFuncs{display:none}
 body.kb-open .courtTalk{bottom:8px}
 body.kb-open #approveBar{bottom:58px;max-height:42%}
 body.kb-open .scene .bubble{bottom:8px;max-height:55%}
-body.kb-open .eastStage .bubble{top:8px;max-height:52%}
+body.kb-open .eastStage .bubble{top:40px;max-height:48%}body.kb-open .eastStage .big{height:72%}
 body.kb-open #zoomCtl,body.kb-open .icons{display:none}
 </style></head><body>
 <header><b>🏯 Agent总部 · 洪武大明</b><span id="verTag" style="opacity:.65;font-size:11px;white-space:nowrap"></span><button class="hubBtn" onclick="show('hub')">🧭 太子中枢<span id="hubBadge"></span></button></header><div id="verBanner" style="display:none;background:#7a1f1f;color:#ffe9b0;padding:8px 12px;font-size:13px;text-align:center;z-index:31"></div>
@@ -198,7 +198,7 @@ body.kb-open #zoomCtl,body.kb-open .icons{display:none}
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
 <div class="bar"><button onclick="show('court')">🏛️<small>朝堂</small></button><button onclick="show('east')">🏯<small>东宫</small></button><button onclick="deskOpenFirst()" style="position:relative">📥<small>奏本</small><span id="deskBadge"></span></button><button onclick="show('yqian')">👑<small>御前</small></button></div>
 <script>
-const APP_VERSION='v2026.12.27.1';
+const APP_VERSION='v2026.12.27.2';
 function reloadVer(v){try{sessionStorage.setItem('hqVerReload',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))}
 function verCheck(){const tag=document.getElementById('verTag');if(tag)tag.textContent=APP_VERSION;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
@@ -778,10 +778,11 @@ const OFFICES=[
  {id:'harem',name:'坤宁宫 · 后宫',img:'east.jpg',head:'马皇后',staff:['郭宁妃','赵贵妃'],desc:'皇后坐镇，后妃请安，夺嫡暗流。',fn:'去后宫',go:"show('harem')"}];
 let curScene={id:'court',who:'朱元璋',bubble:''};
 function personByName(name){return LAND.find(x=>x.name===name)||{name,role:'大明臣民',office:'都城',faction:'文臣',kind:'official',wallet:0,mood:60,jealousy:30}}
+document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;if(t.dataset.fb){t.style.visibility='hidden';return}t.dataset.fb='1';t.src=/faceImg|chatAva|tagAva/.test(t.className||'')?'portraits/a-official.jpg':'east.jpg'},true);
 function sceneHtml(img,title,people,bubble,speaking){
  const actors=people.filter(Boolean).slice(0,5).map(name=>{const n=personByName(name);
   return `<div class="actor${name===speaking?' speaking':''}" onclick="scenePick('${name}')"><div class="face">${portrait(n,name===speaking?54:44)}</div><div class="nm">${esc(name.replace('（T）',''))}</div></div>`}).join('');
- return `<div class="scene${title.includes('上朝')?' courtScene':''}"><img src="${img}" alt="${esc(title)}"><div class="shade"></div><div class="sceneTitle">${esc(title)}</div>
+ return `<div class="scene${title.includes('上朝')?' courtScene':''}"><img loading="lazy" decoding="async" src="${img}" alt="${esc(title)}"><div class="shade"></div><div class="sceneTitle">${esc(title)}</div>
  ${title.includes('上朝')?courtOverlayHtml(speaking,bubble):(bubble?`<div class="bubble">${bubble}</div>`:'')}<div class="actors">${actors}</div></div>`}
 
 
@@ -809,12 +810,12 @@ function eastStageHtml(people,bubble,speaking,img,title){
  const list=[...new Set(people.filter(Boolean))].slice(0,5);
  const cur=list.includes(speaking)?speaking:list[1]||list[0];const cn=personByName(cur);
  const cards=list.map(name=>{const n=personByName(name);return `<button class="eastCard${name===cur?' on':''}" onclick="scenePick('${name}')"><img loading="lazy" decoding="async" src="${realPortrait(n)}" alt="${esc(name)}"><span>${esc(name.replace('（T）',''))}</span></button>`}).join('');
- return `<div class="eastStage"><img class="bg" src="${img||'east.jpg'}" alt="${esc(title||'太子东宫')}"><div class="sceneTitle">${esc(title||'太子东宫 · 室内')}</div><img class="big" src="${realPortrait(cn)}" alt="${esc(cur)}">
+ return `<div class="eastStage"><img class="bg" loading="lazy" decoding="async" src="${img||'east.jpg'}" alt="${esc(title||'太子东宫')}"><div class="sceneTitle">${esc(title||'太子东宫 · 室内')}</div><img class="big" loading="lazy" decoding="async" src="${realPortrait(cn)}" alt="${esc(cur)}">
  ${bubble?`<div class="bubble">${bubble}</div>`:''}<div class="eastCards">${cards}</div>
  <div class="eastName"><b>${esc(cur.replace('（T）',''))}</b><small>${esc(cn.role||'')} · 点右边小卡切换人物</small></div></div>`}
 function sceneTalkHtml(placeholder){return `<div class="sceneTalk"><input id="sceneInput" placeholder="${placeholder||'在场景里跟他说话…'}" maxlength="90" onkeydown="if(event.key==='Enter')sceneTalk()"><button onclick="sceneTalk()">说话</button></div>
 <p style="font-size:11.5px;opacity:.7;margin:2px 0">点场景里的人选对话对象；回话默认走后台真模型，助手维护不用填地址；连不上自动回本地大脑。</p>`}
-function scenePick(name){curScene.who=name;const o=OFFICES.find(x=>x.id===curScene.id);
+function scenePick(name){if(curScene.who!==name)curScene.bubble='';curScene.who=name;const o=OFFICES.find(x=>x.id===curScene.id);
  if(curScene.id==='camp')campPanel();else if(curScene.id==='yqian')yqianPanel();else if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id==='prison')prisonPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o)officePanel(o.id);else showPerson(name)}
 // opts.record=false 表示旁白/心里话/市井独白：不冒充太子对话入账，只作他的经历
 async function askBrain(n,msg,ctx,opts){
@@ -829,6 +830,13 @@ async function askBrain(n,msg,ctx,opts){
 async function sceneTalk(){
  const inp=document.getElementById('sceneInput');const v=inp?inp.value.trim():'';if(!v)return;
  const name=curScene.who||'朱元璋';const n=personByName(name);
+ if(/^(退下|告退|下去|退下吧|下去吧|退下回府)[。！! ]*$/.test(v)){
+  const b0=brainOf(n);b0.dialogue.push(['太子朱标',v],[name,'臣告退。愿殿下万福金安。']);b0.dialogue=b0.dialogue.slice(-32);
+  if(curScene.id==='east'&&S.summon&&S.summon.status==='present'){save();dismissSummon();return}
+  if(curScene.id==='yqian'&&S.yqSummon&&S.yqSummon.status==='present'){save();dismissYqSummon();return}
+  curScene.bubble=`<b>太子朱标：</b>${esc(v)}<br><b>${esc(name)}：</b>臣告退。愿殿下万福金安。`;save();
+  const o0=OFFICES.find(x=>x.id===curScene.id);
+  if(curScene.id==='yqian')yqianPanel();else if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o0)officePanel(o0.id);return}
  const b=brainOf(n);b.dialogue.push(['太子朱标',v],[name,'（沉吟…）']);b.dialogue=b.dialogue.slice(-32);
  curScene.bubble=`<b>太子朱标：</b>${esc(v)}<br><b>${esc(name)}：</b>沉吟…`;save();
  const o=OFFICES.find(x=>x.id===curScene.id);
@@ -846,7 +854,7 @@ function officePanel(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
  if(curScene.id!==id)curScene={id,who:headName||dyn.staff[0]||'朱标（T）',bubble:''};
  if(!people.includes(curScene.who))curScene.who=people[0]||'朱标（T）';
  const head=headName?personByName(headName):null;
- const bubble=curScene.bubble||(head?`<b>${esc(headName)}：</b>${esc(brainThink(head))}`:`<b>内侍：</b>${esc(o.name)}主官空缺，属员照常办差，等太子调派补人。`);
+ const bubble=curScene.bubble||(people.includes(curScene.who)?`<b>${esc(curScene.who)}：</b>${esc(brainThink(personByName(curScene.who)))}`:`<b>内侍：</b>${esc(o.name)}主官空缺，属员照常办差，等太子调派补人。`);
  P(sceneHtml(o.img,o.name,people.length?people:['朱标（T）'],bubble,curScene.who)+
  `<p style="font-size:13px;opacity:.9">${esc(o.desc)}</p>
  <div class="row"><span>主官</span><b>${head?esc(headName)+' · '+esc(head.role||''):'⚠️ 主官空缺（原任已故/在押/调走）'}</b></div>
@@ -1090,7 +1098,7 @@ function slog(t){S.shadowLog.unshift(['密档·洪武'+S.year+'年',t]);S.shadow
 function jinyiPanel(){evidenceTick();
  const strifeTxt=S.strife>=70?'内斗激烈，案卷互相拆台，证据有水分':S.strife>=40?'镇抚司与千户所争功，有人私下递话':'内部尚算齐心';
  if(curScene.id!=='jinyi')curScene={id:'jinyi',who:'毛骧',bubble:''};
- P(sceneHtml('jinyi.jpg','锦衣卫镇抚司',['毛骧','胡惟庸'],curScene.bubble||`<b>毛骧：</b>胡案证据${S.evidence}/100，内纷争${S.strife}/100，臣盯着胡府。`,curScene.who)+sceneTalkHtml('在镇抚司跟'+curScene.who+'说话…')+`<div class="summonBox" style="border-color:#c9a7ff88"><div class="row"><span>🌑 暗影卫密档（只皇帝太子可见）</span><b>${shadowSummary()}</b></div><button onclick="show('shadow')">🌑 进暗影卫 · 密查/范本/生杀</button></div><h2>🕵️ 锦衣卫查历</h2>
+ P(sceneHtml('jinyi.jpg','锦衣卫镇抚司',['毛骧','胡惟庸'],curScene.bubble||(curScene.who==='胡惟庸'?`<b>胡惟庸：</b>${esc(brainThink(personByName('胡惟庸')))}`:`<b>毛骧：</b>胡案证据${S.evidence}/100，内纷争${S.strife}/100，臣盯着胡府。`),curScene.who)+sceneTalkHtml('在镇抚司跟'+curScene.who+'说话…')+`<div class="summonBox" style="border-color:#c9a7ff88"><div class="row"><span>🌑 暗影卫密档（只皇帝太子可见）</span><b>${shadowSummary()}</b></div><button onclick="show('shadow')">🌑 进暗影卫 · 密查/范本/生杀</button></div><h2>🕵️ 锦衣卫查历</h2>
  <div class="row"><span>正在查</span><b>胡惟庸 · 中书丞相</b></div>
  <p>证据 ${S.evidence}/100，70够抄家${S.shadowVerdict?' · <b style="color:#ffd700">已有暗影卫最终范本，可直接抄家</b>':''}</p>
  <progress value="${S.evidence}" max="100"></progress>
@@ -1121,6 +1129,28 @@ function shadowSyncHu(name,c){if(name==='胡惟庸'){S.shadowEv=c.ev;S.shadowVer
 function shadowFree(){const ing=Object.values(S.shadow2.cases||{}).filter(c=>c&&c.status==='密查中').length;return Math.max(0,(S.shadow2.agents||12)-ing)}
 function shadowSummary(){const cs=Object.entries(S.shadow2.cases||{});const ing=cs.filter(([,c])=>c.status==='密查中').length,vd=cs.filter(([,c])=>c.verdict).length;
  return `暗影卫${S.shadow2.agents||12}人·可派${shadowFree()} · 密查中${ing}人 · 范本${vd}道 · 生杀${(S.shadow2.dead||[]).length}人 · 护卫${S.shadow2.guard?'开':'关'}`}
+function migrateShadowPetition(){
+ try{
+  const dlg=(S.brains&&S.brains['朱元璋']&&Array.isArray(S.brains['朱元璋'].dialogue))?S.brains['朱元璋'].dialogue:[];
+  const seenReq=new Set();let approved=0;
+  for(let i=0;i<dlg.length-1;i++){const u=dlg[i],r=dlg[i+1];
+   if(!u||!r||u[0]!=='太子朱标'||r[0]!=='朱元璋')continue;
+   const v=String(u[1]||'');
+   if(!(/暗影卫/.test(v)&&/批|增|加|添|派|给|要|补|扩|多/.test(v)))continue;
+   if(seenReq.has(v))continue;seenReq.add(v);
+   if(/准了|准奏|照准|批了|同意|可也|就这么办|去办|添上|增派|照办|允了/.test(String(r[1]||''))&&!/不准|驳回|不许|不可|不行|暂缓|再议|留中/.test(String(r[1]||'')))
+    approved+=Math.min(5,Math.max(1,(typeof yqParseNum==='function'?yqParseNum(v,2):2)))}
+  let landed=0;(S.shadowLog||[]).forEach(x=>{const m=String(x&&x[1]||'').match(/获准增派暗影卫\+(\d+)/);if(m)landed+=+m[1]});
+  if(approved>landed&&!S.shadow2.petitionMigrated){
+   let add=Math.min(approved-landed,40-(S.shadow2.agents||12));
+   if(add>0){const cost=Math.min(S.treasury||0,add*400);S.treasury-=cost;S.shadow2.agents=(S.shadow2.agents||12)+add;
+    S.shadow2.petitionMigrated=1;
+    slog('御前获准增派暗影卫+'+add+'（旧请示补记），现'+S.shadow2.agents+'人、可派'+shadowFree()+'，内帑经费-'+cost.toLocaleString()+'两。此事只皇帝太子知，不进播报。');
+    S.yqReceipt='✅ 已补记：御前批暗影卫+'+add+'（现'+S.shadow2.agents+'人，可派'+shadowFree()+'）。在哪找：东宫🌑暗影卫卡 / 太子中枢🌑暗影卫 / 左侧🌑图标，点进去派密查。';
+    save()}}
+ }catch(e){}}
+function shadowEntryHtml(){migrateShadowPetition();const ing=Object.values(S.shadow2.cases||{}).filter(c=>c&&c.status==='密查中').length;
+ return `<div class="summonBox" style="border-color:#c9a7ff88"><div class="row"><span>🌑 暗影卫（绝密）</span><b>${S.shadow2.agents||12}人 · 可派${shadowFree()} · 密查中${ing}</b></div><p style="font-size:12.5px;margin:4px 0">御前批的人都在这里：点进去选人下令密查、看证据范本。左侧🌑图标也能进。</p><button onclick="show('shadow')" style="width:100%">🌑 进暗影卫 · 派密查（可派${shadowFree()}人）</button></div>`}
 function shadowBtn(n){if(!shadowEligible(n))return '';const c=S.shadow2.cases[n.name];
  return `<button onclick="S.shadow2.target='${n.name}';save();show('shadow')">🌑 暗影卫密查${n.name}${c&&c.ev?'（暗查'+c.ev+'/100'+(c.verdict?'·范本已呈':'')+'）':''}</button>`}
 
@@ -1198,7 +1228,9 @@ function shadowPanel(){const name=S.shadow2.target||'胡惟庸';const n=LAND.fin
  const verdictHtml=c.verdict?`<div class="summonBox" style="border-color:#ffd700"><b style="color:#ffd700">📜 最终范本 · ${n.name}</b><p>${c.guilty?'罪证属实，证据与勾结人一一如下。此为最终范本，锦衣卫案卷与之冲突处，以此为准。':'查无实据，查清的证据一一如下。范本在此，太子可赦免保命；强令赐死要付代价。'}</p>${shadowDossierHtml(n,c)}
   <div class="quick"><button onclick="shadowRaid()">🏠 抄家入国库</button><button onclick="punishArrestName('${n.name}','zhaoyu')">⛓️ 下诏狱</button><button onclick="punishArrestName('${n.name}','black')">🌑 下黑牢</button><button onclick="shadowKill(false)">☠ 赐死</button><button class="alt" onclick="shadowSpare()">🕊 赦免保命</button><button onclick="show('desk')">📥 呈东宫案头批红</button></div>
   ${c.guilty?'':'<button class="alt" onclick="shadowKill(true)">强令赐死（查无实据，威望-10、百官寒心）</button>'}</div>`:'';
+ migrateShadowPetition();const _ing=Object.values(S.shadow2.cases||{}).filter(c=>c&&c.status==='密查中').length;
  P(`<h2 style="color:#c9a7ff">🌑 暗影卫 · 绝密</h2>
+ <div class="summonBox" style="border-color:#c9a7ff;text-align:center"><b style="font-size:19px;color:#e6d4ff">🌑 暗影卫 ${S.shadow2.agents||12} 人 · 可派名额 ${shadowFree()} · 密查中 ${_ing} 人</b><p style="font-size:12.5px;margin:4px 0">御前批的人都在这儿。入口：东宫🌑卡 / 太子中枢🌑 / 左侧🌑图标。选下面的人下令密查。</p></div>
  <p style="font-size:13px">无衙门、无名册、地图无标注，朝臣百姓无人知晓，<b>只有皇帝与太子知道</b>。绝对忠诚100，只听皇帝太子，不结党、不争功、不留名。问任何大臣，他们都只会装不知道。</p>
  <div class="row"><span>🔍 密查</span><b>查任何大臣真账/结党/藏银/递话</b></div>
  <div class="row"><span>📜 最终范本</span><b>暗查60呈范本，以范本为准</b></div>
@@ -1331,7 +1363,7 @@ function prisonPanel(){ensurePunish();const name=S.punish.target||'胡惟庸';
  const inmates=punishInmates();
  if(curScene.id!=='prison')curScene={id:'prison',who:inmates.length?inmates[0][0]:'毛骧',bubble:''};
  const people=['毛骧','吴琳',...inmates.map(x=>x[0])].filter((v,i,a)=>a.indexOf(v)===i);
- const bubble=curScene.bubble||`<b>毛骧：</b>诏狱在押${inmates.filter(([,x])=>x.status==='在押').length}人。太子要提审谁、放谁、杀谁，一句话，臣去办。`;
+ const bubble=curScene.bubble||(curScene.who==='毛骧'?`<b>毛骧：</b>诏狱在押${inmates.filter(([,x])=>x.status==='在押').length}人。太子要提审谁、放谁、杀谁，一句话，臣去办。`:`<b>${esc(curScene.who)}（狱中）：</b>殿下，臣在牢里等提审，有话您问。`);
  const opts=LAND.filter(punishEligible).map(x=>`<option value="${x.name}"${x.name===n.name?' selected':''}>${x.name} · ${esc(x.role||x.office)}${isImprisoned(x)?' · ⛓️在押':isExiled(x)?' · 流放':''}</option>`).join('');
  const inmateRows=inmates.length?inmates.map(([nm,x])=>{const p=LAND.find(y=>y.name===nm);return `<div class="summonBox"><div class="row"><span>${avatarByName(nm)}<b onclick="showPerson('${nm}')">${nm}</b> · ${x.status==='流放'?'流放辽东':(PRISONS[x.prison]||PRISONS.zhaoyu).name}</span><b>剩${Math.max(0,(x.releaseAbs||0)-absDay())}日</b></div>
   <p style="font-size:12.5px;margin:4px 0">罪名：${esc(x.crime||'')}｜健康${Math.round(x.health)}｜供词${Math.round(x.confession)}/100｜看守：${x.status==='流放'?'辽东卫押解戍边':esc((PRISONS[x.prison]||PRISONS.zhaoyu).keeper)}</p>
@@ -1487,8 +1519,9 @@ function eastPanel(){
  ${cur.status==='present'?`<button class="alt" onclick="dismissSummon()">${cur.type==='复命'?'听完复命，退下':'退下回府'}</button>`:''}</div>`:'<p>东宫暂无召见之人。太子在东宫班差，选人传唤来问话或交办差事。交办后他会真离开东宫去办，办完回来复命。</p>';
  const tasks=(S.eastTasks||[]).slice(0,8).map((t,i)=>`<div class="summonBox" style="margin:6px 0"><div class="row"><span>🧾 ${esc(t.name)}：${esc(t.task)}</span><b>${t.phase==='done'?'已复命 ✅':t.progress+'%'}</b></div><div class="bar2"><i style="width:${t.progress||0}%"></i></div><p style="font-size:12.5px;margin:4px 0">${esc(errandStage(t))}${t.result?'<br>结果：'+esc(t.result):''}${t.report?'<br><b>复命：</b>'+esc(t.report):''}</p>${['leaving','doing','returning'].includes(t.phase)?`<div class="quick"><button class="alt" onclick="showPerson('${t.name}')">看他在哪</button><button class="alt" onclick="pushEastTask(${i})">派人催办</button></div>`:''}</div>`).join('');
  if(curScene.id!=='east')curScene={id:'east',who:(cur?cur.name:'宋濂'),bubble:''};
- if(cur&&cur.status==='present'&&!['朱标（T）',cur.name,'刘伯温'].includes(curScene.who))curScene.who=cur.name;
- P(eastStageHtml(['朱标（T）',cur?cur.name:'宋濂','刘伯温'],curScene.bubble||(cur&&cur.reply?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:'<b>太子朱标：</b>本宫在东宫班差，传谁来问话？'),curScene.who)+sceneTalkHtml('在东宫跟'+curScene.who+'说话…')+`<h2>🏯 太子东宫 · 班差传唤</h2>${deskBannerHtml()}
+ if(cur&&cur.status==='present'&&!['朱标（T）',cur.name].includes(curScene.who))curScene.who=cur.name;
+ if(!cur&&curScene.who!=='朱标（T）'&&!curScene.bubble)curScene.who='朱标（T）';
+ P(eastStageHtml(['朱标（T）',cur?cur.name:null],curScene.bubble||(cur&&cur.reply&&curScene.who===cur.name?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:'<b>太子朱标：</b>本宫在东宫班差，传谁来问话？'),curScene.who)+sceneTalkHtml('在东宫跟'+curScene.who+'说话…')+`<h2>🏯 太子东宫 · 班差传唤</h2>${deskBannerHtml()}${shadowEntryHtml()}
  <p style="font-size:12.5px;opacity:.85">太子朱标（T）在东宫监国班差。传唤大臣勋贵百姓到东宫问话、交办差事，人会真走到东宫跪见回话。规矩：父皇母后不能传唤、只能请安；后妃宫禁不私传。${night?'🌙 夜里传唤要开宫门报备，内侍提灯引路。':''}</p>
  ${curHtml}
  <p><b>传唤谁</b></p>
@@ -1640,7 +1673,7 @@ function doSummon(){
 function dismissSummon(){if(!S.summon)return;const name=S.summon.name;
  if(S.summon.type==='复命'&&S.summon.errandId){const t=(S.eastTasks||[]).find(x=>x.id===S.summon.errandId);
   if(t){t.phase='done';t.status='done';t.progress=100;S.sys.unshift('✅ 太子听完'+name+'复命「'+t.task+'」，差事办结，他退下回衙门')}}
- S.summonLog.unshift(`洪武${S.year}年 ${name}退下回府`);S.summon=null;summonArrive=null;save();refreshTraj();show('east')}
+ S.summonLog.unshift(`洪武${S.year}年 ${name}退下回府`);S.summon=null;summonArrive=null;curScene={id:'east',who:'朱标（T）',bubble:`<b>内侍：</b>${esc(name)}已退下回府，东宫候下一位。`};save();refreshTraj();show('east')}
 function pushEastTask(i){const t=S.eastTasks[i];if(!t||!['leaving','doing','returning'].includes(t.phase))return;
  t.urged=(t.urged||0)+1;const n=personByName(t.name);n.mood=Math.max(0,n.mood-1);
  if(t.phase==='doing'&&t.workUntil)t.workUntil=Math.max(Date.now()+3000,t.workUntil-6000);
@@ -1870,9 +1903,10 @@ function yqianPanel(){
  const pending=D.items.filter(x=>x.status==='待批红').slice(0,6);
  if(curScene.id!=='yqian')curScene={id:'yqian',who:(cur&&cur.status==='present'?cur.name:'朱元璋'),bubble:''};
  if(cur&&cur.status==='present'&&!['朱元璋','朱标（T）',cur.name].includes(curScene.who))curScene.who=cur.name;
+ if(!cur&&!['朱元璋','朱标（T）'].includes(curScene.who))curScene.who='朱元璋';
  const groups=[['文武大臣',LAND.filter(n=>canYqSummon(n)&&n.kind==='official')],['勋贵皇亲',LAND.filter(n=>canYqSummon(n)&&n.kind==='figure')],['市井百姓',LAND.filter(n=>canYqSummon(n)&&n.kind==='commoner')]];
  const opts=groups.map(g=>`<optgroup label="${g[0]}">${g[1].map(n=>`<option value="${n.name}"${n.name===yqPick?' selected':''}>${n.name} · ${n.role}</option>`).join('')}</optgroup>`).join('');
- const bubble=curScene.bubble||(cur&&cur.reply?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:yqNight()?'<b>内侍：</b>陛下已歇息，太子请示可呈御案，明日卯时朱批。':'<b>朱元璋：</b>标儿，御前无虚言。奏本拿不准的呈上来，朕亲批；想问谁，召到御前来。');
+ const bubble=curScene.bubble||(cur&&cur.reply&&curScene.who===cur.name?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:yqNight()?'<b>内侍：</b>陛下已歇息，太子请示可呈御案，明日卯时朱批。':'<b>朱元璋：</b>标儿，御前无虚言。奏本拿不准的呈上来，朕亲批；想问谁，召到御前来。');
  const curHtml=cur?`<div class="summonBox"><div class="row"><span>👑 御前现见</span><b>${esc(cur.name)} · ${cur.status==='coming'?'召见中，正往御前赶…':'已到御前跪见'}</b></div>
  <div class="row"><span>召见事项</span><b>${esc(cur.topic||'（未写事项，召来问话）')}</b></div>
  ${cur.reply?`<div class="msg"><b>${esc(cur.name)}回话：</b>${esc(cur.reply)}</div>`:'<p>内侍已去传旨，看地图圆点正往御前走，不瞬移…</p>'}
@@ -1884,7 +1918,7 @@ function yqianPanel(){
   <div class="quick"><button onclick="yqImperial('${it.id}')">👑 请陛下亲批（照倾向）</button><button class="alt" onclick="deskOpen('${it.id}')">📥 太子去奏本看证据批红</button></div></div>`).join('')
  :'<p>御案已清，暂无待批红。奏折、范本、案卷、候决一呈上来，先摆东宫案头，拿不准再呈御前。</p>';
  const dlg=(brainOf(zhu).dialogue||[]).filter(d=>d[1]&&d[1]!=='（沉吟…）').slice(-6);
- P(eastStageHtml(['朱元璋','朱标（T）',cur?cur.name:'宋濂'],bubble,curScene.who,'court3.jpg','御前 · 奉天殿办公')
+ P(eastStageHtml(['朱元璋','朱标（T）',cur?cur.name:null],bubble,curScene.who,'court3.jpg','御前 · 奉天殿办公')
  +sceneTalkHtml('在御前跟'+curScene.who+'说话…')
  +`<h2>👑 御前 · 皇帝办公场所</h2>
  <p style="font-size:12.5px;opacity:.85">与东宫同级：东宫是太子监国班差，御前是陛下办公批奏。朱元璋皇帝主批，太子朱标（T）辅批请示。</p>
@@ -1940,7 +1974,7 @@ async function yqArrive(){
   curScene.bubble=`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`}catch(e){}
  _yqBusy=false;save();yqRefresh()}
 function dismissYqSummon(){if(!S.yqSummon)return;const name=S.yqSummon.name;
- yqLog(name+'御前奏对毕，叩首退下回府。');S.yqSummon=null;save();refreshTraj();yqianPanel()}
+ yqLog(name+'御前奏对毕，叩首退下回府。');S.yqSummon=null;curScene={id:'yqian',who:'朱元璋',bubble:`<b>内侍：</b>${esc(name)}已叩首退下回府。`};save();refreshTraj();yqianPanel()}
 async function yqMinisterAct(kind){
  const cur=S.yqSummon;if(!cur||cur.status!=='present'||_yqBusy)return;
  const n=personByName(cur.name);
@@ -2006,7 +2040,7 @@ function yqApplyPetition(v,reply){
   S.treasury-=add*400;S.shadow2.agents=(S.shadow2.agents||12)+add;
   slog('御前获准增派暗影卫+'+add+'，现'+S.shadow2.agents+'人、可派'+shadowFree()+'，内帑经费-'+(add*400).toLocaleString()+'两。此事只皇帝太子知，不进播报。');
   deskLog('👑 御前绝密请示获准已生效（详情只在暗影卫密档）。',true);
-  rc='✅ 已生效：暗影卫+'+add+'（现'+S.shadow2.agents+'人，可派'+shadowFree()+'，内帑-'+(add*400).toLocaleString()+'两）';
+  rc='✅ 已生效：暗影卫+'+add+'（现'+S.shadow2.agents+'人，可派'+shadowFree()+'，内帑-'+(add*400).toLocaleString()+'两）。在哪找：东宫🌑暗影卫卡 / 太子中枢🌑暗影卫 / 左侧🌑图标，点进去派密查。';
  }else if(kind==='silver'){
   let amt=Math.min(20000,Math.max(100,yqParseNum(v,5000)));amt=Math.min(amt,S.treasury);
   if(amt<=0)return done('📜 陛下准了，但国库现银不足，未拨银。');
@@ -2108,7 +2142,7 @@ function doTour(){if(!onceSpan('tourCity',30)){act('太子巡游每月至多一�
 function doGate(){if(S.gatePass&&S.gateDay!=null&&absDay()-S.gateDay>=1){S.gatePass=false;save();act('牙牌已逾一日自动失效，须重新报备领牌。');return}S.gatePass=!S.gatePass;S.gateDay=S.gatePass?absDay():null;save();act(S.gatePass?'报备领牙牌成功，门卫验牌放行，一日内归宫销牌。':'归宫销牌，门卫合符无误。')}
 
 // ===== 六项：真大模型大脑 / 立绘 / 北伐 / 经济市井 / 后宫夺嫡 / 云存档 + 地图地标 =====
-function portrait(n,size=84){return `<img class="faceImg" src="${avatarSrc(n)}" alt="${esc(n.name)}" loading="lazy">`}
+function portrait(n,size=84){return `<img class="faceImg" src="${avatarSrc(n)}" alt="${esc(n.name)}" loading="lazy" decoding="async">`}
 // --- 真大模型 ---
 function brainPanel(){const L=S.llm;P(`<h2>🤖 真大模型大脑</h2>
  <p style="font-size:12.5px;opacity:.85">默认走后台虚拟中转真模型，助手自己维护，T不用填地址不用管。人物按性格/长期记忆/对话历史(最近16轮全带上文)/关系/目标扮演；线路连不上自动换线，再不行回本地大脑并明说。朱元璋是皇帝，T是太子朱标。</p>
@@ -2178,7 +2212,7 @@ function campPanel(i){
  if(w.wounded>w.troops*.08)warn.push('⚠️ 伤兵太多：不治士气跌');
  if(w.discipline<35)warn.push('⚠️ 纪律涣散：扰民、逃兵风险高');
  if(!cmd)warn.push('⚠️ 主将空缺/不在营：请调派将领任主将');
- const bubble=curScene.bubble||(cmd?`<b>${esc(cmd.name)}：</b>${esc(brainThink(cmd))}`:'<b>营门哨兵：</b>主将不在营，太子请调派将领来坐镇。');
+ const bubble=curScene.bubble||(gens.length?`<b>${esc(curScene.who)}：</b>${esc(brainThink(personByName(curScene.who)))}`:'<b>营门哨兵：</b>主将不在营，太子请调派将领来坐镇。');
  P(sceneHtml('city.jpg','⚔️ 军营 · '+w.name,gens.map(n=>n.name),bubble,curScene.who)+
  `<div class="quick">${weis.map((x,j)=>`<button class="${j===campSel?'':'alt'}" onclick="campPanel(${j})">${esc(x.name)}${x.grain<25||x.pay<25?'⚠️':''}</button>`).join('')}</div>
  <div class="row"><span>驻地 / 主将</span><b>${esc(w.place)} · ${cmd?esc(w.commander)+'（'+esc(trajPlace(cmd))+'）':'⚠️ '+esc(w.commander||'空缺')+'不在营'}</b></div>
@@ -3675,7 +3709,7 @@ function hubPanel(){worldDaily();cityDaily();const W=worldOf(),O=ensureOps(),C=c
  <div class="row"><span>朝局紧张</span><b>${Math.round(W.tension)}/100</b></div>${bar(W.tension)}
  <div class="row"><span>南京繁荣</span><b>${Math.round(W.prosperity)}/100</b></div>${bar(W.prosperity)}
  <div class="row"><span>都城治安</span><b>${Math.round(W.order)}/100</b></div>${bar(W.order)}
- <div class="quick"><button onclick="show('court')">🏛️ 朝堂</button><button onclick="deskOpenFirst()">📥 奏本${dc.pending?'（'+dc.pending+'）':''}</button><button class="alt" onclick="show('world')">🌍 引擎</button><button class="alt" onclick="show('east')">🏯 东宫</button><button class="alt" onclick="show('yqian')">👑 御前</button><button class="alt" onclick="opsPanel('bigmap')">🗺️ 地图</button></div>
+ <div class="quick"><button onclick="show('court')">🏛️ 朝堂</button><button onclick="deskOpenFirst()">📥 奏本${dc.pending?'（'+dc.pending+'）':''}</button><button class="alt" onclick="show('world')">🌍 引擎</button><button class="alt" onclick="show('east')">🏯 东宫</button><button class="alt" onclick="show('yqian')">👑 御前</button><button class="alt" onclick="opsPanel('bigmap')">🗺️ 地图</button><button class="alt" onclick="show('shadow')">🌑 暗影卫（${S.shadow2.agents||12}人·可派${shadowFree()}）</button></div>${shadowEntryHtml()}
  ${visitHtml}
  <h3>📌 今日必办（${todos.length}）</h3>
  ${todos.length?todos.map(t=>`<div class="todoRow"><div class="tx">${t.icon} <b>${esc(t.t)}</b><br><span style="opacity:.85">${esc(t.d)}</span></div><button onclick="${t.go}">${esc(t.label)}</button></div>`).join(''):'<p>今日无急件。南京自己运转，太子可微服私访或去秦淮听民声。</p>'}
@@ -3704,7 +3738,7 @@ function histInfoHtml(){const years=Object.keys(HISTORY).map(Number).sort((a,b)=
  <div class="row"><span>生死在押校验</span><b>已故${dead}人、在押流放${away}人，均不上朝不办差不聊天</b></div>
  <p style="font-size:12px;opacity:.85;margin:4px 0">历法为游戏历：真实1分钟=洪武1天，月长31/28/31…，非明初历法原样；人物职位称号按洪武初年校验，未来事迹不提前。</p></div>`}
 
-opsInit();applyPostings();applyShadowDead();LAND.forEach(brainOf);migrateEastTasks();dots();setInterval(()=>errandTick(Date.now()),1000);deskSync();setInterval(deskTick,1000);initMapGestures();applyMapView();goHome();/* 每次刷新落首页都城地图，不恢复上次面板；存档照常读 */setInterval(clock,1000);setInterval(brainTick,40000);setTimeout(brainTick,6000);worldDaily();setInterval(()=>{if(S.llm&&S.llm.mode==='relay'&&!document.hidden)worldAi()},900000);
+opsInit();applyPostings();applyShadowDead();migrateShadowPetition();LAND.forEach(brainOf);migrateEastTasks();dots();setInterval(()=>errandTick(Date.now()),1000);deskSync();setInterval(deskTick,1000);initMapGestures();applyMapView();goHome();/* 每次刷新落首页都城地图，不恢复上次面板；存档照常读 */setInterval(clock,1000);setInterval(brainTick,40000);setTimeout(brainTick,6000);worldDaily();setInterval(()=>{if(S.llm&&S.llm.mode==='relay'&&!document.hidden)worldAi()},900000);
 </script>
 <script>
 /* iOS键盘：visualViewport同步容器高度，聚焦收起底栏，失焦恢复；所有输入面板通用 */
