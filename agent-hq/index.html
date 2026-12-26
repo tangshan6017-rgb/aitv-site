@@ -16,7 +16,14 @@ button{background:#7a1f1f;color:#ffe9b0;border:1px solid #c9973f;border-radius:1
 .msg{padding:6px 0;border-bottom:1px solid #ffffff10;font-size:14px}.msg b{color:#ffd97a}
 input{width:100%;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;margin:8px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{background:#2c1c0e;border-radius:12px;padding:10px;font-size:13px}
-progress{width:100%}.hide{display:none}</style></head><body>
+progress{width:100%}.hide{display:none}
+#liveFeed{height:38vh;overflow:auto;background:#120b04;border:1px solid #8a642855;border-radius:12px;padding:10px}
+.ev{padding:7px 0;border-bottom:1px solid #ffffff10;font-size:14px;line-height:1.5;animation:fadein .4s}
+.ev b{color:#ffd97a}.ev .who{color:#ffb84d}.ev.zhu b{color:#ff6b6b}.ev.t b{color:#ffd700}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.liveDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f33;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+#courtBar{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}#courtBar button{flex:1;padding:7px 4px;font-size:13px}</style></head><body>
 <header><b>🏯 Agent总部</b><span class="pill" id="worldPill">陆地 · 洪武都城</span><span><button class="alt" onclick="setWorld('land')">都城</button> <button class="alt" onclick="setWorld('hell')">地府</button></span></header>
 <div id="mapWrap"><img id="map" src="city.jpg" alt="洪武都城"><div id="clock"></div><div id="dots"></div>
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
@@ -87,7 +94,7 @@ function showPerson(name){const n=LAND.find(x=>x.name===name);
 
 const CHAT0=[["吴良","市井清清冷冷，盼太子免市税。"],["朱棣","燕王府部务繁忙，朝堂还算安稳。"],["涂节","遇见景川侯头顶金光，心里酸…"],["郭宁妃","国库274,900两，贪风未肃。"]];
 function show(k){
- if(k==='court')P(`<h2>奉天殿朝堂</h2><p>朱元璋坐镇批示，你是太子朱标监国。百官列班奏事。</p><div class="grid"><button onclick="act('上朝奏事，朱批：准行。')">上朝</button><button onclick="act('太子请安，父皇留膳训话。')">请安奏对</button><button onclick="act('监国令已颁，朝野领旨。')">颁监国令</button><button onclick="act('散朝，百官各回衙门府邸。')">散朝</button></div>`);
+ if(k==='court')courtPanel();
  else if(k==='exam')P(`<h2>科举大考</h2><p>太子出题，九名举子答卷，钦点状元入朝班。</p><button onclick="act('殿试放榜：状元钦点，琼林宴开席，国库-1000两。',-1000)">开考放榜</button>`);
  else if(k==='jinyi')P(`<h2>锦衣卫案卷</h2><div class="row"><span>正在查</span><b>胡惟庸 · 中书丞相</b></div><p>证据 ${S.evidence}/100，70够抄家</p><progress value="${S.evidence}" max="100"></progress><p>查到：中书省账目缺口、府中私窖藏银、淮西结党。</p><button onclick="S.evidence=Math.min(100,S.evidence+12);save();show('jinyi')">推进查案</button> <button onclick="raid()">抄家</button>`);
  else if(k==='feast')P(`<h2>赐宴群臣</h2><p>酒后吐真言：嫉妒、银窖、党争、燕王练兵。</p><button onclick="act('赐宴大宴，群臣吐真言，国库-6000两。',-6000)">设大宴</button>`);
@@ -102,6 +109,93 @@ function show(k){
  else if(k==='chat'||k==='officials')P(`<h2>${k==='chat'?'世界聊天':'高官会议'}</h2>`+CHAT0.concat(S.chat).map(m=>`<div class="msg"><b>${m[0]}</b> ${m[1]}</div>`).join('')+`<input id="ci" placeholder="你发言就是圣旨"><button onclick="sendChat()">颁旨</button>`);
  else if(k==='system')P(`<h2>系统播报</h2>`+S.sys.map(m=>`<div class="msg">📢 ${m}</div>`).join(''));
  clock()}
+
+// ===== 实时上朝直播 =====
+let court={on:false,paused:false,step:0,timer:null,pending:null,speed:2600,queue:[]};
+const MEMORIALS=[
+ ["杨思义","户部尚书","奏：秋粮入库，请免江南三府欠税，休养生息。",-8000,"准。欠税免了，百姓喘口气。"],
+ ["徐达","魏国公","奏：北边残元异动，请增边军粮草。",-12000,"准。粮草先行，边关不能饿着打仗。"],
+ ["胡惟庸","中书丞相","奏：中书省请扩属官三十人，理政务。",-3000,"哼。属官扩这么多，想干什么？留中。"],
+ ["刘伯温","诚意伯","奏：请严查淮西勋贵侵占民田。",6000,"查！侵占民田者，抄没入官。"],
+ ["陈宁","左都御史","弹劾：汪广洋受贿，证据确凿。",4500,"拿下。贪官一个不留。"],
+ ["陶安","礼部尚书","奏：请开科举取士，充实朝班。",-2000,"准。读书人要用起来。"],
+ ["蓝玉","凉国公","奏：请率军北伐，扫清残元。",-15000,"勇是勇，先备粮。太子你看？"],
+ ["毛骧","锦衣卫指挥使","密奏：胡惟庸府夜会淮西诸将。",0,"知道了。继续盯着，别打草惊蛇。"],
+ ["李善长","韩国公","奏：请厚赏开国功臣，赐田赐宅。",-10000,"赏可以，田不能侵民。减半。"],
+ ["宋濂","翰林学士","奏：请修《大明律》，明法度。",-1500,"准。法立了，贪官才怕。"],
+ ["詹同","吏部尚书","奏：各府缺官，请铨选补任。",-1000,"准。太子监国，你来定人选。"],
+ ["单安仁","兵部尚书","奏：卫所屯田请减军户徭役。",-4000,"准。军户也是百姓。"]];
+const REACT=["百官齐呼：吾皇万岁！","淮西派面面相觑，浙东派暗暗点头。","殿中一片肃静，只听见更漏声。","有人偷瞄胡惟庸脸色，心里嫉妒又害怕。","群臣行礼膜拜，山呼声震殿瓦。"];
+function courtPanel(){
+ P(`<h2><span class="liveDot"></span> 奉天殿 · 实时上朝</h2>
+ <div class="row"><span>状态</span><b id="courtState">${court.on?'上朝直播中':'未上朝'}</b></div>
+ <div class="row"><span>在场</span><b id="courtCount">百官候朝</b></div>
+ <div id="liveFeed"></div>
+ <div id="courtBar">
+  <button onclick="startCourt()">▶ 开朝直播</button>
+  <button class="alt" onclick="pauseCourt()" id="pauseBtn">⏸ 暂停</button>
+  <button class="alt" onclick="court.speed=court.speed>1500?1200:2600;feed('sys','播报速度已调。')">⏩ 变速</button>
+  <button class="alt" onclick="endCourt()">散朝</button></div>
+ <div id="approveBar"></div>
+ <p style="font-size:12px;opacity:.75">奏事轮到你批时，点准/驳/留中；不批则朱元璋朱批。批示影响国库。</p>`);
+ (S.courtLog||[]).slice(-6).forEach(m=>feed(m[0],m[1],false));
+}
+function feed(cls,html,saveIt=true){const f=document.getElementById('liveFeed');if(!f)return;
+ const d=document.createElement('div');d.className='ev '+cls;d.innerHTML=html;f.appendChild(d);f.scrollTop=f.scrollHeight;
+ if(saveIt){S.courtLog=(S.courtLog||[]).concat([[cls,html]]).slice(-40);save()}}
+function moveToCourt(){
+ // 百官圆点实时列班：文左武右两列到奉天殿前广场
+ const officials=LAND.filter(n=>n.kind!=='commoner'&&n.faction!=='后宫');
+ officials.forEach((n,i)=>{const d=dotEls[LAND.indexOf(n)];if(!d)return;
+  if(n.name==='朱元璋'){d.style.left='50%';d.style.top='30%';return}
+  if(n.name.includes('朱标')){d.style.left='46%';d.style.top='33%';return}
+  const col=i%2?53:47,row=Math.floor(i/2);
+  d.style.left=(col+(row%3-1)*1.2)+'%';d.style.top=(36+row*1.15)+'%';});
+ const cc=document.getElementById('courtCount');if(cc)cc.textContent=officials.length+'人列班奉天殿前';
+}
+function startCourt(){
+ if(court.on)return;court.on=true;court.paused=false;court.step=0;
+ court.queue=[...MEMORIALS].sort(()=>Math.random()-.5);
+ const cs=document.getElementById('courtState');if(cs)cs.textContent='上朝直播中';
+ feed('sys','🔔 鸣鞭三声，百官入班——看地图，圆点正往奉天殿前列队。');
+ moveToCourt();
+ court.timer=setInterval(courtTick,court.speed);
+ setTimeout(()=>{if(court.on)feed('zhu','<b>朱元璋</b> 升座奉天殿，太子朱标（T）侍立监国。百官山呼万岁，行礼膜拜。')},1200);
+}
+function courtTick(){
+ if(!court.on||court.paused||court.pending)return;
+ if(court.step>=court.queue.length){feed('sys','奏事毕。');endCourt();return}
+ const m=court.queue[court.step++];
+ feed('',`<span class="who"><b>${m[0]}</b>（${m[1]}）</span> 出班跪奏：${m[2]}`);
+ feed('sys',REACT[Math.floor(Math.random()*REACT.length)]);
+ // 一半奏事交T批，一半朱批
+ if(Math.random()<0.55){court.pending=m;showApprove(m)}
+ else setTimeout(()=>{if(!court.on)return;applyMemorial(m,true,m[4])},1400);
+}
+function showApprove(m){const b=document.getElementById('approveBar');if(!b)return;
+ b.innerHTML=`<div class="row"><span>👑 太子监国批示：${m[0]}之奏</span></div>
+ <div id="courtBar"><button onclick="approve('准')">✅ 准奏</button>
+ <button class="alt" onclick="approve('驳')">❌ 驳回</button>
+ <button class="alt" onclick="approve('留中')">📥 留中不发</button></div>`}
+function approve(v){const m=court.pending;court.pending=null;
+ document.getElementById('approveBar').innerHTML='';
+ feed('t',`<b>太子朱标（T）监国批示：${v}。</b>群臣领旨。`);
+ if(v==='准')applyMemorial(m,true,'太子准奏，照办。');
+ else if(v==='驳')applyMemorial(m,false,'太子驳回，此议作罢。');
+ else applyMemorial(m,false,'留中不发，日后再议。')}
+function applyMemorial(m,ok,verdict){
+ if(ok&&m[3]){S.treasury+=m[3];save();clock()}
+ feed(ok?'zhu':'sys',`<b>朱批：</b>${verdict}${ok&&m[3]?`（国库${m[3]>0?'+':''}${m[3].toLocaleString()}两，现${S.treasury.toLocaleString()}两）`:''}`);
+}
+function pauseCourt(){court.paused=!court.paused;const b=document.getElementById('pauseBtn');if(b)b.textContent=court.paused?'▶ 继续':'⏸ 暂停';
+ feed('sys',court.paused?'⏸ 朝会暂停，百官肃立候旨。':'▶ 朝会继续。')}
+function endCourt(){if(!court.on)return;court.on=false;court.pending=null;clearInterval(court.timer);
+ feed('sys','🔔 散朝。百官行礼，各回衙门府邸。');
+ const cs=document.getElementById('courtState');if(cs)cs.textContent='已散朝';
+ const ab=document.getElementById('approveBar');if(ab)ab.innerHTML='';
+ dots(); // 圆点回各自家/衙门
+ S.sys.unshift('实时上朝散朝，国库'+S.treasury.toLocaleString()+'两');save()}
+
 function act(t,money=0){S.treasury+=money;S.sys.unshift(t);save();P(`<h2>已办</h2><p>${t}</p><p>国库 ${S.treasury.toLocaleString()}两</p>`)}
 function raid(){if(S.evidence<70){act(`证据不够（${S.evidence}/70），还差${70-S.evidence}点。`);return}act('凭案卷抄胡惟庸府，赃银入国库+24000两。',24000)}
 function sendChat(){const v=ci.value.trim();if(!v)return;S.chat.push(['太子朱标（圣旨）',v],['群臣','臣等领旨！']);save();show('chat')}
