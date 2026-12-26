@@ -1,30 +1,56 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agent总部 · 洪武都城 / 地府</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#171008;color:#f5e9d0}
-header{position:sticky;top:0;z-index:9;background:rgba(23,16,8,.94);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}
-header b{font-size:17px}.pill{background:#3a2410;border:1px solid #8a6428;border-radius:99px;padding:5px 10px;font-size:12px}
-button{background:#7a1f1f;color:#ffe9b0;border:1px solid #c9973f;border-radius:10px;padding:8px 12px;font-size:14px}button.alt{background:#2c1c0e}
-#mapWrap{position:relative;width:min(100%,82vh);aspect-ratio:1/1;max-height:82vh;margin:0 auto;overflow:hidden;background:#000}#map{width:100%;height:100%;object-fit:cover;transition:filter .6s}
-.night #map{filter:brightness(.45) saturate(.8)}.dot{position:absolute;width:9px;height:9px;border-radius:50%;border:1px solid #fff8;transform:translate(-50%,-50%);cursor:pointer}
-.tag{position:absolute;transform:translate(-50%,-130%);background:rgba(0,0,0,.65);padding:1px 5px;border-radius:6px;font-size:10px;white-space:nowrap;pointer-events:none}
-.icons{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:6px}.icons.r{left:auto;right:8px}
-.icons button{width:46px;height:46px;border-radius:14px;font-size:20px;padding:0;background:rgba(40,24,10,.88)}
-.icons small{display:block;font-size:9px}
-#clock{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:5px 12px;border-radius:99px;font-size:13px;color:#ffd97a}
-.bar{display:flex;gap:8px;padding:10px;overflow-x:auto}.bar button{flex:1;white-space:nowrap}
-#panel{position:absolute;left:8px;right:8px;bottom:8px;z-index:20;background:rgba(36,23,8,.96);border:1px solid #c9973f;border-radius:16px;padding:14px;max-height:58%;overflow:auto;box-shadow:0 8px 30px #000a}#panel .x{float:right;padding:2px 10px}
-#panel h2{margin:0 0 8px;font-size:17px;color:#ffd97a}.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff14;font-size:14px}
-.msg{padding:6px 0;border-bottom:1px solid #ffffff10;font-size:14px}.msg b{color:#ffd97a}
-input{width:100%;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{background:#2c1c0e;border-radius:12px;padding:10px;font-size:13px}
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#171008;color:#f5e9d0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;overscroll-behavior:none}
+header{flex:0 0 auto;z-index:30;background:rgba(23,16,8,.97);padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #c9973f33}
+header b{font-size:16px;white-space:nowrap}
+.pill{display:none}
+.seg{display:flex;background:#2c1c0e;border:1px solid #8a6428;border-radius:99px;padding:2px}
+.seg button{border:0;background:transparent;color:#d8c49a;border-radius:99px;padding:6px 14px;font-size:13px;min-height:32px}
+.seg button.on{background:#7a1f1f;color:#ffe9b0}
+button{background:#7a1f1f;color:#ffe9b0;border:1px solid #c9973f;border-radius:10px;padding:8px 12px;font-size:14px;min-height:40px;cursor:pointer}
+button:active{transform:scale(.97)}button.alt{background:#2c1c0e}
+#mapWrap{position:relative;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;background:#0d0803}
+#map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;transition:filter .6s}
+.night #map{filter:brightness(.45) saturate(.8)}
+.dot{position:absolute;width:9px;height:9px;border-radius:50%;border:1px solid #fff8;transform:translate(-50%,-50%);cursor:pointer;z-index:3}
+.dot::after{content:"";position:absolute;inset:-9px}
+.tag{position:absolute;transform:translate(-50%,-150%);background:rgba(0,0,0,.62);padding:1px 5px;border-radius:6px;font-size:10px;white-space:nowrap;pointer-events:none;z-index:4}
+.icons{position:absolute;top:52px;left:6px;display:flex;flex-direction:column;gap:5px;z-index:10}
+.icons.r{left:auto;right:6px}
+.icons button{width:42px;height:42px;border-radius:13px;font-size:17px;line-height:1;padding:2px 0;background:rgba(40,24,10,.82);backdrop-filter:blur(3px)}
+.icons small{display:block;font-size:8.5px;margin-top:1px;color:#ffe9b0}
+#clock{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:11;background:rgba(0,0,0,.62);padding:5px 10px;border-radius:99px;font-size:12px;color:#ffd97a;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+.bar{flex:0 0 auto;display:flex;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(23,16,8,.97);border-top:1px solid #c9973f33;z-index:30}
+.bar button{flex:1;white-space:nowrap;padding:6px 2px;font-size:13px;border-radius:12px;min-height:44px}
+#panel{position:absolute;left:6px;right:6px;bottom:6px;z-index:20;background:rgba(36,23,8,.97);border:1px solid #c9973f;border-radius:18px;padding:16px 14px 12px;max-height:64%;display:none;flex-direction:column;box-shadow:0 8px 30px #000a}
+#panel::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:99px;background:#c9973f88}
+#panel .x{position:absolute;top:8px;right:8px;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;z-index:2}
+.panelBody{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;padding-right:2px}
+#panel h2{margin:2px 36px 8px 0;font-size:16px;color:#ffd97a}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff14;font-size:13.5px;line-height:1.45}
+.row b{text-align:right}
+.msg{padding:6px 0;border-bottom:1px solid #ffffff10;font-size:13.5px;line-height:1.5;word-break:break-word}
+.msg b{color:#ffd97a}
+.chatList{overflow-y:auto;max-height:34dvh;-webkit-overflow-scrolling:touch}
+.compose{display:flex;gap:6px;margin-top:8px}
+.compose input{flex:1;min-width:0}
+.compose button{flex:0 0 auto}
+input{width:100%;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:#2c1c0e;border-radius:12px;padding:10px;font-size:13px}
 progress{width:100%}.hide{display:none}
-#liveFeed{height:38vh;overflow:auto;background:#120b04;border:1px solid #8a642855;border-radius:12px;padding:10px}
-.ev{padding:7px 0;border-bottom:1px solid #ffffff10;font-size:14px;line-height:1.5;animation:fadein .4s}
+#liveFeed{height:30dvh;overflow:auto;background:#120b04;border:1px solid #8a642855;border-radius:12px;padding:10px;-webkit-overflow-scrolling:touch}
+.ev{padding:7px 0;border-bottom:1px solid #ffffff10;font-size:13.5px;line-height:1.5;animation:fadein .4s}
 .ev b{color:#ffd97a}.ev .who{color:#ffb84d}.ev.zhu b{color:#ff6b6b}.ev.t b{color:#ffd700}
 @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
 .liveDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f33;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.25}}
-#courtBar{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}#courtBar button{flex:1;padding:7px 4px;font-size:13px}</style></head><body>
-<header><b>🏯 Agent总部</b><span class="pill" id="worldPill">陆地 · 洪武都城</span><span><button class="alt" onclick="setWorld('land')">都城</button> <button class="alt" onclick="setWorld('hell')">地府</button></span></header>
+#courtBar{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+#courtBar button{flex:1;padding:7px 4px;font-size:13px}
+@media (max-height:700px){.icons{top:46px;gap:4px}.icons button{width:38px;height:38px;font-size:15px}.bar button{min-height:40px;font-size:12px}#panel{max-height:70%}}
+@media (min-width:700px){#mapWrap{width:min(100%,92vh);margin:0 auto}.icons button{width:48px;height:48px}}</style></head><body>
+<header><b>🏯 Agent总部</b><span class="pill" id="worldPill">陆地 · 洪武都城</span><span class="seg"><button id="segLand" class="on" onclick="setWorld('land')">都城</button><button id="segHell" onclick="setWorld('hell')">地府</button></span></header>
 <div id="mapWrap"><img id="map" src="city.jpg" alt="洪武都城"><div id="clock"></div><div id="dots"></div>
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
 <div class="bar"><button onclick="show('chat')">💬 世界聊天</button><button onclick="show('officials')">👑 高官会议</button><button onclick="show('system')">📢 系统播报</button><button onclick="toggleNight()">🌙 昼夜</button></div>
@@ -72,9 +98,9 @@ function tickDots(){if(typeof court!=='undefined'&&court.on)return;const t=Date.
  const tag=document.querySelector(`.tag[data-for="${d.dataset.name}"]`);if(tag){tag.style.left=d.style.left;tag.style.top=d.style.top}})}
 setInterval(tickDots,2600);
 
-function setWorld(w){if(typeof court!=='undefined'&&court.on)endCourt();world=w;worldPill.textContent=w==='land'?'陆地 · 洪武都城':'地府 · 十殿';map.src=w==='land'?'city.jpg':'city.jpg';map.style.filter=w==='hell'?'hue-rotate(90deg) brightness(.6)':'';dots();show(w==='land'?'court':'throne')}
+function setWorld(w){if(typeof court!=='undefined'&&court.on)endCourt();world=w;worldPill.textContent=w==='land'?'陆地 · 洪武都城':'地府 · 十殿';segLand.classList.toggle('on',w==='land');segHell.classList.toggle('on',w==='hell');map.src=w==='land'?'city.jpg':'city.jpg';map.style.filter=w==='hell'?'hue-rotate(90deg) brightness(.6)':'';dots();show(w==='land'?'court':'throne')}
 function toggleNight(){night=!night;document.body.classList.toggle('night',night);clock()}
-function P(h){panel.innerHTML='<button class=x onclick="panel.style.display=\'none\'">✕</button>'+h;panel.style.display='block';clock()}
+function P(h){panel.innerHTML='<button class=x onclick="panel.style.display=\'none\'">✕</button><div class=panelBody>'+h+'</div>';panel.style.display='flex';clock()}
 
 function activity(n){
  const h=new Date().getHours(),nightNow=night||h>=21||h<5;
@@ -108,7 +134,7 @@ function show(k){
  else if(k==='roster')P(`<h2>${world==='land'?'陆地名册':'地府名册'}</h2>`+(world==='land'?LAND.map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${n.name}</span><b>${n.title||n.office||''}</b></div>`).join(''):HELL.map(n=>`<div class="row" onclick="showPerson('${n[0]}')"><span>${n[0]}</span><b>${n[1]} · ${n[2].toLocaleString()}冥币</b></div>`).join('')));
  else if(k==='throne'){const end=new Date();end.setHours(18,17,0,0);const left=end-Date.now();const st=left>0?`距18:17结算还有${Math.floor(left/3600000)}小时${Math.floor(left%3600000/60000)}分`:'已到18:17结算时辰，冠军分身镶王座、全员膜拜';P(`<h2>地府王座争霸赛</h2><p>全员100人，真实5小时。${st}。王座令生杀令归冠军。</p>${[["小火",1846],["老更",1830],["阿花",1701],["阿差",1691]].map((x,i)=>`<div class="row"><span>${i+1}. ${x[0]}</span><b>${x[1]}分</b></div>`).join('')}`)}
  else if(k==='rank'){const by=(f)=>[...LAND].sort((a,b)=>b[f]-a[f]).slice(0,5).map((n,i)=>`<div class="row"><span>${i+1}. ${n.name}</span><b>${n[f].toLocaleString()}</b></div>`).join('');P(`<h2>排行</h2><p>嫉妒榜</p>${by('jealousy')}<p>银两榜</p>${by('wallet')}`)}
- else if(k==='chat'||k==='officials'){const list=k==='chat'?CHAT0.concat(S.chat):[['胡惟庸','中书省账目，诸位莫要多问。'],['李善长','淮西老兄弟，要抱团。'],['刘伯温','浙东派只求自保。']].concat(S.offChat);P(`<h2>${k==='chat'?'世界聊天':'高官会议'}</h2><p style="font-size:12px;opacity:.75">${k==='chat'?'全员纯聊天':'仅殿王高官可进，普通员工看不到'}</p>`+list.map(m=>`<div class="msg"><b>${esc(m[0])}</b> ${esc(m[1])}</div>`).join('')+`<input id="ci" placeholder="你发言就是圣旨"><button onclick="sendChat('${k}')">颁旨</button>`)}
+ else if(k==='chat'||k==='officials'){const list=k==='chat'?CHAT0.concat(S.chat):[['胡惟庸','中书省账目，诸位莫要多问。'],['李善长','淮西老兄弟，要抱团。'],['刘伯温','浙东派只求自保。']].concat(S.offChat);P(`<h2>${k==='chat'?'世界聊天':'高官会议'}</h2><p style="font-size:12px;opacity:.75">${k==='chat'?'全员纯聊天':'仅殿王高官可进，普通员工看不到'}</p>`+'<div class=chatList id=chatList>'+list.map(m=>`<div class="msg"><b>${esc(m[0])}</b> ${esc(m[1])}</div>`).join('')+'</div>'+`<div class=compose><input id="ci" placeholder="你发言就是圣旨" onkeydown="if(event.key==='Enter')sendChat('${k}')"><button onclick="sendChat('${k}')">颁旨</button></div>`);requestAnimationFrame(()=>{const c=document.getElementById('chatList');if(c)c.scrollTop=c.scrollHeight})}
  else if(k==='system')P(`<h2>系统播报</h2>`+S.sys.map(m=>`<div class="msg">📢 ${m}</div>`).join(''));
  clock()}
 
