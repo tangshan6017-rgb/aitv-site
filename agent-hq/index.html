@@ -122,13 +122,8 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .courtTags{position:absolute;inset:0;z-index:4;pointer-events:none}
 .courtTag{position:absolute;transform:translate(-50%,-50%);background:rgba(20,10,2,.82);border:1px solid #c9973f;border-radius:8px;color:#ffe9b0;font-size:10px;line-height:1.25;padding:2px 6px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer}
 .courtTag b{display:block;font-size:11px;color:#fff}
-.courtCard{position:absolute;left:8px;bottom:64px;z-index:7;width:min(58%,300px);background:rgba(26,14,4,.94);border:1.5px solid #c9973f;border-radius:14px;padding:9px 11px;box-shadow:0 6px 20px #000c}
-.courtCard .ccHead{display:flex;gap:8px;align-items:center;border-bottom:1px solid #c9973f55;padding-bottom:6px;margin-bottom:6px}
-.courtCard .ccHead img{width:34px;height:34px;object-fit:cover;object-position:top;border-radius:9px;border:1.5px solid #ffd700}
-.courtCard .ccName{font-size:13.5px;font-weight:800;color:#ffe9a8}
-.courtCard .ccStats{font-size:11px;opacity:.9}
-.courtCard .ccBody{font-size:12.5px;line-height:1.45;max-height:15dvh;overflow:auto}
-.courtCard .ccBody .ev{padding:4px 0;border-bottom:1px solid #ffffff14}
+.courtDialogueBox{position:absolute;left:8px;bottom:64px;z-index:7;width:min(58%,300px);background:rgba(26,14,4,.94);border:1.5px solid #c9973f;border-radius:14px;padding:9px 11px;box-shadow:0 6px 20px #000c;font-size:12.5px;line-height:1.45;max-height:15dvh;overflow:auto}
+.courtDialogueBox .ev{padding:4px 0;border-bottom:1px solid #ffffff14}
 .courtFuncs{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;gap:5px;padding:7px;background:linear-gradient(transparent,rgba(8,4,0,.94) 30%)}
 .courtFuncs button{flex:1;min-height:46px;border-radius:12px;font-size:12px;padding:4px 1px}
 .courtScene .actors{display:none}
@@ -481,10 +476,8 @@ function sceneHtml(img,title,people,bubble,speaking){
 
 function courtOverlayHtml(speaking,bubble){
  const tags=[['胡惟庸','中书丞相',18,52],['李善长','韩国公',14,63],['刘伯温','诚意伯',24,44],['宋濂','通政使',30,58],['詹同','吏部尚书',20,74],['杨思义','户部尚书',32,70],['徐达','魏国公',82,52],['常遇春','鄂国公',86,63],['陈宁','左都御史',76,44],['毛骧','锦衣卫指挥使',70,58],['单安仁','兵部尚书',80,74],['吴琳','刑部尚书',68,70]];
- const cn=personByName(speaking||'朱元璋');
  return `<div class="courtTags">${tags.map(t=>`<div class="courtTag" style="left:${t[2]}%;top:${t[3]}%" onclick="scenePick('${t[0]}')">${t[1]}<b>${t[0]}</b></div>`).join('')}</div>
- <div class="courtCard"><div class="ccHead"><img src="${realPortrait(cn)}" alt=""><div><div class="ccName">${esc((speaking||'朱元璋').replace('（T）',''))} · ${esc(cn.role||'')}</div><div class="ccStats">心情 ${cn.mood} · 嫉妒 ${cn.jealousy} · ${esc(cn.faction||'')}</div></div></div>
- <div class="ccBody" id="courtDialogue">${bubble?`<div class="ev">${bubble}</div>`:''}</div></div>
+ <div class="courtDialogueBox" id="courtDialogue">${bubble?`<div class="ev">${bubble}</div>`:''}</div>
  <div class="courtFuncs"><button onclick="startCourt()">📜 批阅奏折</button><button class="alt" onclick="document.getElementById('sceneInput')?.focus()">💬 朝堂问答</button><button class="alt" onclick="show('power')">⚖️ 赏罚百官</button><button class="alt" onclick="show('east')">🏯 东宫</button><button class="alt" onclick="endCourt()">退朝</button></div>`}
 function realPortrait(n){if(n.name.includes('朱标'))return 'portraits/prince.jpg';
  if(n.faction==='后宫'||n.name==='马皇后'||/妃|绣娘|老板娘/.test(n.role||''))return 'portraits/female.jpg';
@@ -616,7 +609,7 @@ function courtPanel(){
  <h2>奉天殿 · 上朝</h2>
  <div class="row"><span>状态</span><b id="courtState">${court.on?'上朝中':'未上朝'}</b></div>
  <div class="row"><span>在场</span><b id="courtCount">百官候朝</b></div>
- <div style="font-size:12px;opacity:.8;margin:4px 0">对话在左下人物卡里，停留看清，不飘走。</div><div id="liveFeed" style="display:none"></div>
+ <div style="font-size:12px;opacity:.8;margin:4px 0">纯对话框，谁说什么前面加人名，停留看清，不飘走。</div><div id="liveFeed" style="display:none"></div>
  <div id="courtBar">
   <button onclick="startCourt()">▶ 开朝</button>
   <button class="alt" onclick="pauseCourt()" id="pauseBtn">⏸ 暂停</button>
@@ -631,7 +624,7 @@ let dmOn=false,dmLast='',dmLane=0;function dm(text,cls){if(!dmOn)return;const L=
 const THOUGHTS=['💭 胡惟庸：账目千万别被翻出来…','💭 刘伯温：今日这朝，怕是要见血光。','💭 徐达：北伐粮草还差一截。','💭 李善长：淮西老兄弟得保住。','💭 宋濂：《大明律》今日能准吗？','💭 毛骧：胡府昨夜又有人递话。'];
 function seedDanmaku(){THOUGHTS.slice(0,2).forEach((t,i)=>setTimeout(()=>dm(t,'thought'),i*1400));
  clearInterval(court.dmTimer);court.dmTimer=setInterval(()=>{if(!document.getElementById('danmaku')||court.paused)return;const o=LAND.filter(x=>x.kind==='official');const n=o[Math.floor(Math.random()*o.length)];if(court.on){askBrain(n,'上朝时你心里在想什么？一句心里话','上朝').then(r=>dm('💭 '+n.name+'：'+r,'thought'))}else dm(THOUGHTS[Math.floor(Math.random()*THOUGHTS.length)],'thought')},4500)}
-function feed(cls,html,saveIt=true){const f=document.getElementById('liveFeed');const cd=document.getElementById('courtDialogue');
+function feed(cls,html,saveIt=true){if(cls==='sys'&&!/^<b>系统：/.test(html))html='<b>系统：</b>'+html;const f=document.getElementById('liveFeed');const cd=document.getElementById('courtDialogue');
  if(cd){const e=document.createElement('div');e.className='ev '+cls;e.innerHTML=html;cd.appendChild(e);while(cd.querySelectorAll('.ev').length>6)cd.querySelector('.ev').remove();cd.scrollTop=cd.scrollHeight}
  if(!f)return;
  const d=document.createElement('div');d.className='ev '+cls;d.innerHTML=html;f.appendChild(d);f.scrollTop=f.scrollHeight;
@@ -661,7 +654,7 @@ function courtTick(){
  if(court.step>=court.queue.length){feed('sys','奏事毕。');endCourt();return}
  const m=court.queue[court.step++];
  feed('',`<span class="who"><b>${m[0]}</b>（${m[1]}）</span> 出班跪奏：${m[2]}`);
- feed('sys',REACT[Math.floor(Math.random()*REACT.length)]);
+ feed('', '<b>群臣：</b>'+REACT[Math.floor(Math.random()*REACT.length)]);
  const _rn=personByName(m[0]);const _other=LAND.find(x=>x.name!==m[0]&&x.kind==='official'&&Math.random()<.5);
  if(_other)askBrain(_other,'朝堂上'+m[0]+'刚奏：'+m[2]+' 你怎么看？','上朝').then(r=>{if(court.on)feed('',`<span class="who"><b>${_other.name}</b></span>（心里话）${esc(r)}`);dm('💭 '+_other.name+'：'+r,'thought')});
  feed('zhu',leanText(m));
@@ -692,7 +685,7 @@ function approve(v,byZhu,auto){const m=court.pending;if(!m)return;court.pending=
 function applyMemorial(m,ok,verdict,amt){if(amt===undefined)amt=m[3];
  if(!S.courtDone.includes(S.year+m[0]))S.courtDone.push(S.year+m[0]);save();
  if(ok&&amt){S.treasury+=amt;save();clock()}
- feed(ok?'zhu':'sys',`<b>朱批：</b>${verdict}${ok&&amt?`（国库${amt>0?'+':''}${amt.toLocaleString()}两，现${S.treasury.toLocaleString()}两）`:''}`);
+ feed(ok?'zhu':'sys',`<b>朱元璋：</b>${verdict}${ok&&amt?`（国库${amt>0?'+':''}${amt.toLocaleString()}两，现${S.treasury.toLocaleString()}两）`:''}`);
 }
 function pauseCourt(){court.paused=!court.paused;const b=document.getElementById('pauseBtn');if(b)b.textContent=court.paused?'▶ 继续':'⏸ 暂停';
  feed('sys',court.paused?'⏸ 朝会暂停，百官肃立候旨。':'▶ 朝会继续。')}
