@@ -28,7 +28,7 @@ module.exports=async(req,res)=>{
  try{
   const body=typeof req.body==='string'?JSON.parse(req.body):(req.body||{});
   let messages=Array.isArray(body.messages)?body.messages:[];
-  messages=messages.slice(-10).map(m=>({role:['system','user','assistant'].includes(m.role)?m.role:'user',content:String(m.content||'').slice(0,3000)})).filter(m=>m.content);
+  messages=messages.slice(-30) // system+最近24条对话历史+当前句，不能截掉记忆.map(m=>({role:['system','user','assistant'].includes(m.role)?m.role:'user',content:String(m.content||'').slice(0,3000)})).filter(m=>m.content);
   if(!messages.length)return res.status(400).json({error:'没对话内容'});
   try{
    const win=await Promise.any(LINES.map(async line=>({text:await tryLine(line,messages),line:line.name})));
