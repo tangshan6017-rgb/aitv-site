@@ -1,1 +1,1 @@
-{"headers":[{"headers":[{"key":"Access-Control-Allow-Origin","value":"*"}],"source":"/api/(.*)"}],"rewrites":[{"destination":"/index.html","source":"/(.*)"}]}
+{"headers":[{"headers":[{"key":"Access-Control-Allow-Origin","value":"*"}],"source":"/api/(.*)"},{"headers":[{"key":"Cache-Control","value":"no-cache, no-store, must-revalidate"}],"source":"/agent-hq/(.*)"},{"headers":[{"key":"Cache-Control","value":"no-cache, no-store, must-revalidate"}],"source":"/agent-hq"}],"rewrites":[{"destination":"/index.html","source":"/(.*)"}]}
