@@ -169,8 +169,9 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .courtFuncs small{display:block;font-size:8.5px;opacity:.85}
 .courtScene .actors{display:none}
 .leanBox{background:rgba(90,20,20,.55);border:1px solid #ffd70066;border-radius:10px;padding:8px 10px;margin:8px 0;line-height:1.5}
+.hubBtn{position:relative;min-height:32px;padding:4px 12px;border-radius:99px;font-size:13px}#hubBadge{position:absolute;top:-6px;right:-4px;background:#c0392b;color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 6px;display:none}.todoRow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff14}.todoRow .tx{flex:1;min-width:0;font-size:13.5px;line-height:1.45}.todoRow button{flex:0 0 auto;min-height:32px;padding:4px 10px;font-size:12px;border-radius:99px}
 </style></head><body>
-<header><b>🏯 Agent总部 · 洪武大明</b><span class="pill">洪武都城</span></header>
+<header><b>🏯 Agent总部 · 洪武大明</b><button class="hubBtn" onclick="show('hub')">🧭 太子中枢<span id="hubBadge"></span></button></header>
 <div id="mapWrap"><div id="mapStage"><img id="map" src="city.jpg" alt="洪武都城"><canvas id="trailCanvas"></canvas><div id="dots"></div></div><div id="clock"></div><div id="trajChip">🚶 行动轨迹…</div><div id="zoomCtl"><button onclick="mapZoom(1.35)" aria-label="放大地图">＋</button><button onclick="mapZoom(1/1.35)" aria-label="缩小地图">－</button><button onclick="mapReset()" aria-label="复位地图" style="font-size:12px">⌂</button></div>
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="npcSpeech" onclick="show(this.dataset.channel||'chat')"></div><div id="panel"></div></div>
 <div class="bar"><button onclick="show('court')">🏛️<small>朝堂</small></button><button onclick="show('desk')" style="position:relative">📥<small>奏本</small><span id="deskBadge"></span></button><button onclick="opsPanel('bigmap')">🗺️<small>地图</small></button><button onclick="show('chat')">💬<small>世界</small></button></div>
@@ -188,7 +189,7 @@ S.war??={stage:0,troops:120000,grain:80,morale:72,intel:40,log:['洪武元年，
 S.qinhuai??={heat:52,log:['秦淮河灯火初上，画舫酒楼茶馆夜市开张。']};
 S.eco??={tax:10,prices:{粮价:32,布价:18,盐价:26,茶价:41,铁价:55},shops:24,log:['东市西市开市，物价平稳。']};
 S.harem??={favor:{},support:{'朱标（T）':72,'朱棣':38,'朱樉':30,'朱棡':28},east:45,log:['马皇后坐镇坤宁宫，后宫安稳；东宫是正统。']};
-S.cloud.url??='';S.cloud.token??='';S.prestige??=60;S.war.stage??=0;S.war.troops??=120000;S.war.grain??=80;S.war.morale??=72;S.war.intel??=40;S.war.log=_arr(S.war.log);S.qinhuai.heat??=52;S.qinhuai.log=_arr(S.qinhuai.log);S.eco.tax??=10;S.eco.prices=_obj(S.eco.prices);['粮价','布价','盐价','茶价','铁价'].forEach(k=>S.eco.prices[k]=_num(S.eco.prices[k],30));S.eco.shops=Math.min(80,_num(S.eco.shops,24));S.eco.log=_arr(S.eco.log);S.harem.favor=_obj(S.harem.favor);S.harem.support=_obj(S.harem.support);[['朱标（T）',72],['朱棣',38],['朱樉',30],['朱棡',28]].forEach(([k,v])=>S.harem.support[k]=_num(S.harem.support[k],v));S.harem.east??=45;S.harem.log=_arr(S.harem.log);S.llm.mode??='relay';
+S.cloud.url??='';S.cloud.token??='';S.prestige??=60;S.war.stage??=0;S.war.troops??=120000;S.war.grain??=80;S.war.morale??=72;S.war.intel??=40;S.war.log=_arr(S.war.log);S.qinhuai.heat??=52;S.qinhuai.log=_arr(S.qinhuai.log);S.eco.tax??=10;S.eco.prices=_obj(S.eco.prices);[['粮价',32],['布价',18],['盐价',26],['茶价',41],['铁价',55]].forEach(([k,b])=>S.eco.prices[k]=_num(S.eco.prices[k],b));S.eco.shops=Math.min(80,_num(S.eco.shops,24));S.eco.log=_arr(S.eco.log);S.harem.favor=_obj(S.harem.favor);S.harem.support=_obj(S.harem.support);[['朱标（T）',72],['朱棣',38],['朱樉',30],['朱棡',28]].forEach(([k,v])=>S.harem.support[k]=_num(S.harem.support[k],v));S.harem.east??=45;S.harem.log=_arr(S.harem.log);S.llm.mode??='relay';
 S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.shadow2=(S.shadow2&&typeof S.shadow2==='object'&&!Array.isArray(S.shadow2))?S.shadow2:{};S.shadow2.cases=(S.shadow2.cases&&typeof S.shadow2.cases==='object')?S.shadow2.cases:{};S.shadow2.dead=Array.isArray(S.shadow2.dead)?S.shadow2.dead.filter(x=>typeof x==='string'):[];S.shadow2.target=S.shadow2.target||'胡惟庸';S.shadow2.guard=S.shadow2.guard!==false;S.shadow2.lastAuto=S.shadow2.lastAuto||0;S.shadow2.lastGuard=S.shadow2.lastGuard||0;S.punish=(S.punish&&typeof S.punish==='object'&&!Array.isArray(S.punish))?S.punish:{};S.punish.cases=(S.punish.cases&&typeof S.punish.cases==='object')?S.punish.cases:{};S.punish.log=Array.isArray(S.punish.log)?S.punish.log:[];S.punish.executions=Array.isArray(S.punish.executions)?S.punish.executions:[];S.punish.target=S.punish.target||'胡惟庸';S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const dayKey=k=>k+S.year+'_'+(S.day||0);const onceDay=k=>{const key=dayKey(k);if(S.done[key])return false;S.done[key]=1;return true};const absDay=()=>S.year*365+(S.day||0);const onceSpan=(k,days)=>{S.doneSpan=S.doneSpan||{};const now=absDay();if(S.doneSpan[k]!=null&&now-S.doneSpan[k]<days)return false;S.doneSpan[k]=now;return true};const MONTH_DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];function monthDom(day){let d=Math.max(0,Math.min(364,day||0));for(let m=0;m<12;m++){if(d<MONTH_DAYS[m])return{month:m+1,dom:d+1};d-=MONTH_DAYS[m]}return{month:12,dom:31}}
 const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.shadowLog=(S.shadowLog||[]).slice(0,30);if(S.shadow2&&S.shadow2.cases)Object.values(S.shadow2.cases).forEach(c=>{if(c&&Array.isArray(c.findings))c.findings=c.findings.slice(0,12)});if(S.punish){S.punish.log=(S.punish.log||[]).slice(0,40);S.punish.executions=(S.punish.executions||[]).slice(0,30)}S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6));if(S.courtHeld)S.courtHeld=S.courtHeld.slice(0,20);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
@@ -209,7 +210,7 @@ function advanceDays(n){const cap=Math.min(n,3650);let taxGain=0;
   if(monthDom(S.day).dom===MONTH_DAYS[monthDom(S.day).month-1]&&S.eco){const g=Math.round(S.eco.shops*S.eco.tax*2.2);taxGain+=g;S.treasury+=g;
    const _base={'粮价':32,'布价':18,'盐价':26,'茶价':41,'铁价':55};Object.keys(S.eco.prices).forEach(k=>{const b=_base[k]||30;S.eco.prices[k]=Math.max(5,Math.round(S.eco.prices[k]+(b-S.eco.prices[k])*0.18+(Math.random()-0.5)*b*0.12))})}
   if(S.war&&S.war.stage>0&&S.war.stage<7&&S.day%5===0)S.war.grain=Math.max(0,S.war.grain-1);
-  if(typeof opsDaily==='function')opsDaily();if(typeof punishDaily==='function')punishDaily();if(typeof worldDaily==='function')worldDaily();
+  if(typeof opsDaily==='function')opsDaily();if(typeof punishDaily==='function')punishDaily();if(typeof worldDaily==='function')worldDaily();if(typeof cityDaily==='function')cityDaily();
  }
  Object.keys(S.done).forEach(k=>{const m=/_(\d+)$/.exec(k);const y=/^(\d+)_/.exec(k.slice(k.search(/\d/)));if(m&&S.year*365+(S.day||0)-((parseInt((k.match(/(\d+)_(\d+)$/)||[])[1])||S.year)*365+(+m[1]))>400)delete S.done[k]});if(taxGain)S.sys.unshift('市井月税入国库+'+taxGain.toLocaleString()+'两（游戏时间推进）');
  if(n>0)save()}
@@ -218,7 +219,7 @@ function clock(){const g=gameNow();const shi=["子","丑","寅","卯","辰","巳
  const autoNight=g.hour>=21||g.hour<5;
  night=autoNight;
  document.body.classList.toggle('night',night);
- try{const _b=document.getElementById('deskBadge');if(_b){const _n=(S.desk&&Array.isArray(S.desk.items))?S.desk.items.filter(x=>x.status==='待批红').length:0;_b.textContent=_n;_b.style.display=_n?'block':'none'}}catch(e){}
+ try{const _items=(S.desk&&Array.isArray(S.desk.items))?S.desk.items:[];const _n=_items.filter(x=>x.status==='待批红').length;const _b=document.getElementById('deskBadge');if(_b){_b.textContent=_n;_b.style.display=_n?'block':'none'}const _hb=document.getElementById('hubBadge');if(_hb){const _hn=_n+_items.filter(x=>x.status==='回报呈案').length;_hb.textContent=_hn;_hb.style.display=_hn?'block':'none'}}catch(e){}
  clockEl.textContent=`洪武${S.year}年${g.month}月${g.dom}日 · ${shi}时${ke}刻 · ${night?'夜':'昼'} · 国库${S.treasury.toLocaleString()}两 · ${(S.ops&&S.ops.weather)?S.ops.weather.cur:''}`}
 const clockEl=document.getElementById('clock');
 
@@ -825,6 +826,7 @@ function show(k){
  else if(k==='power')powerPanel();
  else if(k==='east')eastPanel();
  else if(k==='desk')deskPanel();
+ else if(k==='hub')hubPanel();
  else if(k==='world')worldPanel();
  else if(k==='exam')examPanel();
  else if(k==='ops')opsPanel();
@@ -835,7 +837,7 @@ function show(k){
  else if(k==='honor')P(`<h2>封爵授勋</h2><p>${S.honored?'刘伯温已晋诚意侯，名册称号已升级。':'刘伯温诚意伯→诚意侯，称号顶头顶升级。'}</p>${S.honored?'':'<button onclick="doHonor()">封爵</button>'}`);
  else if(k==='tour')P(`<h2>太子巡游都城</h2><p>${'每月至多巡游一次，东市西市南关厢北湖，百姓跪迎。'}</p>${'<button onclick="doTour()">巡游东市</button>'}`);
  else if(k==='fief')P(`<h2>藩王就藩</h2>${[["朱棣","燕藩·北平","未封王"],["朱樉","秦藩·西安","未登场"],["朱棡","晋藩·太原","未登场"]].map(x=>`<div class="row"><span>${x[0]} ${x[1]}</span><b>${x[2]}</b></div>`).join('')}<button onclick="act('锦衣卫暗查燕藩兵力疑心。')">暗查燕藩</button>`);
- else if(k==='history'){const ev=HISTORY[S.year]||'天下渐安，休养生息，史书续写新章（无后限）。';P(`<h2>历史推演 · 洪武${S.year}年</h2><p>${ev}</p><p>生死抉择节点到时先报太子拍板，逾时按史实。</p><button onclick="advanceYear()">推进一年</button>`)}
+ else if(k==='history'){const ev=HISTORY[S.year]||'天下渐安，休养生息，史书续写新章（无后限）。';P(`<h2>历史推演 · 洪武${S.year}年</h2><p>${ev}</p><p>生死抉择节点到时先报太子拍板，逾时按史实。</p>${histInfoHtml()}<button onclick="advanceYear()">推进一年</button>`)}
  else if(k==='gate')P(`<h2>宫禁报备</h2><p>出宫领牙牌、验牌合符、限时归宫销牌。后妃宫人默认不出宫。</p><div class="row"><span>牙牌状态</span><b>${S.gatePass?'已领牌 · 在外':'未领牌 · 在宫内'}</b></div><button onclick="doGate()">${S.gatePass?'归宫销牌':'报备领牌'}</button>`);
  else if(k==='roster')P(`<h2>大明名册</h2>`+LAND.map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${avatarByName(n.name)}${n.name}</span><b>${isDead(n)?'☠ '+punishDeadLabel(n):isImprisoned(n)?'⛓️ 在押·'+(PRISONS[punishCaseOf(n).prison]||PRISONS.zhaoyu).name:isExiled(n)?'流放辽东':(n.title||n.office||'')}</b></div>`).join(''));
  else if(k==='rank'){const by=(f)=>[...LAND].sort((a,b)=>b[f]-a[f]).slice(0,5).map((n,i)=>`<div class="row"><span>${avatarByName(n.name)}${i+1}. ${n.name}</span><b>${n[f].toLocaleString()}</b></div>`).join('');P(`<h2>排行</h2><p>嫉妒榜</p>${by('jealousy')}<p>银两榜</p>${by('wallet')}`)}
@@ -1796,7 +1798,7 @@ function marketPanel(){const e=S.eco;curScene={id:'market',who:'王掌柜',bubbl
  <div class="quick"><button onclick="ecoAct('cut')">减税惠民</button><button class="alt" onclick="ecoAct('raise')">加税充库</button>
  <button onclick="ecoAct('open')">开市招商(-5000)</button><button onclick="ecoAct('dock')">修码头(-6000)</button><button class="alt" onclick="ecoAct('relief')">赈灾平粮价(-7000)</button></div>
  <p style="font-size:12px;opacity:.75">游戏时间每月自动收市税、物价涨跌（真实1分钟=洪武1天）。</p>
- ${e.log.slice(0,8).map(x=>`<div class="msg">🏪 ${esc(x)}</div>`).join('')}`)}
+ ${cityShopsHtml()}${e.log.slice(0,8).map(x=>`<div class="msg">🏪 ${esc(x)}</div>`).join('')}`)}
 function ecoAct(a){const e=S.eco;if((a==='cut'||a==='raise')&&!onceSpan('ecoTax',30)){act('市税一月至多调整一次，朝令夕改百姓无所适从。');return}if(!['cut','raise'].includes(a)&&!onceDay('eco'+a)){act('今日已办过，明日（游戏时间）再来。');return}const log=t=>{e.log.unshift('洪武'+S.year+'年 '+t);e.log=e.log.slice(0,20);S.sys.unshift('市井：'+t)};
  const spend=(amt,fn)=>{if(S.treasury<amt){act('国库不足，办不了。');return false}S.treasury-=amt;fn();return true};
  if(a==='cut'){e.tax=Math.max(3,e.tax-2);LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.min(100,n.mood+4));log('太子减市税至'+e.tax+'%，百姓称颂，商铺渐旺。')}
@@ -2896,7 +2898,7 @@ function worldAct(id,mode){const W=worldOf(),ev=W.events.find(e=>e.id===id);
  else{ev.process+='；太子未介入，任其发展';worldLog('太子未介入：'+ev.title)}
  ev.due=Math.min(ev.due,absDay()+1);save();clock();worldPanel()}
 let worldAiBusy=false;
-async function worldAi(){if(worldAiBusy)return;worldAiBusy=true;
+async function worldAi(){if(worldAiBusy)return;const _W0=worldOf();if(_W0.aiAt&&Date.now()-_W0.aiAt<60000){const _el=document.getElementById('worldAiMsg');if(_el)_el.innerHTML='<div class="msg">AI刚推演过，一分钟后再推，免得把线路刷爆；本地引擎一直在转。</div>';return}worldAiBusy=true;
  const el=document.getElementById('worldAiMsg');if(el)el.innerHTML='<p>AI推演中…（MegaSeek优先，无key走现有真模型线路）</p>';
  const W=worldOf();
  const tops=['胡惟庸','刘伯温','李善长','马皇后','朱元璋','毛骧'].map(nm=>LAND.find(x=>x.name===nm)).filter(Boolean)
@@ -2911,7 +2913,7 @@ async function worldAi(){if(worldAiBusy)return;worldAiBusy=true;
   clearTimeout(_wt);const j=await r.json().catch(()=>({}));if(!r.ok||!j.text)throw new Error(j.error||('中转返回'+r.status));
   const m=String(j.text).match(/\{[\s\S]*\}/);if(!m)throw new Error('AI没按JSON回');
   const parsed=JSON.parse(m[0]);const list=Array.isArray(parsed.events)?parsed.events.slice(0,2):[];
-  let made=0;list.forEach(p=>{if(p&&LAND.some(x=>x.name===p.actor)&&WORLD_KINDS.includes(p.kind)){
+  let made=0;list.forEach(p=>{const _pa=p&&LAND.find(x=>x.name===p.actor);if(_pa&&!_pa.child&&!isDead(_pa)&&!isAway(_pa)&&WORLD_KINDS.includes(p.kind)&&(!p.target||LAND.some(x=>x.name===p.target&&!x.child))){ 
    if(worldSpawn('AI推演·'+(j.line||'真模型'),p))made++}});
   if(!made)throw new Error('AI事件过不了校验');
   W.aiLine=j.line||'真模型';W.aiAt=Date.now();
@@ -2945,6 +2947,124 @@ function worldPanel(){worldDaily();const W=worldOf();
  <div class="row"><span>街坊账</span><b>债务纠纷${W.city.debt||0} · 火灾${W.city.fire||0}</b></div>
  <h3>世界日志</h3>${W.log.slice(0,12).map(x=>`<div class="msg">🌍 ${esc(x)}</div>`).join('')}
  ${done.length?'<h3>已了结</h3>'+done.slice(0,4).map(evHtml).join(''):''}`)}
+
+// ===== 太子中枢 + 南京商铺生活 + 历史校验（下一步：不加入口堆功能，把已有系统串成每日朝报）=====
+const CITY_SEED=[['西市茶馆','王掌柜','茶','茶价',41],['东市铁匠铺','李铁匠','铁器','铁价',55],['西市药铺','陈药铺','药材','粮价',32],['东市肉铺','赵屠户','肉','粮价',32],['西市酒楼','冯厨子','酒菜','茶价',41],['东市布庄','林娘子','布匹','布价',18],['南关厢豆腐坊','何豆腐','豆腐','粮价',32],['棋盘街坊货摊','蒋货郎','杂货','布价',18]];
+function cityOf(){if(!S.city||typeof S.city!=='object'||Array.isArray(S.city))S.city={};const C=S.city;
+ if(!Array.isArray(C.shops)||!C.shops.length)C.shops=CITY_SEED.map(x=>({name:x[0],owner:x[1],goods:x[2],priceKey:x[3],base:x[4],stock:30+Math.round(hash(x[0]+'stock')*40),income:0,lastSale:0,debt:0}));
+ C.shops=C.shops.filter(sh=>sh&&sh.name&&sh.owner).slice(0,12);
+ C.shops.forEach(sh=>{sh.stock=Math.max(0,Math.min(120,Math.round(+sh.stock||0)));sh.income=Math.max(0,Math.round(+sh.income||0));sh.lastSale=Math.max(0,Math.round(+sh.lastSale||0));sh.debt=Math.max(0,Math.round(+sh.debt||0));sh.base=+sh.base||30});
+ if(!Number.isFinite(+C.lastAbs))C.lastAbs=absDay();
+ C.log=Array.isArray(C.log)?C.log.slice(0,20):[];
+ if(C.visit&&typeof C.visit!=='object')C.visit=null;
+ return C}
+function cityDaily(){try{const C=cityOf(),abs=absDay();let gap=abs-C.lastAbs;if(gap<=0)return;gap=Math.min(gap,30);
+ const W=worldOf();
+ for(let d=0;d<gap;d++){const dayAbs=abs-gap+d+1;
+  C.shops.forEach(sh=>{const owner=LAND.find(x=>x.name===sh.owner);if(!owner||isDead(owner))return;
+   const price=(S.eco&&S.eco.prices&&S.eco.prices[sh.priceKey])||sh.base;
+   const demand=Math.max(0,Math.min(12,Math.round((2+W.prosperity/25)*(sh.base/Math.max(5,price))*(0.7+hash(sh.name+'d'+dayAbs)*0.6))));
+   const sold=Math.min(sh.stock,demand);sh.stock-=sold;sh.lastSale=sold;
+   const gain=Math.round(sold*price/50);owner.wallet=(owner.wallet||0)+gain;sh.income+=gain; // 货价是文，钱包是两，折算入账免得商铺刷成巨富
+   if(sh.stock<12){const cost=(40-sh.stock)*Math.max(1,Math.round(price/10));
+    if((owner.wallet||0)>=cost){owner.wallet-=cost;sh.stock=40}
+    else{sh.debt++;owner.mood=Math.max(0,(owner.mood||50)-2);
+     if(sh.debt%5===1)C.log.unshift(gameStamp()+' '+sh.name+'进货银不够，货架渐空，'+sh.owner+'发愁。')}}});
+  // 货架普遍空则物价承压，货足则回落（封顶，不失控）
+  ['粮价','布价','盐价','茶价','铁价'].forEach(k=>{const list=C.shops.filter(sh=>sh.priceKey===k);if(!list.length||!S.eco||!S.eco.prices)return;
+   const avg=list.reduce((a,sh)=>a+sh.stock,0)/list.length;
+   if(avg<10)S.eco.prices[k]=Math.min(90,S.eco.prices[k]+1);
+   else if(avg>70)S.eco.prices[k]=Math.max(8,S.eco.prices[k]-1)});}
+ C.lastAbs=abs;C.log=C.log.slice(0,20);
+}catch(e){}}
+function cityShopsHtml(){cityDaily();const C=cityOf();
+ return '<h3>🏪 南京商铺 · 真经营</h3><p style="font-size:12px;opacity:.85">每日真卖货：库存、进货、店主收入都入账，货架空了物价承压。微服私访在🧭太子中枢。</p>'+
+ C.shops.map(sh=>{const price=(S.eco&&S.eco.prices&&S.eco.prices[sh.priceKey])||sh.base;
+  return `<div class="row" onclick="showPerson('${sh.owner}')"><span>${esc(sh.name)} · ${esc(sh.owner)}</span><b>${esc(sh.goods)}${price}文 · 库存${sh.stock} · 昨卖${sh.lastSale} · 累计入账${sh.income.toLocaleString()}两${sh.stock<12?' · ⚠️货架渐空':''}</b></div>`}).join('')+
+ C.log.slice(0,4).map(x=>`<div class="msg">🏪 ${esc(x)}</div>`).join('')}
+function visitCity(){const C=cityOf();cityDaily();
+ if(C.visit){hubPanel();return}
+ if(!onceDay('visitCity')){act('今日已微服私访过，明日再出宫，免得百官摸清太子行踪。');return}
+ const low=C.shops.filter(sh=>sh.stock<12||sh.debt>0).sort((a,b)=>a.stock-b.stock)[0];
+ const W=worldOf();const ev=W.events.find(e=>e.status==='进行中'&&LAND.some(x=>x.name===e.actor&&x.kind==='commoner'));
+ if(low)C.visit={kind:'shop',shop:low.name,owner:low.owner,title:low.name+'货架渐空',desc:low.owner+'守着半空货架，进货银周转不开，老主顾在门口叹气。太子微服撞个正着。'};
+ else if(ev)C.visit={kind:'event',owner:ev.actor,title:ev.title,desc:ev.process+'。太子微服路过，街坊都看着东宫如何处置。'};
+ else{const pool=LAND.filter(n=>n.kind==='commoner'&&!n.child&&!isDead(n));const n=pool[Math.floor(Math.random()*pool.length)];
+  C.visit={kind:'folk',owner:n.name,title:n.office+'听民声',desc:n.name+'说今年日子还过得去，就是盼市税别再涨、粮价稳一点。'}}
+ save();hubPanel()}
+function visitAct(mode){const C=cityOf(),v=C.visit;if(!v){hubPanel();return}
+ const W=worldOf(),owner=LAND.find(x=>x.name===v.owner);
+ if(mode==='help'){if(S.treasury<200){act('国库不足200两，微服处置也得有银子。');return}
+  S.treasury-=200;W.order=Math.min(100,W.order+2);W.prosperity=Math.min(100,W.prosperity+1);
+  if(v.kind==='shop'){const sh=C.shops.find(x=>x.name===v.shop);if(sh){sh.stock=Math.min(120,sh.stock+20);sh.debt=0}}
+  if(owner){owner.mood=Math.min(100,(owner.mood||50)+8);const b=brainOf(owner);b.rel['朱标（T）']=Math.min(100,(b.rel['朱标（T）']??50)+6);
+   brainFact(owner,gameStamp()+'太子微服到'+v.title+'，当场处置帮了我，我记这份恩。')}
+  S.sys.unshift('🧭 太子微服私访「'+v.title+'」，当场处置（-200两），百姓称颂。');C.log.unshift(gameStamp()+' 太子微服处置：'+v.title)}
+ else{W.order=Math.max(0,W.order-1);if(owner)owner.mood=Math.max(0,(owner.mood||50)-4);
+  S.sys.unshift('🧭 太子微服路过「'+v.title+'」未处置，街坊议论。')}
+ C.visit=null;C.log=C.log.slice(0,20);save();clock();hubPanel()}
+function hubTodos(){const out=[];const dc=deskCounts();
+ if(dc.report)out.push({p:1,icon:'📥',t:'奏本回报'+dc.report+'件待阅',d:'执行令已办完，回报呈回案头，阅毕归档。',go:"show('desk')",label:'去阅回报'});
+ if(dc.pending)out.push({p:2,icon:'📥',t:'奏本待批红'+dc.pending+'件',d:'先看证据与朱元璋倾向，太子批红下令。',go:"show('desk')",label:'去批红'});
+ const held=(S.courtHeld||[]).length;
+ if(held)out.push({p:3,icon:'🏛️',t:'朝会留中积压'+held+'道',d:'次日朝会优先再议，三回朱元璋亲批清积压。',go:"show('court')",label:'去朝堂'});
+ const O=ensureOps();const dis=O.provinces.filter(x=>x.disaster&&x.disaster!=='无');
+ if(dis.length)out.push({p:2,icon:'🌧️',t:dis.map(x=>x.name+x.disaster).join('、'),d:'地方请赈，灾年赋税减半，拖久民心跌。',go:"opsPanel('prov')",label:'去赈济'});
+ const W=worldOf();W.events.filter(e=>e.status==='进行中'&&e.heat>=7).slice(0,3).forEach(e=>
+  out.push({p:3,icon:'🌍',t:e.title,d:'起因：'+e.cause+'。不管它，局势自己发展。',go:"show('world')",label:'去处置'}));
+ const inmates=punishInmates();
+ if(inmates.length)out.push({p:4,icon:'⛓️',t:'在押/流放'+inmates.length+'人',d:inmates.map(([nm])=>nm).join('、')+'，提审供词、刑期健康都在诏狱案卷。',go:"show('prison')",label:'去诏狱'});
+ const tasks=S.eastTasks||[];const rep=tasks.filter(t=>t.phase==='reporting'),doing=tasks.filter(t=>['leaving','doing','returning'].includes(t.phase));
+ if(rep.length)out.push({p:2,icon:'🏯',t:'东宫差事回报'+rep.length+'件',d:rep.map(t=>t.name).join('、')+'已回东宫跪见，等太子听完复命。',go:"show('east')",label:'听复命'});
+ else if(doing.length)out.push({p:5,icon:'🏯',t:'东宫差事进行中'+doing.length+'件',d:doing.map(t=>t.name+'（'+(t.progress||0)+'%）').join('、'),go:"show('east')",label:'看进度'});
+ const lowWei=O.army.weis.filter(w=>w.grain<25);
+ if(lowWei.length)out.push({p:4,icon:'⚔️',t:lowWei.map(w=>w.name+'粮草'+w.grain).join('、'),d:'卫所粮草告急，主将请朝廷拨粮。',go:"opsPanel('army')",label:'去拨粮'});
+ const lowProv=O.provinces.slice().sort((a,b)=>a.loyalty-b.loyalty)[0];
+ if(lowProv&&lowProv.loyalty<50)out.push({p:5,icon:'🏮',t:lowProv.name+'民心不稳（忠诚'+lowProv.loyalty+'）',d:'地方官请减税安民或赈济。',go:"opsPanel('prov')",label:'去安民'});
+ if(HISTORY[S.year])out.push({p:4,icon:'📅',t:'今年是历史节点',d:HISTORY[S.year],go:"show('history')",label:'看历史'});
+ const C=cityOf();if(C.visit)out.push({p:1,icon:'🧭',t:'微服遇事：'+C.visit.title,d:C.visit.desc,go:"show('hub')",label:'在中枢处置'});
+ return out.sort((a,b)=>a.p-b.p)}
+function hubPanel(){worldDaily();cityDaily();const W=worldOf(),O=ensureOps(),C=cityOf(),dc=deskCounts();
+ const bar=v=>'<div class="bar2"><i style="width:'+Math.round(v)+'%"></i></div>';
+ const todos=hubTodos();
+ const ongoing=W.events.filter(e=>e.status==='进行中');
+ const commoners=LAND.filter(n=>n.kind==='commoner'&&!n.child&&!isDead(n));
+ const moodAvg=commoners.length?Math.round(commoners.reduce((a,n)=>a+(n.mood||0),0)/commoners.length):0;
+ const visitHtml=C.visit?`<div class="summonBox" style="border-color:#ffd700"><b>🧭 微服遇事：${esc(C.visit.title)}</b><p style="font-size:13px;line-height:1.5">${esc(C.visit.desc)}</p><div class="quick"><button onclick="visitAct('help')">当场处置（-200两）</button><button class="alt" onclick="visitAct('ignore')">不管，继续逛</button></div></div>`:'';
+ P(`<h2>🧭 太子中枢 · 每日朝报</h2>
+ <p style="font-size:12.5px;opacity:.85">${gameStamp()} · 天气${esc(O.weather.cur)}${O.weather.disaster!=='无'?' · '+esc(O.weather.disaster):''}。重要事都汇到这里，先办必办，再逛南京。</p>
+ <div class="row"><span>国库 / 威望 / 胡案证据</span><b>${S.treasury.toLocaleString()}两 · ${Math.round(S.prestige||60)} · ${S.evidence}/100</b></div>
+ <div class="row"><span>朝局紧张</span><b>${Math.round(W.tension)}/100</b></div>${bar(W.tension)}
+ <div class="row"><span>南京繁荣</span><b>${Math.round(W.prosperity)}/100</b></div>${bar(W.prosperity)}
+ <div class="row"><span>都城治安</span><b>${Math.round(W.order)}/100</b></div>${bar(W.order)}
+ <div class="quick"><button onclick="show('court')">🏛️ 朝堂</button><button onclick="show('desk')">📥 奏本${dc.pending?'（'+dc.pending+'）':''}</button><button class="alt" onclick="show('world')">🌍 引擎</button><button class="alt" onclick="show('east')">🏯 东宫</button><button class="alt" onclick="show('chat')">💬 世界</button><button class="alt" onclick="opsPanel('bigmap')">🗺️ 地图</button></div>
+ ${visitHtml}
+ <h3>📌 今日必办（${todos.length}）</h3>
+ ${todos.length?todos.map(t=>`<div class="todoRow"><div class="tx">${t.icon} <b>${esc(t.t)}</b><br><span style="opacity:.85">${esc(t.d)}</span></div><button onclick="${t.go}">${esc(t.label)}</button></div>`).join(''):'<p>今日无急件。南京自己运转，太子可微服私访或去秦淮听民声。</p>'}
+ <h3>🌍 正在运转</h3>
+ ${ongoing.length?ongoing.slice(0,5).map(e=>`<div class="msg"><b>${esc(e.title)}</b> · 第${e.stage+1}阶段 · ${Math.max(0,e.due-absDay())}日后有后续<br><span style="opacity:.85">起因：${esc(e.cause)}</span></div>`).join(''):'<p>暂无进行中事件，明日自会发生。</p>'}
+ <div class="quick"><button class="alt" onclick="show('world')">进引擎支持/制止/派查</button></div>
+ <h3>🏪 南京今日</h3>
+ <div class="row"><span>商铺 / 市税 / 秦淮热闹</span><b>${S.eco?S.eco.shops+'家 · '+S.eco.tax+'%':''} · ${S.qinhuai?S.qinhuai.heat+'/100':''}</b></div>
+ <div class="row"><span>百姓心情均值</span><b>${moodAvg}/100</b></div>
+ ${C.shops.slice(0,4).map(sh=>`<div class="row" onclick="showPerson('${sh.owner}')"><span>${esc(sh.name)}</span><b>库存${sh.stock} · 昨卖${sh.lastSale} · 入账${sh.income.toLocaleString()}两</b></div>`).join('')}
+ <div class="quick"><button onclick="visitCity()">🚶 微服私访南京（每日一次）</button><button class="alt" onclick="show('market')">🏮 秦淮市井看商铺</button></div>
+ <h3>📢 最近动静</h3>
+ ${(S.sys||[]).slice(0,5).map(m=>`<div class="msg">📢 ${esc(m)}</div>`).join('')}`);
+ save()}
+function histInfoHtml(){const years=Object.keys(HISTORY).map(Number).sort((a,b)=>a-b);
+ const next=years.find(y=>y>S.year);
+ const examTxt=S.year%3===2?'今年八月乡试':S.year%3===0?'今年二月会试、三月殿试':'今年无科举，三年一轮候期';
+ const clan=ensureOps().gov.clan.members;
+ const clanTxt=S.year<3?'诸皇子待封，在京读书，未就藩':clan.map(m=>m.name+m.title).join('、');
+ const dead=LAND.filter(n=>isDead(n)).length,away=LAND.filter(n=>isAway(n)&&!isDead(n)).length;
+ return `<div class="summonBox"><b>📅 历史校验（防人物提前拥有后事）</b>
+ <div class="row"><span>今年节点</span><b>${HISTORY[S.year]?'有，见上':'无大节点，天下渐安'}</b></div>
+ <div class="row"><span>下一节点</span><b>${next?'洪武'+next+'年：'+HISTORY[next]:'史书续写，太子改走向'}</b></div>
+ <div class="row"><span>科举周期</span><b>${examTxt}（乡试洪武二/五/八…年）</b></div>
+ <div class="row"><span>宗室身份</span><b>${esc(clanTxt)}</b></div>
+ <div class="row"><span>生死在押校验</span><b>已故${dead}人、在押流放${away}人，均不上朝不办差不聊天</b></div>
+ <p style="font-size:12px;opacity:.85;margin:4px 0">历法为游戏历：真实1分钟=洪武1天，月长31/28/31…，非明初历法原样；人物职位称号按洪武初年校验，未来事迹不提前。</p></div>`}
 
 opsInit();applyShadowDead();LAND.forEach(brainOf);migrateEastTasks();dots();setInterval(()=>errandTick(Date.now()),1000);deskSync();setInterval(deskTick,1000);initMapGestures();applyMapView();show('court');setInterval(clock,1000);setInterval(brainTick,40000);setTimeout(brainTick,6000);setTimeout(()=>npcSpeak('chat'),2500);setTimeout(()=>npcSpeak('officials'),7000);setInterval(()=>npcSpeak('chat'),15000);setInterval(()=>npcSpeak('officials'),22000);worldDaily();setInterval(()=>{if(S.llm&&S.llm.mode==='relay'&&!document.hidden)worldAi()},900000);
 </script></body></html>
