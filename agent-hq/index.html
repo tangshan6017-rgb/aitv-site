@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agent总部 · 洪武都城 / 地府</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agent总部 · 洪武大明</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#171008;color:#f5e9d0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;overscroll-behavior:none}
@@ -149,15 +149,14 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .courtFuncs small{display:block;font-size:8.5px;opacity:.85}
 .courtScene .actors{display:none}
 </style></head><body>
-<header><b>🏯 Agent总部</b><span class="pill" id="worldPill">陆地 · 洪武都城</span><span class="seg"><button id="segLand" class="on" onclick="setWorld('land')">都城</button><button id="segHell" onclick="setWorld('hell')">地府</button></span></header>
+<header><b>🏯 Agent总部 · 洪武大明</b><span class="pill">洪武都城</span></header>
 <div id="mapWrap"><img id="map" src="city.jpg" alt="洪武都城"><canvas id="trailCanvas"></canvas><div id="clock"></div><div id="dots"></div><div id="trajChip">🚶 行动轨迹…</div>
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
 <div class="bar"><button onclick="show('chat')">💬 世界聊天</button><button onclick="show('officials')">👑 高官会议</button><button onclick="show('system')">📢 系统播报</button><button onclick="toggleNight()">🌙 昼夜</button></div>
 <script>
 const LAND=[{"name": "朱元璋", "role": "太祖皇帝 · 坐镇批示", "office": "奉天殿", "title": "太祖皇帝", "faction": "皇室", "wallet": 50000, "mood": 72, "jealousy": 5, "scope": "宫内", "kind": "figure"}, {"name": "马皇后", "role": "孝慈高皇后", "office": "坤宁宫", "title": "孝慈高皇后", "faction": "皇室", "wallet": 20100, "mood": 89, "jealousy": 3, "scope": "宫内", "kind": "figure"}, {"name": "朱标（T）", "role": "皇太子 · 监国理政", "office": "东宫", "title": "皇太子", "faction": "皇室", "wallet": 30000, "mood": 86, "jealousy": 0, "scope": "宫内", "kind": "figure"}, {"name": "朱棣", "role": "四皇子 · 待封藩", "office": "皇子府", "title": "四皇子", "faction": "皇室", "wallet": 25000, "mood": 68, "jealousy": 45, "scope": "皇城", "kind": "figure"}, {"name": "李善长", "role": "韩国公 · 淮西领袖", "office": "韩国公府", "title": "韩国公", "faction": "淮西派", "wallet": 28000, "mood": 64, "jealousy": 55, "scope": "皇城", "kind": "figure"}, {"name": "刘伯温", "role": "诚意伯 · 浙东派", "office": "诚意伯府", "title": "诚意伯", "faction": "浙东派", "wallet": 12000, "mood": 70, "jealousy": 20, "scope": "皇城", "kind": "figure"}, {"name": "徐达", "role": "魏国公 · 大将军", "office": "魏国公府", "title": "魏国公", "faction": "勋贵", "wallet": 26000, "mood": 76, "jealousy": 8, "scope": "皇城", "kind": "figure"}, {"name": "常遇春", "role": "鄂国公 · 先锋大将", "office": "鄂国公府", "title": "鄂国公", "faction": "勋贵", "wallet": 22000, "mood": 78, "jealousy": 25, "scope": "皇城", "kind": "figure"}, {"name": "胡惟庸", "role": "中书省丞相", "office": "中书省", "title": "中书丞相", "faction": "淮西派", "wallet": 24000, "mood": 62, "jealousy": 70, "scope": "皇城", "kind": "figure"}, {"name": "蓝玉", "role": "凉国公 · 捕鱼儿海大捷", "office": "凉国公府", "title": "凉国公", "faction": "淮西派", "wallet": 21000, "mood": 67, "jealousy": 60, "scope": "皇城", "kind": "figure"}, {"name": "詹同", "role": "吏部尚书", "office": "吏部尚书", "title": "", "faction": "文臣", "wallet": 9000, "mood": 71, "jealousy": 30, "scope": "皇城", "kind": "official"}, {"name": "杨思义", "role": "户部尚书", "office": "户部尚书", "title": "", "faction": "文臣", "wallet": 9500, "mood": 69, "jealousy": 28, "scope": "皇城", "kind": "official"}, {"name": "陶安", "role": "礼部尚书", "office": "礼部尚书", "title": "", "faction": "浙东派", "wallet": 8000, "mood": 74, "jealousy": 18, "scope": "皇城", "kind": "official"}, {"name": "单安仁", "role": "兵部尚书", "office": "兵部尚书", "title": "", "faction": "淮西派", "wallet": 8800, "mood": 70, "jealousy": 35, "scope": "皇城", "kind": "official"}, {"name": "吴琳", "role": "刑部尚书", "office": "刑部尚书", "title": "", "faction": "文臣", "wallet": 8200, "mood": 69, "jealousy": 31, "scope": "皇城", "kind": "official"}, {"name": "汪广洋", "role": "工部尚书", "office": "工部尚书", "title": "", "faction": "淮西派", "wallet": 8600, "mood": 65, "jealousy": 42, "scope": "皇城", "kind": "official"}, {"name": "陈宁", "role": "都察院左都御史", "office": "都察院左都御史", "title": "", "faction": "文臣", "wallet": 7800, "mood": 63, "jealousy": 38, "scope": "皇城", "kind": "official"}, {"name": "毛骧", "role": "锦衣卫指挥使", "office": "锦衣卫指挥使", "title": "", "faction": "皇室", "wallet": 9200, "mood": 60, "jealousy": 48, "scope": "皇城", "kind": "official"}, {"name": "宋濂", "role": "通政使 · 翰林学士承旨", "office": "通政使", "title": "", "faction": "浙东派", "wallet": 7600, "mood": 79, "jealousy": 12, "scope": "皇城", "kind": "official"}, {"name": "汤和", "role": "信国公 · 开国功臣", "office": "信国公府", "title": "信国公", "faction": "淮西派", "wallet": 20000, "mood": 74, "jealousy": 20, "scope": "皇城", "kind": "figure"}, {"name": "邓愈", "role": "卫国公 · 开国功臣", "office": "卫国公府", "title": "卫国公", "faction": "淮西派", "wallet": 19000, "mood": 72, "jealousy": 18, "scope": "皇城", "kind": "figure"}, {"name": "冯胜", "role": "宋国公 · 开国功臣", "office": "宋国公府", "title": "宋国公", "faction": "淮西派", "wallet": 21000, "mood": 66, "jealousy": 40, "scope": "皇城", "kind": "figure"}, {"name": "傅友德", "role": "颍国公 · 开国功臣", "office": "颍国公府", "title": "颍国公", "faction": "淮西派", "wallet": 20000, "mood": 70, "jealousy": 22, "scope": "皇城", "kind": "figure"}, {"name": "沐英", "role": "西平侯 · 镇守云南", "office": "西平侯府", "title": "西平侯", "faction": "淮西派", "wallet": 18000, "mood": 73, "jealousy": 15, "scope": "皇城", "kind": "figure"}, {"name": "廖永忠", "role": "德庆侯 · 水军名将", "office": "德庆侯府", "title": "德庆侯", "faction": "淮西派", "wallet": 15000, "mood": 68, "jealousy": 35, "scope": "皇城", "kind": "figure"}, {"name": "华云龙", "role": "淮安侯 · 北平守将", "office": "淮安侯府", "title": "淮安侯", "faction": "淮西派", "wallet": 13000, "mood": 67, "jealousy": 30, "scope": "皇城", "kind": "figure"}, {"name": "耿炳文", "role": "长兴侯 · 老将", "office": "长兴侯府", "title": "长兴侯", "faction": "淮西派", "wallet": 14000, "mood": 71, "jealousy": 16, "scope": "皇城", "kind": "figure"}, {"name": "郭英", "role": "武定侯 · 宿卫", "office": "武定侯府", "title": "武定侯", "faction": "淮西派", "wallet": 13500, "mood": 72, "jealousy": 14, "scope": "皇城", "kind": "figure"}, {"name": "吴良", "role": "江阴侯 · 镇江阴", "office": "江阴侯府", "title": "江阴侯", "faction": "淮西派", "wallet": 12000, "mood": 74, "jealousy": 13, "scope": "皇城", "kind": "figure"}, {"name": "吴祯", "role": "靖海侯 · 海防", "office": "靖海侯府", "title": "靖海侯", "faction": "淮西派", "wallet": 12500, "mood": 71, "jealousy": 17, "scope": "皇城", "kind": "figure"}, {"name": "赵庸", "role": "南雄侯", "office": "南雄侯府", "title": "南雄侯", "faction": "淮西派", "wallet": 13000, "mood": 65, "jealousy": 38, "scope": "皇城", "kind": "figure"}, {"name": "王弼", "role": "定远侯", "office": "定远侯府", "title": "定远侯", "faction": "淮西派", "wallet": 12800, "mood": 67, "jealousy": 34, "scope": "皇城", "kind": "figure"}, {"name": "曹震", "role": "景川侯", "office": "景川侯府", "title": "景川侯", "faction": "淮西派", "wallet": 12600, "mood": 65, "jealousy": 36, "scope": "皇城", "kind": "figure"}, {"name": "张翼", "role": "鹤庆侯", "office": "鹤庆侯府", "title": "鹤庆侯", "faction": "淮西派", "wallet": 12200, "mood": 65, "jealousy": 33, "scope": "皇城", "kind": "figure"}, {"name": "朱寿", "role": "舳舻侯", "office": "舳舻侯府", "title": "舳舻侯", "faction": "淮西派", "wallet": 12100, "mood": 67, "jealousy": 31, "scope": "皇城", "kind": "figure"}, {"name": "李新", "role": "崇山侯 · 营造", "office": "崇山侯府", "title": "崇山侯", "faction": "淮西派", "wallet": 12400, "mood": 67, "jealousy": 29, "scope": "皇城", "kind": "figure"}, {"name": "李文忠", "role": "曹国公 · 朱元璋外甥", "office": "曹国公府", "title": "曹国公", "faction": "淮西派", "wallet": 22000, "mood": 71, "jealousy": 19, "scope": "皇城", "kind": "figure"}, {"name": "杨宪", "role": "中书省左丞", "office": "中书省", "title": "", "faction": "浙东派", "wallet": 11000, "mood": 60, "jealousy": 52, "scope": "皇城", "kind": "official"}, {"name": "涂节", "role": "御史中丞", "office": "御史台", "title": "", "faction": "文臣", "wallet": 9000, "mood": 61, "jealousy": 47, "scope": "皇城", "kind": "official"}, {"name": "刘三吾", "role": "翰林学士", "office": "翰林院", "title": "", "faction": "文臣", "wallet": 8800, "mood": 70, "jealousy": 26, "scope": "皇城", "kind": "official"}, {"name": "章溢", "role": "御史中丞 · 浙东四先生", "office": "御史台", "title": "", "faction": "浙东派", "wallet": 9200, "mood": 73, "jealousy": 15, "scope": "皇城", "kind": "official"}, {"name": "叶琛", "role": "行省参政 · 浙东四先生", "office": "行省", "title": "", "faction": "浙东派", "wallet": 8600, "mood": 71, "jealousy": 14, "scope": "皇城", "kind": "official"}, {"name": "郭宁妃", "role": "宁妃 · 郭英之妹", "office": "后宫", "title": "郭宁妃", "faction": "后宫", "wallet": 15000, "mood": 72, "jealousy": 30, "scope": "宫内", "kind": "figure"}, {"name": "李淑妃", "role": "淑妃", "office": "后宫", "title": "李淑妃", "faction": "后宫", "wallet": 14000, "mood": 70, "jealousy": 34, "scope": "宫内", "kind": "figure"}, {"name": "胡充妃", "role": "充妃", "office": "后宫", "title": "胡充妃", "faction": "后宫", "wallet": 13500, "mood": 69, "jealousy": 36, "scope": "宫内", "kind": "figure"}, {"name": "达定妃", "role": "定妃", "office": "后宫", "title": "达定妃", "faction": "后宫", "wallet": 13000, "mood": 71, "jealousy": 28, "scope": "宫内", "kind": "figure"}, {"name": "郭惠妃", "role": "惠妃 · 郭子兴幼女", "office": "后宫", "title": "郭惠妃", "faction": "后宫", "wallet": 14500, "mood": 73, "jealousy": 29, "scope": "宫内", "kind": "figure"}, {"name": "胡顺妃", "role": "顺妃", "office": "后宫", "title": "胡顺妃", "faction": "后宫", "wallet": 12800, "mood": 68, "jealousy": 35, "scope": "宫内", "kind": "figure"}, {"name": "韩妃", "role": "韩妃", "office": "后宫", "title": "韩妃", "faction": "后宫", "wallet": 12000, "mood": 70, "jealousy": 27, "scope": "宫内", "kind": "figure"}, {"name": "余妃", "role": "余妃", "office": "后宫", "title": "余妃", "faction": "后宫", "wallet": 11800, "mood": 69, "jealousy": 26, "scope": "宫内", "kind": "figure"}, {"name": "杨妃", "role": "杨妃", "office": "后宫", "title": "杨妃", "faction": "后宫", "wallet": 11500, "mood": 68, "jealousy": 25, "scope": "宫内", "kind": "figure"}, {"name": "周妃", "role": "周妃", "office": "后宫", "title": "周妃", "faction": "后宫", "wallet": 11200, "mood": 67, "jealousy": 24, "scope": "宫内", "kind": "figure"}, {"name": "赵贵妃", "role": "贵妃", "office": "后宫", "title": "赵贵妃", "faction": "后宫", "wallet": 14200, "mood": 71, "jealousy": 32, "scope": "宫内", "kind": "figure"}, {"name": "葛丽妃", "role": "丽妃", "office": "后宫", "title": "葛丽妃", "faction": "后宫", "wallet": 11000, "mood": 68, "jealousy": 23, "scope": "宫内", "kind": "figure"}, {"name": "王掌柜", "role": "茶馆掌柜", "office": "西市茶馆", "title": "", "faction": "市井百姓", "wallet": 1552, "mood": 68, "jealousy": 22, "scope": "都城", "kind": "commoner"}, {"name": "李铁匠", "role": "铁匠", "office": "东市铁匠铺", "title": "", "faction": "市井百姓", "wallet": 1242, "mood": 72, "jealousy": 15, "scope": "都城", "kind": "commoner"}, {"name": "张渔翁", "role": "渔翁", "office": "北湖渔船", "title": "", "faction": "市井百姓", "wallet": 543, "mood": 80, "jealousy": 6, "scope": "都城", "kind": "commoner"}, {"name": "刘绣娘", "role": "绣娘", "office": "南关厢绣坊", "title": "", "faction": "市井百姓", "wallet": 1035, "mood": 78, "jealousy": 25, "scope": "都城", "kind": "commoner"}, {"name": "陈药铺", "role": "药铺郎中", "office": "西市药铺", "title": "", "faction": "市井百姓", "wallet": 348, "mood": 74, "jealousy": 10, "scope": "都城", "kind": "commoner"}, {"name": "赵屠户", "role": "屠户", "office": "东市肉铺", "title": "", "faction": "市井百姓", "wallet": 1714, "mood": 70, "jealousy": 18, "scope": "都城", "kind": "commoner"}, {"name": "孙书生", "role": "赶考书生", "office": "贡院街", "title": "", "faction": "市井百姓", "wallet": 865, "mood": 66, "jealousy": 40, "scope": "都城", "kind": "commoner"}, {"name": "周船家", "role": "船家", "office": "护城河渡口", "title": "", "faction": "市井百姓", "wallet": 1893, "mood": 73, "jealousy": 9, "scope": "都城", "kind": "commoner"}, {"name": "吴织户", "role": "织户", "office": "南关厢织坊", "title": "", "faction": "市井百姓", "wallet": 604, "mood": 73, "jealousy": 19, "scope": "都城", "kind": "commoner"}, {"name": "郑脚夫", "role": "脚夫", "office": "南门石桥", "title": "", "faction": "市井百姓", "wallet": 604, "mood": 64, "jealousy": 24, "scope": "都城", "kind": "commoner"}, {"name": "钱账房", "role": "钱庄账房", "office": "东市钱庄", "title": "", "faction": "市井百姓", "wallet": 475, "mood": 69, "jealousy": 36, "scope": "都城", "kind": "commoner"}, {"name": "冯厨子", "role": "酒楼厨子", "office": "西市酒楼", "title": "", "faction": "市井百姓", "wallet": 1257, "mood": 77, "jealousy": 14, "scope": "都城", "kind": "commoner"}, {"name": "褚更夫", "role": "更夫", "office": "中轴御道", "title": "", "faction": "市井百姓", "wallet": 678, "mood": 62, "jealousy": 8, "scope": "都城", "kind": "commoner"}, {"name": "卫花匠", "role": "花匠", "office": "北湖花圃", "title": "", "faction": "市井百姓", "wallet": 1500, "mood": 78, "jealousy": 7, "scope": "都城", "kind": "commoner"}, {"name": "蒋货郎", "role": "货郎", "office": "棋盘街坊", "title": "", "faction": "市井百姓", "wallet": 1381, "mood": 77, "jealousy": 27, "scope": "都城", "kind": "commoner"}, {"name": "沈塾师", "role": "私塾先生", "office": "东城私塾", "title": "", "faction": "市井百姓", "wallet": 1298, "mood": 79, "jealousy": 16, "scope": "都城", "kind": "commoner"}, {"name": "韩木匠", "role": "木匠", "office": "西城木作坊", "title": "", "faction": "市井百姓", "wallet": 642, "mood": 72, "jealousy": 13, "scope": "都城", "kind": "commoner"}, {"name": "杨瓦匠", "role": "瓦匠", "office": "南关厢窑场", "title": "", "faction": "市井百姓", "wallet": 704, "mood": 68, "jealousy": 19, "scope": "都城", "kind": "commoner"}, {"name": "秦猎户", "role": "猎户", "office": "青山脚下", "title": "", "faction": "市井百姓", "wallet": 897, "mood": 74, "jealousy": 11, "scope": "都城", "kind": "commoner"}, {"name": "尤陶匠", "role": "陶匠", "office": "东市陶坊", "title": "", "faction": "市井百姓", "wallet": 450, "mood": 73, "jealousy": 16, "scope": "都城", "kind": "commoner"}, {"name": "许酒肆", "role": "酒肆老板娘", "office": "西市酒肆", "title": "", "faction": "市井百姓", "wallet": 1763, "mood": 76, "jealousy": 30, "scope": "都城", "kind": "commoner"}, {"name": "何豆腐", "role": "豆腐坊主", "office": "南关厢豆腐坊", "title": "", "faction": "市井百姓", "wallet": 1744, "mood": 73, "jealousy": 12, "scope": "都城", "kind": "commoner"}, {"name": "吕裁缝", "role": "裁缝", "office": "东城裁缝铺", "title": "", "faction": "市井百姓", "wallet": 487, "mood": 70, "jealousy": 27, "scope": "都城", "kind": "commoner"}, {"name": "田农户", "role": "农户", "office": "城外田野", "title": "", "faction": "市井百姓", "wallet": 865, "mood": 75, "jealousy": 5, "scope": "都城", "kind": "commoner"}];
-const HELL=[["狗头军师","一殿·秦广殿",35143],["大内主管","鬼门关",6487],["酆都大帝","鬼门关",59382],["钟馗","鬼门关",32920],["黑无常","鬼门关",26891],["白无常","鬼门关",27084],["牛头","鬼门关",22708],["马面","鬼门关",22210],["地藏王菩萨","奈何桥",50467],["崔珏","一殿·秦广殿",32212],["魏征","五殿·阎罗殿",29932],["DeepSeek","八殿·都市殿",18509],["Claude","二殿·楚江殿",11865],["Grok","五殿·阎罗殿",3196],["Kimi","三殿·宋帝殿",9320],["豆包","十殿·转轮殿",6817],["通义","十殿·转轮殿",9577],["小慈","四殿·五官殿",27031],["小火","六殿·卞城殿",20128],["老更","九殿·平等殿",18968]];
-let S;try{S=JSON.parse(localStorage.getItem('hqweb')||'{}')}catch(e){S={}} if(!S||typeof S!=='object')S={};S.treasury??=274900;S.year??=1;S.evidence??=43;S.chat??=[];S.sys??=["王座争霸赛开赛，18:17结算","锦衣卫立案查胡惟庸，证据43/100"];
-S.done??={};S.llm??={mode:'relay',endpoint:'',model:'虚拟中转真模型',key:''};if(S.llm.mode==='local'&&!S.llm.userLocal){S.llm.mode='relay';S.llm.model='虚拟中转真模型'}
+let S;try{S=JSON.parse(localStorage.getItem('hqweb')||'{}')}catch(e){S={}} if(!S||typeof S!=='object')S={};S.treasury??=274900;S.year??=1;S.evidence??=43;S.chat??=[];S.sys??=["洪武开朝，百官列班奉天殿","锦衣卫立案查胡惟庸，证据43/100"];
+delete S.throneEnd;if(Array.isArray(S.sys))S.sys=S.sys.filter(m=>!/王座|地府|十殿|殿王/.test(m));S.done??={};S.llm??={mode:'relay',endpoint:'',model:'虚拟中转真模型',key:''};if(S.llm.mode==='local'&&!S.llm.userLocal){S.llm.mode='relay';S.llm.model='虚拟中转真模型'}
 S.war??={stage:0,troops:120000,grain:80,morale:72,intel:40,log:['洪武元年，徐达常遇春奉旨北伐，兵出南京。']};
 S.qinhuai??={heat:52,log:['秦淮河灯火初上，画舫酒楼茶馆夜市开张。']};
 S.eco??={tax:10,prices:{粮价:32,布价:18,盐价:26,茶价:41,铁价:55},shops:24,log:['东市西市开市，物价平稳。']};
@@ -165,10 +164,10 @@ S.harem??={favor:{},support:{'朱标（T）':72,'朱棣':38,'朱樉':30,'朱棡'
 S.cloud??={url:'',token:'',last:''};S.prestige??=60;
 S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const save=()=>{S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24)}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
-let world='land',night=(new Date().getHours()>=21||new Date().getHours()<5);document.body.classList.toggle('night',night);
-const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["offices","🏢","衙门"],["power","⚖️","实权"],["ops","🎮","运营"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["throne","👑","王座赛"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏮","秦淮"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
-iconsL.innerHTML=FEATURES.slice(0,11).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
-iconsR.innerHTML=FEATURES.slice(11).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
+let night=(new Date().getHours()>=21||new Date().getHours()<5);document.body.classList.toggle('night',night);
+const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["offices","🏢","衙门"],["power","⚖️","实权"],["ops","🎮","运营"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏮","秦淮"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
+iconsL.innerHTML=FEATURES.slice(0,10).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
+iconsR.innerHTML=FEATURES.slice(10).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
 // 游戏时间：真实1分钟=洪武1天，365天=1年≈6小时；时辰昼夜跟转
 function gameNow(){const mins=(Date.now()-(S.lastReal||Date.now()))/60000;const add=Math.floor(mins);
  if(add>0){S.lastReal=(S.lastReal||Date.now())+add*60000;advanceDays(add)}
@@ -301,7 +300,6 @@ function setDest(n,d){
 function refreshTraj(){const h=gameNow().hour;LAND.forEach(n=>setDest(n,desiredFor(n,h)))}
 function trajMoving(t){return t.route.length>0}
 function trajLabel(n){
- if(world!=='land')return '';
  const t=trajOf(n),mv=trajMoving(t);
  if(mv){const v={court:'正赶赴奉天殿上朝',work:'正往'+t.place+'上班',home:'正回'+t.place,
    east:'奉太子传唤，正往东宫赶',patrol:'夜巡路上，正往'+t.place,palace:'正往'+t.place+'去',leisure:'下班正往'+t.place+'去'}[t.mode]||'正往'+t.place+'去';
@@ -310,33 +308,31 @@ function trajLabel(n){
  return {court:'在奉天殿上朝列班',work:n.kind==='commoner'?'在'+t.place+'营生':'在'+t.place+'办差上班',
   home:'已回'+t.place+'歇息，屋里亮着灯',east:'在东宫跪见太子，听问话领差',
   patrol:'在'+t.place+'夜巡',palace:'在'+t.place,leisure:'在'+t.place+'逛'}[t.mode]||'在'+t.place}
-function trajPlace(n){if(world!=='land')return n.office+' · '+n.scope;
+function trajPlace(n){
  const t=trajOf(n);return (trajMoving(t)?'路上 → ':'')+t.place}
 function anchor(n,i){
- if(world==='hell'||Array.isArray(n))return [22+hash(n[0])*56,24+hash(n[0]+'y')*52];
  const t=trajOf(n);return [t.x,t.y]}
 let dotEls=[];
 function dots(){const box=document.getElementById('dots');box.innerHTML='';dotEls=[];for(const k in tagEls)delete tagEls[k];
- const list=world==='land'?LAND:HELL;
- if(world==='land')refreshTraj();
+ const list=LAND;
+ refreshTraj();
  const placed=[];
- list.forEach((n,i)=>{const name=Array.isArray(n)?n[0]:n.name;const [x,y]=anchor(n,i);
+ list.forEach((n,i)=>{const name=n.name;const [x,y]=anchor(n,i);
   const d=document.createElement('div');d.className='dot';d.title=name;d.dataset.name=name;d.dataset.x=x;d.dataset.y=y;
   d.style.left=x+'%';d.style.top=y+'%';
-  const imp=world==='land'&&i<10;
+  const imp=i<10;
   if(imp){d.style.width='12px';d.style.height='12px';d.style.boxShadow='0 0 0 3px #ffd70066'}
-  d.style.background=world==='land'?(n.faction==='皇室'||n.faction==='后宫'?'#ffd700':n.kind==='figure'?'#e33':n.kind==='official'?'#3af':'#bbb'):'#9f6';
+  d.style.background=(n.faction==='皇室'||n.faction==='后宫'?'#ffd700':n.kind==='figure'?'#e33':n.kind==='official'?'#3af':'#bbb');
   d.onclick=()=>showPerson(name);box.appendChild(d);dotEls.push(d);
   if(imp&&placed.every(q=>Math.abs(q[0]-x)>11||Math.abs(q[1]-y)>6)){placed.push([x,y]);
    const t=document.createElement('div');t.className='tag';t.dataset.for=name;t.style.left=x+'%';t.style.top=y+'%';t.textContent=name.replace('（T）','');box.appendChild(t);tagEls[name]=t}});
- if(world==='land'&&typeof LANDMARKS!=='undefined')LANDMARKS.forEach(L=>{const b=document.createElement('button');b.className='landmark';b.style.left=L.x+'%';b.style.top=L.y+'%';b.textContent=L.icon+' '+L.name;b.onclick=()=>showLandmark(L.name);box.appendChild(b)});
+ if(typeof LANDMARKS!=='undefined')LANDMARKS.forEach(L=>{const b=document.createElement('button');b.className='landmark';b.style.left=L.x+'%';b.style.top=L.y+'%';b.textContent=L.icon+' '+L.name;b.onclick=()=>showLandmark(L.name);box.appendChild(b)});
  tickDots()}
 function drawTrails(){
  const cv=document.getElementById('trailCanvas');if(!cv)return;
  const wrap=document.getElementById('mapWrap'),W=wrap.clientWidth,H=wrap.clientHeight;
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  const ctx=cv.getContext('2d');ctx.clearRect(0,0,W,H);
- if(world!=='land')return;
  const now=Date.now();ctx.lineWidth=1.6;ctx.lineCap='round';
  LAND.forEach(n=>{const t=trajOf(n);t.trail=t.trail.filter(q=>now-q[2]<2600);
   if(t.trail.length<2)return;
@@ -345,9 +341,6 @@ function drawTrails(){
    ctx.beginPath();ctx.moveTo(a[0]/100*W,a[1]/100*H);ctx.lineTo(b[0]/100*W,b[1]/100*H);ctx.stroke()}})}
 function tickDots(){if(document.hidden){trajLast=Date.now();return}
  const now=Date.now(),dt=Math.min(0.5,(now-trajLast)/1000);trajLast=now;
- if(world==='hell'){const t=now/1000;dotEls.forEach((d,i)=>{const x=+d.dataset.x||50,y=+d.dataset.y||50;
-   d.style.left=(x+Math.sin(t/7+i*1.7)*1.6)+'%';d.style.top=(y+Math.cos(t/9+i*2.3)*1.1)+'%'});
-  const chip=document.getElementById('trajChip');if(chip)chip.style.display='none';drawTrails();return}
  const h=gameNow().hour;
  LAND.forEach((n,i)=>{
   const t=trajOf(n);setDest(n,desiredFor(n,h));
@@ -379,7 +372,6 @@ function tickDots(){if(document.hidden){trajLast=Date.now();return}
     cc.textContent=arr+'/'+cs.length+'人已列班奉天殿'}}}}
 setInterval(tickDots,100);
 
-function setWorld(w){if(typeof court!=='undefined'&&court.on)endCourt();world=w;worldPill.textContent=w==='land'?'陆地 · 洪武都城':'地府 · 十殿';segLand.classList.toggle('on',w==='land');segHell.classList.toggle('on',w==='hell');map.src=w==='land'?'city.jpg':'city.jpg';map.style.filter=w==='hell'?'hue-rotate(90deg) brightness(.6)':'';dots();show(w==='land'?'court':'throne')}
 function toggleNight(){S.nightOverride=!night;save();clock();setTimeout(()=>{S.nightOverride=null;save();clock()},120000)}
 function P(h){panel.innerHTML='<button class=x onclick="panel.style.display=\'none\'">✕</button><div class=panelBody>'+h+'</div>';panel.style.display='flex';clock()}
 
@@ -410,7 +402,7 @@ function brainOf(n){
  if(!S.brains[n.name]){
   const h=k=>Math.round(25+hash(n.name+k)*70);
   const t=TRAIT0[n.name]||[h('amb'),h('loy'),h('gre'),h('cou'),h('wis'),h('kin')];
-  const goal=GOAL0[n.name]||(n.faction==='后宫'?'在后宫站稳，讨皇帝皇后欢心':n.kind==='commoner'?'营生兴旺，日子越过越好，少交点税':n.kind==='hell'?'王座赛登顶，全员膜拜':'升官保位，在派系里站稳脚跟');
+  const goal=GOAL0[n.name]||(n.faction==='后宫'?'在后宫站稳，讨皇帝皇后欢心':n.kind==='commoner'?'营生兴旺，日子越过越好，少交点税':'升官保位，在派系里站稳脚跟');
   const seed=n.name==='胡惟庸'?'锦衣卫在查我，账目要藏好':n.name==='朱棣'?'大哥是太子，我只能等封藩':'洪武开国，跟着陛下太子有前程';
   S.brains[n.name]={traits:{野心:t[0],忠诚:t[1],贪心:t[2],胆量:t[3],才智:t[4],仁心:t[5]},goal,goalProg:Math.round(hash(n.name+'g')*40),mem:[seed],rel:{'朱标（T）':n.kind==='commoner'?65:50},dialogue:[],act:'',actAt:0,decisions:0};
  }
@@ -472,7 +464,7 @@ function brainReply(n,msg,ctx){
  return core+tone}
 async function talkTo(name){
  const inp=document.getElementById('talkInput');const v=inp?inp.value.trim():'';if(!v)return;
- const n=LAND.find(x=>x.name===name)||{name,role:'地府成员',office:'地府',faction:'地府',kind:'hell',wallet:0,mood:60,jealousy:30};
+ const n=LAND.find(x=>x.name===name)||{name,role:'大明臣民',office:'都城',faction:'文臣',kind:'official',wallet:0,mood:60,jealousy:30};
  const b=brainOf(n);b.dialogue.push(['太子朱标',v],[name,'（沉吟…）']);b.dialogue=b.dialogue.slice(-12);
  save();showPerson(name);
  const reply=await askBrain(n,v,'talk');
@@ -505,9 +497,9 @@ function brainDecide(n){
  else{n.mood=Math.max(0,Math.min(100,n.mood+Math.round((Math.random()-.45)*8)));act='处理'+n.office+'事务，心情有起伏';chat=t.忠诚>85?'陛下太子圣明，臣等用心办差。':''}
  b.act=act;b.actAt=Date.now();b.decisions=(b.decisions||0)+1;brainRemember(n,'我决定：'+act);
  S.brainLog.unshift(`${n.name}自主决策：${act}`);S.brainLog=S.brainLog.slice(0,40);
- if(chat&&world==='land'&&Math.random()<.6)S.chat.push([n.name,chat]);
+ if(chat&&Math.random()<.6)S.chat.push([n.name,chat]);
  return act}
-function brainTick(){if(world!=='land')return;powerAuto();qinhuaiTick();if(typeof opsTick==='function')opsTick();const pool=LAND.filter(n=>!n.name.includes('朱标'));
+function brainTick(){powerAuto();qinhuaiTick();if(typeof opsTick==='function')opsTick();const pool=LAND.filter(n=>!n.name.includes('朱标'));
  for(let i=0;i<2;i++)brainDecide(pool[Math.floor(Math.random()*pool.length)]);save()}
 
 
@@ -652,7 +644,7 @@ const OFFICES=[
  {id:'jinyi',name:'锦衣卫镇抚司',img:'jinyi.jpg',head:'毛骧',staff:['胡惟庸'],desc:'查案缉拿，案卷密档。暗影卫不在此列，无人知晓。',fn:'去案卷',go:"show('jinyi')"},
  {id:'harem',name:'坤宁宫 · 后宫',img:'east.jpg',head:'马皇后',staff:['郭宁妃','赵贵妃'],desc:'皇后坐镇，后妃请安，夺嫡暗流。',fn:'去后宫',go:"show('harem')"}];
 let curScene={id:'court',who:'朱元璋',bubble:''};
-function personByName(name){return LAND.find(x=>x.name===name)||{name,role:'地府成员',office:'地府',faction:'地府',kind:'hell',wallet:0,mood:60,jealousy:30}}
+function personByName(name){return LAND.find(x=>x.name===name)||{name,role:'大明臣民',office:'都城',faction:'文臣',kind:'official',wallet:0,mood:60,jealousy:30}}
 function sceneHtml(img,title,people,bubble,speaking){
  const actors=people.filter(Boolean).slice(0,5).map(name=>{const n=personByName(name);
   return `<div class="actor${name===speaking?' speaking':''}" onclick="scenePick('${name}')"><div class="face">${portrait(n,name===speaking?54:44)}</div><div class="nm">${esc(name.replace('（T）',''))}</div></div>`}).join('');
@@ -724,13 +716,12 @@ function officeAct(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
  const r=o.act?o.act():'已办。';S.sys.unshift(o.name+'：'+r);curScene.bubble=`<b>${esc(o.head)}：</b>${esc(r)}`;save();clock();officePanel(id)}
 
 function showPerson(name){const n=LAND.find(x=>x.name===name);
- if(!n){const hn={name,role:'地府成员',office:'地府',faction:'地府',kind:'hell',wallet:0,mood:60,jealousy:30};P(`<div class="portrait">${portrait(hn,84)}</div><h2>${name}</h2><p>地府成员，王座赛参赛中。</p><div class="row"><span>正在干什么</span><b>在地府争王座积分</b></div>`+brainHtml(hn));return}
+ if(!n){P(`<h2>${esc(name)}</h2><p>名册里查无此人。</p>`);return}
  const act=activity(n),now=new Date();
  curScene={id:'person',who:n.name,bubble:''};const _off=OFFICES.find(o=>o.head===n.name||(o.staff||[]).includes(n.name));P(sceneHtml(_off?_off.img:(n.faction==='后宫'?'east.jpg':n.kind==='commoner'?'city.jpg':'yamen.jpg'),n.name+' · '+n.office,[n.name],`<b>${esc(n.name)}：</b>${esc(brainThink(n))}`,n.name)+`<div class="portrait"><img loading="lazy" decoding="async" src="${realPortrait(n)}" alt="${esc(n.name)}立绘"></div><h2>${n.name}</h2><div class="row"><span>🔴 实时状态</span><b>${act}</b></div><div class="row"><span>当前位置</span><b>${esc(trajPlace(n))}</b></div><div class="row"><span>更新时间</span><b>${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} 实时</b></div><div class="row"><span>身份</span><b>${n.role||''}</b></div><div class="row"><span>府邸衙门</span><b>${n.office||''}</b></div><div class="row"><span>称号</span><b>${n.title||'无'}</b></div><div class="row"><span>派系</span><b>${n.faction||''}</b></div><div class="row"><span>银两</span><b>${(n.wallet||0).toLocaleString()}两</b></div><div class="row"><span>心情/嫉妒</span><b>${n.mood} / ${n.jealousy}</b></div>${opsPersonHtml(n)}${summonBtn(n)}${powerHtml(n)}${brainHtml(n)}`)}
 
 const CHAT0=[["吴良","市井清清冷冷，盼太子免市税。"],["朱棣","燕王府部务繁忙，朝堂还算安稳。"],["涂节","遇见景川侯头顶金光，心里酸…"],["郭宁妃","国库274,900两，贪风未肃。"]];
 function show(k){
- if(world==='hell'&&['court','east','exam','jinyi','feast','honor','tour','fief','history','gate','war','market','harem','offices','power','ops'].includes(k)){P('<h2>这是陆地朝政</h2><p>地府只管十殿与王座赛，朝政请切回都城。</p><button onclick="setWorld(\'land\')">回都城</button>');return}
  if(k==='court')courtPanel();
  else if(k==='offices')officesPanel();
  else if(k==='power')powerPanel();
@@ -744,10 +735,9 @@ function show(k){
  else if(k==='fief')P(`<h2>藩王就藩</h2>${[["朱棣","燕藩·北平","未封王"],["朱樉","秦藩·西安","未登场"],["朱棡","晋藩·太原","未登场"]].map(x=>`<div class="row"><span>${x[0]} ${x[1]}</span><b>${x[2]}</b></div>`).join('')}<button onclick="act('锦衣卫暗查燕藩兵力疑心。')">暗查燕藩</button>`);
  else if(k==='history'){const ev=HISTORY[S.year]||'天下渐安，休养生息，史书续写新章（无后限）。';P(`<h2>历史推演 · 洪武${S.year}年</h2><p>${ev}</p><p>生死抉择节点到时先报太子拍板，逾时按史实。</p><button onclick="advanceYear()">推进一年</button>`)}
  else if(k==='gate')P(`<h2>宫禁报备</h2><p>出宫领牙牌、验牌合符、限时归宫销牌。后妃宫人默认不出宫。</p><div class="row"><span>牙牌状态</span><b>${S.gatePass?'已领牌 · 在外':'未领牌 · 在宫内'}</b></div><button onclick="doGate()">${S.gatePass?'归宫销牌':'报备领牌'}</button>`);
- else if(k==='roster')P(`<h2>${world==='land'?'陆地名册':'地府名册'}</h2>`+(world==='land'?LAND.map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${avatarByName(n.name)}${n.name}</span><b>${n.title||n.office||''}</b></div>`).join(''):HELL.map(n=>`<div class="row" onclick="showPerson('${n[0]}')"><span>${n[0]}</span><b>${n[1]} · ${n[2].toLocaleString()}冥币</b></div>`).join('')));
- else if(k==='throne'){if(!S.throneEnd){const e=new Date();e.setHours(18,17,0,0);S.throneEnd=e.getTime();save()}const left=S.throneEnd-Date.now();const daySeed=Math.floor(Date.now()/86400000);const board=HELL.map(n=>[n[0],Math.round(n[2]/28+hash(n[0]+daySeed)*420)]).sort((a,b)=>b[1]-a[1]);const st=left>0?`距结算还有${Math.floor(left/3600000)}小时${Math.floor(left%3600000/60000)}分`:'已结算：冠军'+board[0][0]+'分身镶王座、全员膜拜，王座令生杀令归冠军';P(`<h2>👑 地府王座争霸赛</h2><p>地府全员参赛，积分随差事膜拜真实累计。${st}。</p>${board.slice(0,10).map((x,i)=>`<div class="row"><span>${i===0?'👑 ':''}${i+1}. ${x[0]}</span><b>${x[1]}分</b></div>`).join('')}${left<=0?'<button onclick="S.throneEnd=Date.now()+5*3600000;save();show(\'throne\')">再开一届（5小时）</button>':''}`)}
+ else if(k==='roster')P(`<h2>大明名册</h2>`+LAND.map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${avatarByName(n.name)}${n.name}</span><b>${n.title||n.office||''}</b></div>`).join(''));
  else if(k==='rank'){const by=(f)=>[...LAND].sort((a,b)=>b[f]-a[f]).slice(0,5).map((n,i)=>`<div class="row"><span>${avatarByName(n.name)}${i+1}. ${n.name}</span><b>${n[f].toLocaleString()}</b></div>`).join('');P(`<h2>排行</h2><p>嫉妒榜</p>${by('jealousy')}<p>银两榜</p>${by('wallet')}`)}
- else if(k==='chat'||k==='officials'){const list=k==='chat'?CHAT0.concat(S.chat):[['胡惟庸','中书省账目，诸位莫要多问。'],['李善长','淮西老兄弟，要抱团。'],['刘伯温','浙东派只求自保。']].concat(S.offChat);P(`<h2>${k==='chat'?'世界聊天':'高官会议'}</h2><p style="font-size:12px;opacity:.75">${k==='chat'?'全员纯聊天':'仅殿王高官可进，普通员工看不到'}</p>`+'<div class=chatList id=chatList>'+list.map(m=>`<div class="msg">${avatarByName(m[0])}<b>${esc(m[0])}</b> ${esc(m[1])}</div>`).join('')+'</div>'+`<div class=compose><input id="ci" placeholder="你发言就是圣旨" onkeydown="if(event.key==='Enter')sendChat('${k}')"><button onclick="sendChat('${k}')">颁旨</button></div>`);requestAnimationFrame(()=>{const c=document.getElementById('chatList');if(c)c.scrollTop=c.scrollHeight})}
+ else if(k==='chat'||k==='officials'){const list=k==='chat'?CHAT0.concat(S.chat):[['胡惟庸','中书省账目，诸位莫要多问。'],['李善长','淮西老兄弟，要抱团。'],['刘伯温','浙东派只求自保。']].concat(S.offChat);P(`<h2>${k==='chat'?'世界聊天':'高官会议'}</h2><p style="font-size:12px;opacity:.75">${k==='chat'?'全员纯聊天':'仅高官可进，普通臣民看不到'}</p>`+'<div class=chatList id=chatList>'+list.map(m=>`<div class="msg">${avatarByName(m[0])}<b>${esc(m[0])}</b> ${esc(m[1])}</div>`).join('')+'</div>'+`<div class=compose><input id="ci" placeholder="你发言就是圣旨" onkeydown="if(event.key==='Enter')sendChat('${k}')"><button onclick="sendChat('${k}')">颁旨</button></div>`);requestAnimationFrame(()=>{const c=document.getElementById('chatList');if(c)c.scrollTop=c.scrollHeight})}
  else if(k==='war')warPanel();
  else if(k==='market')marketPanel();
  else if(k==='harem')haremPanel();
@@ -1001,11 +991,7 @@ function doTour(){if(S.done['tour'+S.year])return;if(act('巡游东市，百姓�
 function doGate(){S.gatePass=!S.gatePass;save();act(S.gatePass?'报备领牙牌成功，门卫验牌放行，限时归宫。':'归宫销牌，门卫合符无误。')}
 
 // ===== 六项：真大模型大脑 / 立绘 / 北伐 / 经济市井 / 后宫夺嫡 / 云存档 + 地图地标 =====
-function portrait(n,size=84){if(n.kind!=='hell')return `<img class="faceImg" src="${avatarSrc(n)}" alt="${esc(n.name)}" loading="lazy">`;const h=hash(n.name),female=n.faction==='后宫'||n.name==='马皇后'||/妃|娘|绣娘|老板娘/.test(n.role||'');
- const robe=n.name==='朱元璋'?'#c9973f':n.name.includes('朱标')?'#b8860b':female?'#a34a6b':n.faction==='淮西派'?'#7a1f1f':n.faction==='浙东派'?'#2e5e4e':n.kind==='commoner'?'#6b5a43':n.kind==='hell'?'#334':'#3a4a7a';
- const skin=['#f2c9a0','#e8b88a','#d9a06b'][Math.floor(h*3)],hat=female?'#2c1c0e':n.kind==='commoner'?'#5a4632':'#1a1208';
- const beard=!female&&h>.45&&n.kind!=='commoner';
- return `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><rect width="100" height="100" fill="#241708"/><circle cx="50" cy="38" r="17" fill="${skin}"/><path d="M18 100 Q22 66 50 62 Q78 66 82 100Z" fill="${robe}"/><path d="M38 64 L50 82 L62 64 L56 62 L50 72 L44 62Z" fill="#f5e9d0"/>${female?`<circle cx="50" cy="20" r="8" fill="${hat}"/><circle cx="62" cy="24" r="3" fill="#ffd700"/>`:`<rect x="31" y="16" width="38" height="9" rx="4" fill="${hat}"/><rect x="42" y="6" width="16" height="12" rx="3" fill="${hat}"/>`}<circle cx="43" cy="37" r="2" fill="#221"/><circle cx="57" cy="37" r="2" fill="#221"/><path d="M44 47 Q50 50 56 47" stroke="#8a4a3a" fill="none" stroke-width="2"/>${beard?'<path d="M40 50 Q50 72 60 50 Q55 58 50 58 Q45 58 40 50" fill="#333"/>':''}<text x="50" y="96" text-anchor="middle" font-size="11" fill="#ffe9b0">${esc(n.name.replace('（T）','').slice(0,4))}</text></svg>`}
+function portrait(n,size=84){return `<img class="faceImg" src="${avatarSrc(n)}" alt="${esc(n.name)}" loading="lazy">`}
 // --- 真大模型 ---
 function brainPanel(){const L=S.llm;P(`<h2>🤖 真大模型大脑</h2>
  <p style="font-size:12.5px;opacity:.85">默认走后台虚拟中转真模型，助手自己维护，T不用填地址不用管。人物按性格/记忆/关系/目标扮演；线路连不上自动换线，再不行回本地大脑并明说。朱元璋是皇帝，T是太子朱标。</p>
@@ -1090,7 +1076,7 @@ function qhAct(a){
  save();clock();qinhuaiPanel(curScene.id.startsWith('qh-')?curScene.id.slice(3):'yeshi')}
 let qhBusy=false;
 async function qinhuaiTick(){
- if(world!=='land'||qhBusy)return;
+ if(qhBusy)return;
  const h=gameNow().hour;
  // 热闹度随昼夜涨落：傍晚夜里最热闹
  const target=(h>=17&&h<22)?82:(h>=8&&h<17)?55:30;
@@ -1133,7 +1119,7 @@ async function qinhuaiTick(){
  qhBusy=true;
  try{
   const line=await askBrain(n,'你现在'+trajLabel(n)+'。刚发生：'+event+'。用一句话说说你此刻的心情或跟身边人说的话，古风短句。','秦淮生活');
-  if(line&&world==='land'){S.chat.push([n.name,line]);S.chat=S.chat.slice(-60);qhLog(n.name+'说：「'+line.slice(0,60)+'」')}
+  if(line){S.chat.push([n.name,line]);S.chat=S.chat.slice(-60);qhLog(n.name+'说：「'+line.slice(0,60)+'」')}
  }catch(e){}
  qhBusy=false;save()}
 // --- 经济市井 ---
