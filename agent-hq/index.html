@@ -78,7 +78,7 @@ S.war??={stage:0,troops:120000,grain:80,morale:72,intel:40,log:['洪武元年，
 S.eco??={tax:10,prices:{粮价:32,布价:18,盐价:26,茶价:41,铁价:55},shops:24,log:['东市西市开市，物价平稳。']};
 S.harem??={favor:{},support:{'朱标（T）':72,'朱棣':38,'朱樉':30,'朱棡':28},east:45,log:['马皇后坐镇坤宁宫，后宫安稳；东宫是正统。']};
 S.cloud??={url:'',token:'',last:''};S.prestige??=60;
-S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const save=()=>{S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);try{localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}};
+S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const save=()=>{S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);try{localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
 let world='land',night=(new Date().getHours()>=21||new Date().getHours()<5);document.body.classList.toggle('night',night);
 const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["throne","👑","王座赛"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏪","市井"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
@@ -629,8 +629,14 @@ function haremAct(a){const hm=S.harem;const log=t=>{hm.log.unshift('洪武'+S.ye
  else if(a==='spy'){const finds=['郭宁妃宫里有人给朱棣递话','李淑妃暗中结交淮西命妇','胡充妃抱怨恩宠不如郭惠妃','朱棣府里夜里有人练兵器'];const f=finds[Math.floor(Math.random()*finds.length)];log('暗查得报：'+f+'。（只报太子，不外泄）');S.sys.unshift('后宫暗流有动静，太子已掌握')}
  save();clock();show('harem')}
 // --- 云存档 ---
-function cloudPanel(){P(`<h2>☁️ 存档云同步</h2>
- <p style="font-size:12.5px;opacity:.85">换手机不丢：生成存档码复制到新手机导入，或导出文件。也可以填自己的云地址（WebDAV/接口）一键上传下载。</p>
+function syncCode(){if(!S.cloud.syncCode){S.cloud.syncCode='HQ'+Math.random().toString(36).slice(2,8).toUpperCase();save()}return S.cloud.syncCode}
+function cloudPanel(){P(`<h2>☁️ 虚拟云存档</h2>
+ <p style="font-size:12.5px;opacity:.85">不用填地址：记住你的同步码，换手机打开网页版输同一个码点恢复就行。平时自动上传。</p>
+ <div class="row"><span>我的同步码</span><b style="font-size:18px;letter-spacing:2px">${esc(syncCode())}</b></div>
+ <label>同步码（换手机时改成旧手机的码）</label><input id="syncCodeIn" value="${esc(syncCode())}" style="text-transform:uppercase">
+ <div class="quick"><button onclick="vUp(true)">☁️ 上传到虚拟云</button><button class="alt" onclick="vDown()">☁️ 从虚拟云恢复</button></div>
+ <div id="vMsg"></div>
+ <h3>备用：存档码 / 文件</h3>
  <div class="row"><span>当前存档</span><b>洪武${S.year}年 · 国库${S.treasury.toLocaleString()}两 ${S.cloud.last?'· 上次同步'+esc(S.cloud.last):''}</b></div>
  <div class="quick"><button onclick="makeCode()">生成存档码</button><button class="alt" onclick="downloadSave()">导出文件</button></div>
  <textarea id="saveCode" placeholder="存档码会出现在这里；导入时把存档码粘进来"></textarea>
@@ -650,6 +656,24 @@ function applySave(txt){const j=JSON.parse(txt);if(!j||typeof j!=='object'||j.tr
 function importCode(){try{applySave(decodeURIComponent(escape(atob(document.getElementById('saveCode').value.trim()))))}catch(e){document.getElementById('cloudMsg').innerHTML='<p>导入失败：存档码不对或粘贴不全。</p>'}}
 function downloadSave(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([savePayload()],{type:'application/json'}));a.download='hongwu-save.json';a.click()}
 function importFile(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{applySave(t)}catch(e){alert('文件不是有效存档')}})}
+const VAPI='https://aitv-site.vercel.app/api/save';
+let vTimer=null,vBusy=false,vSuppress=false;
+function vMsg(t){const e=document.getElementById('vMsg');if(e)e.innerHTML='<p>'+t+'</p>'}
+async function vUp(manual){const inp=document.getElementById('syncCodeIn');const code=((inp?inp.value:'')||syncCode()).trim().toUpperCase();if(code.length<4){vMsg('同步码至少4位。');return}
+ S.cloud.syncCode=code;if(vBusy)return;vBusy=true;
+ try{const r=await fetch(VAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,data:savePayload()})});
+ const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||('云端返回'+r.status));
+ S.cloud.last=new Date().toLocaleString();vSuppress=true;save();vSuppress=false;vMsg('✅ 已上传虚拟云：洪武'+S.year+'年，国库'+S.treasury.toLocaleString()+'两，同步码 '+esc(code)+'。换手机输这个码恢复。')}
+ catch(e){vMsg('上传失败：'+esc(e.message)+'。检查网络再试，存档还在本机没丢。')}
+ vBusy=false}
+async function vDown(){const inp=document.getElementById('syncCodeIn');const code=((inp?inp.value:'')||'').trim().toUpperCase();if(code.length<4){vMsg('先输同步码。');return}
+ try{const r=await fetch(VAPI+'?code='+encodeURIComponent(code));const j=await r.json().catch(()=>({}));
+ if(r.status===404){vMsg('这个同步码云端还没有存档，先在旧手机点上传。');return}
+ if(!r.ok||!j.data)throw new Error(j.error||('云端返回'+r.status));
+ const meta=JSON.parse(j.data);if(!confirm('云端存档：洪武'+meta.year+'年，国库'+Number(meta.treasury).toLocaleString()+'两，上传于'+new Date(j.ts).toLocaleString()+'。恢复会覆盖本机，确定？'))return;
+ S.cloud.syncCode=code;applySave(j.data);vMsg('✅ 已从虚拟云恢复，同步码 '+esc(code)+'。')}
+ catch(e){vMsg('恢复失败：'+esc(e.message))}}
+function vAuto(){if(vSuppress||!S.cloud||!S.cloud.syncCode)return;clearTimeout(vTimer);vTimer=setTimeout(()=>vUp(false),8000)}
 async function cloudUp(){S.cloud.url=cloudUrl.value.trim();S.cloud.token=cloudToken.value.trim();save();
  try{const r=await fetch(S.cloud.url,{method:'PUT',headers:{'Content-Type':'application/json',...(S.cloud.token?{Authorization:'Bearer '+S.cloud.token}:{})},body:savePayload()});
  if(!r.ok)throw new Error('云端返回'+r.status);S.cloud.last=new Date().toLocaleString();save();show('cloud')}
