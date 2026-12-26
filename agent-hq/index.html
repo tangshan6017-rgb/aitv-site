@@ -117,12 +117,12 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .officeCard img{height:110px}
 .route{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.route span{padding:4px 8px;border-radius:99px;background:#2c1c0e;border:1px solid #8a642866;font-size:12px}.route span.on{background:#7a1f1f;border-color:#ffd700;color:#ffe9a8}
 
-.courtScene{height:58dvh!important;min-height:400px}
-.courtScene>img{object-position:center 30%}
+.courtScene{height:88dvh!important;min-height:560px;border-radius:0;border:0;margin:-10px -10px 8px}
+.courtScene>img{object-position:center 42%}
 .courtTags{position:absolute;inset:0;z-index:4;pointer-events:none}
-.courtTag{position:absolute;transform:translate(-50%,-50%);background:rgba(20,10,2,.82);border:1px solid #c9973f;border-radius:8px;color:#ffe9b0;font-size:10px;line-height:1.25;padding:2px 6px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer}
-.courtTag b{display:block;font-size:11px;color:#fff}
-.courtDialogueBox{position:absolute;left:8px;bottom:64px;z-index:7;width:min(58%,300px);background:rgba(26,14,4,.94);border:1.5px solid #c9973f;border-radius:14px;padding:9px 11px;box-shadow:0 6px 20px #000c;font-size:12.5px;line-height:1.45;max-height:15dvh;overflow:auto}
+.courtTag{position:absolute;transform:translate(-50%,-50%);background:rgba(20,10,2,.78);border:1px solid #c9973f99;border-radius:7px;color:#ffe9b0;font-size:9px;line-height:1.2;padding:1px 5px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer}
+.courtTag b{display:block;font-size:10px;color:#fff}
+.courtDialogueBox{position:absolute;left:8px;bottom:64px;z-index:7;width:min(46%,240px);background:rgba(26,14,4,.94);border:1.5px solid #c9973f;border-radius:14px;padding:9px 11px;box-shadow:0 6px 20px #000c;font-size:11.5px;line-height:1.4;max-height:13dvh;overflow:auto}
 .courtDialogueBox .ev{padding:4px 0;border-bottom:1px solid #ffffff14}
 .courtFuncs{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;gap:5px;padding:7px;background:linear-gradient(transparent,rgba(8,4,0,.94) 30%)}
 .courtFuncs button{flex:1;min-height:46px;border-radius:12px;font-size:12px;padding:4px 1px}
@@ -475,7 +475,7 @@ function sceneHtml(img,title,people,bubble,speaking){
 
 
 function courtOverlayHtml(speaking,bubble){
- const tags=[['胡惟庸','中书丞相',18,52],['李善长','韩国公',14,63],['刘伯温','诚意伯',24,44],['宋濂','通政使',30,58],['詹同','吏部尚书',20,74],['杨思义','户部尚书',32,70],['徐达','魏国公',82,52],['常遇春','鄂国公',86,63],['陈宁','左都御史',76,44],['毛骧','锦衣卫指挥使',70,58],['单安仁','兵部尚书',80,74],['吴琳','刑部尚书',68,70]];
+ const tags=[['胡惟庸','中书丞相',22,54],['李善长','韩国公',17,62],['刘伯温','诚意伯',28,48],['宋濂','通政使',33,57],['詹同','吏部尚书',15,72],['杨思义','户部尚书',30,68],['陶安','礼部尚书',20,80],['汪广洋','工部尚书',36,76],['汤和','信国公',12,54],['邓愈','卫国公',38,63],['冯胜','宋国公',25,84],['李文忠','曹国公',40,52],['徐达','魏国公',78,54],['常遇春','鄂国公',83,62],['陈宁','左都御史',72,48],['毛骧','锦衣卫指挥使',67,57],['单安仁','兵部尚书',85,72],['吴琳','刑部尚书',70,68],['蓝玉','凉国公',80,80],['傅友德','颍国公',64,76],['沐英','西平侯',88,54],['郭英','武定侯',62,63],['耿炳文','长兴侯',75,84],['杨宪','中书左丞',60,52]];
  return `<div class="courtTags">${tags.map(t=>`<div class="courtTag" style="left:${t[2]}%;top:${t[3]}%" onclick="scenePick('${t[0]}')">${t[1]}<b>${t[0]}</b></div>`).join('')}</div>
  <div class="courtDialogueBox" id="courtDialogue">${bubble?`<div class="ev">${bubble}</div>`:''}</div>
  <div class="courtFuncs"><button onclick="startCourt()">📜 批阅奏折</button><button class="alt" onclick="document.getElementById('sceneInput')?.focus()">💬 朝堂问答</button><button class="alt" onclick="show('power')">⚖️ 赏罚百官</button><button class="alt" onclick="show('east')">🏯 东宫</button><button class="alt" onclick="endCourt()">退朝</button></div>`}
