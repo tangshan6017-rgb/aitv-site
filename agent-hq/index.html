@@ -95,10 +95,10 @@ S.war??={stage:0,troops:120000,grain:80,morale:72,intel:40,log:['洪武元年，
 S.eco??={tax:10,prices:{粮价:32,布价:18,盐价:26,茶价:41,铁价:55},shops:24,log:['东市西市开市，物价平稳。']};
 S.harem??={favor:{},support:{'朱标（T）':72,'朱棣':38,'朱樉':30,'朱棡':28},east:45,log:['马皇后坐镇坤宁宫，后宫安稳；东宫是正统。']};
 S.cloud??={url:'',token:'',last:''};S.prestige??=60;
-S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const save=()=>{S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);try{localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
+S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const save=()=>{S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
 let world='land',night=(new Date().getHours()>=21||new Date().getHours()<5);document.body.classList.toggle('night',night);
-const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["offices","🏢","衙门"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["throne","👑","王座赛"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏪","市井"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
+const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["offices","🏢","衙门"],["power","⚖️","实权"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["throne","👑","王座赛"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏪","市井"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
 iconsL.innerHTML=FEATURES.slice(0,10).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
 iconsR.innerHTML=FEATURES.slice(10).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
 // 游戏时间：真实1分钟=洪武1天，365天=1年≈6小时；时辰昼夜跟转
@@ -275,8 +275,133 @@ function brainDecide(n){
  S.brainLog.unshift(`${n.name}自主决策：${act}`);S.brainLog=S.brainLog.slice(0,40);
  if(chat&&world==='land'&&Math.random()<.6)S.chat.push([n.name,chat]);
  return act}
-function brainTick(){if(world!=='land')return;const pool=LAND.filter(n=>!n.name.includes('朱标'));
+function brainTick(){if(world!=='land')return;powerAuto();const pool=LAND.filter(n=>!n.name.includes('朱标'));
  for(let i=0;i<2;i++)brainDecide(pool[Math.floor(Math.random()*pool.length)]);save()}
+
+
+// ===== 各职位实权：自主行使（不用等点）· 调钱调人批文弹劾 · 皇帝太子制衡 =====
+const POWERS={
+ '胡惟庸':{post:'中书省丞相',rank:95,quota:3,cap:6000,acts:[['doc','批六部奏请'],['people','安插亲信调人'],['money','调拨中书经费']]},
+ '杨宪':{post:'中书省左丞',rank:82,quota:2,cap:3000,acts:[['doc','协批政务文书'],['impeach','弹劾淮西官员']]},
+ '詹同':{post:'吏部尚书',rank:85,quota:2,cap:2500,acts:[['people','铨选补官调人'],['doc','批官员考核文书']]},
+ '杨思义':{post:'户部尚书',rank:88,quota:2,cap:6000,acts:[['money','调钱拨款/追税'],['doc','批赋税文书']]},
+ '陶安':{post:'礼部尚书',rank:80,quota:2,cap:2500,acts:[['doc','批科举礼制'],['people','选派学官']]},
+ '单安仁':{post:'兵部尚书',rank:84,quota:2,cap:4000,acts:[['military','调兵粮卫所'],['people','调卫所军官']]},
+ '吴琳':{post:'刑部尚书',rank:83,quota:2,cap:3000,acts:[['trial','审贪案罚银'],['doc','批刑狱文书']]},
+ '汪广洋':{post:'工部尚书',rank:81,quota:2,cap:4500,acts:[['works','调钱营造'],['people','征调工匠民夫']]},
+ '陈宁':{post:'都察院左都御史',rank:89,quota:2,cap:3000,acts:[['impeach','弹劾贪官'],['doc','批监察奏本']]},
+ '涂节':{post:'御史中丞',rank:78,quota:2,cap:2000,acts:[['impeach','弹劾官员']]},
+ '章溢':{post:'御史中丞',rank:78,quota:2,cap:2000,acts:[['impeach','弹劾勋贵侵田']]},
+ '毛骧':{post:'锦衣卫指挥使',rank:87,quota:2,cap:3000,acts:[['arrest','缉拿暗查'],['money','查抄小贪入国库']]},
+ '宋濂':{post:'通政使·翰林学士承旨',rank:79,quota:2,cap:1500,acts:[['doc','封驳/转呈奏章'],['people','举荐读书人']]},
+ '刘三吾':{post:'翰林学士',rank:74,quota:1,cap:1200,acts:[['doc','拟诏修史']]},
+ '徐达':{post:'魏国公·大将军',rank:90,quota:2,cap:5000,acts:[['military','调边军布防'],['people','调将领防区']]},
+ '李善长':{post:'韩国公·淮西领袖',rank:86,quota:1,cap:3000,acts:[['people','保举淮西功臣'],['doc','参议朝政文书']]}
+};
+function ensurePower(){S.power??={};const P=S.power;P.log??=[];P.docs??=[];P.influence??={};P.checks??={};P.used??={};P.suspended??={};P.checkedDay??={};
+ Object.keys(POWERS).forEach(n=>{P.influence[n]??=POWERS[n].rank-25;P.checks[n]??=0});return P}
+function powerDay(){return S.year*365+(S.day||0)}
+function powerUsed(name){const P=ensurePower();const k=name+'@'+powerDay();return P.used[k]||0}
+function powerLog(t){const P=ensurePower();P.log.unshift('洪武'+S.year+'年 '+t);P.log=P.log.slice(0,50)}
+function pickTarget(n,mode){const pool=LAND.filter(x=>x.name!==n.name&&!x.name.includes('朱标')&&x.name!=='朱元璋'&&x.name!=='马皇后'&&x.faction!=='后宫');
+ if(mode==='ally'){const a=pool.filter(x=>x.faction===n.faction&&x.kind!=='commoner');return a[Math.floor(Math.random()*a.length)]||pool[0]}
+ if(mode==='greedy'){const a=pool.filter(x=>brainOf(x).traits.贪心>=55&&x.kind!=='commoner').sort((a,b)=>brainOf(b).traits.贪心-brainOf(a).traits.贪心);return a[Math.floor(Math.random()*Math.min(4,a.length))]||pool[0]}
+ const a=pool.filter(x=>x.kind!=='commoner'&&relOf(n,x.name)<45);return a[Math.floor(Math.random()*a.length)]||pool[0]}
+function powerAct(name,kind,auto){
+ const n=LAND.find(x=>x.name===name),pw=POWERS[name];if(!n||!pw)return '无此实权职位。';
+ const P=ensurePower();kind=kind||pw.acts[Math.floor(Math.random()*pw.acts.length)][0];
+ const label=(pw.acts.find(a=>a[0]===kind)||[kind,kind])[1];
+ if((P.suspended[name]||0)>=powerDay())return name+'实权被制衡停职中，今日不能行使。';
+ if(powerUsed(name)>=pw.quota)return name+'今日实权额度已用完（'+pw.quota+'次/游戏日），明日再办。';
+ const t=brainOf(n).traits;let txt='',amt=0;
+ const spend=(a)=>{a=Math.min(a,pw.cap);if(S.treasury<a)return 0;S.treasury-=a;return a};
+ if(kind==='money'){
+   if(name==='杨思义'&&Math.random()<.55){amt=1800+Math.round(Math.random()*2200);S.treasury+=amt;txt='户部追缴欠税、盘点盐引，国库+'+amt.toLocaleString()+'两'}
+   else if(name==='毛骧'){const v=pickTarget(n,'greedy');amt=Math.min(pw.cap,Math.max(300,Math.round(v.wallet*.12)));v.wallet-=amt;S.treasury+=amt;v.mood=Math.max(0,v.mood-6);txt='锦衣卫查抄'+v.name+'一笔小贪，赃银'+amt.toLocaleString()+'两入国库'}
+   else{amt=spend(1200+Math.round(Math.random()*pw.cap*.6));if(!amt)return '国库不足，'+name+'调不了钱。';
+     const skim=t.贪心>=65?Math.round(amt*.15):0;n.wallet+=skim;txt=name+'以'+pw.post+'实权调拨国库'+amt.toLocaleString()+'两办'+(name==='胡惟庸'?'中书省政务':name==='汪广洋'?'营造工程':'本部事务')+(skim?'（暗中截留'+skim+'两落私囊）':'，账目留档')}
+ }else if(kind==='people'){
+   const a=pickTarget(n,'ally'),r=pickTarget(n,'rival');
+   brainOf(n).rel[a.name]=Math.min(100,relOf(n,a.name)+6);brainOf(a).rel[name]=Math.min(100,relOf(a,name)+5);
+   a.mood=Math.min(100,a.mood+4);if(r)r.jealousy=Math.min(100,r.jealousy+3);
+   brainRemember(a,name+'用实权提拔调动了我');S.prestige=Math.min(100,S.prestige+1);
+   txt=name+'行'+pw.post+'调人权：提拔调动'+a.name+'到要害位置'+(r?'，'+r.name+'被晾在一边心生嫉妒':'');
+ }else if(kind==='doc'){
+   const titles={胡惟庸:'六部奏请批红',杨宪:'中书协批文书',詹同:'官员考核文书',杨思义:'赋税减免文书',陶安:'科举礼制文书',吴琳:'刑狱复核文书',陈宁:'监察奏本',宋濂:'奏章封驳/转呈',刘三吾:'拟诏文稿',李善长:'参议朝政文书'};
+   const blocked=name!=='宋濂'&&Math.random()<.12;
+   P.docs.unshift({from:name,title:titles[name]||label,status:blocked?'被通政使宋濂封驳':'已批行生效',year:S.year});
+   if(blocked){P.influence.宋濂=Math.min(100,(P.influence.宋濂||54)+2);txt=name+'批的「'+(titles[name]||label)+'」被通政使宋濂封驳，退回重拟——批文权也不是一言堂'}
+   else{amt=spend(600+Math.round(Math.random()*1800));S.prestige=Math.min(100,S.prestige+1);
+     txt=name+'以'+pw.post+'批文权批行「'+(titles[name]||label)+'」，已生效执行'+(amt?'，国库拨'+amt.toLocaleString()+'两':'')}
+ }else if(kind==='impeach'){
+   const v=name==='陈宁'&&Math.random()<.5?LAND.find(x=>x.name==='汪广洋'):pickTarget(n,'greedy');
+   const fine=Math.min(pw.cap,Math.max(400,Math.round(v.wallet*.15)));v.wallet-=fine;S.treasury+=fine;
+   P.influence[v.name]=Math.max(0,(P.influence[v.name]||40)-8);v.mood=Math.max(0,v.mood-8);v.jealousy=Math.min(100,v.jealousy+4);
+   if(v.name==='胡惟庸')S.evidence=Math.min(100,S.evidence+4);
+   brainRemember(v,name+'弹劾了我，罚银'+fine+'两');
+   txt=name+'行弹劾权参劾'+v.name+'贪墨，罚银'+fine.toLocaleString()+'两入国库，'+v.name+'权势-8'+(v.name==='胡惟庸'?'，胡案证据+4':'');
+ }else if(kind==='arrest'){
+   S.evidence=Math.min(100,S.evidence+3);S.strife=Math.min(100,S.strife+1);
+   txt='毛骧行锦衣卫缉拿权：夜捕胡府递话者审讯，胡案证据+3，内纷争+1';
+ }else if(kind==='military'){
+   amt=spend(1500+Math.round(Math.random()*2500));S.war.grain=Math.min(100,S.war.grain+6);S.war.morale=Math.min(100,S.war.morale+3);
+   txt=name+'行调兵权：调卫所兵马粮草赴边，北伐粮草+6、士气+3'+(amt?'，国库拨'+amt.toLocaleString()+'两':'（国库紧，只调存粮）');
+ }else if(kind==='trial'){
+   const v=pickTarget(n,'greedy');const fine=Math.min(pw.cap,Math.max(400,Math.round(v.wallet*.12)));
+   v.wallet-=fine;S.treasury+=fine;S.evidence=Math.min(100,S.evidence+2);v.mood=Math.max(0,v.mood-6);
+   txt='吴琳行刑部审案权：严审'+v.name+'贪案，罚银'+fine.toLocaleString()+'两入国库，胡案证据+2';
+ }else if(kind==='works'){
+   amt=spend(2000+Math.round(Math.random()*2500));if(!amt)return '国库不足，工部营造停工。';
+   S.eco.shops+=1;const skim=t.贪心>=60?Math.round(amt*.12):0;n.wallet+=skim;
+   txt='汪广洋行工部营造权：修码头城墙，国库-'+amt.toLocaleString()+'两，商铺+1'+(skim?'（工程款截留'+skim+'两）':'');
+ }else txt=name+'行使'+label;
+ const k=name+'@'+powerDay();P.used[k]=(P.used[k]||0)+1;
+ P.influence[name]=Math.min(100,(P.influence[name]||pw.rank-25)+3);
+ const b=brainOf(n);b.act='行使实权：'+label;b.actAt=Date.now();b.decisions=(b.decisions||0)+1;brainRemember(n,'我行使实权：'+txt);
+ powerLog((auto?'【自主】':'【太子过问】')+txt);S.sys.unshift('⚖️实权 '+(auto?'自主行使：':'')+txt);
+ // 皇帝制衡：权势过盛朱元璋自动朱批压制
+ if(P.influence[name]>=85&&(P.checks[name]||0)<3){P.checks[name]++;P.influence[name]-=25;P.suspended[name]=powerDay();
+   const ct='朱元璋朱批制衡'+name+'：权势过盛，停其今日实权、申斥其党羽，权势-25（制衡'+P.checks[name]+'/3）';
+   powerLog(ct);S.sys.unshift('👑 '+ct);brainRemember(n,'陛下朱批制衡了我，今日实权被停');txt+='。'+ct}
+ else if(P.influence[name]>=75)txt+='。（权势已盛，东宫太子可制衡，皇帝也在盯着）';
+ save();clock();return txt}
+function powerAuto(){const P=ensurePower();
+ // 权势每日自然回落，防无限膨胀
+ if(P.decayDay!==powerDay()){P.decayDay=powerDay();Object.keys(P.influence).forEach(n=>P.influence[n]=Math.max(20,P.influence[n]-2))}
+ const names=Object.keys(POWERS).filter(n=>(P.suspended[n]||0)<powerDay()&&powerUsed(n)<POWERS[n].quota);
+ for(let i=0;i<2&&names.length;i++){const n=names.splice(Math.floor(Math.random()*names.length),1)[0];powerAct(n,null,true)}}
+function checkPower(name,who){const P=ensurePower(),n=LAND.find(x=>x.name===name);if(!n||!POWERS[name])return;
+ const k=who+name+'@'+powerDay();if(who!=='release'&&P.checkedDay[k]){P2(name,'今日已制衡过，明日再压。');return}
+ let txt='';
+ if(who==='taizi'){P.checkedDay[k]=1;P.checks[name]=Math.min(3,(P.checks[name]||0)+1);P.influence[name]=Math.max(0,P.influence[name]-15);P.suspended[name]=powerDay();
+   brainOf(n).rel['朱标（T）']=Math.max(0,(brainOf(n).rel['朱标（T）']??50)-6);n.mood=Math.max(0,n.mood-5);
+   txt='太子朱标监国制衡'+name+'：收其今日实权、查其文书账目，权势-15（制衡'+P.checks[name]+'/3）'}
+ else if(who==='emperor'){P.checkedDay[k]=1;P.checks[name]=Math.min(3,(P.checks[name]||0)+1);P.influence[name]=Math.max(0,P.influence[name]-25);P.suspended[name]=powerDay()+1;
+   n.mood=Math.max(0,n.mood-10);txt='请皇帝朱元璋朱批制衡'+name+'：停实权两日、锦衣卫暗查其党羽，权势-25（制衡'+P.checks[name]+'/3）'}
+ else{P.suspended[name]=0;P.checks[name]=Math.max(0,(P.checks[name]||0)-1);txt='解除对'+name+'的制衡，恢复其实权'}
+ powerLog(txt);S.sys.unshift('⚖️ '+txt);brainRemember(n,txt);save();clock();P2(name,txt)}
+function P2(name,txt){powerPanel();const el=document.getElementById('powerMsg');if(el)el.innerHTML='<p><b>'+esc(txt)+'</b></p>'}
+function powerHtml(n){const pw=POWERS[n.name];if(!pw)return '';const P=ensurePower();
+ const inf=P.influence[n.name]||0,sus=(P.suspended[n.name]||0)>=powerDay();
+ return `<hr style="border-color:#ffd70055;margin:12px 0"><h2>⚖️ 实权 · ${esc(pw.post)}</h2>
+ <div class="row"><span>权势</span><b>${inf}/100${inf>=75?' · 过盛，皇帝太子盯着':''}</b></div>
+ <div class="row"><span>今日额度</span><b>${powerUsed(n.name)}/${pw.quota}次 · 单笔上限${pw.cap.toLocaleString()}两${sus?' · 已被制衡停权':''}</b></div>
+ <div class="row"><span>被制衡</span><b>${P.checks[n.name]||0}/3次</b></div>
+ <div class="quick">${pw.acts.map(a=>`<button onclick="powerManual('${n.name}','${a[0]}')">${a[1]}</button>`).join('')}
+ <button class="alt" onclick="checkPower('${n.name}','taizi')">太子制衡</button>
+ <button class="alt" onclick="checkPower('${n.name}','emperor')">请皇帝朱批</button>
+ ${sus?`<button class="alt" onclick="checkPower('${n.name}','release')">解除制衡</button>`:''}</div>
+ <p style="font-size:11.5px;opacity:.75">实权他自己会自主行使（每40秒朝野轮转，不用等你点）；你点是过问催办。调钱真动国库、调人真动关系、批文真生效、弹劾真罚银降权。</p>`}
+function powerManual(name,kind){const t=powerAct(name,kind,false);powerPanel();const el=document.getElementById('powerMsg');if(el)el.innerHTML='<p><b>'+esc(t)+'</b></p>'}
+function powerPanel(){const PW=ensurePower();
+ const rows=Object.keys(POWERS).sort((a,b)=>(PW.influence[b]||0)-(PW.influence[a]||0)).map(name=>{const pw=POWERS[name],inf=PW.influence[name]||0,sus=(PW.suspended[name]||0)>=powerDay();
+  return `<div class="row"><span><b onclick="showPerson('${name}')">${name}</b> ${esc(pw.post)}<br><small>${pw.acts.map(a=>a[1]).join(' · ')}｜今日${powerUsed(name)}/${pw.quota}${sus?'｜⛔停权中':''}</small></span><b>权势${inf}</b></div>
+  <div class="quick"><button onclick="powerManual('${name}')">催他行使实权</button><button class="alt" onclick="checkPower('${name}','taizi')">太子制衡</button><button class="alt" onclick="checkPower('${name}','emperor')">请皇帝朱批</button>${sus?`<button class="alt" onclick="checkPower('${name}','release')">解除</button>`:''}</div>`}).join('');
+ P(`<h2>⚖️ 各职位实权 · 自主行使</h2><div id="powerMsg"></div>
+ <p style="font-size:12.5px;opacity:.9">丞相六部尚书都御史锦衣卫指挥使等都有真权限：<b>调钱真动国库、调人真动关系嫉妒、批文真生效（通政使可封驳）、弹劾真罚银降权、缉拿真涨证据</b>。他们每40秒自己轮转行使，不用等你点；权势涨太高皇帝自动朱批制衡，你太子监国也可随时制衡。</p>
+ ${rows}
+ <h2>📜 批文记录</h2>${PW.docs.length?PW.docs.slice(0,8).map(d=>`<div class="msg">洪武${d.year}年 ${esc(d.from)}「${esc(d.title)}」— ${esc(d.status)}</div>`).join(''):'<p>暂无批文，等他们自主批。</p>'}
+ <h2>⚖️ 实权动态</h2>${PW.log.length?PW.log.slice(0,15).map(x=>`<div class="msg">${esc(x)}</div>`).join(''):'<p>暂无动态，40秒内他们会自己行使。</p>'}`)}
 
 
 // ===== 场景贴图：上朝/东宫/各大办公单开场景，人物在场景里对话 =====
@@ -332,7 +457,7 @@ function officePanel(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
  <div class="row"><span>坐镇</span><b>${esc(o.head)} · ${esc(head.role||'')}</b></div>
  <div class="row"><span>正在干什么</span><b>${esc(activity(head))}</b></div>
  <div class="quick"><button onclick="officeAct('${o.id}')">${esc(o.fn)}</button><button class="alt" onclick="showPerson('${o.head}')">看${esc(o.head)}档案</button><button class="alt" onclick="officesPanel()">← 全部衙门</button></div>
- ${sceneTalkHtml('在'+o.name+'跟'+curScene.who+'说话…')}`)}
+ ${powerHtml(head)}${sceneTalkHtml('在'+o.name+'跟'+curScene.who+'说话…')}`)}
 function officeAct(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
  if(o.go){eval(o.go);return}
  const r=o.act?o.act():'已办。';S.sys.unshift(o.name+'：'+r);curScene.bubble=`<b>${esc(o.head)}：</b>${esc(r)}`;save();clock();officePanel(id)}
@@ -340,13 +465,14 @@ function officeAct(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
 function showPerson(name){const n=LAND.find(x=>x.name===name);
  if(!n){const hn={name,role:'地府成员',office:'地府',faction:'地府',kind:'hell',wallet:0,mood:60,jealousy:30};P(`<div class="portrait">${portrait(hn,84)}</div><h2>${name}</h2><p>地府成员，王座赛参赛中。</p><div class="row"><span>正在干什么</span><b>在地府争王座积分</b></div>`+brainHtml(hn));return}
  const act=activity(n),now=new Date();
- curScene={id:'person',who:n.name,bubble:''};const _off=OFFICES.find(o=>o.head===n.name||(o.staff||[]).includes(n.name));P(sceneHtml(_off?_off.img:(n.faction==='后宫'?'east.jpg':n.kind==='commoner'?'city.jpg':'yamen.jpg'),n.name+' · '+n.office,[n.name],`<b>${esc(n.name)}：</b>${esc(brainThink(n))}`,n.name)+`<h2>${n.name}</h2><div class="row"><span>🔴 实时状态</span><b>${act}</b></div><div class="row"><span>当前位置</span><b>${n.office} · ${n.scope}</b></div><div class="row"><span>更新时间</span><b>${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} 实时</b></div><div class="row"><span>身份</span><b>${n.role||''}</b></div><div class="row"><span>府邸衙门</span><b>${n.office||''}</b></div><div class="row"><span>称号</span><b>${n.title||'无'}</b></div><div class="row"><span>派系</span><b>${n.faction||''}</b></div><div class="row"><span>银两</span><b>${(n.wallet||0).toLocaleString()}两</b></div><div class="row"><span>心情/嫉妒</span><b>${n.mood} / ${n.jealousy}</b></div>${summonBtn(n)}${brainHtml(n)}`)}
+ curScene={id:'person',who:n.name,bubble:''};const _off=OFFICES.find(o=>o.head===n.name||(o.staff||[]).includes(n.name));P(sceneHtml(_off?_off.img:(n.faction==='后宫'?'east.jpg':n.kind==='commoner'?'city.jpg':'yamen.jpg'),n.name+' · '+n.office,[n.name],`<b>${esc(n.name)}：</b>${esc(brainThink(n))}`,n.name)+`<h2>${n.name}</h2><div class="row"><span>🔴 实时状态</span><b>${act}</b></div><div class="row"><span>当前位置</span><b>${n.office} · ${n.scope}</b></div><div class="row"><span>更新时间</span><b>${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} 实时</b></div><div class="row"><span>身份</span><b>${n.role||''}</b></div><div class="row"><span>府邸衙门</span><b>${n.office||''}</b></div><div class="row"><span>称号</span><b>${n.title||'无'}</b></div><div class="row"><span>派系</span><b>${n.faction||''}</b></div><div class="row"><span>银两</span><b>${(n.wallet||0).toLocaleString()}两</b></div><div class="row"><span>心情/嫉妒</span><b>${n.mood} / ${n.jealousy}</b></div>${summonBtn(n)}${powerHtml(n)}${brainHtml(n)}`)}
 
 const CHAT0=[["吴良","市井清清冷冷，盼太子免市税。"],["朱棣","燕王府部务繁忙，朝堂还算安稳。"],["涂节","遇见景川侯头顶金光，心里酸…"],["郭宁妃","国库274,900两，贪风未肃。"]];
 function show(k){
- if(world==='hell'&&['court','east','exam','jinyi','feast','honor','tour','fief','history','gate','war','market','harem','offices'].includes(k)){P('<h2>这是陆地朝政</h2><p>地府只管十殿与王座赛，朝政请切回都城。</p><button onclick="setWorld(\'land\')">回都城</button>');return}
+ if(world==='hell'&&['court','east','exam','jinyi','feast','honor','tour','fief','history','gate','war','market','harem','offices','power'].includes(k)){P('<h2>这是陆地朝政</h2><p>地府只管十殿与王座赛，朝政请切回都城。</p><button onclick="setWorld(\'land\')">回都城</button>');return}
  if(k==='court')courtPanel();
  else if(k==='offices')officesPanel();
+ else if(k==='power')powerPanel();
  else if(k==='east')eastPanel();
  else if(k==='exam')P(`<h2>科举大考 · 洪武${S.year}年</h2><p>${S.done['exam'+S.year]?'本科已放榜：状元'+(S.scholar||'')+'已入朝班，明年再考。':'太子出题，九名举子答卷，钦点状元入朝班。'}</p>${S.done['exam'+S.year]?'':'<button onclick="doExam()">开考放榜</button>'}`);
  else if(k==='jinyi')jinyiPanel();
