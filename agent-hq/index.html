@@ -63,7 +63,7 @@ progress{width:100%}.hide{display:none}
 .fnGrid small{display:block;font-size:9px;opacity:.85;margin-top:2px}
 textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;font-size:13px}
 .bar2{height:9px;background:#0008;border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,#c9973f,#ffd700)}
-.danmaku{position:absolute;top:0;right:0;width:58%;height:46%;overflow:hidden;pointer-events:none;z-index:3}.dm{position:absolute;right:-60%;white-space:nowrap;background:#000a;color:#ffe9b0;border:1px solid #c9973f66;border-radius:99px;padding:3px 10px;font-size:12.5px;animation:dmFly linear forwards}.dm.thought{color:#bfe3ff;font-style:italic}.dm.zhu{color:#ff9a9a;font-weight:700}@keyframes dmFly{to{transform:translateX(-260vw)}}
+.danmaku{position:absolute;top:34px;right:0;width:72%;height:42%;overflow:hidden;pointer-events:none;z-index:6}.dm{position:absolute;left:102%;white-space:nowrap;background:rgba(0,0,0,.72);color:#ffe9b0;border:1px solid #c9973f99;border-radius:99px;padding:4px 11px;font-size:12.5px;animation:dmFly linear forwards;text-shadow:0 1px 2px #000}.dm.thought{color:#bfe3ff;font-style:italic}.dm.zhu{color:#ff9a9a;font-weight:700}@keyframes dmFly{to{transform:translateX(calc(-100% - 78vw))}}.dmLabel{position:absolute;top:8px;right:10px;z-index:7;background:rgba(0,0,0,.65);color:#bfe3ff;border:1px solid #7fb7d988;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}.courtDialogue{position:absolute;left:8px;bottom:92px;width:min(68%,430px);max-height:38%;overflow:auto;z-index:6;background:rgba(10,5,0,.78);border:1px solid #c9973f99;border-radius:14px;padding:7px 10px;backdrop-filter:blur(3px)}.courtDialogue .cdTitle{color:#ffd97a;font-size:12px;font-weight:700;margin-bottom:3px}.courtDialogue .ev{font-size:12.5px;padding:5px 0}
 .scene{position:relative;border:1px solid #c9973f;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#120b04}
 .scene>img{width:100%;height:196px;object-fit:cover;display:block}
 .scene .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(10,5,0,.88))}
@@ -450,7 +450,7 @@ function sceneHtml(img,title,people,bubble,speaking){
  const actors=people.filter(Boolean).slice(0,5).map(name=>{const n=personByName(name);
   return `<div class="actor${name===speaking?' speaking':''}" onclick="scenePick('${name}')"><div class="face">${portrait(n,name===speaking?54:44)}</div><div class="nm">${esc(name.replace('（T）',''))}</div></div>`}).join('');
  return `<div class="scene"><img src="${img}" alt="${esc(title)}"><div class="shade"></div><div class="sceneTitle">${esc(title)}</div>
- ${bubble?`<div class="bubble">${bubble}</div>`:''}${title.includes('上朝')?'<div class="danmaku" id="danmaku"></div>':''}<div class="actors">${actors}</div></div>`}
+ ${title.includes('上朝')?'<div class="dmLabel">💭 内心戏弹幕</div><div class="danmaku" id="danmaku"></div><div class="courtDialogue" id="courtDialogue"><div class="cdTitle">💬 群臣对话</div></div>':(bubble?`<div class="bubble">${bubble}</div>`:'')}<div class="actors">${actors}</div></div>`}
 
 function realPortrait(n){if(n.name.includes('朱标'))return 'portraits/prince.jpg';
  if(n.faction==='后宫'||n.name==='马皇后'||/妃|绣娘|老板娘/.test(n.role||''))return 'portraits/female.jpg';
@@ -590,11 +590,17 @@ function courtPanel(){
   <button class="alt" onclick="endCourt()">散朝</button><button class="alt" onclick="dmOn=!dmOn;this.textContent=dmOn?'💬 弹幕开':'💬 弹幕关'">💬 弹幕开</button></div>
  <div id="approveBar"></div>
  <p style="font-size:12px;opacity:.75">朱元璋是皇帝、主批；太子朱标（T）监国辅批。每道奏事先标注朱元璋更倾向哪个决定（金框），点「朱元璋批复」按他的倾向生效，你也可以附议或劝谏改批；不批，朱批自动生效。批示影响国库。</p>`);
- (S.courtLog||[]).slice(-6).forEach(m=>feed(m[0],m[1],false));
+ const _log=(S.courtLog||[]).slice(-6);if(_log.length)_log.forEach(m=>feed(m[0],m[1],false));else{feed('zhu','<b>朱元璋：</b>标儿侍立监国，百官有事出班奏来。',false);feed('','<span class="who"><b>胡惟庸</b></span>：臣等候旨。',false);feed('','<span class="who"><b>徐达</b></span>：边军粮草，臣稍后奏报。',false)}
+ seedDanmaku();
  if(court.on){moveToCourt();const pb=document.getElementById('pauseBtn');if(pb)pb.textContent=court.paused?'▶ 继续':'⏸ 暂停';if(court.pending)showApprove(court.pending)}
 }
 let dmOn=true;function dm(text,cls){if(!dmOn)return;const L=document.getElementById('danmaku');if(!L)return;const d=document.createElement('div');d.className='dm '+(cls||'');d.textContent=text.slice(0,60);d.style.top=(6+Math.random()*70)+'%';d.style.animationDuration=(6+Math.random()*4)+'s';L.appendChild(d);setTimeout(()=>d.remove(),13000)}
-function feed(cls,html,saveIt=true){const f=document.getElementById('liveFeed');if(!f)return;
+const THOUGHTS=['💭 胡惟庸：账目千万别被翻出来…','💭 刘伯温：今日这朝，怕是要见血光。','💭 徐达：北伐粮草还差一截。','💭 李善长：淮西老兄弟得保住。','💭 宋濂：《大明律》今日能准吗？','💭 毛骧：胡府昨夜又有人递话。'];
+function seedDanmaku(){THOUGHTS.slice(0,3).forEach((t,i)=>setTimeout(()=>dm(t,'thought'),i*900));
+ clearInterval(court.dmTimer);court.dmTimer=setInterval(()=>{if(!document.getElementById('danmaku')||court.paused)return;const o=LAND.filter(x=>x.kind==='official');const n=o[Math.floor(Math.random()*o.length)];if(court.on){askBrain(n,'上朝时你心里在想什么？一句心里话','上朝').then(r=>dm('💭 '+n.name+'：'+r,'thought'))}else dm(THOUGHTS[Math.floor(Math.random()*THOUGHTS.length)],'thought')},4500)}
+function feed(cls,html,saveIt=true){const f=document.getElementById('liveFeed');const cd=document.getElementById('courtDialogue');
+ if(cd){const e=document.createElement('div');e.className='ev '+cls;e.innerHTML=html;cd.appendChild(e);while(cd.querySelectorAll('.ev').length>8)cd.querySelector('.ev').remove();cd.scrollTop=cd.scrollHeight}
+ if(!f)return;
  const d=document.createElement('div');d.className='ev '+cls;d.innerHTML=html;f.appendChild(d);f.scrollTop=f.scrollHeight;
  if(saveIt){S.courtLog=(S.courtLog||[]).concat([[cls,html]]).slice(-40);save()}}
 function moveToCourt(){
@@ -614,7 +620,7 @@ function startCourt(){
  const cs=document.getElementById('courtState');if(cs)cs.textContent='上朝直播中';
  feed('sys','🔔 鸣鞭三声，百官入班——看地图，圆点正往奉天殿前列队。');
  moveToCourt();
- court.timer=setInterval(courtTick,court.speed);clearInterval(court.dmTimer);court.dmTimer=setInterval(()=>{if(!court.on||court.paused)return;const o=LAND.filter(x=>x.kind==='official');const n=o[Math.floor(Math.random()*o.length)];askBrain(n,'上朝时你心里在想什么？一句心里话','上朝').then(r=>{if(court.on)dm('💭 '+n.name+'：'+r,'thought')})},6000);
+ court.timer=setInterval(courtTick,court.speed);seedDanmaku();
  setTimeout(()=>{if(court.on)feed('zhu','<b>朱元璋</b> 升座奉天殿，太子朱标（T）侍立监国。百官山呼万岁，行礼膜拜。')},1200);
 }
 function courtTick(){
