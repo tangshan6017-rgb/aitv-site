@@ -154,13 +154,14 @@ const HELL=[["狗头军师","一殿·秦广殿",35143],["大内主管","鬼门�
 let S;try{S=JSON.parse(localStorage.getItem('hqweb')||'{}')}catch(e){S={}} if(!S||typeof S!=='object')S={};S.treasury??=274900;S.year??=1;S.evidence??=43;S.chat??=[];S.sys??=["王座争霸赛开赛，18:17结算","锦衣卫立案查胡惟庸，证据43/100"];
 S.done??={};S.llm??={mode:'relay',endpoint:'',model:'虚拟中转真模型',key:''};if(S.llm.mode==='local'&&!S.llm.userLocal){S.llm.mode='relay';S.llm.model='虚拟中转真模型'}
 S.war??={stage:0,troops:120000,grain:80,morale:72,intel:40,log:['洪武元年，徐达常遇春奉旨北伐，兵出南京。']};
+S.qinhuai??={heat:52,log:['秦淮河灯火初上，画舫酒楼茶馆夜市开张。']};
 S.eco??={tax:10,prices:{粮价:32,布价:18,盐价:26,茶价:41,铁价:55},shops:24,log:['东市西市开市，物价平稳。']};
 S.harem??={favor:{},support:{'朱标（T）':72,'朱棣':38,'朱樉':30,'朱棡':28},east:45,log:['马皇后坐镇坤宁宫，后宫安稳；东宫是正统。']};
 S.cloud??={url:'',token:'',last:''};S.prestige??=60;
 S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.offChat??=[];S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const save=()=>{S.brainLog=(S.brainLog||[]).slice(0,40);S.chat=(S.chat||[]).slice(-60);S.offChat=(S.offChat||[]).slice(-60);S.sys=(S.sys||[]).slice(-60);if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}try{localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
 let world='land',night=(new Date().getHours()>=21||new Date().getHours()<5);document.body.classList.toggle('night',night);
-const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["offices","🏢","衙门"],["power","⚖️","实权"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["throne","👑","王座赛"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏪","市井"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
+const FEATURES=[["court","🏛️","朝堂"],["east","🏯","东宫"],["offices","🏢","衙门"],["power","⚖️","实权"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["throne","👑","王座赛"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏮","秦淮"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
 iconsL.innerHTML=FEATURES.slice(0,10).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
 iconsR.innerHTML=FEATURES.slice(10).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
 // 游戏时间：真实1分钟=洪武1天，365天=1年≈6小时；时辰昼夜跟转
@@ -210,6 +211,7 @@ function workPlace(n){
  ['行省',[69,50],'行省衙门'],['奉天殿',[50,33],'御书房'],['坤宁宫',[54,37],'坤宁宫'],['东宫',[46,37],'东宫'],
  ['后宫',[54,37],'坤宁宫'],['皇子府',[63,34],'皇子府']];
  for(const r of m)if(o.includes(r[0])){const q=spread(n,r[1],2.0,1.4);return {x:q[0],y:q[1],place:r[2]}}
+ if(n.kind==='commoner'&&QH_STAFF[n.name]){const q=qhById(QH_STAFF[n.name]);const pt=spread(n,[q.x,q.y],2.4,1.2);return {x:pt[0],y:pt[1],place:q.name}}
  if(n.kind==='commoner'){const zones=[[18,62],[78,62],[25,80],[72,80],[50,72],[20,45],[82,45]];
   const z=zones[Math.floor(hash(n.name)*zones.length)];const q=spread(n,z,6,4);return {x:q[0],y:q[1],place:o}}
  if(n.faction==='浙东派'||n.faction==='文臣'){const q=spread(n,[62,63],3,2);return {x:q[0],y:q[1],place:'文臣衙门'}}
@@ -220,6 +222,24 @@ function courtPlace(n){
  if(n.name.includes('朱标'))return {x:46.5,y:33,place:'奉天殿'};
  const i=courtIdx[n.name]||0,col=[43.5,47,53,56.5][i%4],row=Math.floor(i/4);
  return {x:col+(hash(n.name+'cx')-.5)*0.8,y:35+row*0.85,place:'奉天殿'}}
+
+// ===== 秦淮河市井：画舫/酒楼/茶馆/夜市，百姓官员真生活 =====
+const QINHUAI=[
+ {id:'huafang',name:'秦淮画舫',icon:'🛶',x:30,y:90,head:'周船家',staff:['许酒肆','孙书生'],desc:'画舫挂灯沿河缓行，听曲饮酒，文人官员夜里最爱。',act:'在秦淮画舫听曲饮酒，看河灯漂过'},
+ {id:'jiulou',name:'秦淮酒楼',icon:'🍶',x:42,y:88,head:'冯厨子',staff:['许酒肆'],desc:'河畔酒楼宴饮请客，淮西勋贵下朝常来，酒桌上谈朝局。',act:'在秦淮酒楼宴饮，酒桌上谈朝局结交同僚'},
+ {id:'chaguan',name:'河畔茶馆',icon:'🍵',x:56,y:88,head:'王掌柜',staff:['宋濂','刘伯温'],desc:'茶馆听说书、议时政，文臣百姓混坐，消息最灵通。',act:'在河畔茶馆喝茶听书，听市井议论时政'},
+ {id:'yeshi',name:'秦淮夜市',icon:'🏮',x:68,y:90,head:'蒋货郎',staff:['何豆腐','刘绣娘'],desc:'夜市摊位连成片，小吃布匹灯笼，百姓逛吃，官员微服。',act:'在秦淮夜市逛摊，买小吃看灯笼'}];
+const QH_STAFF={'周船家':'huafang','许酒肆':'jiulou','冯厨子':'jiulou','王掌柜':'chaguan','蒋货郎':'yeshi','何豆腐':'yeshi','刘绣娘':'yeshi'};
+function qhById(id){return QINHUAI.find(q=>q.id===id)}
+function qhDest(n,placeId,mode){
+ const q=qhById(placeId),pt=spread(n,[q.x,q.y],3.2,1.6);
+ return {mode:mode||'leisure',x:pt[0],y:pt[1],place:q.name,key:(mode||'leisure')+'-'+q.id,arriveLabel:q.act}}
+function qhPick(n){
+ if(n.kind==='commoner')return hash(n.name+'qhp'+S.day)<0.6?'yeshi':'chaguan';
+ if(n.faction==='文臣'||n.faction==='浙东派'||['宋濂','刘伯温','刘三吾','章溢','叶琛'].includes(n.name))return 'chaguan';
+ if(n.name==='朱棣'||n.faction==='勋贵')return 'jiulou';
+ return hash(n.name+'qhp'+S.day)<0.5?'jiulou':'huafang'}
+function qhGoes(n,threshold){return hash(n.name+'qhgo'+S.day)<threshold}
 function scheduleFor(n,h){
  const s=hash(n.name+'stag')*0.9; // 错峰出发，不一窝蜂
  if(n.name==='褚更夫'){if(h>=19||h<5){const pts=[[50,46],[50,60],[50,74],[38,62],[62,62]];
@@ -232,12 +252,16 @@ function scheduleFor(n,h){
   if(h<8+s){const q=spread(n,[54,37],2,1.2);return {mode:'palace',x:q[0],y:q[1],place:'坤宁宫',key:'qing an',arriveLabel:'在坤宁宫向马皇后请安'}}
   const q=spread(n,[58,32],2.5,1.8);return {mode:'palace',x:q[0],y:q[1],place:'御花园',key:'garden',arriveLabel:'在御花园散步理宫务'}}
  if(n.kind==='commoner'){
+  if(QH_STAFF[n.name]&&h>=5.5+s&&h<21.2){const q=workPlace(n);return {mode:'work',...q,key:'work-qh',arriveLabel:'在'+q.place+'招呼客人，热闹得很'}}
   if(h>=5.5+s&&h<18+s){const q=workPlace(n);return {mode:'work',...q,key:'work'}}
+  if(h>=18+s&&h<21.2&&qhGoes(n,0.5))return qhDest(n,qhPick(n));
   const q=homePlace(n);return {mode:'home',...q,key:'home'}}
- // 朝臣：卯时赶赴皇宫上朝 -> 衙门上班 -> 傍晚回家
+ // 朝臣：卯时赶赴皇宫上朝 -> 衙门上班 -> 傍晚秦淮市井/回家 -> 夜里回家
  if(h>=4.2+s&&h<8+s){const q=courtPlace(n);return {mode:'court',...q,key:'court'}}
  if(h>=8+s&&h<17+s){const q=workPlace(n);
   return {mode:'work',...q,key:'work',arriveLabel:n.name==='朱元璋'?'在御书房批奏章，看锦衣卫密报':n.name.includes('朱标')?'在东宫监国理政，批阅奏章':''}}
+ if(n.name==='毛骧'&&h>=17&&h<20)return {...qhDest(n,'yeshi','patrol'),arriveLabel:'便衣巡秦淮夜市，盯着往来官员百姓'};
+ if(h>=17+s&&h<20.6&&!['朱元璋'].includes(n.name)&&!n.name.includes('朱标')&&qhGoes(n,0.55))return qhDest(n,qhPick(n));
  const q=homePlace(n);return {mode:'home',...q,key:'home'}}
 function desiredFor(n,h){
  if(S.summon&&S.summon.name===n.name)return {mode:'east',x:43.5,y:40.5,place:'东宫',key:'east'};
@@ -273,12 +297,12 @@ function trajLabel(n){
  if(world!=='land')return '';
  const t=trajOf(n),mv=trajMoving(t);
  if(mv){const v={court:'正赶赴奉天殿上朝',work:'正往'+t.place+'上班',home:'正回'+t.place,
-   east:'奉太子传唤，正往东宫赶',patrol:'夜巡路上，正往'+t.place,palace:'正往'+t.place+'去'}[t.mode]||'正往'+t.place+'去';
+   east:'奉太子传唤，正往东宫赶',patrol:'夜巡路上，正往'+t.place,palace:'正往'+t.place+'去',leisure:'下班正往'+t.place+'去'}[t.mode]||'正往'+t.place+'去';
   return v+'（路上，看地图圆点轨迹）'}
  if(t.arriveLabel)return t.arriveLabel;
  return {court:'在奉天殿上朝列班',work:n.kind==='commoner'?'在'+t.place+'营生':'在'+t.place+'办差上班',
   home:'已回'+t.place+'歇息，屋里亮着灯',east:'在东宫跪见太子，听问话领差',
-  patrol:'在'+t.place+'夜巡',palace:'在'+t.place}[t.mode]||'在'+t.place}
+  patrol:'在'+t.place+'夜巡',palace:'在'+t.place,leisure:'在'+t.place+'逛'}[t.mode]||'在'+t.place}
 function trajPlace(n){if(world!=='land')return n.office+' · '+n.scope;
  const t=trajOf(n);return (trajMoving(t)?'路上 → ':'')+t.place}
 function anchor(n,i){
@@ -322,7 +346,7 @@ function tickDots(){
   const t=trajOf(n);setDest(n,desiredFor(n,h));
   if(!t.route.length&&t.mode!=='court'&&now>t.wanderAt){ // 到地方后在自家地盘小范围走动
    t.wanderAt=now+5000+hash(n.name+now)*7000;
-   const r=t.mode==='palace'||inPalace(t.baseX,t.baseY)?0.7:1.5;
+   const r=t.mode==='leisure'?2.4:t.mode==='palace'||inPalace(t.baseX,t.baseY)?0.7:1.5;
    t.route=[[t.baseX+(Math.random()-.5)*2*r,t.baseY+(Math.random()-.5)*1.4*r]]}
   let budget=t.speed*dt,moved=false;
   while(budget>0&&t.route.length){const q=t.route[0],dx=q[0]-t.x,dy=q[1]-t.y,dist=Math.hypot(dx,dy);
@@ -336,13 +360,13 @@ function tickDots(){
  if(S.summon&&S.summon.status==='coming'&&summonArrive){
   const t=traj[S.summon.name];if(t&&!t.route.length&&Math.hypot(t.x-43.5,t.y-40.5)<2.5)summonArrive()}
  if(now-trajChipAt>1000){trajChipAt=now;
-  const c={court:0,work:0,road:0,home:0};
+  const c={court:0,work:0,road:0,home:0,qh:0};
   LAND.forEach(n=>{const t=trajOf(n);
    if(trajMoving(t)&&t.mode!=='court')c.road++;
    else if(t.mode==='court')c.court++;else if(t.mode==='work')c.work++;
-   else if(t.mode==='home')c.home++;else c.road++});
+   else if(t.mode==='home')c.home++;else if(t.mode==='leisure'||t.place.startsWith('秦淮')||t.place==='河畔茶馆')c.qh++;else c.road++});
   const chip=document.getElementById('trajChip');
-  if(chip){chip.style.display='';chip.textContent='🚶 皇宫上朝'+c.court+' · 上班'+c.work+' · 路上'+c.road+' · 在家'+c.home}
+  if(chip){chip.style.display='';chip.textContent='🚶 上朝'+c.court+' · 上班'+c.work+' · 🏮秦淮'+c.qh+' · 路上'+c.road+' · 在家'+c.home}
   if(courtOn()){const cc=document.getElementById('courtCount');
    if(cc){const cs=LAND.filter(isCourtier),arr=cs.filter(n=>!trajMoving(trajOf(n))).length;
     cc.textContent=arr+'/'+cs.length+'人已列班奉天殿'}}}}
@@ -419,6 +443,7 @@ function brainReply(n,msg,ctx){
  else if(n.name==='蓝玉')core='殿下给臣兵马粮草，臣扫清残元！徐达太稳，机会不等人。';
  else if(n.name==='杨思义')core='国库现银'+S.treasury.toLocaleString()+'两。秋粮入库，免欠税是休养生息，户部账目殿下随时可查。';
  else if(n.name==='陈宁')core='都察院弹劾汪广洋受贿证据确凿。贪风不肃，国库再满也漏。';
+ else if(/秦淮|画舫|酒楼|茶馆|夜市|逛/.test(m))core=n.kind==='commoner'?'秦淮河边热闹，画舫酒楼茶馆夜市都开着。小民'+(QH_STAFF[n.name]?'就在那儿营生，客人多日子就好过。':'夜里也去逛逛，盼太子别加摊税。'):'下朝后臣偶去秦淮'+(n.faction==='文臣'||n.faction==='浙东派'?'茶馆听书议事':'酒楼小酌')+'，市井烟火气，百姓安居才是盛世。';
  else if(/税|市|百姓|粮价|物价/.test(m))core='市井粮价'+S.eco.prices.粮价+'文，市税'+S.eco.tax+'%。'+(n.kind==='commoner'?'小民盼轻税，日子才过得下去。':'休养生息是陛下的意思，税重了民心就散。');
  else if(/北伐|边关|残元|出征|兵/.test(m))core='北伐打到'+WAR_ROUTE[S.war.stage]+'，粮草'+S.war.grain+'、士气'+S.war.morale+'。'+(t.胆量>=80?'臣愿为先锋！':'先探军情备粮草，稳扎稳打。');
  else if(/科举|读书|状元|取士/.test(m))core='科举取士是收天下读书人之心。'+(S.scholar?'本科状元'+S.scholar+'已入朝班。':'殿下出题钦点，朝班就有了新血。');
@@ -469,7 +494,7 @@ function brainDecide(n){
  S.brainLog.unshift(`${n.name}自主决策：${act}`);S.brainLog=S.brainLog.slice(0,40);
  if(chat&&world==='land'&&Math.random()<.6)S.chat.push([n.name,chat]);
  return act}
-function brainTick(){if(world!=='land')return;powerAuto();const pool=LAND.filter(n=>!n.name.includes('朱标'));
+function brainTick(){if(world!=='land')return;powerAuto();qinhuaiTick();const pool=LAND.filter(n=>!n.name.includes('朱标'));
  for(let i=0;i<2;i++)brainDecide(pool[Math.floor(Math.random()*pool.length)]);save()}
 
 
@@ -627,7 +652,7 @@ function courtOverlayHtml(speaking,bubble){
  return `<div class="courtTags">${tags.map(t=>`<div class="courtTag" style="left:${t[2]}%;top:${t[3]}%" onclick="scenePick('${t[0]}')">${t[1]}<b>${t[0]}</b></div>`).join('')}</div>
  <div class="courtStatus"><span id="courtState">${court.on?'上朝中':'未上朝'}</span> · <span id="courtCount">百官候朝</span></div>
  <div class="fnCol l"><button onclick="show('east')">🏯<small>东宫</small></button><button onclick="show('jinyi')">🕵️<small>锦衣卫</small></button><button onclick="show('exam')">📜<small>科举</small></button><button onclick="show('war')">🗡️<small>北伐</small></button></div>
- <div class="fnCol r"><button onclick="show('market')">🏪<small>市井</small></button><button onclick="show('harem')">🌸<small>后宫</small></button><button onclick="show('power')">⚖️<small>赏罚</small></button><button onclick="show('brain')">🤖<small>真大脑</small></button></div>
+ <div class="fnCol r"><button onclick="show('market')">🏮<small>秦淮</small></button><button onclick="show('harem')">🌸<small>后宫</small></button><button onclick="show('power')">⚖️<small>赏罚</small></button><button onclick="show('brain')">🤖<small>真大脑</small></button></div>
  <div class="courtDialogueBox" id="courtDialogue">${bubble?`<div class="ev">${bubble}</div>`:''}</div>
  <div id="approveBar"></div><div id="liveFeed" style="display:none"></div>
  <div class="courtTalk"><input id="sceneInput" placeholder="跟${esc(speaking||'朱元璋')}说话…" maxlength="90" onkeydown="if(event.key==='Enter')sceneTalk()"><button onclick="sceneTalk()">说话</button></div>
@@ -648,7 +673,7 @@ function eastStageHtml(people,bubble,speaking){
 function sceneTalkHtml(placeholder){return `<div class="sceneTalk"><input id="sceneInput" placeholder="${placeholder||'在场景里跟他说话…'}" maxlength="90" onkeydown="if(event.key==='Enter')sceneTalk()"><button onclick="sceneTalk()">说话</button></div>
 <p style="font-size:11.5px;opacity:.7;margin:2px 0">点场景里的人选对话对象；回话默认走后台真模型，助手维护不用填地址；连不上自动回本地大脑。</p>`}
 function scenePick(name){curScene.who=name;const o=OFFICES.find(x=>x.id===curScene.id);
- if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(o)officePanel(o.id);else showPerson(name)}
+ if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o)officePanel(o.id);else showPerson(name)}
 async function askBrain(n,msg,ctx){
  if(S.llm&&S.llm.mode!=='local'){try{const r=await llmReply(n,msg);if(r){brainRemember(n,'太子问我：'+msg);brainRemember(n,'我回太子：'+r.slice(0,40));return r}}catch(e){return brainReply(n,msg,ctx)+'（真大脑没连上：'+(e.message||'连不上')+'，已用本地大脑回）'}}
  return brainReply(n,msg,ctx)}
@@ -658,7 +683,7 @@ async function sceneTalk(){
  const b=brainOf(n);b.dialogue.push(['太子朱标',v],[name,'（沉吟…）']);b.dialogue=b.dialogue.slice(-12);
  curScene.bubble=`<b>太子朱标：</b>${esc(v)}<br><b>${esc(name)}：</b>沉吟…`;save();
  const o=OFFICES.find(x=>x.id===curScene.id);
- if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(o)officePanel(o.id);
+ if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o)officePanel(o.id);
  const reply=await askBrain(n,v,'场景·'+curScene.id);
  b.dialogue[b.dialogue.length-1]=[name,reply];
  curScene.bubble=`<b>太子朱标：</b>${esc(v)}<br><b>${esc(name)}：</b>${esc(reply)}`;save();
@@ -977,7 +1002,7 @@ function brainPanel(){const L=S.llm;P(`<h2>🤖 真大模型大脑</h2>
  <div id="llmTest"></div>`)}
 function saveLlm(){S.llm={mode:llmMode.value,endpoint:llmEp.value.trim().replace(/\/$/,''),model:llmModel.value.trim()||'虚拟中转真模型',key:llmKey.value.trim(),userLocal:llmMode.value==='local'?1:0};save();show('brain')}
 async function llmReply(n,msg){const L=S.llm,b=brainOf(n),t=b.traits;
- const sys=`你扮演明朝洪武年间的${n.name}（${n.role||''}，${n.faction||''}）。性格：野心${t.野心}忠诚${t.忠诚}贪心${t.贪心}胆量${t.胆量}才智${t.才智}仁心${t.仁心}。目标：${b.goal}。记忆：${b.mem.slice(0,4).join('；')}。与太子亲疏${b.rel['朱标（T）']??50}/100。朱元璋是皇帝，朱标是太子监国，你对太子说话。贪心高问账目要躲闪；有人问暗影卫一律装不知道（你确实不知道）。用中文古风短句回话，2-4句，不要跳出角色，不要提AI。当前洪武${S.year}年，国库${S.treasury}两，胡惟庸案证据${S.evidence}/100。`;
+ const sys=`你扮演明朝洪武年间的${n.name}（${n.role||''}，${n.faction||''}）。性格：野心${t.野心}忠诚${t.忠诚}贪心${t.贪心}胆量${t.胆量}才智${t.才智}仁心${t.仁心}。目标：${b.goal}。记忆：${b.mem.slice(0,4).join('；')}。与太子亲疏${b.rel['朱标（T）']??50}/100。朱元璋是皇帝，朱标是太子监国，你对太子说话。贪心高问账目要躲闪；有人问暗影卫一律装不知道（你确实不知道）。用中文古风短句回话，2-4句，不要跳出角色，不要提AI。当前洪武${S.year}年，国库${S.treasury}两，胡惟庸案证据${S.evidence}/100。你现在：${typeof trajLabel==='function'?trajLabel(n):''}。秦淮河有画舫酒楼茶馆夜市，百姓官员下班会去。`;
  const msgs=[{role:'system',content:sys},...b.dialogue.slice(-6).map(d=>({role:d[0].includes('太子')?'user':'assistant',content:d[1]})),{role:'user',content:msg}];
  const ctl=new AbortController();setTimeout(()=>ctl.abort(),60000);
  let r;
@@ -1014,8 +1039,90 @@ function warAct(a){const w=S.war;const log=t=>{w.log.unshift('洪武'+S.year+'�
   else{const loss=Math.round(6000+Math.random()*9000);w.troops=Math.max(20000,w.troops-loss);w.morale=Math.max(20,w.morale-10);
    log('进军'+WAR_ROUTE[w.stage+1]+'遇伏受挫，折兵'+loss+'，退回'+WAR_ROUTE[w.stage]+'。徐达：稳住，先探军情筹粮。')}}
  save();clock();show('war')}
+
+// --- 秦淮河市井场景 + 真AI生活 ---
+function qhPresent(placeId){
+ const q=qhById(placeId);
+ const here=LAND.filter(n=>{const t=trajOf(n);return t.place===q.name&&!trajMoving(t)});
+ const names=[...new Set([q.head,...(q.staff||[]),...here.map(n=>n.name)])];
+ return {q,here,names}}
+function qinhuaiPanel(placeId){
+ const {q,here,names}=qhPresent(placeId);
+ if(curScene.id!=='qh-'+placeId)curScene={id:'qh-'+placeId,who:q.head,bubble:''};
+ const head=personByName(curScene.who);
+ const bubble=curScene.bubble||`<b>${esc(curScene.who)}：</b>${esc(brainThink(head))}`;
+ const guests=here.filter(n=>n.kind!=='commoner').map(n=>n.name);
+ P(sceneHtml('qinhuai.jpg',q.icon+' '+q.name+' · 秦淮河',names.slice(0,5),bubble,curScene.who)+
+ `<p style="font-size:13px;opacity:.9">${esc(q.desc)}</p>
+ <div class="row"><span>现在在这儿</span><b>${here.length}人${guests.length?' · 官员：'+guests.slice(0,4).join('、'):''}</b></div>
+ <div class="row"><span>秦淮热闹度</span><b>${S.qinhuai.heat}/100 · 商铺${S.eco.shops}家 · 市税${S.eco.tax}%</b></div>
+ <div class="quick">${QINHUAI.map(x=>`<button class="${x.id===placeId?'':'alt'}" onclick="qinhuaiPanel('${x.id}')">${x.icon} ${x.name.replace('秦淮','').replace('河畔','')}</button>`).join('')}</div>
+ <div class="quick"><button onclick="qhAct('lantern')">办秦淮灯会(-6000)</button><button class="alt" onclick="qhAct('patrol')">夜市治安巡查(-3000)</button><button class="alt" onclick="show('market')">物价税收</button></div>
+ ${S.qinhuai.log.slice(0,6).map(x=>`<div class="msg">🏮 ${esc(x)}</div>`).join('')}
+ ${sceneTalkHtml('在'+q.name+'跟'+curScene.who+'说话…')}`)}
+function qhLog(t){S.qinhuai.log.unshift('洪武'+S.year+'年 '+t);S.qinhuai.log=S.qinhuai.log.slice(0,24)}
+function qhAct(a){
+ if(a==='lantern'){if(S.treasury<6000){act('国库不足，灯会办不了。');return}
+  S.treasury-=6000;S.qinhuai.heat=Math.min(100,S.qinhuai.heat+14);S.eco.shops+=2;
+  LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.min(100,n.mood+5));
+  qhLog('太子办秦淮灯会，画舫夜市灯火通明，百姓称颂，商铺+2。');S.sys.unshift('秦淮灯会：热闹度大涨，百姓心情+5')}
+ if(a==='patrol'){if(S.treasury<3000){act('国库不足。');return}
+  S.treasury-=3000;S.strife=Math.max(0,S.strife-4);S.qinhuai.heat=Math.min(100,S.qinhuai.heat+5);
+  qhLog('锦衣卫便衣巡秦淮夜市，治安肃然，纷争-4。');S.sys.unshift('秦淮夜市治安巡查，锦衣卫纷争-4')}
+ save();clock();qinhuaiPanel(curScene.id.startsWith('qh-')?curScene.id.slice(3):'yeshi')}
+let qhBusy=false;
+async function qinhuaiTick(){
+ if(world!=='land'||qhBusy)return;
+ const h=gameNow().hour;
+ // 热闹度随昼夜涨落：傍晚夜里最热闹
+ const target=(h>=17&&h<22)?82:(h>=8&&h<17)?55:30;
+ S.qinhuai.heat=Math.max(5,Math.min(100,S.qinhuai.heat+Math.sign(target-S.qinhuai.heat)*2));
+ const present=LAND.filter(n=>{const t=trajOf(n);
+  return !trajMoving(t)&&(t.mode==='leisure'||QINHUAI.some(q=>q.name===t.place))});
+ if(!present.length)return;
+ const n=present[Math.floor(Math.random()*present.length)];
+ const t=trajOf(n),place=t.place;
+ const others=present.filter(x=>x!==n&&trajOf(x).place===place);
+ const other=others.length?others[Math.floor(Math.random()*others.length)]:null;
+ let event='';
+ if(n.kind==='commoner'){
+  const earn=Math.round(20+Math.random()*140*(S.qinhuai.heat/60));
+  n.wallet+=earn;n.mood=Math.min(100,n.mood+2);
+  event=n.name+'在'+place+'营生，客人'+(S.qinhuai.heat>=70?'络绎不绝':'还算不少')+'，进账'+earn+'两';
+ }else if(place.includes('酒楼')||place.includes('画舫')){
+  const spend=Math.min(n.wallet,Math.round(200+Math.random()*900));
+  n.wallet-=spend;n.mood=Math.min(100,n.mood+4);
+  if(other){const b=brainOf(n);b.rel[other.name]=Math.min(100,relOf(n,other.name)+4);
+   brainOf(other).rel[n.name]=Math.min(100,relOf(other,n.name)+3);
+   brainRemember(other,n.name+'在'+place+'请我吃酒，交情更近了')}
+  event=n.name+'在'+place+(other?'宴请'+other.name:'小酌听曲')+'，花了'+spend+'两，心情大好';
+  if(n.name==='胡惟庸'&&Math.random()<0.4){S.evidence=Math.min(100,S.evidence+1);
+   event+='（锦衣卫便衣在邻桌记下了同席名单，胡案证据+1）'}
+ }else if(place.includes('茶馆')){
+  n.mood=Math.min(100,n.mood+3);
+  const b=brainOf(n);b.goalProg=Math.min(100,(b.goalProg||0)+2);
+  event=n.name+'在河畔茶馆听书议事，听了一肚子市井消息';
+ }else{
+  const spend=Math.min(n.wallet,Math.round(30+Math.random()*200));
+  n.wallet-=spend;n.mood=Math.min(100,n.mood+3);
+  const seller=others.find(x=>x.kind==='commoner');
+  if(seller)seller.wallet+=spend;
+  event=n.name+'逛秦淮夜市，花了'+spend+'两'+(seller?'，'+seller.name+'摊位进账':'买了小吃灯笼');
+ }
+ qhLog(event);brainRemember(n,event);
+ const b=brainOf(n);b.act=event;b.actAt=Date.now();b.decisions=(b.decisions||0)+1;
+ // 真AI生活：让他自己说一句当时的话（真模型优先，连不上本地大脑）
+ qhBusy=true;
+ try{
+  const line=await askBrain(n,'你现在'+trajLabel(n)+'。刚发生：'+event+'。用一句话说说你此刻的心情或跟身边人说的话，古风短句。','秦淮生活');
+  if(line&&world==='land'){S.chat.push([n.name,line]);S.chat=S.chat.slice(-60);qhLog(n.name+'说：「'+line.slice(0,60)+'」')}
+ }catch(e){}
+ qhBusy=false;save()}
 // --- 经济市井 ---
-function marketPanel(){const e=S.eco;P(`<h2>🏪 经济市井 · 物价税收</h2>
+function marketPanel(){const e=S.eco;curScene={id:'market',who:'王掌柜',bubble:''};P(sceneHtml('qinhuai.jpg','🏮 秦淮河 · 市井烟火',['王掌柜','冯厨子','蒋货郎','周船家'],`<b>王掌柜：</b>太子殿下，秦淮河边画舫酒楼茶馆夜市都开着，热闹度${S.qinhuai.heat}/100，百姓官员下班都往这儿来。`,'王掌柜')+
+`<h2>🏮 秦淮市井 · 物价税收</h2>
+ <div class="officeGrid">${QINHUAI.map(q=>{const c=qhPresent(q.id).here.length;return `<button class="officeCard" onclick="qinhuaiPanel('${q.id}')"><img src="qinhuai.jpg" alt="${q.name}"><span>${q.icon} ${q.name}<br><small style="font-weight:400">现在${c}人 · ${q.head}坐镇</small></span></button>`}).join('')}</div>
+ <div class="row"><span>秦淮热闹度</span><b>${S.qinhuai.heat}/100（傍晚夜里最热闹）</b></div>
  ${Object.entries(e.prices).map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}文 ${v>45?'🔺贵':v<20?'🔻便宜':'平稳'}</b></div>`).join('')}
  <div class="row"><span>市税率/商铺</span><b>${e.tax}% · ${e.shops}家 · 月税约${Math.round(e.shops*e.tax*2.2)}两</b></div>
  <div class="quick"><button onclick="ecoAct('cut')">减税惠民</button><button class="alt" onclick="ecoAct('raise')">加税充库</button>
@@ -1112,8 +1219,12 @@ const LANDMARKS=[
  {name:'军营',icon:'⚔️',x:78,y:70,desc:'京营驻地，徐达蓝玉练兵之处。',fn:'去北伐',act:()=>{setTimeout(()=>show('war'),50);return '太子巡视军营，军士山呼。'}},
  {name:'皇陵',icon:'⛰️',x:86,y:16,desc:'孝陵所在，祖宗安息，守陵森严。',fn:'拜谒皇陵',act:()=>{S.prestige=Math.min(100,S.prestige+3);return '太子拜谒皇陵，孝名传开，威望+3。'}},
  {name:'寺庙',icon:'🪔',x:83,y:38,desc:'城东古塔寺庙，百姓祈福，香火旺盛。',fn:'祈福',act:()=>{LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.min(100,n.mood+2));return '太子为百姓祈福，民心+2。'}},
+ {name:'秦淮画舫',icon:'🛶',x:30,y:90,desc:'画舫挂灯沿河缓行，听曲饮酒。',fn:'上画舫',qh:'huafang'},
+ {name:'秦淮酒楼',icon:'🍶',x:42,y:88,desc:'河畔酒楼宴饮请客，酒桌谈朝局。',fn:'进酒楼',qh:'jiulou'},
+ {name:'河畔茶馆',icon:'🍵',x:56,y:88,desc:'茶馆听说书议时政，消息最灵通。',fn:'进茶馆',qh:'chaguan'},
+ {name:'秦淮夜市',icon:'🏮',x:68,y:90,desc:'夜市摊位连片，百姓逛吃官员微服。',fn:'逛夜市',qh:'yeshi'},
  {name:'驿站',icon:'🐎',x:68,y:84,desc:'驿站快马，军情奏报昼夜传递。',fn:'探军情',act:()=>{S.war.intel=Math.min(100,S.war.intel+8);return '驿站快马送来边关军情，军情+8。'}}];
-function showLandmark(name){const L=LANDMARKS.find(x=>x.name===name);if(!L)return;
+function showLandmark(name){const L=LANDMARKS.find(x=>x.name===name);if(!L)return;if(L.qh){qinhuaiPanel(L.qh);return}
  P(`<h2>${L.icon} ${L.name}</h2><p>${L.desc}</p><button onclick="landmarkAct('${L.name}')">${L.fn}</button>`)}
 function landmarkAct(name){const L=LANDMARKS.find(x=>x.name===name);const key='lm'+name+S.year+'_'+(S.day||0);
  if(S.done[key]){P(`<h2>${L.icon} ${L.name}</h2><p>今天已办过，明天（游戏时间）再来。</p><button onclick="showLandmark('${name}')">返回</button>`);return}
