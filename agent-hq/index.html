@@ -1035,7 +1035,7 @@ function jinyiPanel(){evidenceTick();
  <div class="row"><span>正在查</span><b>胡惟庸 · 中书丞相</b></div>
  <p>证据 ${S.evidence}/100，70够抄家${S.shadowVerdict?' · <b style="color:#ffd700">已有暗影卫最终范本，可直接抄家</b>':''}</p>
  <progress value="${S.evidence}" max="100"></progress>
- <p>查到：中书省账目缺口、府中私窖藏银、淮西结党。</p>
+ ${jinyiDossierHtml()}
  <div class="row"><span>锦衣卫内纷争</span><b>${S.strife}/100 · ${strifeTxt}</b></div>
  ${S.raided?'<p>胡惟庸府已抄，赃银入国库，案卷封存。</p>':`<button onclick="pushCase()">推进查案</button> <button onclick="raid()">抄家</button> <button class="alt" onclick="purgeJinyi()">整顿内斗</button>`}
  <p style="margin-top:10px"><b>查历</b></p>
@@ -1043,7 +1043,10 @@ function jinyiPanel(){evidenceTick();
  <p style="font-size:12px;opacity:.8">暗影卫不在镇抚司名册里，毛骧也不知道。密查、范本、生杀只在太子的🌑暗影卫密档里。</p>`)}
 function pushCase(){if(S.raided)return;if(!onceSpan('pushCase',3)){jlog('查案须循序取证，三日后再推进，免得打草惊蛇。');save();show('jinyi');return}const roll=hash('case'+Date.now());
  if(S.strife>=60&&roll<0.4){S.evidence=Math.max(0,S.evidence-6);S.strife=Math.min(100,S.strife+6);jlog('内斗泄密：有人给胡府递话，证据被销毁一部分（-6），纷争加剧。')}
- else{S.evidence=Math.min(100,S.evidence+7);S.strife=Math.min(100,S.strife+3);jlog('推进查案，证据+7。镇抚司与千户所争功，纷争+3。')}
+ else{const before=S.evidence;S.evidence=Math.min(100,S.evidence+7);S.strife=Math.min(100,S.strife+3);
+  const hu=LAND.find(x=>x.name==='胡惟庸'),pool=shadowDossierPool(hu),req=[0,20,35,50,65,80];
+  const unlocked=pool.filter((it,i)=>before<req[i]&&S.evidence>=req[i]);
+  jlog('推进查案，证据+7（现'+S.evidence+'/100）。'+(unlocked.length?unlocked.map(it=>'新查实【'+it.type+'】'+it.what+'；与谁勾结：'+it.who.name+'——'+it.how).join('；'):'镇抚司与千户所争功，纷争+3。'))}
  S.evidenceAt=Date.now();save();show('jinyi')}
 function purgeJinyi(){if(!onceSpan('purgeJinyi',7)){jlog('刚整顿过，七日后再整顿，免得人心惶惶。');save();show('jinyi');return}if(S.strife<20){jlog('太子整顿锦衣卫，内部已无大纷争。');save();show('jinyi');return}
  S.strife=Math.max(0,S.strife-25);jlog('太子整顿锦衣卫，申斥争功递话者，纷争-25。');save();show('jinyi')}
@@ -1052,7 +1055,7 @@ function applyShadowDead(){(S.shadow2.dead||[]).forEach(name=>{const n=LAND.find
 function shadowEligible(n){return n&&!isDead(n)&&!n.child&&n.kind!=='commoner'&&n.faction!=='后宫'&&n.name!=='朱元璋'&&n.name!=='马皇后'&&!n.name.includes('朱标')}
 function shadowCase(name){name=name||S.shadow2.target||'胡惟庸';let c=S.shadow2.cases[name];
  if(!c){c={ev:name==='胡惟庸'?(S.shadowEv||20):0,verdict:name==='胡惟庸'?!!S.shadowVerdict:false,findings:[],status:name==='胡惟庸'&&S.shadowVerdict?'范本已呈':'未立案',guilty:null,spareUntil:0};S.shadow2.cases[name]=c}
- if(!Array.isArray(c.findings))c.findings=[];c.ev=Math.min(100,Math.max(0,+c.ev||0));
+ if(!Array.isArray(c.findings))c.findings=[];if(!Array.isArray(c.items))c.items=[];c.ev=Math.min(100,Math.max(0,+c.ev||0));
  if(name==='胡惟庸'){c.ev=Math.max(c.ev,S.shadowEv||0);if(S.shadowVerdict)c.verdict=true;if(S.raided&&c.status!=='已赐死')c.status='已抄家'}
  return c}
 function shadowSyncHu(name,c){if(name==='胡惟庸'){S.shadowEv=c.ev;S.shadowVerdict=!!c.verdict}}
@@ -1060,20 +1063,79 @@ function shadowSummary(){const cs=Object.entries(S.shadow2.cases||{});const ing=
  return `密查中${ing}人 · 范本${vd}道 · 生杀${(S.shadow2.dead||[]).length}人 · 护卫${S.shadow2.guard?'开':'关'}`}
 function shadowBtn(n){if(!shadowEligible(n))return '';const c=S.shadow2.cases[n.name];
  return `<button onclick="S.shadow2.target='${n.name}';save();show('shadow')">🌑 暗影卫密查${n.name}${c&&c.ev?'（暗查'+c.ev+'/100'+(c.verdict?'·范本已呈':'')+'）':''}</button>`}
-function shadowFinding(n,c){const t=brainOf(n).traits;const pool=[];
- if(t.贪心>=55)pool.push(`摸清${n.name}藏银处，私窖约${Math.round((n.wallet||0)*t.贪心/100).toLocaleString()}两，收孝敬的账本在亲信手里`);
- if(t.野心>=65)pool.push(`盯住${n.name}夜会同党，记下时辰人名，结党名单一份在手`);
- if(t.忠诚<=45)pool.push(`查实${n.name}私下递话，对朝廷有二心，递话者已被锁定`);
- if(t.贪心<35&&t.忠诚>=75)pool.push(`核对${n.name}账目，干净，未见贪墨；行踪与奏报相符`);
- pool.push(`截获${n.name}亲信往来密信两封，内容已抄录存密档`);
- pool.push(`摸清${n.name}府中亲信与真账存放处，只等太子一句话`);
- return pool[Math.min(c.findings.length,pool.length-1)]}
+
+// ===== 案卷明细：证据一一写清 + 与谁勾结 =====
+// 同党/经手人选：同派系+关系亲疏确定性挑选，名字必在名册内；清官只列正常往来、明说未见勾结
+function shadowAllies(n){
+ const b=brainOf(n);const t=b.traits;
+ const pool=LAND.filter(x=>x.name!==n.name&&!isDead(x)&&!x.child&&x.kind!=='commoner'&&x.faction!=='后宫'&&x.name!=='朱元璋'&&x.name!=='马皇后'&&!x.name.includes('朱标'));
+ const score=x=>((x.faction===n.faction)?40:0)+(x.kind==='official'?18:0)+((b.rel[x.name]||50)-50)*0.6+hash(n.name+'ally'+x.name)*22-(x.faction==='皇室'?25:0);
+ const ranked=pool.slice().sort((a,c)=>score(c)-score(a));
+ const guiltyish=(t.贪心>=55||(t.野心>=75&&t.忠诚<=50)||t.忠诚<=35);
+ const roles=guiltyish?['同党主谋','经手递话','受贿往来','掩护销账']:['正常公务往来','正常公务往来','仅同席未见勾结','仅同席未见勾结'];
+ return ranked.slice(0,4).map((x,i)=>({name:x.name,role:x.role||x.office||'',faction:x.faction,link:roles[i],rel:Math.round(b.rel[x.name]||50)}));
+}
+function shadowDossierPool(n){
+ S.shadow2.dossierCache=(S.shadow2.dossierCache&&typeof S.shadow2.dossierCache==='object')?S.shadow2.dossierCache:{};
+ if(Array.isArray(S.shadow2.dossierCache[n.name])&&S.shadow2.dossierCache[n.name].length===6)return S.shadow2.dossierCache[n.name];
+ const t=brainOf(n).traits;const A=shadowAllies(n);const a0=A[0],a1=A[1],a2=A[2],a3=A[3];
+ const amt=k=>Math.round((800+hash(n.name+k)*9200)/100)*100;
+ const dt=k=>{const back=3+Math.floor(hash(n.name+k+'m')*170);let abs=Math.max(0,absDay()-back);const y=1+Math.floor(abs/365),md=monthDom(abs%365);return '洪武'+y+'年'+md.month+'月'+md.dom+'日'};
+ const clean=(t.贪心<35&&t.忠诚>=75);
+ const items=[];
+ if(clean||t.贪心<45)items.push({type:'账目核对',when:dt('a'),where:(n.office||n.name+'府')+'账房',what:'逐笔核对俸禄、田产、府中开支，收支相符，未见来路不明银两',who:a0,how:'与'+a0.name+'仅正常公务往来，账上无私下银钱往来',amt:0,cred:'确凿（查清）'});
+ else items.push({type:'藏银私窖',when:dt('a'),where:n.name+'府后院夹墙私窖',what:'摸清私窖位置，藏银约'+amt('a').toLocaleString()+'两，另有孝敬账本一册记在亲信名下',who:a2,how:a2.name+'（'+a2.role+'）经手送银入府，账本上记作「寿礼」',amt:amt('a'),cred:'确凿'});
+ if(t.野心>=60)items.push({type:'夜会结党',when:dt('b')+'夜',where:n.name+'府内书房',what:'夜会同党议事至三更，暗影卫记下到场人名与时辰，席间谈及安插亲信、互通朝议消息',who:a0,how:a0.name+'（'+a0.role+'）为同党主谋，与'+n.name+'互为奥援、事先串供',amt:0,cred:'确凿'});
+ else items.push({type:'往来行踪',when:dt('b'),where:'都城各衙门与府邸之间',what:'盯梢行踪与奏报相符，未见夜会结党，未见私下串联',who:a0,how:'与'+a0.name+'仅朝堂公务往来，未见勾结',amt:0,cred:'确凿（查清）'});
+ if(t.忠诚<=55)items.push({type:'私下递话',when:dt('c')+'夜',where:'秦淮河畔茶馆后巷',what:'亲信递出密信一封，内容为朝议动向与查案风声，递话者已被锁定盯梢',who:a1,how:a1.name+'（'+a1.role+'）经手递话，替'+n.name+'探听朝廷动静',amt:0,cred:'确凿'});
+ else items.push({type:'密信往来',when:dt('c'),where:n.name+'府门房',what:'截获往来书信抄录存档，皆为公务与家书，未见通敌递话',who:a1,how:'与'+a1.name+'书信往来正常，未见勾结',amt:0,cred:'可信（查清）'});
+ if(t.贪心>=50)items.push({type:'收受孝敬',when:dt('d'),where:'秦淮酒楼雅间',what:'席间收下银票与礼单，礼单抄录在案，送礼者求其在铨选/批文上行方便',who:a2,how:a2.name+'（'+a2.role+'）送礼行贿，'+n.name+'收银办事，互为勾结',amt:amt('d'),cred:'确凿'});
+ else items.push({type:'宴饮往来',when:dt('d'),where:'秦淮酒楼',what:'与同僚宴饮，席间只谈公务诗文，未见收礼许诺',who:a2,how:'与'+a2.name+'仅同席宴饮，未见勾结',amt:0,cred:'可信（查清）'});
+ if(t.贪心>=60||t.野心>=75)items.push({type:'掩护销账',when:dt('e')+'夜',where:n.name+'府账房',what:'真账与假账两套，真账藏于亲信处；查案风声一起，有人连夜烧毁旧账页',who:a3,how:a3.name+'（'+a3.role+'）替其掩护销账、通风报信',amt:amt('e'),cred:'确凿'});
+ else items.push({type:'府中亲信',when:dt('e'),where:n.name+'府',what:'摸清府中亲信与账册存放处，账册完整无涂改，未见销账痕迹',who:a3,how:'亲信与'+a3.name+'无私下串联，未见勾结',amt:0,cred:'可信（查清）'});
+ items.push({type:'真账总核',when:dt('f'),where:'暗影卫密档',what:clean?'全部账目行踪核完：无藏银、无结党、无递话，'+n.name+'是清官':'全部证据对账：藏银、结党、递话、孝敬四线互相对得上，勾结链完整',who:a0,how:clean?'往来人皆正常公务，无一勾结':'勾结链：'+n.name+' ←同党→ '+a0.name+'，'+a1.name+'递话，'+a2.name+'送银，'+a3.name+'销账',amt:clean?0:amt('a')+amt('d'),cred:'最终核定'});
+ S.shadow2.dossierCache[n.name]=items;return items;
+}
+function shadowEnsureItems(n,c){
+ if(!Array.isArray(c.items))c.items=[];
+ const pool=shadowDossierPool(n);
+ // 旧档只有findings文字列：按条数补成明细案卷
+ const want=Math.max(c.items.length,Math.min(pool.length,(c.findings||[]).length));
+ while(c.items.length<want)c.items.push(pool[c.items.length]);
+ c.items=c.items.slice(0,pool.length);
+ return c.items;
+}
+function dossierItemHtml(it,i,targetName){
+ const who=it.who||{};const canBtn=who.name&&who.name!==targetName&&LAND.some(x=>x.name===who.name&&shadowEligible(x));
+ return `<div class="msg" style="text-align:left;line-height:1.55"><b>证据${i+1} · ${esc(it.type)}</b>（可信度：${esc(it.cred)}）<br>🕐 ${esc(it.when)} · 📍 ${esc(it.where)}<br>🔍 查到：${esc(it.what)}${it.amt?'<br>💰 涉银：'+it.amt.toLocaleString()+'两':''}<br>🤝 与谁勾结：<b>${esc(who.name||'无')}</b>${who.role?'（'+esc(who.role)+'）':''} — ${esc(it.how)}${canBtn?' <button class="alt" style="padding:2px 8px;font-size:11px" onclick="S.shadow2.target=\''+who.name+'\';save();show(\'shadow\')">🌑 密查'+esc(who.name)+'</button>':''}</div>`;
+}
+function shadowDossierHtml(n,c){
+ const items=shadowEnsureItems(n,c);
+ if(!items.length)return '<p>还没查到实证，下令密查后，证据与勾结人一一记在这里。</p>';
+ const A=shadowAllies(n);
+ const chain=`<p style="font-size:12.5px"><b>勾结关系一览</b>：${A.map(a=>esc(a.name)+'（'+esc(a.link)+'）').join(' · ')}</p>`;
+ return chain+items.map((it,i)=>dossierItemHtml(it,i,n.name)).join('');
+}
+// 锦衣卫胡案案卷：证据随进度逐条解锁，一一写清
+function jinyiDossierHtml(){
+ const hu=LAND.find(x=>x.name==='胡惟庸');const pool=shadowDossierPool(hu);
+ const req=[0,20,35,50,65,80];
+ const rows=pool.map((it,i)=>{
+  if(S.evidence>=req[i]||S.raided)return dossierItemHtml(it,i,'胡惟庸');
+  return `<div class="msg" style="opacity:.65">🔒 证据${i+1} · ${esc(it.type)}：尚未查实（证据到${req[i]}解锁，推进查案或暗影卫密查）</div>`;
+ }).join('');
+ const A=shadowAllies(hu);
+ return `<p style="margin-top:10px"><b>胡案证据明细（一一写清）</b></p><p style="font-size:12.5px"><b>与胡惟庸勾结一览</b>：${A.map(a=>esc(a.name)+'（'+esc(a.link)+'）').join(' · ')}</p>`+rows;
+}
+function shadowFinding(n,c){const items=shadowEnsureItems(n,c);const pool=shadowDossierPool(n);
+ const it=pool[Math.min(items.length,pool.length-1)];
+ return '证据'+(items.length+1)+'·'+it.type+'：'+it.what+'；与谁勾结：'+(it.who?it.who.name+'——'+it.how:'无')+'（'+it.when+'，'+it.where+'）'}
 function shadowPanel(){const name=S.shadow2.target||'胡惟庸';const n=LAND.find(x=>x.name===name)||LAND.find(x=>x.name==='胡惟庸');
  const c=shadowCase(n.name);const t=brainOf(n).traits;
  const opts=LAND.filter(shadowEligible).map(x=>`<option value="${x.name}"${x.name===n.name?' selected':''}>${x.name} · ${x.role||x.office}</option>`).join('');
  const cases=Object.entries(S.shadow2.cases).filter(([,x])=>x.ev>0||x.verdict||['已抄家','已赐死','已赦免'].includes(x.status))
   .map(([nm,x])=>`<div class="row" onclick="S.shadow2.target='${nm}';save();show('shadow')"><span>🌑 ${nm}</span><b>暗查${x.ev}/100 · ${x.status}</b></div>`).join('')||'<p>暂无在查之人，选人下令密查。</p>';
- const verdictHtml=c.verdict?`<div class="summonBox" style="border-color:#ffd700"><b style="color:#ffd700">📜 最终范本 · ${n.name}</b><p>${c.guilty?`罪证属实：${c.findings[0]||'结党藏银'}。此为最终范本，锦衣卫案卷与之冲突处，以此为准。`:`查无实据：账目行踪未见大过${t.野心>=65?'，惟野心骄横，记档盯着':''}。范本在此，太子可赦免保命；强令赐死要付代价。`}</p>
+ const verdictHtml=c.verdict?`<div class="summonBox" style="border-color:#ffd700"><b style="color:#ffd700">📜 最终范本 · ${n.name}</b><p>${c.guilty?'罪证属实，证据与勾结人一一如下。此为最终范本，锦衣卫案卷与之冲突处，以此为准。':'查无实据，查清的证据一一如下。范本在此，太子可赦免保命；强令赐死要付代价。'}</p>${shadowDossierHtml(n,c)}
   <div class="quick"><button onclick="shadowRaid()">🏠 抄家入国库</button><button onclick="shadowKill(false)">☠ 赐死</button><button class="alt" onclick="shadowSpare()">🕊 赦免保命</button></div>
   ${c.guilty?'':'<button class="alt" onclick="shadowKill(true)">强令赐死（查无实据，威望-10、百官寒心）</button>'}</div>`:'';
  P(`<h2 style="color:#c9a7ff">🌑 暗影卫 · 绝密</h2>
@@ -1088,7 +1150,7 @@ function shadowPanel(){const name=S.shadow2.target||'胡惟庸';const n=LAND.fin
  <div class="row"><span>暗查进度</span><b>${c.ev}/100，60可呈最终范本</b></div>
  <progress value="${c.ev}" max="100"></progress>
  <p style="font-size:12.5px;opacity:.9">密查一次：潜伏3个游戏日、内帑经费800两、暗查+25并带回一条实证；盯梢每日自动+2。护卫开启时每30日密报截获阴谋。</p>
- ${c.findings.length?'<p><b>已查到</b></p>'+c.findings.map(f=>`<div class="msg">🔍 ${esc(f)}</div>`).join(''):'<p>还没查到实证，下令密查就有。</p>'}
+ <p><b>已查到的证据（与谁勾结一一写清）</b></p>${shadowDossierHtml(n,c)}
  <div class="quick"><button onclick="shadowPush()">🔍 下令密查${n.name}</button><button class="alt" onclick="shadowVerdict()">📜 呈最终范本</button></div>
  ${verdictHtml}
  <div class="quick"><button class="alt" onclick="shadowGuard()">${S.shadow2.guard?'关闭护卫':'开启护卫太子'}</button><button class="alt" onclick="show('jinyi')">去锦衣卫案卷</button></div>
@@ -1104,15 +1166,18 @@ function shadowPush(){const name=S.shadow2.target||'胡惟庸';const n=LAND.find
  if(!onceSpan('shadowPush:'+name,3)){slog('密查'+name+'须潜伏，三日后再动，免得暴露；盯梢每日仍在自动+2。');save();show('shadow');return}
  if(S.treasury<800){slog('内帑经费不足800两，密查暂缓。');save();show('shadow');return}
  S.treasury-=800;c.ev=Math.min(100,c.ev+25);c.status='密查中';
- const f=shadowFinding(n,c);if(!c.findings.includes(f))c.findings.push(f);
+ shadowEnsureItems(n,c);const pool=shadowDossierPool(n);const it=pool[Math.min(c.items.length,pool.length-1)];
+ if(c.items.length<pool.length)c.items.push(it);
+ const f='证据'+c.items.length+'·'+it.type+'：'+it.what+'；与谁勾结：'+(it.who?it.who.name+'——'+it.how:'无')+'（'+it.when+'，'+it.where+'）';
+ if(!c.findings.includes(f))c.findings.push(f);
  slog('密查'+name+'进展+25（现'+c.ev+'/100，经费800两）：'+f+'。无人察觉。');
  shadowSyncHu(name,c);save();clock();show('shadow')}
 function shadowVerdict(){const name=S.shadow2.target||'胡惟庸';const n=LAND.find(x=>x.name===name);const c=shadowCase(name);
  if(c.verdict){save();show('shadow');return}
  if(c.ev<60){slog('太子索'+name+'最终范本，暗影卫回：暗查'+c.ev+'/60，还差'+(60-c.ev)+'，不敢妄呈。先下令密查。');save();show('shadow');return}
  const t=brainOf(n).traits;c.guilty=(t.贪心>=55||(t.野心>=75&&t.忠诚<=50)||t.忠诚<=35);
- c.verdict=true;c.status='范本已呈';S.strife=Math.max(0,S.strife-(name==='胡惟庸'?30:10));
- slog('最终范本呈皇帝太子：'+name+(c.guilty?'罪证属实，藏银结党确凿':'查无实据，账目行踪未见大过')+'。此为最终范本，锦衣卫案卷与之冲突处，以此为准。等太子生杀令。');
+ c.verdict=true;c.status='范本已呈';c.items=shadowDossierPool(n);S.strife=Math.max(0,S.strife-(name==='胡惟庸'?30:10));
+ slog('最终范本呈皇帝太子：'+name+(c.guilty?'罪证属实':'查无实据')+'，证据'+c.items.length+'条一一写清（'+c.items.map(x=>x.type).join('/')+'），勾结人：'+shadowAllies(n).map(a=>a.name+'（'+a.link+'）').join('、')+'。此为最终范本，以此为准。等太子生杀令。');
  jlog('案卷忽被上头压下重审，锦衣卫上下无人敢问缘由。');
  shadowSyncHu(name,c);save();show('shadow')}
 function shadowRaid(){const name=S.shadow2.target||'胡惟庸';const n=LAND.find(x=>x.name===name);const c=shadowCase(name);
