@@ -170,6 +170,28 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .courtScene .actors{display:none}
 .leanBox{background:rgba(90,20,20,.55);border:1px solid #ffd70066;border-radius:10px;padding:8px 10px;margin:8px 0;line-height:1.5}
 .hubBtn{position:relative;min-height:32px;padding:4px 12px;border-radius:99px;font-size:13px}#hubBadge{position:absolute;top:-6px;right:-4px;background:#c0392b;color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 6px;display:none}.todoRow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff14}.todoRow .tx{flex:1;min-width:0;font-size:13.5px;line-height:1.45}.todoRow button{flex:0 0 auto;min-height:32px;padding:4px 10px;font-size:12px;border-radius:99px}
+
+/* iOS键盘适配：容器跟随visualViewport，键盘弹起不顶乱布局 */
+:root{--appH:100dvh}
+html,body{height:var(--appH)}
+body{position:fixed;inset:0;width:100%;height:var(--appH)}
+#panel{max-height:calc(var(--appH)*.64)}
+.panelBody{overscroll-behavior:contain}
+.scene{height:calc(var(--appH)*.56)}
+.eastStage{height:calc(var(--appH)*.64)}
+.courtScene{height:calc(var(--appH) - 112px)!important}
+input,textarea,select{font-size:16px!important}
+body.kb-open .bar{display:none}
+body.kb-open #panel{left:0;right:0;bottom:0;height:100%;max-height:100%;border-radius:0}
+body.kb-open .scene{height:calc(var(--appH)*.24);min-height:120px}
+body.kb-open .eastStage{height:calc(var(--appH)*.26);min-height:140px}
+body.kb-open .scene.courtScene{height:100%!important;min-height:0}
+body.kb-open .courtFuncs{display:none}
+body.kb-open .courtTalk{bottom:8px}
+body.kb-open #approveBar{bottom:58px;max-height:42%}
+body.kb-open .scene .bubble{bottom:8px;max-height:55%}
+body.kb-open .eastStage .bubble{top:8px;max-height:52%}
+body.kb-open #zoomCtl,body.kb-open .icons{display:none}
 </style></head><body>
 <header><b>🏯 Agent总部 · 洪武大明</b><button class="hubBtn" onclick="show('hub')">🧭 太子中枢<span id="hubBadge"></span></button></header>
 <div id="mapWrap"><div id="mapStage"><img id="map" src="city.jpg" alt="洪武都城"><canvas id="trailCanvas"></canvas><div id="dots"></div></div><div id="clock"></div><div id="trajChip">🚶 行动轨迹…</div><div id="zoomCtl"><button onclick="mapZoom(1.35)" aria-label="放大地图">＋</button><button onclick="mapZoom(1/1.35)" aria-label="缩小地图">－</button><button onclick="mapReset()" aria-label="复位地图" style="font-size:12px">⌂</button></div>
@@ -3580,4 +3602,32 @@ function histInfoHtml(){const years=Object.keys(HISTORY).map(Number).sort((a,b)=
  <p style="font-size:12px;opacity:.85;margin:4px 0">历法为游戏历：真实1分钟=洪武1天，月长31/28/31…，非明初历法原样；人物职位称号按洪武初年校验，未来事迹不提前。</p></div>`}
 
 opsInit();applyPostings();applyShadowDead();LAND.forEach(brainOf);migrateEastTasks();dots();setInterval(()=>errandTick(Date.now()),1000);deskSync();setInterval(deskTick,1000);initMapGestures();applyMapView();show('court');setInterval(clock,1000);setInterval(brainTick,40000);setTimeout(brainTick,6000);worldDaily();setInterval(()=>{if(S.llm&&S.llm.mode==='relay'&&!document.hidden)worldAi()},900000);
-</script></body></html>
+</script>
+<script>
+/* iOS键盘：visualViewport同步容器高度，聚焦收起底栏，失焦恢复；所有输入面板通用 */
+(function(){
+var root=document.documentElement,vv=window.visualViewport,baseH=window.innerHeight,focused=null;
+var coarse=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+function editable(el){return !!(el&&el.matches&&el.matches('input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,select,[contenteditable="true"]'))}
+function sync(){var h=vv?vv.height:window.innerHeight;if(!focused)baseH=Math.max(baseH,h);
+ root.style.setProperty('--appH',Math.round(h)+'px');
+ if(focused&&coarse)document.body.classList.add('kb-open');
+ if(!focused&&baseH-h<60)document.body.classList.remove('kb-open');
+ if(window.scrollY)window.scrollTo(0,0)}
+function reveal(el){if(!el)return;var pb=el.closest?el.closest('.panelBody'):null;if(!pb)return;
+ requestAnimationFrame(function(){setTimeout(function(){var er=el.getBoundingClientRect(),pr=pb.getBoundingClientRect();
+  if(er.bottom>pr.bottom-8)pb.scrollTop+=er.bottom-pr.bottom+12;
+  else if(er.top<pr.top+8)pb.scrollTop-=pr.top-er.top+12},60)})}
+document.addEventListener('focusin',function(e){if(!editable(e.target))return;focused=e.target;
+ if(coarse)document.body.classList.add('kb-open');sync();reveal(focused);
+ setTimeout(function(){sync();reveal(focused)},350)});
+document.addEventListener('focusout',function(e){if(!editable(e.target))return;
+ setTimeout(function(){if(!editable(document.activeElement)){focused=null;document.body.classList.remove('kb-open');
+  baseH=Math.max(window.innerHeight,vv?vv.height:0);sync()}},80)});
+if(vv){vv.addEventListener('resize',function(){sync();if(focused)reveal(focused)});vv.addEventListener('scroll',sync)}
+window.addEventListener('resize',function(){if(!focused)baseH=window.innerHeight;sync()});
+window.addEventListener('orientationchange',function(){setTimeout(function(){baseH=window.innerHeight;sync()},300)});
+sync();
+})();
+</script>
+</body></html>
