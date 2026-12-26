@@ -97,7 +97,17 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 /* 场景全屏：进场景面板铺满，功能好施展 */
 #panel:has(.scene,.eastStage,.officeGrid){left:0;right:0;top:0;bottom:0;max-height:100%;height:100%;border-radius:0;border:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 #panel:has(.scene,.eastStage,.officeGrid)::before{display:none}
-.scene{height:56dvh;min-height:340px}.scene.courtScene{height:76dvh;min-height:480px}.courtScene .courtDialogue{bottom:76px;width:min(62%,380px);max-height:27%;font-size:12px}.courtScene .danmaku{top:40px;height:30%}.courtScene .actors{bottom:4px}
+.scene{height:56dvh;min-height:340px}.scene.courtScene{height:72dvh;min-height:500px}
+.courtScene .danmaku{top:44px;right:8px;width:min(62%,340px);height:96px}
+.courtScene .dm{left:auto;right:0;max-width:100%;white-space:normal;word-break:break-word;line-height:1.35;animation:dmIn .35s ease both,dmOut .5s ease 5.5s forwards}
+@keyframes dmIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes dmOut{to{opacity:0}}
+.courtScene .dmLabel{top:10px;right:44px}
+.courtScene .courtDialogue{left:8px;bottom:88px;width:min(60%,360px);max-height:30%;overflow:hidden;font-size:12px;line-height:1.45}
+.courtScene .courtDialogue .ev{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.courtScene .actors{bottom:6px;gap:6px}
+.courtScene .actor .face svg{width:48px;height:48px}
+.courtScene .actor.speaking .face svg{width:58px;height:58px}
 .scene>img{height:100%}
 .scene .bubble{bottom:104px;font-size:14px}
 .actor .face svg{width:64px;height:64px}
@@ -594,12 +604,12 @@ function courtPanel(){
  seedDanmaku();
  if(court.on){moveToCourt();const pb=document.getElementById('pauseBtn');if(pb)pb.textContent=court.paused?'▶ 继续':'⏸ 暂停';if(court.pending)showApprove(court.pending)}
 }
-let dmOn=true;function dm(text,cls){if(!dmOn)return;const L=document.getElementById('danmaku');if(!L)return;const d=document.createElement('div');d.className='dm '+(cls||'');d.textContent=text.slice(0,60);d.style.top=(6+Math.random()*70)+'%';d.style.animationDuration=(6+Math.random()*4)+'s';L.appendChild(d);setTimeout(()=>d.remove(),13000)}
+let dmOn=true,dmLast='',dmLane=0;function dm(text,cls){if(!dmOn)return;const L=document.getElementById('danmaku');if(!L)return;text=String(text).replace(/\s+/g,' ').slice(0,42);if(text===dmLast)return;dmLast=text;while(L.children.length>=3)L.firstChild.remove();const d=document.createElement('div');d.className='dm '+(cls||'');d.textContent=text;d.style.top=((dmLane++%3)*32)+'px';L.appendChild(d);setTimeout(()=>d.remove(),6200)}
 const THOUGHTS=['💭 胡惟庸：账目千万别被翻出来…','💭 刘伯温：今日这朝，怕是要见血光。','💭 徐达：北伐粮草还差一截。','💭 李善长：淮西老兄弟得保住。','💭 宋濂：《大明律》今日能准吗？','💭 毛骧：胡府昨夜又有人递话。'];
-function seedDanmaku(){THOUGHTS.slice(0,3).forEach((t,i)=>setTimeout(()=>dm(t,'thought'),i*900));
+function seedDanmaku(){THOUGHTS.slice(0,2).forEach((t,i)=>setTimeout(()=>dm(t,'thought'),i*1400));
  clearInterval(court.dmTimer);court.dmTimer=setInterval(()=>{if(!document.getElementById('danmaku')||court.paused)return;const o=LAND.filter(x=>x.kind==='official');const n=o[Math.floor(Math.random()*o.length)];if(court.on){askBrain(n,'上朝时你心里在想什么？一句心里话','上朝').then(r=>dm('💭 '+n.name+'：'+r,'thought'))}else dm(THOUGHTS[Math.floor(Math.random()*THOUGHTS.length)],'thought')},4500)}
 function feed(cls,html,saveIt=true){const f=document.getElementById('liveFeed');const cd=document.getElementById('courtDialogue');
- if(cd){const e=document.createElement('div');e.className='ev '+cls;e.innerHTML=html;cd.appendChild(e);while(cd.querySelectorAll('.ev').length>8)cd.querySelector('.ev').remove();cd.scrollTop=cd.scrollHeight}
+ if(cd){const e=document.createElement('div');e.className='ev '+cls;e.innerHTML=html;cd.appendChild(e);while(cd.querySelectorAll('.ev').length>4)cd.querySelector('.ev').remove();cd.scrollTop=cd.scrollHeight}
  if(!f)return;
  const d=document.createElement('div');d.className='ev '+cls;d.innerHTML=html;f.appendChild(d);f.scrollTop=f.scrollHeight;
  if(saveIt){S.courtLog=(S.courtLog||[]).concat([[cls,html]]).slice(-40);save()}}
