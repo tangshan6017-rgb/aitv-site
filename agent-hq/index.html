@@ -13,6 +13,8 @@ button:active{transform:scale(.97)}button.alt{background:#2c1c0e}
 #mapWrap{position:relative;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;background:#0d0803}
 #map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;transition:filter .6s}
 .night #map{filter:brightness(.45) saturate(.8)}
+#trailCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#trajChip{position:absolute;left:52px;bottom:6px;z-index:9;background:rgba(0,0,0,.62);border:1px solid #c9973f66;color:#ffe9b0;border-radius:99px;padding:3px 10px;font-size:11px;white-space:nowrap;pointer-events:none}
 .dot{position:absolute;width:9px;height:9px;border-radius:50%;border:1px solid #fff8;transform:translate(-50%,-50%);cursor:pointer;z-index:3}
 .dot::after{content:"";position:absolute;inset:-9px}
 .tag{position:absolute;transform:translate(-50%,-150%);background:rgba(0,0,0,.62);padding:1px 5px;border-radius:6px;font-size:10px;white-space:nowrap;pointer-events:none;z-index:4}
@@ -143,7 +145,7 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .courtScene .actors{display:none}
 </style></head><body>
 <header><b>🏯 Agent总部</b><span class="pill" id="worldPill">陆地 · 洪武都城</span><span class="seg"><button id="segLand" class="on" onclick="setWorld('land')">都城</button><button id="segHell" onclick="setWorld('hell')">地府</button></span></header>
-<div id="mapWrap"><img id="map" src="city.jpg" alt="洪武都城"><div id="clock"></div><div id="dots"></div>
+<div id="mapWrap"><img id="map" src="city.jpg" alt="洪武都城"><canvas id="trailCanvas"></canvas><div id="clock"></div><div id="dots"></div><div id="trajChip">🚶 行动轨迹…</div>
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
 <div class="bar"><button onclick="show('chat')">💬 世界聊天</button><button onclick="show('officials')">👑 高官会议</button><button onclick="show('system')">📢 系统播报</button><button onclick="toggleNight()">🌙 昼夜</button></div>
 <script>
@@ -186,43 +188,175 @@ function clock(){const g=gameNow();const shi=["子","丑","寅","卯","辰","巳
 const clockEl=document.getElementById('clock');
 
 function hash(str){let h=2166136261;for(const c of str){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
+// ===== 行动轨迹：上朝在皇宫，下朝上班/回家，地图圆点沿街坊真走 =====
+const traj={};let trajLast=Date.now(),trajChipAt=0,summonArrive=null;const tagEls={};
+function courtOn(){try{return typeof court!=='undefined'&&!!court.on}catch(e){return false}}
+function spread(n,b,rx,ry){return [b[0]+(hash(n.name+'px')-.5)*2*rx,b[1]+(hash(n.name+'py')-.5)*2*ry]}
+function isCourtier(n){return n.kind!=='commoner'&&n.faction!=='后宫'&&n.name!=='马皇后'}
+function homePlace(n){
+ const fixed={'朱元璋':[[52,35],'乾清宫'],'马皇后':[[54,37],'坤宁宫'],'朱标（T）':[[46,37],'东宫'],'朱棣':[[63,34],'皇子府'],
+ '李善长':[[30,70],'韩国公府'],'刘伯温':[[70,68],'诚意伯府'],'徐达':[[34,76],'魏国公府'],'常遇春':[[26,64],'鄂国公府'],
+ '胡惟庸':[[40,72],'胡府'],'蓝玉':[[74,76],'凉国公府']};
+ if(fixed[n.name])return {x:fixed[n.name][0][0],y:fixed[n.name][0][1],place:fixed[n.name][1]};
+ if(n.scope==='宫内'){const q=spread(n,[51,39],4.5,3);return {x:q[0],y:q[1],place:n.office==='后宫'?'后宫寝殿':n.office}}
+ if(n.kind==='commoner'){const w=workPlace(n);return {x:Math.min(90,Math.max(8,w.x+(hash(n.name+'hx')-.5)*16)),y:Math.min(90,w.y+7+hash(n.name+'hy')*8),place:'家中'}}
+ const q=[20+hash(n.name+'hx')*60,64+hash(n.name+'hy')*20];
+ return {x:q[0],y:q[1],place:/府$/.test(n.office)?n.office:n.name+'府邸'}}
+function workPlace(n){
+ const o=n.office||'';
+ const m=[['中书省',[44,50],'中书省'],['吏部',[36,50],'吏部'],['户部',[40,55],'户部'],['礼部',[60,50],'礼部'],
+ ['兵部',[64,55],'兵部'],['刑部',[36,59],'刑部'],['工部',[64,59],'工部'],['都察院',[56,59],'都察院'],
+ ['御史台',[56,59],'都察院'],['翰林',[60,46],'翰林院'],['锦衣卫',[31,55],'锦衣卫镇抚司'],['通政使',[56,46],'通政司'],
+ ['行省',[69,50],'行省衙门'],['奉天殿',[50,33],'御书房'],['坤宁宫',[54,37],'坤宁宫'],['东宫',[46,37],'东宫'],
+ ['后宫',[54,37],'坤宁宫'],['皇子府',[63,34],'皇子府']];
+ for(const r of m)if(o.includes(r[0])){const q=spread(n,r[1],2.0,1.4);return {x:q[0],y:q[1],place:r[2]}}
+ if(n.kind==='commoner'){const zones=[[18,62],[78,62],[25,80],[72,80],[50,72],[20,45],[82,45]];
+  const z=zones[Math.floor(hash(n.name)*zones.length)];const q=spread(n,z,6,4);return {x:q[0],y:q[1],place:o}}
+ if(n.faction==='浙东派'||n.faction==='文臣'){const q=spread(n,[62,63],3,2);return {x:q[0],y:q[1],place:'文臣衙门'}}
+ const q=spread(n,[34,63],3,2);return {x:q[0],y:q[1],place:'五军都督府'}}
+const courtIdx={};LAND.filter(isCourtier).forEach((n,i)=>courtIdx[n.name]=i);
+function courtPlace(n){
+ if(n.name==='朱元璋')return {x:50,y:30,place:'奉天殿'};
+ if(n.name.includes('朱标'))return {x:46.5,y:33,place:'奉天殿'};
+ const i=courtIdx[n.name]||0,col=[43.5,47,53,56.5][i%4],row=Math.floor(i/4);
+ return {x:col+(hash(n.name+'cx')-.5)*0.8,y:35+row*0.85,place:'奉天殿'}}
+function scheduleFor(n,h){
+ const s=hash(n.name+'stag')*0.9; // 错峰出发，不一窝蜂
+ if(n.name==='褚更夫'){if(h>=19||h<5){const pts=[[50,46],[50,60],[50,74],[38,62],[62,62]];
+   const k=Math.floor(Date.now()/9000)%pts.length;return {mode:'patrol',x:pts[k][0],y:pts[k][1],place:'中轴御道',key:'patrol'+k}}
+  const q=homePlace(n);return {mode:'home',...q,key:'home',arriveLabel:'白天在家补觉，夜里打更'}}
+ if(n.name==='毛骧'&&(h>=20||h<4)){const pts=[[40,66],[44,72],[36,72],[40,60]];
+  const k=Math.floor(Date.now()/9000)%pts.length;return {mode:'patrol',x:pts[k][0],y:pts[k][1],place:'胡府外围',key:'patrol'+k}}
+ if(n.faction==='后宫'||n.name==='马皇后'){
+  if(h<6+s||h>=19){const q=homePlace(n);return {mode:'home',...q,key:'home'}}
+  if(h<8+s){const q=spread(n,[54,37],2,1.2);return {mode:'palace',x:q[0],y:q[1],place:'坤宁宫',key:'qing an',arriveLabel:'在坤宁宫向马皇后请安'}}
+  const q=spread(n,[58,32],2.5,1.8);return {mode:'palace',x:q[0],y:q[1],place:'御花园',key:'garden',arriveLabel:'在御花园散步理宫务'}}
+ if(n.kind==='commoner'){
+  if(h>=5.5+s&&h<18+s){const q=workPlace(n);return {mode:'work',...q,key:'work'}}
+  const q=homePlace(n);return {mode:'home',...q,key:'home'}}
+ // 朝臣：卯时赶赴皇宫上朝 -> 衙门上班 -> 傍晚回家
+ if(h>=4.2+s&&h<8+s){const q=courtPlace(n);return {mode:'court',...q,key:'court'}}
+ if(h>=8+s&&h<17+s){const q=workPlace(n);
+  return {mode:'work',...q,key:'work',arriveLabel:n.name==='朱元璋'?'在御书房批奏章，看锦衣卫密报':n.name.includes('朱标')?'在东宫监国理政，批阅奏章':''}}
+ const q=homePlace(n);return {mode:'home',...q,key:'home'}}
+function desiredFor(n,h){
+ if(S.summon&&S.summon.name===n.name)return {mode:'east',x:43.5,y:40.5,place:'东宫',key:'east'};
+ if(courtOn()&&isCourtier(n)){const q=courtPlace(n);return {mode:'court',...q,key:'court'}}
+ return scheduleFor(n,h==null?gameNow().hour:h)}
+function inPalace(x,y){return x>39&&x<61&&y<44.5}
+function routeTo(t,tx,ty){
+ const pts=[];let x=t.x,y=t.y;
+ const push=(a,b)=>{if(Math.hypot(a-x,b-y)>0.4){pts.push([a,b]);x=a;y=b}};
+ if(inPalace(x,y)&&!inPalace(tx,ty))push(50,45.5);            // 出宫先走宫门
+ if(!inPalace(x,y)&&inPalace(tx,ty)){                        // 进宫先到宫门再入皇宫
+  const streets=[38,50,62,74,86],avenues=[20,35,50,65,80];
+  const sy=streets.reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);
+  push(x,sy);push(50,sy);push(50,45.5);push(tx,ty);return pts}
+ if(inPalace(x,y)&&inPalace(tx,ty)){push(tx,ty);return pts}
+ const streets=[38,50,62,74,86],avenues=[20,35,50,65,80];   // 沿棋盘街坊走，不穿屋
+ const sy=streets.reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);
+ const ty2=streets.reduce((a,b)=>Math.abs(b-ty)<Math.abs(a-ty)?b:a);
+ const ax=avenues.reduce((a,b)=>Math.abs(b-tx)<Math.abs(a-tx)?b:a);
+ push(x,sy);push(ax,sy);push(ax,ty2);push(tx,ty2);push(tx,ty);return pts}
+function trajOf(n){
+ if(!traj[n.name]){const q=homePlace(n);
+  traj[n.name]={x:q.x,y:q.y,route:[],mode:'home',place:q.place,key:'',baseX:q.x,baseY:q.y,
+   arriveLabel:'',trail:[],wanderAt:0,speed:(n.kind==='commoner'?5.4:7.0)*(0.85+hash(n.name+'sp')*0.4)}}
+ return traj[n.name]}
+function setDest(n,d){
+ const t=trajOf(n);if(t.key===d.key)return;
+ t.key=d.key;t.mode=d.mode;t.place=d.place;t.baseX=d.x;t.baseY=d.y;t.arriveLabel=d.arriveLabel||'';
+ t.route=routeTo(t,d.x,d.y);t.wanderAt=Date.now()+4000+hash(n.name+'w')*6000}
+function refreshTraj(){const h=gameNow().hour;LAND.forEach(n=>setDest(n,desiredFor(n,h)))}
+function trajMoving(t){return t.route.length>0}
+function trajLabel(n){
+ if(world!=='land')return '';
+ const t=trajOf(n),mv=trajMoving(t);
+ if(mv){const v={court:'正赶赴奉天殿上朝',work:'正往'+t.place+'上班',home:'正回'+t.place,
+   east:'奉太子传唤，正往东宫赶',patrol:'夜巡路上，正往'+t.place,palace:'正往'+t.place+'去'}[t.mode]||'正往'+t.place+'去';
+  return v+'（路上，看地图圆点轨迹）'}
+ if(t.arriveLabel)return t.arriveLabel;
+ return {court:'在奉天殿上朝列班',work:n.kind==='commoner'?'在'+t.place+'营生':'在'+t.place+'办差上班',
+  home:'已回'+t.place+'歇息，屋里亮着灯',east:'在东宫跪见太子，听问话领差',
+  patrol:'在'+t.place+'夜巡',palace:'在'+t.place}[t.mode]||'在'+t.place}
+function trajPlace(n){if(world!=='land')return n.office+' · '+n.scope;
+ const t=trajOf(n);return (trajMoving(t)?'路上 → ':'')+t.place}
 function anchor(n,i){
- if(world==='hell')return [22+hash(n[0])*56,24+hash(n[0]+'y')*52];
- if(S.summon&&S.summon.name===n.name)return [43.5,40.5]; // 被传唤者在东宫
- const fixed={'朱元璋':[50,31],'马皇后':[54,37],'朱标（T）':[46,37],'朱棣':[63,30],'徐达':[38,34],'李善长':[35,48],'刘伯温':[66,44],'胡惟庸':[44,50],'常遇春':[30,58],'蓝玉':[70,56]};
- if(fixed[n.name])return fixed[n.name];
- const h1=hash(n.name),h2=hash(n.name+'y');
- if(n.scope==='宫内')return [43+h1*14,27+h2*16]; // 后宫都在宫内
- if(n.kind==='commoner'){const zones=[[18,62],[78,62],[25,80],[72,80],[50,72],[20,45],[82,45]];const z=zones[Math.floor(h1*zones.length)];return [z[0]+(h2-.5)*14,z[1]+(hash(n.name+'z')-.5)*10]}
- if(n.kind==='official')return [32+h1*36,46+h2*16]; // 衙门区
- return [24+h1*52,30+h2*42]; // 公府散布皇城外街坊
-}
+ if(world==='hell'||Array.isArray(n))return [22+hash(n[0])*56,24+hash(n[0]+'y')*52];
+ const t=trajOf(n);return [t.x,t.y]}
 let dotEls=[];
-function dots(){const box=document.getElementById('dots');box.innerHTML='';dotEls=[];
+function dots(){const box=document.getElementById('dots');box.innerHTML='';dotEls=[];for(const k in tagEls)delete tagEls[k];
  const list=world==='land'?LAND:HELL;
+ if(world==='land')refreshTraj();
  const placed=[];
  list.forEach((n,i)=>{const name=Array.isArray(n)?n[0]:n.name;const [x,y]=anchor(n,i);
-  const d=document.createElement('div');d.className='dot';d.title=name;d.dataset.x=x;d.dataset.y=y;d.dataset.name=name;
-  d.style.left=x+'%';d.style.top=y+'%';d.style.transition='left 2.4s ease,top 2.4s ease';
+  const d=document.createElement('div');d.className='dot';d.title=name;d.dataset.name=name;d.dataset.x=x;d.dataset.y=y;
+  d.style.left=x+'%';d.style.top=y+'%';
   const imp=world==='land'&&i<10;
   if(imp){d.style.width='12px';d.style.height='12px';d.style.boxShadow='0 0 0 3px #ffd70066'}
   d.style.background=world==='land'?(n.faction==='皇室'||n.faction==='后宫'?'#ffd700':n.kind==='figure'?'#e33':n.kind==='official'?'#3af':'#bbb'):'#9f6';
   d.onclick=()=>showPerson(name);box.appendChild(d);dotEls.push(d);
   if(imp&&placed.every(q=>Math.abs(q[0]-x)>11||Math.abs(q[1]-y)>6)){placed.push([x,y]);
-   const t=document.createElement('div');t.className='tag';t.dataset.for=name;t.style.left=x+'%';t.style.top=y+'%';t.textContent=name.replace('（T）','');box.appendChild(t)}});
+   const t=document.createElement('div');t.className='tag';t.dataset.for=name;t.style.left=x+'%';t.style.top=y+'%';t.textContent=name.replace('（T）','');box.appendChild(t);tagEls[name]=t}});
  if(world==='land'&&typeof LANDMARKS!=='undefined')LANDMARKS.forEach(L=>{const b=document.createElement('button');b.className='landmark';b.style.left=L.x+'%';b.style.top=L.y+'%';b.textContent=L.icon+' '+L.name;b.onclick=()=>showLandmark(L.name);box.appendChild(b)});
  tickDots()}
-function tickDots(){if(typeof court!=='undefined'&&court.on)return;const t=Date.now()/1000;dotEls.forEach((d,i)=>{let x=+d.dataset.x,y=+d.dataset.y;if(S.summon&&S.summon.name===d.dataset.name){x=43.5;y=40.5}
- const r=world==='land'&&LAND[i]&&LAND[i].scope==='宫内'?0.7:1.6;
- d.style.left=(x+Math.sin(t/7+i*1.7)*r)+'%';d.style.top=(y+Math.cos(t/9+i*2.3)*r*0.7)+'%';
- const tag=document.querySelector(`.tag[data-for="${d.dataset.name}"]`);if(tag){tag.style.left=d.style.left;tag.style.top=d.style.top}})}
-setInterval(tickDots,2600);
+function drawTrails(){
+ const cv=document.getElementById('trailCanvas');if(!cv)return;
+ const wrap=document.getElementById('mapWrap'),W=wrap.clientWidth,H=wrap.clientHeight;
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const ctx=cv.getContext('2d');ctx.clearRect(0,0,W,H);
+ if(world!=='land')return;
+ const now=Date.now();ctx.lineWidth=1.6;ctx.lineCap='round';
+ LAND.forEach(n=>{const t=trajOf(n);t.trail=t.trail.filter(q=>now-q[2]<2600);
+  if(t.trail.length<2)return;
+  for(let i=1;i<t.trail.length;i++){const a=t.trail[i-1],b=t.trail[i];
+   ctx.strokeStyle='rgba(255,205,90,'+(0.35*(1-(now-b[2])/2600)).toFixed(3)+')';
+   ctx.beginPath();ctx.moveTo(a[0]/100*W,a[1]/100*H);ctx.lineTo(b[0]/100*W,b[1]/100*H);ctx.stroke()}})}
+function tickDots(){
+ const now=Date.now(),dt=Math.min(0.5,(now-trajLast)/1000);trajLast=now;
+ if(world==='hell'){const t=now/1000;dotEls.forEach((d,i)=>{const x=+d.dataset.x||50,y=+d.dataset.y||50;
+   d.style.left=(x+Math.sin(t/7+i*1.7)*1.6)+'%';d.style.top=(y+Math.cos(t/9+i*2.3)*1.1)+'%'});
+  const chip=document.getElementById('trajChip');if(chip)chip.style.display='none';drawTrails();return}
+ const h=gameNow().hour;
+ LAND.forEach((n,i)=>{
+  const t=trajOf(n);setDest(n,desiredFor(n,h));
+  if(!t.route.length&&t.mode!=='court'&&now>t.wanderAt){ // 到地方后在自家地盘小范围走动
+   t.wanderAt=now+5000+hash(n.name+now)*7000;
+   const r=t.mode==='palace'||inPalace(t.baseX,t.baseY)?0.7:1.5;
+   t.route=[[t.baseX+(Math.random()-.5)*2*r,t.baseY+(Math.random()-.5)*1.4*r]]}
+  let budget=t.speed*dt,moved=false;
+  while(budget>0&&t.route.length){const q=t.route[0],dx=q[0]-t.x,dy=q[1]-t.y,dist=Math.hypot(dx,dy);
+   if(dist<=budget){t.x=q[0];t.y=q[1];budget-=dist;t.route.shift();moved=true}
+   else{t.x+=dx/dist*budget;t.y+=dy/dist*budget;budget=0;moved=true}}
+  if(moved){const last=t.trail[t.trail.length-1];
+   if(!last||Math.hypot(t.x-last[0],t.y-last[1])>0.35){t.trail.push([t.x,t.y,now]);if(t.trail.length>18)t.trail.shift()}}
+  const d=dotEls[i];if(d){d.style.left=t.x+'%';d.style.top=t.y+'%'}
+  const tag=tagEls[n.name];if(tag){tag.style.left=t.x+'%';tag.style.top=t.y+'%'}});
+ drawTrails();
+ if(S.summon&&S.summon.status==='coming'&&summonArrive){
+  const t=traj[S.summon.name];if(t&&!t.route.length&&Math.hypot(t.x-43.5,t.y-40.5)<2.5)summonArrive()}
+ if(now-trajChipAt>1000){trajChipAt=now;
+  const c={court:0,work:0,road:0,home:0};
+  LAND.forEach(n=>{const t=trajOf(n);
+   if(trajMoving(t)&&t.mode!=='court')c.road++;
+   else if(t.mode==='court')c.court++;else if(t.mode==='work')c.work++;
+   else if(t.mode==='home')c.home++;else c.road++});
+  const chip=document.getElementById('trajChip');
+  if(chip){chip.style.display='';chip.textContent='🚶 皇宫上朝'+c.court+' · 上班'+c.work+' · 路上'+c.road+' · 在家'+c.home}
+  if(courtOn()){const cc=document.getElementById('courtCount');
+   if(cc){const cs=LAND.filter(isCourtier),arr=cs.filter(n=>!trajMoving(trajOf(n))).length;
+    cc.textContent=arr+'/'+cs.length+'人已列班奉天殿'}}}}
+setInterval(tickDots,100);
 
 function setWorld(w){if(typeof court!=='undefined'&&court.on)endCourt();world=w;worldPill.textContent=w==='land'?'陆地 · 洪武都城':'地府 · 十殿';segLand.classList.toggle('on',w==='land');segHell.classList.toggle('on',w==='hell');map.src=w==='land'?'city.jpg':'city.jpg';map.style.filter=w==='hell'?'hue-rotate(90deg) brightness(.6)':'';dots();show(w==='land'?'court':'throne')}
 function toggleNight(){S.nightOverride=!night;save();clock();setTimeout(()=>{S.nightOverride=null;save();clock()},120000)}
 function P(h){panel.innerHTML='<button class=x onclick="panel.style.display=\'none\'">✕</button><div class=panelBody>'+h+'</div>';panel.style.display='flex';clock()}
 
 function activity(n){
+ const _tl=(typeof trajLabel==='function')?trajLabel(n):'';
+ const _et=(S.eastTasks||[]).find(t=>t.name===n.name&&t.status==='doing');
+ if(_et&&!(S.summon&&S.summon.name===n.name))return '办太子交办：'+_et.task+'（进度'+_et.progress+'%）· '+_tl;
+ if(_tl)return _tl;
  const bb=S.brains&&S.brains[n.name];if(bb&&bb.act&&Date.now()-bb.actAt<600000&&!(S.summon&&S.summon.name===n.name))return bb.act;
  if(S.summon&&S.summon.name===n.name)return S.summon.status==='coming'?'奉太子传唤，正往东宫赶':'在东宫跪见太子，听问话领差';
  const et=(S.eastTasks||[]).find(t=>t.name===n.name&&t.status==='doing');if(et)return '办太子交办：'+et.task+'（进度'+et.progress+'%）';
@@ -550,7 +684,7 @@ function officeAct(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
 function showPerson(name){const n=LAND.find(x=>x.name===name);
  if(!n){const hn={name,role:'地府成员',office:'地府',faction:'地府',kind:'hell',wallet:0,mood:60,jealousy:30};P(`<div class="portrait">${portrait(hn,84)}</div><h2>${name}</h2><p>地府成员，王座赛参赛中。</p><div class="row"><span>正在干什么</span><b>在地府争王座积分</b></div>`+brainHtml(hn));return}
  const act=activity(n),now=new Date();
- curScene={id:'person',who:n.name,bubble:''};const _off=OFFICES.find(o=>o.head===n.name||(o.staff||[]).includes(n.name));P(sceneHtml(_off?_off.img:(n.faction==='后宫'?'east.jpg':n.kind==='commoner'?'city.jpg':'yamen.jpg'),n.name+' · '+n.office,[n.name],`<b>${esc(n.name)}：</b>${esc(brainThink(n))}`,n.name)+`<h2>${n.name}</h2><div class="row"><span>🔴 实时状态</span><b>${act}</b></div><div class="row"><span>当前位置</span><b>${n.office} · ${n.scope}</b></div><div class="row"><span>更新时间</span><b>${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} 实时</b></div><div class="row"><span>身份</span><b>${n.role||''}</b></div><div class="row"><span>府邸衙门</span><b>${n.office||''}</b></div><div class="row"><span>称号</span><b>${n.title||'无'}</b></div><div class="row"><span>派系</span><b>${n.faction||''}</b></div><div class="row"><span>银两</span><b>${(n.wallet||0).toLocaleString()}两</b></div><div class="row"><span>心情/嫉妒</span><b>${n.mood} / ${n.jealousy}</b></div>${summonBtn(n)}${powerHtml(n)}${brainHtml(n)}`)}
+ curScene={id:'person',who:n.name,bubble:''};const _off=OFFICES.find(o=>o.head===n.name||(o.staff||[]).includes(n.name));P(sceneHtml(_off?_off.img:(n.faction==='后宫'?'east.jpg':n.kind==='commoner'?'city.jpg':'yamen.jpg'),n.name+' · '+n.office,[n.name],`<b>${esc(n.name)}：</b>${esc(brainThink(n))}`,n.name)+`<h2>${n.name}</h2><div class="row"><span>🔴 实时状态</span><b>${act}</b></div><div class="row"><span>当前位置</span><b>${esc(trajPlace(n))}</b></div><div class="row"><span>更新时间</span><b>${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} 实时</b></div><div class="row"><span>身份</span><b>${n.role||''}</b></div><div class="row"><span>府邸衙门</span><b>${n.office||''}</b></div><div class="row"><span>称号</span><b>${n.title||'无'}</b></div><div class="row"><span>派系</span><b>${n.faction||''}</b></div><div class="row"><span>银两</span><b>${(n.wallet||0).toLocaleString()}两</b></div><div class="row"><span>心情/嫉妒</span><b>${n.mood} / ${n.jealousy}</b></div>${summonBtn(n)}${powerHtml(n)}${brainHtml(n)}`)}
 
 const CHAT0=[["吴良","市井清清冷冷，盼太子免市税。"],["朱棣","燕王府部务繁忙，朝堂还算安稳。"],["涂节","遇见景川侯头顶金光，心里酸…"],["郭宁妃","国库274,900两，贪风未肃。"]];
 function show(k){
@@ -628,14 +762,10 @@ function feed(cls,html,saveIt=true){if(cls==='sys'&&!/^<b>系统：/.test(html))
  const d=document.createElement('div');d.className='ev '+cls;d.innerHTML=html;f.appendChild(d);f.scrollTop=f.scrollHeight;
  if(saveIt){S.courtLog=(S.courtLog||[]).concat([[cls,html]]).slice(-40);save()}}
 function moveToCourt(){
- // 百官圆点实时列班：文左武右两列到奉天殿前广场
- const officials=LAND.filter(n=>n.kind!=='commoner'&&n.faction!=='后宫');
- officials.forEach((n,i)=>{const d=dotEls[LAND.indexOf(n)];if(!d)return;
-  if(n.name==='朱元璋'){d.style.left='50%';d.style.top='30%';return}
-  if(n.name.includes('朱标')){d.style.left='46%';d.style.top='33%';return}
-  const col=i%2?53:47,row=Math.floor(i/2);
-  d.style.left=(col+(row%3-1)*1.2)+'%';d.style.top=(36+row*1.15)+'%';});
- const cc=document.getElementById('courtCount');if(cc)cc.textContent=officials.length+'人列班奉天殿前';
+ // 百官圆点沿街坊真走进皇宫列班（文左武右），不瞬移
+ const officials=LAND.filter(isCourtier);
+ officials.forEach(n=>{const q=courtPlace(n);setDest(n,{mode:'court',...q,key:'court'})});
+ const cc=document.getElementById('courtCount');if(cc)cc.textContent='百官正往奉天殿列班…';
 }
 function startCourt(){
  if(court.on)return;court.on=true;court.paused=false;court.step=0;
@@ -688,10 +818,10 @@ function applyMemorial(m,ok,verdict,amt){if(amt===undefined)amt=m[3];
 function pauseCourt(){court.paused=!court.paused;const b=document.getElementById('pauseBtn');if(b)b.innerHTML=court.paused?'▶<small>继续</small>':'⏸<small>暂停</small>';
  feed('sys',court.paused?'⏸ 朝会暂停，百官肃立候旨。':'▶ 朝会继续。')}
 function endCourt(){if(!court.on)return;court.on=false;court.pending=null;clearInterval(court.timer);clearInterval(court.dmTimer);clearTimeout(court.pendingTimer);
- feed('sys','🔔 散朝。百官行礼，各回衙门府邸。');
+ feed('sys','🔔 散朝。百官行礼出宫——看地图圆点轨迹：上班的回衙门，晚了的回家。');
  const cs=document.getElementById('courtState');if(cs)cs.textContent='已散朝';
  const ab=document.getElementById('approveBar');if(ab)ab.innerHTML='';
- dots(); // 圆点回各自家/衙门
+ refreshTraj(); // 圆点沿街坊真走回衙门/家，不瞬移
  S.sys.unshift('实时上朝散朝，国库'+S.treasury.toLocaleString()+'两');save()}
 
 // ===== 锦衣卫查历 + 暗影卫（绝密）=====
@@ -792,15 +922,15 @@ function doSummon(){
  S.summonLog=S.summonLog.slice(0,20);
  n.mood=Math.min(100,n.mood+3);
  LAND.forEach(x=>{if(x.name!==name&&x.jealousy>=55)x.jealousy=Math.min(100,x.jealousy+1)});
- save();dots();show('east');
- setTimeout(async()=>{if(!S.summon||S.summon.name!==name)return;
+ save();refreshTraj();show('east');
+ let _arrived=false;summonArrive=async()=>{if(_arrived||!S.summon||S.summon.name!==name)return;_arrived=true;summonArrive=null;
   S.summon.status='present';S.summon.reply=await askBrain(n,topic||type,'东宫'+type);curScene.bubble=`<b>${esc(name)}：</b>${esc(S.summon.reply)}`;brainRemember(n,'太子传唤我到东宫'+type+(topic?'：'+topic:''));
   if(type==='交办差事'){S.eastTasks.unshift({name,task:topic||'东宫交办差事',progress:10,status:'doing',year:S.year});S.eastTasks=S.eastTasks.slice(0,20)}
   if(type==='训诫'){n.mood=Math.max(0,n.mood-6);n.jealousy=Math.max(0,n.jealousy-3)}
-  S.sys.unshift(`太子传唤${name}到东宫${type}，已跪见回话`);save();dots();
-  if(panel.style.display!=='none')show('east')},2200)}
+  S.sys.unshift(`太子传唤${name}到东宫${type}，已跪见回话`);save();refreshTraj();
+  if(panel.style.display!=='none')show('east')};setTimeout(()=>{if(summonArrive)summonArrive()},14000)}
 function dismissSummon(){if(!S.summon)return;const name=S.summon.name;
- S.summonLog.unshift(`洪武${S.year}年 ${name}退下回府`);S.summon=null;save();dots();show('east')}
+ S.summonLog.unshift(`洪武${S.year}年 ${name}退下回府`);S.summon=null;summonArrive=null;save();refreshTraj();show('east')}
 function pushEastTask(i){const t=S.eastTasks[i];if(!t||t.status!=='doing')return;
  t.progress=Math.min(100,t.progress+34);
  if(t.progress>=100){t.status='done';const n=LAND.find(x=>x.name===t.name);if(n)n.mood=Math.min(100,n.mood+4);
