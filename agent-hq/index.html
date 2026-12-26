@@ -141,6 +141,7 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .courtTags{position:absolute;inset:0;z-index:4;pointer-events:none}
 .courtTag{position:absolute;transform:translate(-50%,-50%);background:rgba(20,10,2,.60);border:1px solid #c9973f77;border-radius:7px;color:#ffe9b0;font-size:8px;line-height:1.15;padding:1px 4px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer;backdrop-filter:blur(1px)}
 .courtTag b{display:block;font-size:9.5px;color:#fff}
+.tagAva{width:20px;height:20px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1px;border:1px solid #ffd70088}
 .courtDialogueBox{position:absolute;left:8px;bottom:92px;z-index:7;width:min(46%,240px);background:rgba(26,14,4,.94);border:1.5px solid #c9973f;border-radius:14px;padding:9px 11px;box-shadow:0 6px 20px #000c;font-size:11.5px;line-height:1.4;max-height:17dvh;overflow:auto}
 .courtDialogueBox .ev{padding:4px 0;border-bottom:1px solid #ffffff14}
 .courtFuncs{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;gap:5px;padding:7px;background:linear-gradient(transparent,rgba(8,4,0,.94) 30%)}
@@ -661,7 +662,7 @@ function sceneHtml(img,title,people,bubble,speaking){
 
 function courtOverlayHtml(speaking,bubble){
  const tags=courtStanding();
- return `<div class="courtTags">${tags.map(t=>`<div class="courtTag" style="left:${t[2]}%;top:${t[3]}%" onclick="scenePick('${t[0]}')" ${t[0]===speaking?'style="border-color:#ffd700;box-shadow:0 0 10px #ffd700"':''}>${t[1]}<b>${t[0]}</b></div>`).join('')}</div>
+ return `<div class="courtTags">${tags.map(t=>`<div class="courtTag" style="left:${t[2]}%;top:${t[3]}%" onclick="scenePick('${t[0]}')" ${t[0]===speaking?'style="border-color:#ffd700;box-shadow:0 0 10px #ffd700"':''}>${avatarByName(t[0],'tagAva')}${t[1]}<b>${t[0]}</b></div>`).join('')}</div>
  <div class="courtStatus"><span id="courtState">${court.on?'上朝中':'未上朝'}</span> · <span id="courtCount">百官候朝</span></div>
  <div class="fnCol l"><button onclick="show('east')">🏯<small>东宫</small></button><button onclick="show('jinyi')">🕵️<small>锦衣卫</small></button><button onclick="show('exam')">📜<small>科举</small></button><button onclick="show('war')">🗡️<small>北伐</small></button></div>
  <div class="fnCol r"><button onclick="show('market')">🏮<small>秦淮</small></button><button onclick="show('harem')">🌸<small>后宫</small></button><button onclick="show('power')">⚖️<small>赏罚</small></button><button onclick="show('brain')">🤖<small>真大脑</small></button></div>
@@ -677,7 +678,8 @@ function realPortrait(n){if(PORTRAITS[n.name])return 'portraits/p-'+PORTRAITS[n.
  if(/将军|国公|侯|指挥使|先锋|水军|守将|宿卫|海防/.test(n.role||''))return 'portraits/general.jpg';
  if(['宋濂','刘伯温','章溢','叶琛','陶安','刘三吾','方孝孺'].includes(n.name))return 'portraits/scholar.jpg';
  return 'portraits/official.jpg'}
-function avatarByName(name){const n=LAND.find(x=>x.name===name||x.name.replace('（T）','')===name);return n?`<img class="chatAva" src="${realPortrait(n)}" alt="" loading="lazy">`:''}
+function avatarSrc(n){return realPortrait(n).replace('portraits/p-','portraits/a-').replace(/portraits\/(prince|official|scholar|general|female|commoner)\.jpg/,'portraits/a-$1.jpg')}
+function avatarByName(name,cls){const n=LAND.find(x=>x.name===name||x.name.replace('（T）','')===name);return n?`<img class="${cls||'chatAva'}" src="${avatarSrc(n)}" alt="" loading="lazy">`:''}
 function eastStageHtml(people,bubble,speaking){
  const list=[...new Set(people.filter(Boolean))].slice(0,5);
  const cur=list.includes(speaking)?speaking:list[1]||list[0];const cn=personByName(cur);
@@ -999,7 +1001,7 @@ function doTour(){if(S.done['tour'+S.year])return;if(act('巡游东市，百姓�
 function doGate(){S.gatePass=!S.gatePass;save();act(S.gatePass?'报备领牙牌成功，门卫验牌放行，限时归宫。':'归宫销牌，门卫合符无误。')}
 
 // ===== 六项：真大模型大脑 / 立绘 / 北伐 / 经济市井 / 后宫夺嫡 / 云存档 + 地图地标 =====
-function portrait(n,size=84){if(n.kind!=='hell')return `<img class="faceImg" src="${realPortrait(n)}" alt="${esc(n.name)}" loading="lazy">`;const h=hash(n.name),female=n.faction==='后宫'||n.name==='马皇后'||/妃|娘|绣娘|老板娘/.test(n.role||'');
+function portrait(n,size=84){if(n.kind!=='hell')return `<img class="faceImg" src="${avatarSrc(n)}" alt="${esc(n.name)}" loading="lazy">`;const h=hash(n.name),female=n.faction==='后宫'||n.name==='马皇后'||/妃|娘|绣娘|老板娘/.test(n.role||'');
  const robe=n.name==='朱元璋'?'#c9973f':n.name.includes('朱标')?'#b8860b':female?'#a34a6b':n.faction==='淮西派'?'#7a1f1f':n.faction==='浙东派'?'#2e5e4e':n.kind==='commoner'?'#6b5a43':n.kind==='hell'?'#334':'#3a4a7a';
  const skin=['#f2c9a0','#e8b88a','#d9a06b'][Math.floor(h*3)],hat=female?'#2c1c0e':n.kind==='commoner'?'#5a4632':'#1a1208';
  const beard=!female&&h>.45&&n.kind!=='commoner';
@@ -1162,7 +1164,7 @@ function haremPanel(){const hm=S.harem;const consorts=LAND.filter(n=>n.faction==
  <div class="row"><span>东宫根基</span><b>${hm.east}/100</b></div>
  <div class="quick"><button onclick="haremAct('queen')">给母后请安</button><button onclick="haremAct('calm')">安抚后宫(-3000)</button>
  <button onclick="haremAct('east')">培植东宫</button><button class="alt" onclick="haremAct('spy')">暗查夺嫡暗流</button></div>
- <p><b>后妃恩宠</b></p>${consorts.slice().sort((a,b)=>hm.favor[b.name]-hm.favor[a.name]).slice(0,6).map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${n.name}</span><b>恩宠${hm.favor[n.name]} · 嫉妒${n.jealousy}</b></div>`).join('')}
+ <p><b>后妃恩宠</b></p>${consorts.slice().sort((a,b)=>hm.favor[b.name]-hm.favor[a.name]).slice(0,6).map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${avatarByName(n.name)}${n.name}</span><b>恩宠${hm.favor[n.name]} · 嫉妒${n.jealousy}</b></div>`).join('')}
  ${hm.log.slice(0,8).map(x=>`<div class="msg">🌸 ${esc(x)}</div>`).join('')}`)}
 function haremAct(a){const hm=S.harem;const log=t=>{hm.log.unshift('洪武'+S.year+'年 '+t);hm.log=hm.log.slice(0,20)};
  if(a==='queen'){hm.support['朱标（T）']=Math.min(100,hm.support['朱标（T）']+3);log('太子给马皇后请安，母后夸太子孝顺，东宫支持+3。')}
@@ -1408,7 +1410,7 @@ function opsPanel(v){if(v)opsView=v;const O=ensureOps();
   `<div class="quick"><button onclick="opsPartyAct('淮西派','浙东派')">离间淮西浙东（-2000）</button><button onclick="opsPartyAct('浙东派','淮西派')">扶浙东压淮西（-2000）</button></div>`+
   O.factionLog.slice(0,5).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
  if(opsView==='all'||opsView==='rank'){const officials=LAND.filter(n=>rankOf(n).grade>=0&&n.kind!=='commoner').sort((a,b)=>rankOf(a).grade-rankOf(b).grade||rankOf(b).score-rankOf(a).score);
-  h+=`<p><b>📋 官职品级（京察每季升降，月俸随品级）</b></p>`+(opsView==='all'?officials.slice(0,10):officials).map(n=>{const r=rankOf(n);return `<div class="row"><span onclick="showPerson('${n.name}')">${n.name} · ${esc(n.role)}</span><b>${gradeName(r.grade)} · 考核${r.score} · 月俸${SALARY[r.grade]}两 <button style="min-height:24px;padding:1px 8px" onclick="opsPromote('${n.name}',-1)">升</button><button style="min-height:24px;padding:1px 8px" onclick="opsPromote('${n.name}',1)">降</button></b></div>`}).join('')}
+  h+=`<p><b>📋 官职品级（京察每季升降，月俸随品级）</b></p>`+(opsView==='all'?officials.slice(0,10):officials).map(n=>{const r=rankOf(n);return `<div class="row"><span onclick="showPerson('${n.name}')">${avatarByName(n.name)}${n.name} · ${esc(n.role)}</span><b>${gradeName(r.grade)} · 考核${r.score} · 月俸${SALARY[r.grade]}两 <button style="min-height:24px;padding:1px 8px" onclick="opsPromote('${n.name}',-1)">升</button><button style="min-height:24px;padding:1px 8px" onclick="opsPromote('${n.name}',1)">降</button></b></div>`}).join('')}
  if(opsView==='all'||opsView==='salary')h+=`<p><b>💰 俸禄</b></p><div class="row"><span>累计发放</span><b>${O.salary.totalPaid.toLocaleString()}两</b></div>`+O.salary.log.slice(0,6).map(x=>`<div class="msg">${esc(x)}</div>`).join('')+
   `<div class="quick"><button onclick="opsBonus()">普赏百官一月俸（国库出）</button></div>`;
  if(opsView==='all'||opsView==='family')h+=`<p><b>💍 婚丧子嗣</b></p><div class="row"><span>夫妻</span><b>${O.family.couples.length}对</b></div><div class="row"><span>子嗣</span><b>${O.family.children.length}人（已入名册）</b></div><div class="row"><span>守孝</span><b>${O.family.mourning.slice(-3).join('、')||'无'}</b></div>`+O.family.log.slice(0,6).map(x=>`<div class="msg">${esc(x)}</div>`).join('');
