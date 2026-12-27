@@ -1,3 +1,4 @@
+- v2026.12.27.7 大臣专家四问：议政发表/奏报/对话前内部先想查什么一手材料、拿什么证据、谁会反对、错了代价多大，只说结论与证据，不念过程不复述目标；真模型提示与本地兜底同加，AI边界不变。
 # Agent总部独立网址
 - 主站: https://aitv-site.vercel.app/agent-hq/
 - 备用: https://tangshan6017-rgb.github.io/aitv-site/agent-hq/
