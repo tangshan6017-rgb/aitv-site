@@ -2126,7 +2126,9 @@ function saveHistory(){
   if (!current) return;
   if (histSuppress){
     const k = current.name + '|' + current.year + '|' + curEpIdx;
-    if (!window.__histSuppressKey || window.__histSuppressKey === k) return;
+    /* v5.7: cleared with nothing open -> key is empty; that must not block
+       history for the rest of the session, only the title playing at clear time */
+    if (window.__histSuppressKey && window.__histSuppressKey === k) return;
     histSuppress = false; window.__histSuppressKey = '';
   }
   const h = getList('history').filter(x => !(x.name === current.name && x.year === current.year));
@@ -2288,7 +2290,7 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v5.6 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv v5.7 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
@@ -2533,7 +2535,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v5.6 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv v5.7 · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
