@@ -29,14 +29,14 @@ button:active{transform:scale(.97)}button.alt{background:#2c1c0e}
 .dot{position:absolute;width:9px;height:9px;border-radius:50%;border:1px solid #fff8;transform:translate(-50%,-50%);cursor:pointer;z-index:3}
 .dot::after{content:"";position:absolute;inset:-9px}
 .tag{position:absolute;transform:translate(-50%,-150%);background:rgba(0,0,0,.55);padding:0 4px;border-radius:6px;font-size:9px;white-space:nowrap;pointer-events:none;z-index:4}
-.icons{position:absolute;top:44px;left:4px;display:flex;flex-direction:column;gap:3px;z-index:10}
+.icons{position:absolute;top:10px;left:4px;display:flex;flex-direction:column;gap:3px;z-index:10}
 .icons.r{left:auto;right:4px}
-.icons button{width:32px;height:32px;min-height:32px;border-radius:10px;font-size:13px;line-height:1;padding:1px 0;background:rgba(40,24,10,.78);backdrop-filter:blur(3px)}
-.icons small{display:block;font-size:7.5px;margin-top:0;color:#ffe9b0}
-#clock{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:11;background:rgba(0,0,0,.62);padding:5px 10px;border-radius:99px;font-size:12px;color:#ffd97a;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+.icons button{width:40px;height:40px;min-height:40px;border-radius:11px;font-size:15px;line-height:1;padding:1px 0;background:rgba(40,24,10,.78);backdrop-filter:blur(3px)}
+.icons small{display:block;font-size:9px;margin-top:0;color:#ffe9b0}
+#clock{position:static;flex:1 1 auto;text-align:center;background:rgba(0,0,0,.62);padding:5px 10px;border-radius:99px;font-size:12px;color:#ffd97a;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
 .bar{flex:0 0 auto;display:flex;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(23,16,8,.97);border-top:1px solid #c9973f33;z-index:30}
 .bar button{flex:1;min-width:0;white-space:nowrap;padding:5px 1px;font-size:18px;line-height:1.15;border-radius:12px;min-height:50px}.bar button.on{outline:2px solid #ffd700;background:linear-gradient(180deg,#8a1f1f,#5c1212);box-shadow:0 0 10px #ffd70066}.bar button small{display:block;font-size:11px;color:#ffe9b0;margin-top:1px}#deskBadge{position:absolute;top:3px;right:8px;background:#c0392b;color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 6px;display:none}
-#panel{position:absolute;left:6px;right:6px;bottom:6px;z-index:20;background:rgba(36,23,8,.97);border:1px solid #c9973f;border-radius:18px;padding:16px 14px 12px;max-height:64%;display:none;flex-direction:column;box-shadow:0 8px 30px #000a}
+#panel{position:absolute;left:6px;right:6px;bottom:6px;z-index:20;background:rgba(36,23,8,.97);border:1px solid #c9973f;border-radius:18px;padding:16px 14px 12px;max-height:85%;display:none;flex-direction:column;box-shadow:0 8px 30px #000a}
 #panel::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:99px;background:#c9973f88}
 #panel .x{position:absolute;top:8px;right:8px;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;z-index:2}
 .panelBody{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;padding-right:2px}
@@ -65,8 +65,8 @@ progress{width:100%}.hide{display:none}
 .leanBox b{color:#ff8a8a}.leanTag{display:inline-block;background:#8a1f1f;color:#ffe9a8;border:1px solid #ffd700;border-radius:99px;padding:1px 9px;font-weight:700;margin:0 2px}
 #courtBar button.leanBtn{outline:2px solid #ffd700;box-shadow:0 0 0 2px #8a1f1f,0 0 12px #ffd70066;font-weight:700}
 .zhuBtn{width:100%;background:linear-gradient(180deg,#8a1f1f,#5c1212);border:1px solid #ffd700;color:#ffe9a8;border-radius:12px;padding:10px;font-size:14px;font-weight:700;margin:2px 0 6px}
-@media (max-height:700px){.icons{top:42px;gap:2px}.icons button{width:30px;height:30px;min-height:30px;font-size:12px}.bar button{min-height:40px;font-size:12px}#panel{max-height:70%}}
-@media (min-width:700px){#mapWrap{width:min(100%,92vh);margin:0 auto}.icons button{width:38px;height:38px;min-height:38px}}
+@media (max-height:700px){.icons{top:8px;gap:2px}.icons button{width:38px;height:38px;min-height:38px;font-size:14px}.bar button{min-height:40px;font-size:12px}#panel{max-height:85%}}
+@media (min-width:700px){#mapWrap{width:min(100%,92vh);margin:0 auto}.icons button{width:42px;height:42px;min-height:42px}}
 .landmark{position:absolute;transform:translate(-50%,-50%);z-index:5;background:rgba(20,12,4,.72);border:1px solid #ffd70066;color:#ffe9b0;border-radius:99px;padding:1px 5px;font-size:9px;line-height:1.35;min-height:0;white-space:nowrap;cursor:pointer;backdrop-filter:blur(2px)}
 .landmark.yamen{background:rgba(58,32,8,.82);border-color:#ffb84d99;color:#fff0c0;font-weight:700}
 .landmark:active{transform:translate(-50%,-50%) scale(.95)}
@@ -80,7 +80,7 @@ progress{width:100%}.hide{display:none}
 .fnGrid small{display:block;font-size:9px;opacity:.85;margin-top:2px}
 textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px solid #8a6428;background:#171008;color:#fff;font-size:13px}
 .bar2{height:9px;background:#0008;border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,#c9973f,#ffd700)}
-.danmaku{position:absolute;top:34px;right:0;width:72%;height:42%;overflow:hidden;pointer-events:none;z-index:6}.dm{position:absolute;left:102%;white-space:nowrap;background:rgba(0,0,0,.72);color:#ffe9b0;border:1px solid #c9973f99;border-radius:99px;padding:4px 11px;font-size:12.5px;animation:dmFly linear forwards;text-shadow:0 1px 2px #000}.dm.thought{color:#bfe3ff;font-style:italic}.dm.zhu{color:#ff9a9a;font-weight:700}@keyframes dmFly{to{transform:translateX(calc(-100% - 78vw))}}.dmLabel{position:absolute;top:8px;right:10px;z-index:7;background:rgba(0,0,0,.65);color:#bfe3ff;border:1px solid #7fb7d988;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}.courtDialogue{position:absolute;left:8px;bottom:92px;width:min(68%,430px);max-height:38%;overflow:auto;z-index:6;background:rgba(10,5,0,.78);border:1px solid #c9973f99;border-radius:14px;padding:7px 10px;backdrop-filter:blur(3px)}.courtDialogue .cdTitle{color:#ffd97a;font-size:12px;font-weight:700;margin-bottom:3px}.courtDialogue .ev{font-size:12.5px;padding:5px 0}
+.courtDialogue{position:absolute;left:8px;bottom:92px;width:min(68%,430px);max-height:38%;overflow:auto;z-index:6;background:rgba(10,5,0,.78);border:1px solid #c9973f99;border-radius:14px;padding:7px 10px;backdrop-filter:blur(3px)}.courtDialogue .cdTitle{color:#ffd97a;font-size:12px;font-weight:700;margin-bottom:3px}.courtDialogue .ev{font-size:12.5px;padding:5px 0}
 .scene{position:relative;border:1px solid #c9973f;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#120b04}
 .scene>img{width:100%;height:100%;object-fit:cover;object-position:center 36%;display:block}
 .scene .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(10,5,0,.88))}
@@ -116,7 +116,6 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 #panel:has(.scene,.eastStage,.officeGrid){left:0;right:0;top:0;bottom:0;max-height:100%;height:100%;border-radius:0;border:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 #panel:has(.scene,.eastStage,.officeGrid)::before{display:none}
 .scene{height:56dvh;min-height:340px}.scene.courtScene{height:72dvh;min-height:500px}
-.courtScene .danmaku{top:44px;right:8px;width:min(62%,340px);height:96px}
 .courtScene .dm{left:auto;right:0;max-width:100%;white-space:normal;word-break:break-word;line-height:1.35;animation:dmIn .35s ease both,dmOut .5s ease 5.5s forwards}
 @keyframes dmIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes dmOut{to{opacity:0}}
@@ -169,13 +168,13 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .courtFuncs small{display:block;font-size:8.5px;opacity:.85}
 .courtScene .actors{display:none}
 .leanBox{background:rgba(90,20,20,.55);border:1px solid #ffd70066;border-radius:10px;padding:8px 10px;margin:8px 0;line-height:1.5}
-.hubBtn{position:relative;min-height:32px;padding:4px 12px;border-radius:99px;font-size:13px}#hubBadge{position:absolute;top:-6px;right:-4px;background:#c0392b;color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 6px;display:none}.todoRow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff14}.todoRow .tx{flex:1;min-width:0;font-size:13.5px;line-height:1.45}.todoRow button{flex:0 0 auto;min-height:32px;padding:4px 10px;font-size:12px;border-radius:99px}
+.hubGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.hubGrid button{min-height:52px;padding:5px 2px;font-size:12.5px;line-height:1.25}.hubGrid small{display:block;font-size:11px;margin-top:1px}.hubBtn{position:relative;min-height:32px;padding:4px 12px;border-radius:99px;font-size:13px}#hubBadge{position:absolute;top:-6px;right:-4px;background:#c0392b;color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 6px;display:none}.todoRow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff14}.todoRow .tx{flex:1;min-width:0;font-size:13.5px;line-height:1.45}.todoRow button{flex:0 0 auto;min-height:32px;padding:4px 10px;font-size:12px;border-radius:99px}
 
 /* iOS键盘适配：容器跟随visualViewport，键盘弹起不顶乱布局 */
 :root{--appH:100dvh}
 html,body{height:var(--appH)}
 body{position:fixed;inset:0;width:100%;height:var(--appH)}
-#panel{max-height:calc(var(--appH)*.64)}
+#panel{max-height:calc(var(--appH)*.85)}
 .panelBody{overscroll-behavior:contain}
 .scene{height:calc(var(--appH)*.56)}
 .eastStage{height:calc(var(--appH)*.64)}
@@ -193,12 +192,12 @@ body.kb-open .scene .bubble{bottom:8px;max-height:55%}
 body.kb-open .eastStage .bubble{top:40px;max-height:48%}body.kb-open .eastStage .big{height:72%}
 body.kb-open #zoomCtl,body.kb-open .icons{display:none}
 </style></head><body>
-<header><b>🏯 Agent总部 · 洪武大明</b><span id="verTag" style="opacity:.65;font-size:11px;white-space:nowrap"></span><button class="hubBtn" onclick="show('hub')">🧭 太子中枢<span id="hubBadge"></span></button></header><div id="verBanner" style="display:none;background:#7a1f1f;color:#ffe9b0;padding:8px 12px;font-size:13px;text-align:center;z-index:31"></div>
-<div id="mapWrap"><div id="mapStage"><img id="map" src="city.jpg" alt="洪武都城"><canvas id="trailCanvas"></canvas><div id="dots"></div></div><div id="clock"></div><div id="trajChip">🚶 行动轨迹…</div><div id="zoomCtl"><button onclick="mapZoom(1.35)" aria-label="放大地图">＋</button><button onclick="mapZoom(1/1.35)" aria-label="缩小地图">－</button><button onclick="mapReset()" aria-label="复位地图" style="font-size:12px">⌂</button></div>
+<header><span id="verTag" style="opacity:.65;font-size:11px;white-space:nowrap"></span><div id="clock"></div><button class="hubBtn" onclick="show('hub')">🧭 太子中枢<span id="hubBadge"></span></button></header><div id="verBanner" style="display:none;background:#7a1f1f;color:#ffe9b0;padding:8px 12px;font-size:13px;text-align:center;z-index:31"></div>
+<div id="mapWrap"><div id="mapStage"><img id="map" src="city.jpg" alt="洪武都城"><canvas id="trailCanvas"></canvas><div id="dots"></div></div><div id="trajChip">🚶 行动轨迹…</div><div id="zoomCtl"><button onclick="mapZoom(1.35)" aria-label="放大地图">＋</button><button onclick="mapZoom(1/1.35)" aria-label="缩小地图">－</button><button onclick="mapReset()" aria-label="复位地图" style="font-size:12px">⌂</button></div>
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
 <div class="bar"><button data-bar="court" onclick="barGo('court')">🏛️<small>朝堂</small></button><button data-bar="east" onclick="barGo('east')">🏯<small>东宫</small></button><button data-bar="desk" onclick="barGo('desk')" style="position:relative">📥<small>奏本</small><span id="deskBadge"></span></button><button data-bar="advance" onclick="advanceTime()">⏩<small>推进</small></button><button data-bar="yqian" onclick="barGo('yqian')">👑<small>御前</small></button></div>
 <script>
-const APP_VERSION='v2026.12.27.8';
+const APP_VERSION='v2026.12.27.9';
 function reloadVer(v){try{sessionStorage.setItem('hqVerReload',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))}
 function verCheck(){const tag=document.getElementById('verTag');if(tag)tag.textContent=APP_VERSION;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
@@ -224,7 +223,15 @@ S.eco??={tax:10,prices:{粮价:32,布价:18,盐价:26,茶价:41,铁价:55},shops
 S.harem??={favor:{},support:{'朱标（T）':72,'朱棣':38,'朱樉':30,'朱棡':28},east:45,log:['马皇后坐镇坤宁宫，后宫安稳；东宫是正统。']};
 S.cloud.url??='';S.cloud.token??='';S.prestige??=60;S.war.stage??=0;S.war.troops??=120000;S.war.grain??=80;S.war.morale??=72;S.war.intel??=40;S.war.log=_arr(S.war.log);S.qinhuai.heat??=52;S.qinhuai.log=_arr(S.qinhuai.log);S.eco.tax??=10;S.eco.prices=_obj(S.eco.prices);[['粮价',32],['布价',18],['盐价',26],['茶价',41],['铁价',55]].forEach(([k,b])=>S.eco.prices[k]=_num(S.eco.prices[k],b));S.eco.shops=Math.min(80,_num(S.eco.shops,24));S.eco.log=_arr(S.eco.log);S.harem.favor=_obj(S.harem.favor);S.harem.support=_obj(S.harem.support);[['朱标（T）',72],['朱棣',38],['朱樉',30],['朱棡',28]].forEach(([k,v])=>S.harem.support[k]=_num(S.harem.support[k],v));S.harem.east??=45;S.harem.log=_arr(S.harem.log);S.llm.mode??='relay';
 S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.courtDone??=[];S.jinyiLog??=[['洪武1年','锦衣卫立案查胡惟庸，毛骧领命。'],['洪武1年','镇抚司与千户所争功，案卷有两份说法。']];S.strife??=38;S.shadowEv??=20;S.shadowLog??=[['密档','暗影卫成立，无衙门、无名册、无人知晓。只听皇帝与太子。']];S.shadowVerdict??=false;S.shadow2=(S.shadow2&&typeof S.shadow2==='object'&&!Array.isArray(S.shadow2))?S.shadow2:{};S.shadow2.cases=(S.shadow2.cases&&typeof S.shadow2.cases==='object')?S.shadow2.cases:{};S.shadow2.dead=Array.isArray(S.shadow2.dead)?S.shadow2.dead.filter(x=>typeof x==='string'):[];S.shadow2.target=S.shadow2.target||'胡惟庸';S.shadow2.guard=S.shadow2.guard!==false;S.shadow2.lastAuto=S.shadow2.lastAuto||0;S.shadow2.lastGuard=S.shadow2.lastGuard||0;S.shadow2.agents=Math.min(40,Math.max(1,Math.floor(_num(S.shadow2.agents,12))));S.punish=(S.punish&&typeof S.punish==='object'&&!Array.isArray(S.punish))?S.punish:{};S.punish.cases=(S.punish.cases&&typeof S.punish.cases==='object')?S.punish.cases:{};S.punish.log=Array.isArray(S.punish.log)?S.punish.log:[];S.punish.executions=Array.isArray(S.punish.executions)?S.punish.executions:[];S.punish.target=S.punish.target||'胡惟庸';S.brains??={};S.brainLog??=[];S.summon??=null;S.summonLog??=[];S.eastTasks??=[];const dayKey=k=>k+S.year+'_'+(S.day||0);const onceDay=k=>{const key=dayKey(k);if(S.done[key])return false;S.done[key]=1;return true};const absDay=()=>S.year*365+(S.day||0);const onceSpan=(k,days)=>{S.doneSpan=S.doneSpan||{};const now=absDay();if(S.doneSpan[k]!=null&&now-S.doneSpan[k]<days)return false;S.doneSpan[k]=now;return true};const MONTH_DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];function monthDom(day){let d=Math.max(0,Math.min(364,day||0));for(let m=0;m<12;m++){if(d<MONTH_DAYS[m])return{month:m+1,dom:d+1};d-=MONTH_DAYS[m]}return{month:12,dom:31}}
-const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.shadowLog=(S.shadowLog||[]).slice(0,30);if(S.shadow2&&S.shadow2.cases)Object.values(S.shadow2.cases).forEach(c=>{if(c&&Array.isArray(c.findings))c.findings=c.findings.slice(0,12)});if(S.punish){S.punish.log=(S.punish.log||[]).slice(0,40);S.punish.executions=(S.punish.executions||[]).slice(0,30)}S.sys=(S.sys||[]).slice(0,60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6));if(S.courtHeld)S.courtHeld=S.courtHeld.slice(0,20);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}if(S.desk&&Array.isArray(S.desk.items))S.desk.items=S.desk.items.filter(x=>x.status!=='已归档').concat(S.desk.items.filter(x=>x.status==='已归档').slice(0,12));if(S.punish&&S.punish.cases)Object.values(S.punish.cases).forEach(c=>{if(c&&Array.isArray(c.log))c.log=c.log.slice(0,20)});try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);localStorage.setItem('hqweb',JSON.stringify(S))}catch(e){}if(typeof vAuto==='function')vAuto()};
+let _saveWarnAt=0;
+function saveBytes(){try{return new Blob([JSON.stringify(S)]).size}catch(e){try{return JSON.stringify(S).length}catch(e2){return 0}}}
+function saveCompress(hard){if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=(Array.isArray(b.dialogue)?b.dialogue:[]).slice(hard?-8:-16);b.mem=(Array.isArray(b.mem)?b.mem:[]).slice(0,hard?10:20);b.facts=(Array.isArray(b.facts)?b.facts:[]).slice(0,hard?8:14)});S.sys=(S.sys||[]).slice(0,hard?25:40);S.brainLog=(S.brainLog||[]).slice(0,hard?10:20);if(S.desk&&Array.isArray(S.desk.items))S.desk.items=S.desk.items.filter(x=>x.status!=='已归档').concat(S.desk.items.filter(x=>x.status==='已归档').slice(0,hard?3:6))}
+const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.shadowLog=(S.shadowLog||[]).slice(0,30);if(S.shadow2&&S.shadow2.cases)Object.values(S.shadow2.cases).forEach(c=>{if(c&&Array.isArray(c.findings))c.findings=c.findings.slice(0,12)});if(S.punish){S.punish.log=(S.punish.log||[]).slice(0,40);S.punish.executions=(S.punish.executions||[]).slice(0,30)}S.sys=(S.sys||[]).slice(0,60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6));if(S.courtHeld)S.courtHeld=S.courtHeld.slice(0,20);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}if(S.desk&&Array.isArray(S.desk.items))S.desk.items=S.desk.items.filter(x=>x.status!=='已归档').concat(S.desk.items.filter(x=>x.status==='已归档').slice(0,12));if(S.punish&&S.punish.cases)Object.values(S.punish.cases).forEach(c=>{if(c&&Array.isArray(c.log))c.log=c.log.slice(0,20)});try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);let _txt=JSON.stringify(S);
+ if(_txt.length>540000){saveCompress(false);_txt=JSON.stringify(S)}
+ if(_txt.length>580000){saveCompress(true);_txt=JSON.stringify(S)}
+ try{localStorage.setItem('hqweb',_txt)}catch(e){saveCompress(true);try{localStorage.setItem('hqweb',JSON.stringify(S))}catch(e2){if(Date.now()-_saveWarnAt>60000){_saveWarnAt=Date.now();alert('⚠️ 存档空间不足，本次没存上！去存档面板导出文件备份，旧对话已自动压缩。')}}}
+ if(_txt.length>580000&&Date.now()-_saveWarnAt>300000){_saveWarnAt=Date.now();alert('⚠️ 存档已'+Math.round(_txt.length/1024)+'KB，接近云上限600KB，旧对话已自动再压缩。建议去存档面板导出备份。')}
+ }catch(e){console.warn('save',e)}if(typeof vAuto==='function')vAuto()};
 if(S.honored){const lb=LAND.find(n=>n.name==='刘伯温');if(lb){lb.title='诚意侯';lb.role='诚意侯 · 浙东派'}}
 let night=false;
 
@@ -241,8 +248,10 @@ function clanPlace(m){const c=CLAN_CANON[m&&m.name];const fief=c?c[2]:(m.fief||'
 function histTitleDaily(){try{if(S.year>=3&&!S.done.histEnfeoff3){S.done.histEnfeoff3=1;S.sys.unshift('🎖️ 洪武三年大封功臣诸王：李善长韩国公、徐达魏国公、刘伯温诚意伯，朱棣封燕王（尚在京读书，未就藩）。名册称号自今日起按封爵显示。');LAND.forEach(n=>{if(HIST_TITLE[n.name]&&HIST_TITLE[n.name][0]===3&&!isDead(n)){n.mood=Math.min(100,(n.mood||60)+6);if(typeof brainRemember==='function')brainRemember(n,'洪武三年大封，我得封'+(n.title||'爵位')+'，此恩记下')}})}if(S.year>=10&&!S.done.histHuPM){S.done.histHuPM=1;const hu=LAND.find(x=>x.name==='胡惟庸');if(hu&&!isDead(hu)){S.sys.unshift('🏛️ 洪武十年：胡惟庸拜中书左丞相，权势日盛，朱元璋暗中留意。');hu.jealousy=Math.min(100,(hu.jealousy||50)+5)}}}catch(e){}}
 
 const FEATURES=[["camp","⚔️","军营"],["world","🌍","引擎"],["offices","🏢","衙门"],["power","⚖️","实权"],["ops","🎮","运营"],["exam","📜","科举"],["jinyi","🕵️","锦衣卫"],["shadow","🌑","暗影卫"],["prison","⛓️","诏狱"],["feast","🍶","赐宴"],["honor","🎖️","封爵"],["tour","🚶","巡游"],["fief","⚔️","藩王"],["history","📅","历史"],["gate","🚪","宫禁"],["roster","👥","名册"],["rank","🏆","排行"],["war","🗡️","北伐"],["market","🏮","秦淮"],["harem","🌸","后宫"],["brain","🤖","真大脑"],["cloud","☁️","存档"]];
-iconsL.innerHTML=FEATURES.slice(0,11).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
-iconsR.innerHTML=FEATURES.slice(11).map(f=>`<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`).join('');
+const ICON_L=['camp','offices','jinyi','shadow','prison','market'],ICON_R=['world','ops','exam','roster','power','cloud'];
+const iconBtn=k=>{const f=FEATURES.find(x=>x[0]===k);return `<button onclick="show('${f[0]}')">${f[1]}<small>${f[2]}</small></button>`};
+iconsL.innerHTML=ICON_L.map(iconBtn).join('');
+iconsR.innerHTML=ICON_R.map(iconBtn).join('');
 // 游戏时间：真实1分钟=洪武1天，365天=1年≈6小时；时辰昼夜跟转
 function gameNow(){const mins=(Date.now()-(S.lastReal||Date.now()))/60000;const add=Math.floor(mins);
  if(add>0){S.lastReal=(S.lastReal||Date.now())+add*60000;advanceDays(add)}
@@ -256,7 +265,7 @@ function advanceDays(n){const cap=Math.min(n,3650);let taxGain=0;
   if(monthDom(S.day).dom===MONTH_DAYS[monthDom(S.day).month-1]&&S.eco){const g=Math.round(S.eco.shops*S.eco.tax*2.2);taxGain+=g;S.treasury+=g;
    const _base={'粮价':32,'布价':18,'盐价':26,'茶价':41,'铁价':55};Object.keys(S.eco.prices).forEach(k=>{const b=_base[k]||30;S.eco.prices[k]=Math.max(5,Math.round(S.eco.prices[k]+(b-S.eco.prices[k])*0.18+(Math.random()-0.5)*b*0.12))})}
   if(S.war&&S.war.stage>0&&S.war.stage<7&&S.day%5===0)S.war.grain=Math.max(0,S.war.grain-1);
-  if(typeof opsDaily==='function')opsDaily();if(typeof punishDaily==='function')punishDaily();if(typeof worldDaily==='function')worldDaily();if(typeof cityDaily==='function')cityDaily();histTitleDaily();if(typeof courtReportBacklogDaily==='function')courtReportBacklogDaily();
+  if(typeof opsDaily==='function')opsDaily();if(typeof punishDaily==='function')punishDaily();if(typeof worldDaily==='function')worldDaily();if(typeof cityDaily==='function')cityDaily();if(typeof haremDaily==='function')haremDaily();histTitleDaily();if(typeof courtReportBacklogDaily==='function')courtReportBacklogDaily();
  }
  Object.keys(S.done).forEach(k=>{const m=/_(\d+)$/.exec(k);const y=/^(\d+)_/.exec(k.slice(k.search(/\d/)));if(m&&S.year*365+(S.day||0)-((parseInt((k.match(/(\d+)_(\d+)$/)||[])[1])||S.year)*365+(+m[1]))>400)delete S.done[k]});if(taxGain)S.sys.unshift('市井月税入国库+'+taxGain.toLocaleString()+'两（游戏时间推进）');
  if(n>0)save()}
@@ -264,11 +273,16 @@ function dayPhase(h){return (h>=19||h<5)?['夜','night']:h>=17?['暮','dusk']:h<
 function barSel(){try{const cur=(panel&&panel.style.display!=='none'&&curScene)?curScene.id:'';document.querySelectorAll('.bar button[data-bar]').forEach(b=>b.classList.toggle('on',b.dataset.bar===cur))}catch(e){}}
 function barGo(k){try{if(panel&&panel.style.display!=='none'&&curScene&&curScene.id===k){goHome();barSel();return}}catch(e){}
  if(k==='desk')deskOpenFirst();else show(k);setTimeout(barSel,30)}
-function advanceTime(){if(courtOn()){if(!confirm('朝会进行中，推进一个月（30日）会散朝，奏报送御前。确定推进？'))return;endCourt()}
+let _advBusy=false;
+function advanceChunked(total,done){if(_advBusy)return;_advBusy=true;let left=total;
+ const step=()=>{const n=Math.min(10,left);advanceDays(n);left-=n;
+  const el=document.getElementById('advMsg');if(el)el.textContent='⏩ 结算中…还剩'+left+'日，俸禄赋税灾害婚丧逐日结算，别重复点。';
+  if(left>0){setTimeout(step,30);return}
+  _advBusy=false;S.lastReal=Date.now();save();clock();refreshTraj();barSel();if(done)done()};
+ P('<h2>⏩ 推进时间</h2><p id="advMsg">⏩ 结算中…共'+total+'日。</p>');setTimeout(step,30)}
+function advanceTime(){if(_advBusy)return;if(courtOn()){if(!confirm('朝会进行中，推进一个月（30日）会散朝，奏报送御前。确定推进？'))return;endCourt()}
  else if(!confirm('推进一个月（30日）？俸禄赋税灾害婚丧逐日结算。'))return;
- advanceDays(30);S.lastReal=Date.now();S.sys.unshift(gameStamp()+'太子下令推进一个月，朝局市井照常运转。');S.sys=S.sys.slice(0,60);
- save();clock();refreshTraj();barSel();
- if(panel&&panel.style.display!=='none'&&curScene&&curScene.id&&curScene.id!=='home')show(curScene.id)}
+ advanceChunked(30,()=>{S.sys.unshift(gameStamp()+'太子下令推进一个月，朝局市井照常运转。');S.sys=S.sys.slice(0,60);save();goHome()})}
 function clock(){const g=gameNow();const shi=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"][Math.floor(((g.hour+1)%24)/2)];
  const ke=Math.floor((g.hour%2)*4)+1;
  const _ph=dayPhase(g.hour);night=_ph[1]==='night';
@@ -444,7 +458,10 @@ function drawTrails(){
   for(let i=1;i<t.trail.length;i++){const a=t.trail[i-1],b=t.trail[i];
    ctx.strokeStyle='rgba(255,205,90,'+(0.35*(1-(now-b[2])/2600)).toFixed(3)+')';
    ctx.beginPath();ctx.moveTo(a[0]/100*W,a[1]/100*H);ctx.lineTo(b[0]/100*W,b[1]/100*H);ctx.stroke()}})}
+let _tickSlowAt=0;
 function tickDots(){if(document.hidden){trajLast=Date.now();return}
+ const _panelOpen=panel&&panel.style.display!=='none';
+ if(_panelOpen&&Date.now()-_tickSlowAt<500)return;_tickSlowAt=Date.now();
  const now=Date.now(),dt=Math.min(0.5,(now-trajLast)/1000);trajLast=now;
  const h=gameNow().hour;
  LAND.forEach((n,i)=>{
@@ -461,7 +478,7 @@ function tickDots(){if(document.hidden){trajLast=Date.now();return}
    if(!last||Math.hypot(t.x-last[0],t.y-last[1])>0.35){t.trail.push([t.x,t.y,now]);if(t.trail.length>18)t.trail.shift()}}
   const d=dotEls[i];if(d){d.style.left=t.x+'%';d.style.top=t.y+'%'}
   const tag=tagEls[n.name];if(tag){tag.style.left=t.x+'%';tag.style.top=t.y+'%'}});
- drawTrails();
+ if(!_panelOpen)drawTrails();
  if(typeof errandTick==='function')errandTick(now);
  if(S.summon&&S.summon.status==='coming'&&summonArrive){
   const t=traj[S.summon.name];if(t&&!t.route.length&&Math.hypot(t.x-43.5,t.y-40.5)<2.5)summonArrive()}
@@ -850,7 +867,7 @@ function eastStageHtml(people,bubble,speaking,img,title){
 function sceneTalkHtml(placeholder){return `<div class="sceneTalk"><input id="sceneInput" placeholder="${placeholder||'在场景里跟他说话…'}" maxlength="90" onkeydown="if(event.key==='Enter')sceneTalk()"><button onclick="sceneTalk()">说话</button></div>
 <p style="font-size:11.5px;opacity:.7;margin:2px 0">点场景里的人选对话对象；回话默认走后台真模型，助手维护不用填地址；连不上自动回本地大脑。</p>`}
 function scenePick(name){if(curScene.who!==name)curScene.bubble='';curScene.who=name;const o=OFFICES.find(x=>x.id===curScene.id);
- if(curScene.id==='camp')campPanel();else if(curScene.id==='yqian')yqianPanel();else if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id==='prison')prisonPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o)officePanel(o.id);else showPerson(name)}
+ if(curScene.id==='camp')campPanel();else if(curScene.id==='yqian')yqianPanel();else if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id==='prison')prisonPanel();else if(curScene.id==='harem')haremPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o)officePanel(o.id);else showPerson(name)}
 // opts.record=false 表示旁白/心里话/市井独白：不冒充太子对话入账，只作他的经历
 async function askBrain(n,msg,ctx,opts){
  const record=!opts||opts.record!==false;
@@ -870,11 +887,11 @@ async function sceneTalk(){
   if(curScene.id==='yqian'&&S.yqSummon&&S.yqSummon.status==='present'){save();dismissYqSummon();return}
   curScene.bubble=`<b>太子朱标：</b>${esc(v)}<br><b>${esc(name)}：</b>臣告退。愿殿下万福金安。`;save();
   const o0=OFFICES.find(x=>x.id===curScene.id);
-  if(curScene.id==='yqian')yqianPanel();else if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o0)officePanel(o0.id);return}
+  if(curScene.id==='yqian')yqianPanel();else if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id==='harem')haremPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o0)officePanel(o0.id);return}
  const b=brainOf(n);b.dialogue.push(['太子朱标',v],[name,'（沉吟…）']);b.dialogue=b.dialogue.slice(-32);
  curScene.bubble=`<b>太子朱标：</b>${esc(v)}<br><b>${esc(name)}：</b>沉吟…`;save();
  const o=OFFICES.find(x=>x.id===curScene.id);
- if(curScene.id==='yqian')yqianPanel();else if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o)officePanel(o.id);
+ if(curScene.id==='yqian')yqianPanel();else if(curScene.id==='east')eastPanel();else if(curScene.id==='court')courtPanel();else if(curScene.id==='jinyi')jinyiPanel();else if(curScene.id==='harem')haremPanel();else if(curScene.id.startsWith('qh-'))qinhuaiPanel(curScene.id.slice(3));else if(o)officePanel(o.id);
  const reply=await askBrain(n,v,'场景·'+curScene.id);
  b.dialogue[b.dialogue.length-1]=[name,reply];
  const _rc=(curScene.id==='yqian'&&name==='朱元璋')?yqApplyPetition(v,reply):'';
@@ -897,7 +914,7 @@ function officePanel(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
  <div class="quick"><button onclick="officeAct('${o.id}')">${esc(o.fn)}</button>${head?`<button class="alt" onclick="showPerson('${headName}')">看${esc(headName)}档案</button>`:''}<button class="alt" onclick="dispatchPanel()">🧭 ${o.id==='libu'?'吏部调派总入口':'调派亲信到各部门'}</button>${o.id==='bingbu'||o.id==='camp'?'<button class="alt" onclick="campPanel()">⚔️ 进军营</button>':''}<button class="alt" onclick="officesPanel()">← 全部衙门</button></div>
  ${head?powerHtml(head):''}${sceneTalkHtml('在'+o.name+'跟'+curScene.who+'说话…')}`)}
 function officeAct(id){const o=OFFICES.find(x=>x.id===id);if(!o)return;
- if(o.go){eval(o.go);return}
+ if(o.go){const _m=/^show\('([a-z]+)'\)$/.exec(o.go);if(_m)show(_m[1]);return}
  if(o.act&&!onceDay('office'+id)){curScene.bubble=`<b>${esc(o.head)}：</b>今日已办过，明日（游戏时间）再来。`;officePanel(id);return}
  const r=o.act?o.act():'已办。';S.sys.unshift(o.name+'：'+r);curScene.bubble=`<b>${esc(o.head)}：</b>${esc(r)}`;save();clock();officePanel(id)}
 
@@ -1128,10 +1145,7 @@ function courtPanel(){
  if(court.on)moveToCourt();
  barSel();
 }
-let dmOn=false,dmLast='',dmLane=0;function dm(text,cls){if(!dmOn)return;const L=document.getElementById('danmaku');if(!L)return;text=String(text).replace(/\s+/g,' ').slice(0,42);if(text===dmLast)return;dmLast=text;while(L.children.length>=3)L.firstChild.remove();const d=document.createElement('div');d.className='dm '+(cls||'');d.textContent=text;d.style.top=((dmLane++%3)*32)+'px';L.appendChild(d);setTimeout(()=>d.remove(),6200)}
-const THOUGHTS=['💭 胡惟庸：账目千万别被翻出来…','💭 刘伯温：今日这朝，怕是要见血光。','💭 徐达：北伐粮草还差一截。','💭 李善长：淮西老兄弟得保住。','💭 宋濂：《大明律》今日能准吗？','💭 毛骧：胡府昨夜又有人递话。'];
-function seedDanmaku(){THOUGHTS.slice(0,2).forEach((t,i)=>setTimeout(()=>dm(t,'thought'),i*1400));
- clearInterval(court.dmTimer);court.dmTimer=setInterval(()=>{if(!document.getElementById('danmaku')||court.paused)return;const o=LAND.filter(x=>x.kind==='official');const n=o[Math.floor(Math.random()*o.length)];if(court.on){askBrain(n,'上朝时你心里在想什么？一句心里话','上朝',{record:false}).then(r=>dm('💭 '+n.name+'：'+r,'thought'))}else dm(THOUGHTS[Math.floor(Math.random()*THOUGHTS.length)],'thought')},4500)}
+/* 弹幕已按T定版删除,朝堂纯对话框 */
 function feed(cls,html,saveIt=true){if(cls==='sys'&&!/^<b>系统：/.test(html))html='<b>系统：</b>'+html;const f=document.getElementById('liveFeed');const cd=document.getElementById('courtDialogue');
  if(cd){const e=document.createElement('div');e.className='ev '+cls;e.innerHTML=html;cd.appendChild(e);while(cd.querySelectorAll('.ev').length>16)cd.querySelector('.ev').remove();cd.scrollTop=cd.scrollHeight}
  if(!f)return;
@@ -1207,7 +1221,7 @@ function applyMemorial(m,ok,verdict,amt,held){if(amt===undefined)amt=m[3];
 function pauseCourt(){court.paused=!court.paused;const b=document.getElementById('pauseBtn');if(b)b.innerHTML=court.paused?'▶<small>继续</small>':'⏸<small>暂停</small>';
  feed('sys',court.paused?'⏸ 朝会暂停，百官肃立候旨。':'▶ 朝会继续。')}
 function endCourt(){const D=ensureDebate();const wasOn=court.on;
- court.on=false;court.pending=null;clearInterval(court.timer);clearInterval(court.dmTimer);clearTimeout(court.pendingTimer);
+ court.on=false;court.pending=null;clearInterval(court.timer);clearTimeout(court.pendingTimer);
  let sent=0;
  if(!D.sent){sent=sendCourtReports(D.reports&&D.reports.length?D.reports:courtTodayLeft(),D.day);D.sent=true}
  D.ended=true;
@@ -1648,6 +1662,7 @@ function eastPanel(){
  if(cur&&cur.status==='present'&&!['朱标（T）',cur.name].includes(curScene.who))curScene.who=cur.name;
  if(!cur&&curScene.who!=='朱标（T）'&&!curScene.bubble)curScene.who='朱标（T）';
  P(eastStageHtml(['朱标（T）',cur?cur.name:null],curScene.bubble||(cur&&cur.reply&&curScene.who===cur.name?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:'<b>太子朱标：</b>本宫在东宫班差，传谁来问话？'),curScene.who)+sceneTalkHtml('在东宫跟'+curScene.who+'说话…')+`<h2>🏯 太子东宫 · 班差传唤</h2>${deskBannerHtml()}${shadowEntryHtml()}
+ <div class="quick"><button class="alt" onclick="show('harem')">🌸 去坤宁宫请安（后宫）</button><button class="alt" onclick="show('gate')">🚪 宫禁报备</button></div>
  <p style="font-size:12.5px;opacity:.85">太子朱标（T）在东宫监国班差。传唤大臣勋贵百姓到东宫问话、交办差事，人会真走到东宫跪见回话。规矩：父皇母后不能传唤、只能请安；后妃宫禁不私传。${night?'🌙 夜里传唤要开宫门报备，内侍提灯引路。':''}</p>
  ${curHtml}
  <p><b>传唤谁</b></p>
@@ -2259,7 +2274,7 @@ function yqEdict(kind){
  save();clock();yqianPanel()}
 
 const HISTORY={1:'洪武元年：大明开国，定都南京，北伐中原。',2:'洪武二年：常遇春卒于北伐途中——生死抉择报太子。',3:'洪武三年：大封功臣与诸王，李善长韩国公、徐达魏国公，朱棣封燕王（尚在京读书，未就藩）。',4:'洪武四年：诸王在京受教，藩地营建筹备。',13:'洪武十三年：胡惟庸案发、罢中书省——保不保，太子拍板；燕王就藩北平。',10:'洪武十年：朱允炆降生——生死抉择报太子。',15:'洪武十五年：马皇后病重——生死抉择报太子。',25:'洪武二十五年：太子朱标病重——命运节点，太子自决。',26:'洪武二十六年：蓝玉案——保不保，太子拍板。',31:'洪武三十一年：朱元璋驾崩，立储之争——太子拍板。',32:'洪武三十二年：靖难之役将起——改不改走向，太子拍板。'};
-function advanceYear(){advanceDays(365);S.lastReal=Date.now();const ev=HISTORY[S.year]||'天下渐安，史书续写。';S.sys.unshift('历史推进一整年至洪武'+S.year+'年'+monthDom(S.day).month+'月：'+ev+'（俸禄赋税科举灾害婚丧均已逐日结算）');S.sys=S.sys.slice(0,60);save();clock();show('history')}
+function advanceYear(){if(_advBusy)return;advanceChunked(365,()=>{const ev=HISTORY[S.year]||'天下渐安，史书续写。';S.sys.unshift('历史推进一整年至洪武'+S.year+'年'+monthDom(S.day).month+'月：'+ev+'（俸禄赋税科举灾害婚丧均已逐日结算）');S.sys=S.sys.slice(0,60);save();clock();show('history')})}
 function evidenceTick(){if(S.raided)return;const now=absDay();if(S.evidenceDay==null){S.evidenceDay=now;save();return}const add=Math.min(3,Math.floor(Math.max(0,now-S.evidenceDay)/10));if(add>0){S.evidence=Math.min(65,S.evidence+add);S.evidenceDay+=add*10;save()}}
 function doExam(){if(S.done['exam'+S.year])return;const names=['练子宁','黄子澄','齐泰','方孝孺','解缙'];S.scholar=names[Math.floor(hash('exam'+S.year)*names.length)];if(act('殿试放榜：状元'+S.scholar+'钦点入朝班，琼林宴国库-1000两。',-1000)){S.done['exam'+S.year]=1;save()}}
 async function doFeast(){if(!onceSpan('feast',30))return;if(!act('赐宴大宴，酒后吐真言，国库-6000两。',-6000))return;LAND.forEach(n=>{if(n.jealousy>40)n.jealousy=Math.min(100,n.jealousy+2)});save();
@@ -2601,21 +2616,60 @@ function ecoAct(a){const e=S.eco;if((a==='cut'||a==='raise')&&!onceSpan('ecoTax'
  else if(a==='relief'){if(!spend(7000,()=>{e.prices.粮价=Math.max(10,e.prices.粮价-12)}))return;log('开仓赈灾平抑粮价，百姓跪谢太子。');LAND.filter(n=>n.kind==='commoner').forEach(n=>n.mood=Math.min(100,n.mood+6))}
  save();clock();show('market')}
 // --- 后宫夺嫡 ---
-function haremPanel(){const hm=S.harem;const consorts=LAND.filter(n=>n.faction==='后宫');
- consorts.forEach(n=>{hm.favor[n.name]??=Math.round(30+hash(n.name+'f')*40)});
- P(`<h2>🌸 后宫 · 夺嫡暗流</h2>
- <p style="font-size:12.5px;opacity:.85">马皇后坐镇，后妃争宠各有心思；皇子暗中较劲，东宫正统要稳住。朱元璋是皇帝，T是太子朱标。</p>
- <p><b>皇子支持度</b></p>${Object.entries(hm.support).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${k.includes('朱标')?'👑 ':''}${k}</span><b>${v}/100</b></div><div class="bar2"><i style="width:${v}%"></i></div>`).join('')}
- <div class="row"><span>东宫根基</span><b>${hm.east}/100</b></div>
+// ===== 后宫:人物人生与宫廷关系(克制得体,不新增大系统) =====
+const HAREM_KIDS={'马皇后':['朱标（T）','朱樉','朱棡'],'郭惠妃':['朱橚'],'胡充妃':['朱桢'],'达定妃':['朱榑']};
+function ensureHarem(){S.harem=(S.harem&&typeof S.harem==='object')?S.harem:{};
+ const hm=S.harem;hm.favor=_obj(hm.favor);hm.health=_obj(hm.health);hm.support=_obj(hm.support);hm.log=_arr(hm.log);
+ [['朱标（T）',72],['朱棣',38],['朱樉',30],['朱棡',28]].forEach(([k,v])=>hm.support[k]=Math.max(0,Math.min(100,_num(hm.support[k],v))));
+ hm.east=Math.max(0,Math.min(100,_num(hm.east,45)));
+ LAND.filter(n=>n.faction==='后宫').forEach(n=>{hm.favor[n.name]=Math.max(0,Math.min(100,_num(hm.favor[n.name],Math.round(30+hash(n.name+'f')*40))));
+  hm.health[n.name]=Math.max(20,Math.min(100,_num(hm.health[n.name],Math.round(72+hash(n.name+'h')*24))))});
+ return hm}
+function haremKidsOf(name){return (HAREM_KIDS[name]||[]).map(k=>{const c=CLAN_CANON[k];
+ return k.replace('（T）','')+(c?'（'+clanTitle({name:k})+' · '+clanPlace({name:k})+'）':k.includes('朱标')?'（皇太子 · 东宫监国）':'')}).join('、')||'—'}
+function haremDaily(){try{const hm=ensureHarem();
+ LAND.filter(n=>n.faction==='后宫'&&!isDead(n)).forEach(n=>{
+  hm.favor[n.name]=Math.max(0,Math.min(100,hm.favor[n.name]+(45-hm.favor[n.name])*0.01+(Math.random()-0.5)*1.2));
+  n.jealousy=Math.max(0,Math.min(100,Math.round(n.jealousy+(hm.favor[n.name]<35?0.15:-0.1)+(Math.random()-0.5)*0.8)));
+  hm.health[n.name]=Math.max(20,Math.min(100,hm.health[n.name]+(82-hm.health[n.name])*0.02+(Math.random()-0.5)*0.6));
+  n.mood=Math.max(0,Math.min(100,Math.round(n.mood+((hm.favor[n.name]+hm.health[n.name])/2-n.mood)*0.02)))});
+ const q=personByName('马皇后');if(q&&!isDead(q))q.mood=Math.max(0,Math.min(100,Math.round(q.mood+(hm.east-q.mood)*0.01)));
+ hm.support['朱标（T）']=Math.max(0,Math.min(100,hm.support['朱标（T）']+(hm.east-45)*0.002));
+ if(absDay()%30===0){const top=LAND.filter(n=>n.faction==='后宫').sort((a,b)=>hm.favor[b.name]-hm.favor[a.name])[0];
+  if(top)hm.log.unshift('洪武'+S.year+'年 后宫月记：'+top.name+'恩宠最盛（'+Math.round(hm.favor[top.name])+'），马皇后坐镇坤宁宫，各宫请安有序，东宫根基'+Math.round(hm.east)+'。');
+  hm.log=hm.log.slice(0,20)}}catch(e){}}
+function haremPanel(){const hm=ensureHarem();const consorts=LAND.filter(n=>n.faction==='后宫'&&!isDead(n));
+ const queen=personByName('马皇后'),emp=personByName('朱元璋');
+ if(curScene.id!=='harem'||!['马皇后',...consorts.map(n=>n.name)].includes(curScene.who))curScene={id:'harem',who:'马皇后',bubble:''};
+ const who=personByName(curScene.who);
+ const bubble=curScene.bubble||`<b>${esc(curScene.who)}：</b>${esc(brainThink(who))}`;
+ const gateTxt=S.gatePass?'牙牌在外（太子出宫办事，一日内归宫销牌）':'未领牙牌 · 宫禁森严，后妃宫人不出宫';
+ P(sceneHtml('east.jpg','🌸 坤宁宫 · 后宫',['马皇后',...consorts.slice(0,4).map(n=>n.name)],bubble,curScene.who)
+ +sceneTalkHtml('在坤宁宫跟'+curScene.who+'说话（请安问话，有记忆）…')
+ +`<h2>🌸 后宫 · 坤宁宫</h2>
+ <p style="font-size:12.5px;opacity:.85">马皇后坐镇，后妃各有位份心思；太子来是请安问话，宫禁有规矩。朱元璋是皇帝，T是太子朱标，东宫正统要稳住。</p>
+ <div class="row"><span>👑 皇帝 / 皇后</span><b>朱元璋心情${emp?emp.mood:'—'} · 马皇后心情${queen?queen.mood:'—'}（子嗣：${haremKidsOf('马皇后')}）</b></div>
+ <div class="row"><span>🚪 宫禁</span><b>${gateTxt}${night?' · 🌙夜里只请安不久留':''}</b></div>
+ <p><b>皇子支持度</b></p>${Object.entries(hm.support).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${k.includes('朱标')?'👑 ':''}${k}</span><b>${Math.round(v)}/100</b></div><div class="bar2"><i style="width:${Math.round(v)}%"></i></div>`).join('')}
+ <div class="row"><span>东宫根基</span><b>${Math.round(hm.east)}/100</b></div>
  <div class="quick"><button onclick="haremAct('queen')">给母后请安</button><button onclick="haremAct('calm')">安抚后宫(-3000)</button>
- <button onclick="haremAct('east')">培植东宫</button><button class="alt" onclick="haremAct('spy')">暗查夺嫡暗流</button></div>
- <p><b>后妃恩宠</b></p>${consorts.slice().sort((a,b)=>hm.favor[b.name]-hm.favor[a.name]).slice(0,6).map(n=>`<div class="row" onclick="showPerson('${n.name}')"><span>${avatarByName(n.name)}${n.name}</span><b>恩宠${hm.favor[n.name]} · 嫉妒${n.jealousy}</b></div>`).join('')}
- ${hm.log.slice(0,8).map(x=>`<div class="msg">🌸 ${esc(x)}</div>`).join('')}`)}
-function haremAct(a){const hm=S.harem;const _span={queen:7,calm:30,east:30,spy:7}[a]||7;if(!onceSpan('harem'+a,_span)){act('此事不能天天办，过些日子再来。');return}const log=t=>{hm.log.unshift('洪武'+S.year+'年 '+t);hm.log=hm.log.slice(0,20)};
- if(a==='queen'){hm.support['朱标（T）']=Math.min(100,hm.support['朱标（T）']+3);log('太子给马皇后请安，母后夸太子孝顺，东宫支持+3。')}
- else if(a==='calm'){if(S.treasury<3000){act('国库不足。');return}S.treasury-=3000;LAND.filter(n=>n.faction==='后宫').forEach(n=>{n.jealousy=Math.max(0,n.jealousy-5);hm.favor[n.name]=Math.min(100,(hm.favor[n.name]||40)+2)});log('太子赏赐各宫，后妃嫉妒-5，后宫暂安。')}
+ <button onclick="haremAct('east')">培植东宫</button><button class="alt" onclick="haremAct('spy')">暗查夺嫡暗流</button>
+ <button class="alt" onclick="show('gate')">🚪 宫禁报备</button><button class="alt" onclick="opsPanel('clan')">👑 宗室藩王</button></div>
+ <p><b>后妃（位份 / 恩宠 / 心情 / 健康 / 子嗣，点人看档案）</b></p>
+ ${consorts.slice().sort((a,b)=>hm.favor[b.name]-hm.favor[a.name]).map(n=>`<div class="row"><span onclick="showPerson('${n.name}')">${avatarByName(n.name)}${n.name} · ${esc(n.title||n.role)}<br><small>子嗣：${esc(haremKidsOf(n.name))} · ${esc(trajPlace(n))}</small></span><b>恩宠${Math.round(hm.favor[n.name])} · 心情${n.mood} · 健康${Math.round(hm.health[n.name])} · 嫉妒${n.jealousy} <button style="min-height:24px;padding:1px 8px" onclick="curScene={id:'harem',who:'${n.name}',bubble:''};haremPanel()">对话</button></b></div>`).join('')}
+ <p style="margin-top:10px"><b>后宫近事</b></p>
+ ${hm.log.slice(0,8).map(x=>`<div class="msg">🌸 ${esc(x)}</div>`).join('')||'<p>各宫安稳，暂无近事。</p>'}`)}
+function haremAct(a){const hm=ensureHarem();
+ if(a==='calm'&&S.treasury<3000){act('国库不足，安抚后宫需3000两。');return}
+ const _span={queen:7,calm:30,east:30,spy:7}[a]||7;
+ if(!onceSpan('harem'+a,_span)){act('此事不能天天办，过些日子再来。');return}
+ const log=t=>{hm.log.unshift('洪武'+S.year+'年 '+t);hm.log=hm.log.slice(0,20);S.sys.unshift(t)};
+ if(a==='queen'){hm.support['朱标（T）']=Math.min(100,hm.support['朱标（T）']+3);hm.east=Math.min(100,hm.east+1);
+  const q=personByName('马皇后');if(q){q.mood=Math.min(100,q.mood+4);brainRemember(q,'太子来坤宁宫请安，孝顺知礼，东宫是正统，我心里踏实')}
+  log('太子给马皇后请安，母后夸太子孝顺，东宫支持+3、根基+1。')}
+ else if(a==='calm'){S.treasury-=3000;LAND.filter(n=>n.faction==='后宫').forEach(n=>{n.jealousy=Math.max(0,n.jealousy-5);n.mood=Math.min(100,n.mood+3);hm.favor[n.name]=Math.min(100,(hm.favor[n.name]||40)+2)});log('太子赏赐各宫，后妃嫉妒-5、心情+3，后宫暂安。')}
  else if(a==='east'){hm.east=Math.min(100,hm.east+6);hm.support['朱标（T）']=Math.min(100,hm.support['朱标（T）']+2);hm.support['朱棣']=Math.max(0,hm.support['朱棣']-1);log('东宫招贤纳士，根基+6。朱棣在皇子府默默练武。')}
- else if(a==='spy'){const finds=['郭宁妃宫里有人给朱棣递话','李淑妃暗中结交淮西命妇','胡充妃抱怨恩宠不如郭惠妃','朱棣府里夜里有人练兵器'];const f=finds[Math.floor(Math.random()*finds.length)];log('暗查得报：'+f+'。（只报太子，不外泄）');S.sys.unshift('后宫暗流有动静，太子已掌握')}
+ else if(a==='spy'){const finds=['郭宁妃宫里有人给朱棣递话','李淑妃暗中结交淮西命妇','胡充妃抱怨恩宠不如郭惠妃','朱棣府里夜里有人练兵器'];const f=finds[Math.floor(Math.random()*finds.length)];log('暗查得报：'+f+'。（只报太子，不外泄）')}
  save();clock();show('harem')}
 // --- 云存档 ---
 function syncCode(){if(!S.cloud.syncCode){S.cloud.syncCode='HQ'+Math.random().toString(36).slice(2,8).toUpperCase();save()}return S.cloud.syncCode}
@@ -2627,6 +2681,8 @@ function cloudPanel(){P(`<h2>☁️ 虚拟云存档</h2>
  <div id="vMsg"></div>
  <h3>备用：存档码 / 文件</h3>
  <div class="row"><span>当前存档</span><b>洪武${S.year}年 · 国库${S.treasury.toLocaleString()}两 ${S.cloud.last?'· 上次同步'+esc(S.cloud.last):''}</b></div>
+ <div class="row"><span>存档体积</span><b>${Math.round(saveBytes()/1024)}KB / 云上限600KB${saveBytes()>540000?' · ⚠️接近上限，旧对话会自动再压缩':''}</b></div>
+ <div class="quick"><button class="alt" onclick="show('brain')">🤖 真大脑设置（原真大脑入口并入此处）</button></div>
  <div class="quick"><button onclick="makeCode()">生成存档码</button><button class="alt" onclick="downloadSave()">导出文件</button></div>
  <textarea id="saveCode" placeholder="存档码会出现在这里；导入时把存档码粘进来"></textarea>
  <div class="quick"><button onclick="importCode()">导入存档码</button><button class="alt" onclick="document.getElementById('saveFile').click()">导入文件</button></div>
@@ -3407,11 +3463,11 @@ function deskPanel(focusDetail){const D=deskSync(),c=deskCounts();
   ${sel.status==='留中积压'?'<p style="font-size:12px">📥 已留中，明日自动再呈案头；三回未决朱元璋亲批清积压。</p>':''}
   ${sel.status==='执行中'?'<p style="font-size:12px">⏳ 执行令已发出，等回报呈案再归档，不用重复点。</p>':''}</div>`:'<p>案头已清。奏折、范本、案卷、候决、回报一呈上来，就会摆在这里候批。</p>';
  const groups=[['待批红','📥 待太子批红'],['回报呈案','🧾 执行回报 · 阅毕归档'],['执行中','✍️ 已批红 · 执行中'],['留中积压','📦 留中积压 · 明日再议']];
- P(sceneHtml('east.jpg','东宫奏本 · 案头',['朱标（T）','宋濂','刘伯温'],`<b>宋濂：</b>殿下，案头待批红${c.pending}件、回报${c.report}件。证据都呈在案上，先看再批。`,'宋濂')
-  +`<h2>📥 东宫奏本呈递 · 批红下令</h2>
+ P(`<h2>📥 东宫奏本呈递 · 批红下令</h2>
   <div class="route"><span class="on">① 呈案</span><span>② 看证据</span><span>③ 朱元璋倾向</span><span>④ 太子批红</span><span>⑤ 派人执行</span><span>⑥ 回报归档</span></div>
   <div class="row"><span>案头总览</span><b>待批红${c.pending} · 留中${c.held} · 执行中${c.running} · 回报${c.report}</b></div>
   ${detail}
+  ${sceneHtml('east.jpg','东宫奏本 · 案头',['朱标（T）','宋濂','刘伯温'],`<b>宋濂：</b>殿下，案头待批红${c.pending}件、回报${c.report}件。证据都呈在案上，先看再批。`,'宋濂')}
   ${groups.map(g=>{const list=D.items.filter(x=>x.status===g[0]);return list.length?`<p style="margin-top:12px"><b>${g[1]}（${list.length}）</b></p>`+list.map(row).join(''):''}).join('')}
   ${D.items.some(x=>x.status==='已归档')?`<p style="margin-top:12px"><b>🗄️ 已归档封存</b></p>`+D.items.filter(x=>x.status==='已归档').slice(0,8).map(it=>`<div class="msg">${it.icon} ${esc(it.title)}：${esc(it.result||'已办结')}</div>`).join(''):''}
   <p style="margin-top:12px"><b>呈递批红日志</b>（绝密件只记此处）</p>${D.log.slice(0,12).map(x=>`<div class="msg">📥 ${esc(x)}</div>`).join('')||'<p>暂无。</p>'}
@@ -3855,7 +3911,6 @@ function hubPanel(){worldDaily();cityDaily();const W=worldOf(),O=ensureOps(),C=c
  <div class="row"><span>朝局紧张</span><b>${Math.round(W.tension)}/100</b></div>${bar(W.tension)}
  <div class="row"><span>南京繁荣</span><b>${Math.round(W.prosperity)}/100</b></div>${bar(W.prosperity)}
  <div class="row"><span>都城治安</span><b>${Math.round(W.order)}/100</b></div>${bar(W.order)}
- <div class="quick"><button onclick="show('court')">🏛️ 朝堂</button><button onclick="deskOpenFirst()">📥 奏本${dc.pending?'（'+dc.pending+'）':''}</button><button class="alt" onclick="show('world')">🌍 引擎</button><button class="alt" onclick="show('east')">🏯 东宫</button><button class="alt" onclick="show('yqian')">👑 御前</button><button class="alt" onclick="opsPanel('bigmap')">🗺️ 地图</button><button class="alt" onclick="show('shadow')">🌑 暗影卫（${S.shadow2.agents||12}人·可派${shadowFree()}）</button></div>${shadowEntryHtml()}
  ${visitHtml}
  <h3>📌 今日必办（${todos.length}）</h3>
  ${todos.length?todos.map(t=>`<div class="todoRow"><div class="tx">${t.icon} <b>${esc(t.t)}</b><br><span style="opacity:.85">${esc(t.d)}</span></div><button onclick="${t.go}">${esc(t.label)}</button></div>`).join(''):'<p>今日无急件。南京自己运转，太子可微服私访或去秦淮听民声。</p>'}
@@ -3867,6 +3922,8 @@ function hubPanel(){worldDaily();cityDaily();const W=worldOf(),O=ensureOps(),C=c
  <div class="row"><span>百姓心情均值</span><b>${moodAvg}/100</b></div>
  ${C.shops.slice(0,4).map(sh=>`<div class="row" onclick="showPerson('${sh.owner}')"><span>${esc(sh.name)}</span><b>库存${sh.stock} · 昨卖${sh.lastSale} · 入账${sh.income.toLocaleString()}两</b></div>`).join('')}
  <div class="quick"><button onclick="visitCity()">🚶 微服私访南京（每日一次）</button><button class="alt" onclick="show('market')">🏮 秦淮市井看商铺</button></div>
+ <h3>🗂️ 全系统索引（点原名直达）</h3>
+ ${[['🏛️ 朝政',['court','east','desk','yqian','feast','honor','gate','history','rank']],['⚔️ 军政监察',['camp','war','offices','jinyi','shadow','prison','power','exam']],['🏮 南京市井',['market','tour','fief','harem','roster']],['🧭 系统运营',['world','ops','brain','cloud']]].map(c=>`<p style="margin:8px 0 2px"><b>${c[0]}</b></p><div class="hubGrid">${c[1].map(k=>{const f=FEATURES.find(x=>x[0]===k)||({court:['court','🏛️','朝堂'],east:['east','🏯','东宫'],desk:['desk','📥','奏本'],yqian:['yqian','👑','御前']}[k]);return `<button class="alt" onclick="show('${k}')">${f[1]}<small>${f[2]}</small></button>`}).join('')}</div>`).join('')}
  <h3>📢 最近动静</h3>
  ${(S.sys||[]).slice(0,5).map(m=>`<div class="msg">📢 ${esc(m)}</div>`).join('')}`);
  save()}
