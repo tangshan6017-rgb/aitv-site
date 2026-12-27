@@ -99,7 +99,7 @@ nav .ic{display:block;font-size:20px;margin-bottom:2px}
 .ptitle button{background:none;color:#fff;border:0;padding:6px 2px;min-height:40px;font-size:16px;touch-action:manipulation;cursor:pointer;flex:none}
 #pName{flex:1;min-width:0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pSrc{color:#f5c518;font-size:13px;flex:none}
-.vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;touch-action:pan-y}
 video{width:100%;height:100%;display:block}
 .loading{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.25);pointer-events:none;text-align:center;padding:16px;color:#eee;font-size:14px}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#f5c518;animation:sp .8s linear infinite}
@@ -107,7 +107,14 @@ video{width:100%;height:100%;display:block}
 .loading.on{display:flex}
 .bigplay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:0;color:#f5c518;font-size:74px}
 .bigplay.on{display:flex}
-.seekhint{position:absolute;top:42%;left:0;right:0;text-align:center;font-size:26px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
+.seekhint{position:absolute;top:42%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none;background:rgba(0,0,0,.55);border-radius:999px;padding:6px 18px;white-space:nowrap}
+.seekhint:empty{display:none}
+.seekbar{display:flex;align-items:center;gap:10px;padding:8px 14px 2px;background:#0a0a0a}
+.seekbar .st{color:#bbb;font-size:12px;flex:none;font-variant-numeric:tabular-nums}
+.seektrack{position:relative;flex:1;height:28px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.seektrack::before{content:'';position:absolute;left:0;right:0;height:5px;border-radius:99px;background:#333}
+.seekfill{position:absolute;left:0;height:5px;border-radius:99px;background:#f5c518;width:0}
+.seekknob{position:absolute;width:16px;height:16px;border-radius:50%;background:#f5c518;left:0;transform:translateX(-50%);box-shadow:0 1px 5px rgba(0,0,0,.6)}
 .pctrl{display:flex;gap:4px;justify-content:space-around;padding:2px 10px 6px;background:#0a0a0a}
 .pctrl button{background:none;color:#ddd;border:0;padding:8px 12px;font-size:14px;cursor:pointer}
 /* lists / mine */
@@ -663,6 +670,7 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
     <div class="dm-layer" id="dmLayer"></div>
     <div class="fsask" id="fsAsk"><button class="yb" id="fsAskYes">全屏</button><button id="fsAskNo">内嵌播放</button></div>
   </div>
+  <div class="seekbar" id="seekBar"><span class="st" id="seekCur">0:00</span><div class="seektrack" id="seekTrack"><div class="seekfill" id="seekFill"></div><div class="seekknob" id="seekKnob"></div></div><span class="st" id="seekDur">0:00</span></div>
   <div class="pctrl">
     <button id="pPrev">上一集</button><button id="pNext">下一集</button>
     <button id="pSwitch">换源</button><button id="pFull">全屏</button>
@@ -676,7 +684,7 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
 <div class="overlay sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APP_VERSION='v5.8';
+const APP_VERSION='v5.9';
 const TV = /[?&]tv=1\b/.test(location.search) || location.hash.includes('tv');
 if (TV) {
   document.body.classList.add('tv');
@@ -2150,19 +2158,97 @@ function seekBy(s){
   const h = $('#seekHint'); h.textContent = (s > 0 ? '⏩ +' : '⏪ -') + Math.abs(s) + '秒';
   setTimeout(() => h.textContent = '', 700);
 }
-/* swipe seek + double-tap sides */
-let tx = null, ty = null, tt = 0, lastTap = 0;
-$('#vwrap').addEventListener('touchstart', e => { if (e.touches.length !== 1){ tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); }, {passive: true});
-$('#vwrap').addEventListener('touchcancel', () => { tx = null; }, {passive: true});
-$('#vwrap').addEventListener('touchend', e => {
-  if (tx === null) return;
-  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
-  if (Date.now() - tt > 900 || Math.abs(dy) > 70) return;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) return seekBy(dx > 0 ? 15 : -15);
-  const now = Date.now(), x = e.changedTouches[0].clientX;
-  if (now - lastTap < 320){ seekBy(x < innerWidth / 2 ? -10 : 10); lastTap = 0; return; }
-  lastTap = now;
-}, {passive: true});
+/* v5.9 drag seek (touch+mouse) + double-tap sides + non-fullscreen seekbar.
+   Horizontal drag on the video previews the target time, release jumps.
+   touch-action:pan-y lets vertical page scroll win; bottom native-controls
+   strip and buttons are excluded so native controls keep working. */
+function fmtT(t){ t=Math.max(0,Math.floor(t||0)); const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;
+  return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); }
+let hintT=null;
+function showHint(txt,hold){ const h=$('#seekHint'); h.textContent=txt; clearTimeout(hintT);
+  if(!hold) hintT=setTimeout(()=>h.textContent='',700); }
+function clampSeek(t){ const dur=video.duration||0;
+  return Math.min(dur>1?dur-1:Math.max(0,t), Math.max(0,t)); }
+let drag=null, lastTap=0;
+const vwrap=$('#vwrap');
+vwrap.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse' && e.button!==0) return;
+  if(e.target.closest('button')) return;
+  const r=vwrap.getBoundingClientRect();
+  if(e.clientY>r.bottom-52) return; /* native controls strip */
+  drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,t0:video.currentTime||0,w:r.width||innerWidth,on:false,dead:false};
+});
+vwrap.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id||drag.dead) return;
+  const dx=e.clientX-drag.x0, dy=e.clientY-drag.y0;
+  if(!drag.on){
+    if(Math.abs(dy)>14 && Math.abs(dy)>Math.abs(dx)){ drag.dead=true; return; } /* vertical: page scroll */
+    if(Math.abs(dx)<10) return;
+    drag.on=true;
+    try{ vwrap.setPointerCapture(e.pointerId); }catch(_){}
+  }
+  e.preventDefault();
+  const delta=dx/drag.w*180; /* full-width drag = 180s, fine control */
+  drag.target=clampSeek(drag.t0+delta);
+  const d=Math.round(drag.target-drag.t0);
+  showHint((d>=0?'⏩ +':'⏪ ')+d+'秒  '+fmtT(drag.target)+' / '+fmtT(video.duration),true);
+  paintSeek(drag.target);
+});
+function endDrag(e,cancel){
+  if(!drag||e.pointerId!==drag.id) return;
+  const wasOn=drag.on, target=drag.target, x=e.clientX;
+  drag=null;
+  if(wasOn){
+    swipeAt=Date.now(); /* swallow the click after drag */
+    if(!cancel && target!=null){ video.currentTime=target; }
+    showHint(fmtT(video.currentTime)+' / '+fmtT(video.duration));
+    paintSeek();
+    return;
+  }
+  if(cancel) return;
+  const now=Date.now();
+  if(now-lastTap<320){ seekBy(x<innerWidth/2?-10:10); lastTap=0; }
+  else lastTap=now;
+}
+vwrap.addEventListener('pointerup',e=>endDrag(e,false));
+vwrap.addEventListener('pointercancel',e=>endDrag(e,true));
+/* seekbar under the video (non-fullscreen): drag/click, preview, release jumps */
+let barDrag=null;
+function paintSeek(t){
+  const dur=video.duration||0, cur=(t!=null?t:(video.currentTime||0));
+  const pct=dur>0?Math.min(100,Math.max(0,cur/dur*100)):0;
+  $('#seekFill').style.width=pct+'%';
+  $('#seekKnob').style.left=pct+'%';
+  $('#seekCur').textContent=fmtT(cur);
+  $('#seekDur').textContent=fmtT(dur);
+}
+function barRatio(e){ const r=$('#seekTrack').getBoundingClientRect();
+  return Math.min(1,Math.max(0,(e.clientX-r.left)/(r.width||1))); }
+$('#seekTrack').addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse' && e.button!==0) return;
+  barDrag={id:e.pointerId};
+  try{ e.currentTarget.setPointerCapture(e.pointerId); }catch(_){}
+  const t=clampSeek(barRatio(e)*(video.duration||0)); barDrag.target=t;
+  paintSeek(t); showHint(fmtT(t)+' / '+fmtT(video.duration),true);
+  e.preventDefault();
+});
+$('#seekTrack').addEventListener('pointermove',e=>{
+  if(!barDrag||e.pointerId!==barDrag.id) return;
+  const t=clampSeek(barRatio(e)*(video.duration||0)); barDrag.target=t;
+  paintSeek(t); showHint(fmtT(t)+' / '+fmtT(video.duration),true);
+  e.preventDefault();
+});
+function endBar(e,cancel){
+  if(!barDrag||e.pointerId!==barDrag.id) return;
+  const t=barDrag.target; barDrag=null; swipeAt=Date.now();
+  if(!cancel && t!=null) video.currentTime=t;
+  showHint(fmtT(video.currentTime)+' / '+fmtT(video.duration)); paintSeek();
+}
+$('#seekTrack').addEventListener('pointerup',e=>endBar(e,false));
+$('#seekTrack').addEventListener('pointercancel',e=>endBar(e,true));
+video.addEventListener('timeupdate',()=>{ if(!drag&&!barDrag) paintSeek(); });
+video.addEventListener('durationchange',()=>paintSeek());
+video.addEventListener('loadedmetadata',()=>paintSeek());
 histTimer = setInterval(() => { if (!video.paused && current) saveHistory(); }, 15000);
 video.addEventListener('pause', () => { if (current && playStarted) saveHistory(); });
 addEventListener('pagehide', () => { if (current && playStarted) saveHistory(); });
