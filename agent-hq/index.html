@@ -151,6 +151,7 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 #approveBar #courtBar{margin:4px 0}
 #approveBar #courtBar button{min-height:36px;font-size:12.5px}
 #approveBar .row{padding:3px 0;font-size:12px;border-bottom:0}
+.deskCat{border:1px solid #ffffff2a;border-radius:12px;margin:6px 0;padding:6px 10px;background:#ffffff08}.deskCat summary{cursor:pointer;font-weight:700;color:#ffe9b0;padding:4px 0}.deskCat .msg{margin:4px 0}
 .memorialBox{background:linear-gradient(180deg,#3a2a10,#241804);border:1.5px solid #ffd700;border-radius:12px;padding:8px 10px;margin:0 0 6px}
 .memorialBox .mHead{color:#ffd97a;font-size:12px;font-weight:700}
 .memorialBox .mBody{font-size:15.5px;line-height:1.5;color:#fff;margin-top:3px}
@@ -195,9 +196,9 @@ body.kb-open #zoomCtl,body.kb-open .icons{display:none}
 <header><span id="verTag" style="opacity:.65;font-size:11px;white-space:nowrap"></span><div id="clock"></div><button class="hubBtn" onclick="show('hub')">🧭 太子中枢<span id="hubBadge"></span></button></header><div id="verBanner" style="display:none;background:#7a1f1f;color:#ffe9b0;padding:8px 12px;font-size:13px;text-align:center;z-index:31"></div>
 <div id="mapWrap"><div id="mapStage"><img id="map" src="city.jpg" alt="洪武都城"><canvas id="trailCanvas"></canvas><div id="dots"></div></div><div id="trajChip">🚶 行动轨迹…</div><div id="zoomCtl"><button onclick="mapZoom(1.35)" aria-label="放大地图">＋</button><button onclick="mapZoom(1/1.35)" aria-label="缩小地图">－</button><button onclick="mapReset()" aria-label="复位地图" style="font-size:12px">⌂</button></div>
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
-<div class="bar"><button data-bar="court" onclick="barGo('court')">🏛️<small>朝堂</small></button><button data-bar="east" onclick="barGo('east')">🏯<small>东宫</small></button><button data-bar="desk" onclick="barGo('desk')" style="position:relative">📥<small>奏本</small><span id="deskBadge"></span></button><button data-bar="advance" onclick="advanceTime()">⏩<small>推进</small></button><button data-bar="yqian" onclick="barGo('yqian')">👑<small>御前</small></button></div>
+<div class="bar"><button data-bar="court" onclick="barGo('court')">🏛️<small>朝堂</small></button><button data-bar="east" onclick="barGo('east')">🏯<small>东宫</small></button><button data-bar="desk" onclick="barGo('desk')" style="position:relative">📥<small>奏本</small><span id="deskBadge"></span></button><button data-bar="advance" onclick="advanceTime()">⏩<small>推进</small></button><button data-bar="yqian" onclick="barGo('yqian')">👑<small>御书房</small></button></div>
 <script>
-const APP_VERSION='v2026.12.27.9';
+const APP_VERSION='v2026.12.27.10';
 function reloadVer(v){try{sessionStorage.setItem('hqVerReload',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))}
 function verCheck(){const tag=document.getElementById('verTag');if(tag)tag.textContent=APP_VERSION;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
@@ -280,7 +281,7 @@ function advanceChunked(total,done){if(_advBusy)return;_advBusy=true;let left=to
   if(left>0){setTimeout(step,30);return}
   _advBusy=false;S.lastReal=Date.now();save();clock();refreshTraj();barSel();if(done)done()};
  P('<h2>⏩ 推进时间</h2><p id="advMsg">⏩ 结算中…共'+total+'日。</p>');setTimeout(step,30)}
-function advanceTime(){if(_advBusy)return;if(courtOn()){if(!confirm('朝会进行中，推进一个月（30日）会散朝，奏报送御前。确定推进？'))return;endCourt()}
+function advanceTime(){if(_advBusy)return;if(courtOn()){if(!confirm('朝会进行中，推进一个月（30日）会散朝，奏报送御书房。确定推进？'))return;endCourt()}
  else if(!confirm('推进一个月（30日）？俸禄赋税灾害婚丧逐日结算。'))return;
  advanceChunked(30,()=>{S.sys.unshift(gameStamp()+'太子下令推进一个月，朝局市井照常运转。');S.sys=S.sys.slice(0,60);save();goHome()})}
 function clock(){const g=gameNow();const shi=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"][Math.floor(((g.hour+1)%24)/2)];
@@ -378,7 +379,7 @@ function desiredFor(n,h){
  if(_et){if(_et.phase==='returning'||_et.phase==='reporting')return {mode:'eastReturn',x:43.5,y:40.5,place:'东宫',key:'east-return-'+_et.id,arriveLabel:'已回东宫，跪见太子复命'};
   return {mode:'errand',x:_et.x,y:_et.y,place:_et.place,key:'errand-'+_et.id,arriveLabel:'在'+_et.place+'办太子交办：'+_et.task}}
  if(S.summon&&S.summon.name===n.name)return {mode:'east',x:43.5,y:40.5,place:'东宫',key:'east'};
- if(S.yqSummon&&S.yqSummon.name===n.name)return {mode:'yqian',x:50,y:36.8,place:'御前',key:'yqian',arriveLabel:'在御前跪见陛下，听训回话'};
+ if(S.yqSummon&&S.yqSummon.name===n.name)return {mode:'yqian',x:50,y:36.8,place:'御书房',key:'yqian',arriveLabel:'在御书房跪见陛下，听训回话'};
  if(n.name==='朱元璋'&&S.yqSummon)return {mode:'yqian',x:50,y:33.6,place:'御书房',key:'yqian-zhu',arriveLabel:'在御书房召见大臣，太子侍立'};
  if(courtOn()&&isCourtier(n)){const q=courtPlace(n);return {mode:'court',...q,key:'court'}}
  return scheduleFor(n,h==null?gameNow().hour:h)}
@@ -411,11 +412,11 @@ function trajMoving(t){return t.route.length>0}
 function trajLabel(n){
  const t=trajOf(n),mv=trajMoving(t)&&Math.hypot(t.x-t.baseX,t.y-t.baseY)>3;
  if(mv){const v={court:'正赶赴奉天殿上朝',work:'正往'+t.place+'上班',home:'正回'+t.place,
-   east:'奉太子传唤，正往东宫赶',yqian:'奉陛下召见，正往御前赶',errand:'领太子差事，正往'+t.place+'去办',eastReturn:'差事办妥，正回东宫复命',patrol:'夜巡路上，正往'+t.place,palace:'正往'+t.place+'去',leisure:'下班正往'+t.place+'去',prison:'被押往'+t.place,exile:'被押解流放，正往'+t.place}[t.mode]||'正往'+t.place+'去';
+   east:'奉太子传唤，正往东宫赶',yqian:'奉陛下召见，正往御书房赶',errand:'领太子差事，正往'+t.place+'去办',eastReturn:'差事办妥，正回东宫复命',patrol:'夜巡路上，正往'+t.place,palace:'正往'+t.place+'去',leisure:'下班正往'+t.place+'去',prison:'被押往'+t.place,exile:'被押解流放，正往'+t.place}[t.mode]||'正往'+t.place+'去';
   return v+'（路上，看地图圆点轨迹）'}
  if(t.arriveLabel)return t.arriveLabel;
  return {court:'在奉天殿上朝列班',work:n.kind==='commoner'?'在'+t.place+'营生':'在'+t.place+'办差上班',
-  home:'已回'+t.place+'歇息，屋里亮着灯',east:'在东宫跪见太子，听问话领差',yqian:'在御前跪见陛下，听训回话',errand:'在'+t.place+'办太子交办的差事',eastReturn:'已回东宫，跪见太子复命',
+  home:'已回'+t.place+'歇息，屋里亮着灯',east:'在东宫跪见太子，听问话领差',yqian:'在御书房跪见陛下，听训回话',errand:'在'+t.place+'办太子交办的差事',eastReturn:'已回东宫，跪见太子复命',
   patrol:'在'+t.place+'夜巡',palace:'在'+t.place,leisure:'在'+t.place+'逛',prison:'在'+t.place+'候审服刑',exile:'在'+t.place+'戴罪戍边'}[t.mode]||'在'+t.place}
 function trajPlace(n){
  const t=trajOf(n);return (trajMoving(t)?'路上 → ':'')+t.place}
@@ -506,7 +507,7 @@ function activity(n){
  if(_tl)return _tl;
  const bb=S.brains&&S.brains[n.name];if(bb&&bb.act&&Date.now()-bb.actAt<600000&&!(S.summon&&S.summon.name===n.name))return bb.act;
  if(S.summon&&S.summon.name===n.name)return S.summon.status==='coming'?'奉太子传唤，正往东宫赶':'在东宫跪见太子，听问话领差';
- if(S.yqSummon&&S.yqSummon.name===n.name)return S.yqSummon.status==='coming'?'奉陛下召见，正往御前赶':'在御前跪见陛下，听训回话';
+ if(S.yqSummon&&S.yqSummon.name===n.name)return S.yqSummon.status==='coming'?'奉陛下召见，正往御书房赶':'在御书房跪见陛下，听训回话';
  const nightNow=night;
  const slot=Math.floor(Date.now()/600000); // 每10分钟换一段
  const pick=a=>a[Math.floor(hash(n.name+slot)*a.length)];
@@ -572,7 +573,7 @@ function brainThink(n){const b=brainOf(n),t=b.traits;const _pc=(typeof punishCas
 function expertFour(n,msg,ctx){
  if(!n||n.kind==='commoner'||n.faction==='后宫'||n.name==='朱元璋'||n.name==='马皇后')return '';
  const m=(msg||'')+' '+(ctx||'');
- if(!/议政|奏|御前|东宫|场景|国库|税|粮|灾|边|北伐|贪|查|案|官|兵|卫所|民心|盐|科举|藩|党/.test(m))return '';
+ if(!/议政|奏|御书房|御\u524d|东宫|场景|国库|税|粮|灾|边|北伐|贪|查|案|官|兵|卫所|民心|盐|科举|藩|党/.test(m))return '';
  let ev,opp,cost;
  if(/灾|旱|涝|赈|民心|地方|州府/.test(m)){const pr=ensureOps().provinces.slice().sort((a,b)=>a.loyalty-b.loyalty)[0];ev='臣核过地方奏报，'+pr.name+'民心'+pr.loyalty+'为各府最低'+(pr.disaster&&pr.disaster!=='无'?'，正闹'+pr.disaster:'');opp='户部怕开仓伤国库';cost='赈迟了民心散、流民起'}
  else if(/边|北伐|兵|卫所|粮草|军/.test(m)){const w=ensureOps().army.weis.slice().sort((a,b)=>a.grain-b.grain)[0];ev='臣查过卫所粮册，'+w.name+'粮草'+w.grain+'最紧，北伐粮草'+S.war.grain+'、士气'+S.war.morale;opp='主和的怕耗国库，蓝玉一派嫌太稳';cost='粮断则边军哗变、残元南窥'}
@@ -599,9 +600,9 @@ function brainReply(n,msg,ctx){
  else if(/^(然后呢|继续|接着说|那怎么办|怎么办|为什么|为何|嗯|哦|好|行)[。？?！!]*$/.test(m.trim())&&_lastMine){
   core='接着方才的话说。'+_lastMine[1].slice(0,80)+' 殿下若要臣办，臣这就去办，办妥回东宫复命。'}
  else if(/处罚|牢房|诏狱|黑牢|刑部大牢|死刑|赐死|斩首|谁杀|怎么杀|行刑|流放|廷杖/.test(m))core=punishAnswer(n,m);
- else if(n.name==='朱元璋'&&/(御前|yqian)/.test(ctx||'')&&typeof yqPetitionKind==='function'&&yqPetitionKind(m))core=/暗影卫/.test(m)?'准了。去挑机灵点的，别让锦衣卫那帮老油条瞧出端倪。记住，此事只限你我父子，切勿声张。':'准了。照你说的办，户部兵部照此落账，莫要铺张浪费，办完回朕一声。';
- else if(n.name==='朱元璋'&&/暗影卫|黑牢/.test(m))core='（压低声音）暗影卫是朕与你父子二人的耳目，只进不出。范本到了案头，你照证据批：该抄抄、该杀杀，清官别冤杀。出了御前，半个字不许漏。';
- else if(n.name==='朱元璋'&&/奏本|案头|批红|留中/.test(m)){const _c=deskCounts();core='案头待批红'+_c.pending+'件、留中'+_c.held+'件、回报'+_c.report+'件。朕主批，你辅批练手；拿不准的呈到御前，朕亲批。留中三回，朕自会清积压，不许压着不办。'}
+ else if(n.name==='朱元璋'&&/(御书房|御\u524d|yqian)/.test(ctx||'')&&typeof yqPetitionKind==='function'&&yqPetitionKind(m))core=/暗影卫/.test(m)?'准了。去挑机灵点的，别让锦衣卫那帮老油条瞧出端倪。记住，此事只限你我父子，切勿声张。':'准了。照你说的办，户部兵部照此落账，莫要铺张浪费，办完回朕一声。';
+ else if(n.name==='朱元璋'&&/暗影卫|黑牢/.test(m))core='（压低声音）暗影卫是朕与你父子二人的耳目，只进不出。范本到了案头，你照证据批：该抄抄、该杀杀，清官别冤杀。出了御书房，半个字不许漏。';
+ else if(n.name==='朱元璋'&&/奏本|案头|批红|留中/.test(m)){const _c=deskCounts();core='案头待批红'+_c.pending+'件、留中'+_c.held+'件、回报'+_c.report+'件。朕主批，你辅批练手；拿不准的呈到御书房，朕亲批。留中三回，朕自会清积压，不许压着不办。'}
  else if(m.includes('暗影卫')&&!m.includes('黑牢'))core='臣从未听过什么暗影卫，锦衣卫上下也无人提过。殿下可是听了什么风声？';
  else if(/记性/.test(m))core='臣记性不差。'+(b.facts[0]||b.mem.find(x=>!x.startsWith('太子问我'))||'开国那天的事，臣都记着。');
  else if(/目标|打算|想要|野心/.test(m))core=t.野心>=75?'臣不瞒殿下，臣想'+b.goal+'。':'臣没大野心，只想'+b.goal+'。';
@@ -824,7 +825,7 @@ const OFFICES=[
  {id:'duchayuan',name:'都察院',img:'hanlin.jpg',head:'陈宁',staff:['涂节','章溢'],desc:'监察弹劾，肃清贪风。',fn:'弹劾贪官',act:()=>{S.evidence=Math.min(100,S.evidence+2);return '都察院上弹劾奏本，贪风受挫，胡案证据+5。'}},
  {id:'hanlin',name:'翰林院',img:'hanlin.jpg',head:'宋濂',staff:['刘三吾','陶安'],desc:'修史修律，太子讲读。',fn:'听讲读',act:()=>{S.prestige=Math.min(100,S.prestige+3);return '翰林讲读《大明律》，太子威望+3。'}},
  {id:'jinyi',name:'锦衣卫镇抚司',img:'jinyi.jpg',head:'毛骧',staff:['胡惟庸'],desc:'查案缉拿，案卷密档。暗影卫不在此列，无人知晓。',fn:'去案卷',go:"show('jinyi')"},
- {id:'yqian',name:'御前 · 奉天殿',img:'court3.jpg',head:'朱元璋',staff:[],desc:'陛下办公批奏，太子请示，召大臣御前问话。',fn:'去御前',go:"show('yqian')"},
+ {id:'yqian',name:'御书房',img:'court3.jpg',head:'朱元璋',staff:[],desc:'陛下在御书房办公批奏，太子请示，召大臣问话。',fn:'去御书房',go:"show('yqian')"},
  {id:'camp',name:'京营军营',img:'city.jpg',head:'徐达',staff:['常遇春','蓝玉','沐英','郭英'],desc:'京营驻地，操练屯田、伤兵营马厩都在营里。',fn:'进军营',go:"show('camp')"},
  {id:'harem',name:'坤宁宫 · 后宫',img:'east.jpg',head:'马皇后',staff:['郭宁妃','赵贵妃'],desc:'皇后坐镇，后妃请安，夺嫡暗流。',fn:'去后宫',go:"show('harem')"}];
 let curScene={id:'court',who:'朱元璋',bubble:''};
@@ -1037,7 +1038,7 @@ function courtTodayLeft(){
  return due.concat(daily).slice(0,Math.max(5,due.length))}
 
 
-// ===== 上朝议政：太子文字输入，大臣对话发表；奏报下朝送御前案头 =====
+// ===== 上朝议政：太子文字输入，大臣对话发表；奏报下朝送御书房案头 =====
 function courtReports(){S.courtReports=(Array.isArray(S.courtReports)?S.courtReports:[]).filter(r=>r&&r.key&&r.name&&r.text);return S.courtReports}
 function sendCourtReports(list,dayAbs){const R=courtReports();let n=0;
  (list||[]).forEach(m=>{const key='cr'+(dayAbs!=null?dayAbs:absDay())+'|'+heldKeyOf(m);
@@ -1049,7 +1050,7 @@ function courtReportBacklogDaily(){try{const R=courtReports();let pend=R.filter(
   let ok=L[0]==='准',amt=ok?Math.round((r.amt||0)*(L[3]!=null?L[3]:1)):0;
   if(amt<0&&S.treasury+amt<0){ok=false;amt=0}
   r.done=true;r.autoByZhu=true;if(amt)S.treasury+=amt;cleared++;
-  const author=LAND.find(x=>x.name===r.name);if(author){author.mood=Math.max(0,Math.min(100,(author.mood||60)+(ok?4:-4)));if(typeof brainRemember==='function')brainRemember(author,'下朝奏报积压御前，朱元璋亲批'+(ok?'准奏施行':'作罢'))}
+  const author=LAND.find(x=>x.name===r.name);if(author){author.mood=Math.max(0,Math.min(100,(author.mood||60)+(ok?4:-4)));if(typeof brainRemember==='function')brainRemember(author,'下朝奏报积压御书房，朱元璋亲批'+(ok?'准奏施行':'作罢'))}
   S.sys.unshift('👑 奏报积压'+(absDay()-(r.firstDay||absDay()))+'日，朱元璋亲批清积压：'+r.name+'奏报'+(ok?'照准施行':'作罢')+(amt?'（国库'+(amt>0?'+':'')+amt.toLocaleString()+'两）':'')+'。')}
  if(cleared){S.courtReports=R.filter(r=>!r.done).concat(R.filter(r=>r.done).slice(0,12));S.sys=S.sys.slice(0,60)}
  return cleared}catch(e){return 0}}
@@ -1138,10 +1139,10 @@ function courtPanel(){
  if(curScene.id!=='court')curScene={id:'court',who:'朱元璋',bubble:''};
  const D=ensureDebate();
  P(sceneHtml('court3.jpg','奉天殿 · 上朝议政',['朱元璋','朱标（T）',D.topic.presenter,D.topic.opponent],'',curScene.who));
- feed('sys','🏛️ 今日议题：<b>'+esc(D.topic.title)+'</b>——'+esc(D.topic.desc)+' 太子在下面输入发言、点名大臣、拍板；奏报不在朝堂念，散朝送御前朱元璋案头。',false);
+ feed('sys','🏛️ 今日议题：<b>'+esc(D.topic.title)+'</b>——'+esc(D.topic.desc)+' 太子在下面输入发言、点名大臣、拍板；奏报不在朝堂念，散朝送御书房朱元璋案头。',false);
  if(D.log.length)D.log.slice(-14).forEach(m=>feed(m[0],m[1],false));
  else feed('zhu','<b>朱元璋：</b>标儿侍立监国。今日不念奏报，议政——大臣有话当殿说，太子听完拍板。点「开朝议政」。',false);
- if(!court.on)feed('sys',D.ended?'📅 今日朝会已散，奏报已送御前案头（底栏奏本/御前看）。明日卯时再朝。':'📅 点「开朝议政」百官入班；夜深不上朝，卯时开朝。',false);
+ if(!court.on)feed('sys',D.ended?'📅 今日朝会已散，奏报已送御书房案头（底栏奏本/御书房看）。明日卯时再朝。':'📅 点「开朝议政」百官入班；夜深不上朝，卯时开朝。',false);
  if(court.on)moveToCourt();
  barSel();
 }
@@ -1160,13 +1161,13 @@ function moveToCourt(){
 function startCourt(){
  if(court.on)return;const _h=gameNow().hour;if(_h>=21||_h<4){feed('sys','🌙 夜深宫禁，百官已归府歇息。明日卯时再朝（游戏时间约1分钟一天）。');return}
  const D=ensureDebate();
- if(D.ended){feed('sys','📅 今日朝会已散，奏报已送御前。明日卯时再朝议新题。');return}
+ if(D.ended){feed('sys','📅 今日朝会已散，奏报已送御书房。明日卯时再朝议新题。');return}
  court.on=true;court.paused=false;court.pending=null;
  const cs=document.getElementById('courtState');if(cs)cs.textContent='上朝议政中';
  moveToCourt();
  if(!D.log.length){
   courtSay('sys','🔔 鸣鞭三声，开朝议政（'+gameStamp()+'）——百官入班文左武右，看地图圆点往奉天殿列队。今日议题：'+esc(D.topic.title));
-  courtSay('zhu','<b>朱元璋：</b>今日议「'+esc(D.topic.title)+'」。'+esc(D.topic.presenter)+'先说，'+esc(D.topic.opponent)+'也别憋着，太子听完拍板。奏报下朝送御前，不在殿上念。');
+  courtSay('zhu','<b>朱元璋：</b>今日议「'+esc(D.topic.title)+'」。'+esc(D.topic.presenter)+'先说，'+esc(D.topic.opponent)+'也别憋着，太子听完拍板。奏报下朝送御书房，不在殿上念。');
   const pres=personByName(D.topic.presenter),opp=personByName(D.topic.opponent);
   courtSay('',`<span class="who"><b>${esc(pres.name)}</b>（${esc(dispRole(pres))}）</span>：${esc(courtStance(pres,D.topic))}`);
   courtSay('',`<span class="who"><b>${esc(opp.name)}</b>（${esc(dispRole(opp))}）</span>：${esc(courtStance(opp,D.topic))}`);
@@ -1226,11 +1227,11 @@ function endCourt(){const D=ensureDebate();const wasOn=court.on;
  if(!D.sent){sent=sendCourtReports(D.reports&&D.reports.length?D.reports:courtTodayLeft(),D.day);D.sent=true}
  D.ended=true;
  const total=courtReports().filter(r=>!r.done).length;
- courtSay('sys','🔔 散朝。百官行礼出宫——今日奏报'+(sent?sent+'件新送':'已送')+'往御前朱元璋案头（御前待批共'+total+'件，底栏奏本/御前批红），不在朝堂念。看地图圆点回衙门/回家。');
+ courtSay('sys','🔔 散朝。百官行礼出宫——今日奏报'+(sent?sent+'件新送':'已送')+'往御书房朱元璋案头（御书房待批共'+total+'件，底栏奏本/御书房批红），不在朝堂念。看地图圆点回衙门/回家。');
  const cs=document.getElementById('courtState');if(cs)cs.textContent='已散朝';
  const ab=document.getElementById('approveBar');if(ab)ab.innerHTML='';
  refreshTraj();
- S.sys.unshift(gameStamp()+'朝会议政散朝，奏报送御前'+total+'件待批，国库'+S.treasury.toLocaleString()+'两');save();clock();barSel()}
+ S.sys.unshift(gameStamp()+'朝会议政散朝，奏报送御书房'+total+'件待批，国库'+S.treasury.toLocaleString()+'两');save();clock();barSel()}
 
 // ===== 锦衣卫查历 + 暗影卫（绝密）=====
 function jlog(t){S.jinyiLog.unshift(['洪武'+S.year+'年',t]);S.jinyiLog=S.jinyiLog.slice(0,30)}
@@ -1285,12 +1286,12 @@ function migrateShadowPetition(){
    let add=Math.min(approved-landed,40-(S.shadow2.agents||12));
    if(add>0){const cost=Math.min(S.treasury||0,add*400);S.treasury-=cost;S.shadow2.agents=(S.shadow2.agents||12)+add;
     S.shadow2.petitionMigrated=1;
-    slog('御前获准增派暗影卫+'+add+'（旧请示补记），现'+S.shadow2.agents+'人、可派'+shadowFree()+'，内帑经费-'+cost.toLocaleString()+'两。此事只皇帝太子知，不进播报。');
-    S.yqReceipt='✅ 已补记：御前批暗影卫+'+add+'（现'+S.shadow2.agents+'人，可派'+shadowFree()+'）。在哪找：东宫🌑暗影卫卡 / 太子中枢🌑暗影卫 / 左侧🌑图标，点进去派密查。';
+    slog('御书房获准增派暗影卫+'+add+'（旧请示补记），现'+S.shadow2.agents+'人、可派'+shadowFree()+'，内帑经费-'+cost.toLocaleString()+'两。此事只皇帝太子知，不进播报。');
+    S.yqReceipt='✅ 已补记：御书房批暗影卫+'+add+'（现'+S.shadow2.agents+'人，可派'+shadowFree()+'）。在哪找：东宫🌑暗影卫卡 / 太子中枢🌑暗影卫 / 左侧🌑图标，点进去派密查。';
     save()}}
  }catch(e){}}
 function shadowEntryHtml(){migrateShadowPetition();const ing=Object.values(S.shadow2.cases||{}).filter(c=>c&&c.status==='密查中').length;
- return `<div class="summonBox" style="border-color:#c9a7ff88"><div class="row"><span>🌑 暗影卫（绝密）</span><b>${S.shadow2.agents||12}人 · 可派${shadowFree()} · 密查中${ing}</b></div><p style="font-size:12.5px;margin:4px 0">御前批的人都在这里：点进去选人下令密查、看证据范本。左侧🌑图标也能进。</p><button onclick="show('shadow')" style="width:100%">🌑 进暗影卫 · 派密查（可派${shadowFree()}人）</button></div>`}
+ return `<div class="summonBox" style="border-color:#c9a7ff88"><div class="row"><span>🌑 暗影卫（绝密）</span><b>${S.shadow2.agents||12}人 · 可派${shadowFree()} · 密查中${ing}</b></div><p style="font-size:12.5px;margin:4px 0">御书房批的人都在这里：点进去选人下令密查、看证据范本。左侧🌑图标也能进。</p><button onclick="show('shadow')" style="width:100%">🌑 进暗影卫 · 派密查（可派${shadowFree()}人）</button></div>`}
 function shadowBtn(n){if(!shadowEligible(n))return '';const c=S.shadow2.cases[n.name];
  return `<button onclick="S.shadow2.target='${n.name}';save();show('shadow')">🌑 暗影卫密查${n.name}${c&&c.ev?'（暗查'+c.ev+'/100'+(c.verdict?'·范本已呈':'')+'）':''}</button>`}
 
@@ -1370,12 +1371,12 @@ function shadowPanel(){const name=S.shadow2.target||'胡惟庸';const n=LAND.fin
   ${c.guilty?'':'<button class="alt" onclick="shadowKill(true)">强令赐死（查无实据，威望-10、百官寒心）</button>'}</div>`:'';
  migrateShadowPetition();const _ing=Object.values(S.shadow2.cases||{}).filter(c=>c&&c.status==='密查中').length;
  P(`<h2 style="color:#c9a7ff">🌑 暗影卫 · 绝密</h2>
- <div class="summonBox" style="border-color:#c9a7ff;text-align:center"><b style="font-size:19px;color:#e6d4ff">🌑 暗影卫 ${S.shadow2.agents||12} 人 · 可派名额 ${shadowFree()} · 密查中 ${_ing} 人</b><p style="font-size:12.5px;margin:4px 0">御前批的人都在这儿。入口：东宫🌑卡 / 太子中枢🌑 / 左侧🌑图标。选下面的人下令密查。</p></div>
+ <div class="summonBox" style="border-color:#c9a7ff;text-align:center"><b style="font-size:19px;color:#e6d4ff">🌑 暗影卫 ${S.shadow2.agents||12} 人 · 可派名额 ${shadowFree()} · 密查中 ${_ing} 人</b><p style="font-size:12.5px;margin:4px 0">御书房批的人都在这儿。入口：东宫🌑卡 / 太子中枢🌑 / 左侧🌑图标。选下面的人下令密查。</p></div>
  <p style="font-size:13px">无衙门、无名册、地图无标注，朝臣百姓无人知晓，<b>只有皇帝与太子知道</b>。绝对忠诚100，只听皇帝太子，不结党、不争功、不留名。问任何大臣，他们都只会装不知道。</p>
  <div class="row"><span>🔍 密查</span><b>查任何大臣真账/结党/藏银/递话</b></div>
  <div class="row"><span>📜 最终范本</span><b>暗查60呈范本，以范本为准</b></div>
  <div class="row"><span>☠ 生杀令</span><b>范本后抄家 / 赐死 / 赦免保命</b></div>
- <div class="row"><span>🌑 暗影卫人数</span><b>${S.shadow2.agents||12}人 · 可派名额${shadowFree()}（密查中占名额，御前请示获准可增派）</b></div>
+ <div class="row"><span>🌑 暗影卫人数</span><b>${S.shadow2.agents||12}人 · 可派名额${shadowFree()}（密查中占名额，御书房请示获准可增派）</b></div>
  <div class="row"><span>🛡 护卫太子</span><b>${S.shadow2.guard?'已开启 · 暗中护卫东宫':'已关闭'}</b></div>
  <p><b>选密查目标</b>（皇帝、皇后、太子本人不查）</p>
  <select onchange="shadowTarget(this.value)" style="width:100%;padding:10px;border-radius:10px;background:#2a1a0c;color:#ffe9b0;border:1px solid #c9973f">${opts}</select>
@@ -1396,7 +1397,7 @@ function shadowPush(){const name=S.shadow2.target||'胡惟庸';const n=LAND.find
  const c=shadowCase(name);
  if(c.verdict){slog(name+'最终范本已呈，等太子生杀令，不必再查。');save();show('shadow');return}
  if(c.spareUntil&&absDay()<c.spareUntil){slog('太子已赦免保'+name+'，'+(c.spareUntil-absDay())+'日后才可再查。');save();show('shadow');return}
- if(c.status!=='密查中'&&shadowFree()<=0){slog('暗影卫名额已满（'+(S.shadow2.agents||12)+'人全在密查中），等一案了结，或御前请示陛下增派人手。');save();show('shadow');return}
+ if(c.status!=='密查中'&&shadowFree()<=0){slog('暗影卫名额已满（'+(S.shadow2.agents||12)+'人全在密查中），等一案了结，或御书房请示陛下增派人手。');save();show('shadow');return}
  if(!onceSpan('shadowPush:'+name,3)){slog('密查'+name+'须潜伏，三日后再动，免得暴露；盯梢每日仍在自动+2。');save();show('shadow');return}
  if(S.treasury<800){slog('内帑经费不足800两，密查暂缓。');save();show('shadow');return}
  S.treasury-=800;c.ev=Math.min(100,c.ev+25);c.status='密查中';
@@ -1643,8 +1644,8 @@ function punishDaily(){try{ensurePunish();const now=absDay();
 let summonPick='';
 function canSummon(n){return n&&!isDead(n)&&!isAway(n)&&!n.child&&n.name!=='朱元璋'&&n.name!=='马皇后'&&!n.name.includes('朱标')&&n.faction!=='后宫'&&!activeErrand(n.name)&&!(S.yqSummon&&S.yqSummon.name===n.name)}
 function summonBtn(n){
- if(n.name==='朱元璋')return `<p style="font-size:12px;opacity:.85">父皇不能传唤，太子去御前请安奏对、请陛下亲批。</p><button onclick="show('yqian')">👑 去御前见陛下</button>`;
- if(S.yqSummon&&S.yqSummon.name===n.name)return `<button onclick="show('yqian')">👑 正在御前 · 去看召见</button>`;
+ if(n.name==='朱元璋')return `<p style="font-size:12px;opacity:.85">父皇不能传唤，太子去御书房请安奏对、请陛下亲批。</p><button onclick="show('yqian')">👑 去御书房见陛下</button>`;
+ if(S.yqSummon&&S.yqSummon.name===n.name)return `<button onclick="show('yqian')">👑 正在御书房 · 去看召见</button>`;
  if(!canSummon(n))return `<p style="font-size:12px;opacity:.75">${isImprisoned(n)?'⛓️ 此人在押候审，不能传唤；太子可去诏狱探监提审。':isExiled(n)?'此人流放辽东，不能传唤。':n.name==='朱元璋'||n.name==='马皇后'?'父皇母后不能传唤，太子只能去请安奏对。':n.faction==='后宫'?'后妃宫禁森严，太子不私传。':'太子本人就在东宫班差。'}</p>`;
  const _ae=activeErrand(n.name);if(_ae)return `<p style="font-size:12px">🧾 正在办太子差事：${esc(errandStage(_ae))}（${_ae.progress}%）</p><button onclick="show('east')">🏯 去东宫看差事进度</button>`;
  if(S.summon&&S.summon.name===n.name)return `<button onclick="show('east')">🏯 正在东宫 · 去看问话</button>`;
@@ -1661,7 +1662,7 @@ function eastPanel(){
  if(curScene.id!=='east')curScene={id:'east',who:(cur?cur.name:'宋濂'),bubble:''};
  if(cur&&cur.status==='present'&&!['朱标（T）',cur.name].includes(curScene.who))curScene.who=cur.name;
  if(!cur&&curScene.who!=='朱标（T）'&&!curScene.bubble)curScene.who='朱标（T）';
- P(eastStageHtml(['朱标（T）',cur?cur.name:null],curScene.bubble||(cur&&cur.reply&&curScene.who===cur.name?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:'<b>太子朱标：</b>本宫在东宫班差，传谁来问话？'),curScene.who)+sceneTalkHtml('在东宫跟'+curScene.who+'说话…')+`<h2>🏯 太子东宫 · 班差传唤</h2>${deskBannerHtml()}${shadowEntryHtml()}
+ P(eastStageHtml(['朱标（T）',cur?cur.name:null],curScene.bubble||(cur&&cur.reply&&curScene.who===cur.name?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:'<b>太子朱标：</b>本宫在东宫班差，传谁来问话？'),curScene.who)+sceneTalkHtml('在东宫跟'+curScene.who+'说话…')+`<h2>🏯 东宫 · 太子办公处</h2>${deskBannerHtml()}${shadowEntryHtml()}
  <div class="quick"><button class="alt" onclick="show('harem')">🌸 去坤宁宫请安（后宫）</button><button class="alt" onclick="show('gate')">🚪 宫禁报备</button></div>
  <p style="font-size:12.5px;opacity:.85">太子朱标（T）在东宫监国班差。传唤大臣勋贵百姓到东宫问话、交办差事，人会真走到东宫跪见回话。规矩：父皇母后不能传唤、只能请安；后妃宫禁不私传。${night?'🌙 夜里传唤要开宫门报备，内侍提灯引路。':''}</p>
  ${curHtml}
@@ -1842,7 +1843,7 @@ const DEPTS=[
  {id:'jinyi',name:'锦衣卫',office:'锦衣卫',titles:{head:'锦衣卫指挥使',deputy:'锦衣卫同知',staff:'锦衣卫千户'},grades:{head:2,deputy:5,staff:9},power:{post:'锦衣卫指挥使',rank:87,quota:2,cap:3000,acts:[['arrest','缉拿暗查'],['money','查抄小贪入国库']]}},
  {id:'camp',name:'京营军营',office:'京营军营',titles:{head:'京营主将',deputy:'京营副将',staff:'营中参将'},grades:{head:1,deputy:3,staff:8},power:{post:'京营主将',rank:90,quota:2,cap:5000,acts:[['military','调京营兵马'],['people','整肃军纪']]}},
  {id:'east',name:'东宫',office:'东宫',titles:{deputy:'东宫詹事',staff:'东宫属官'},grades:{deputy:4,staff:10},noHead:'太子朱标是东宫主官，不可替换'},
- {id:'yqian',name:'御前',office:'奉天殿',titles:{deputy:'御前行走·领班',staff:'御前行走'},grades:{deputy:5,staff:10},noHead:'陛下是御前主官，不可替换'}];
+ {id:'yqian',name:'御书房',office:'奉天殿',titles:{deputy:'御书房行走·领班',staff:'御书房行走'},grades:{deputy:5,staff:10},noHead:'陛下是御书房主官，不可替换'}];
 const POWERS0=JSON.parse(JSON.stringify(POWERS));
 function deptOf(id){return DEPTS.find(d=>d.id===id)}
 function postings(){S.postings=(S.postings&&typeof S.postings==='object'&&!Array.isArray(S.postings))?S.postings:{};return S.postings}
@@ -1904,7 +1905,7 @@ function dispatchBlock(n){
  if(['朱元璋','马皇后','朱棣'].includes(n.name)||n.name.includes('朱标')||n.faction==='后宫')return '皇室后宫不调派部门';
  const ae=activeErrand(n.name);if(ae)return '正在办太子差事「'+ae.task+'」（'+ae.progress+'%），等回东宫复命再调派';
  if(S.summon&&S.summon.name===n.name)return '正在东宫见太子，先让他退下再调派';
- if(S.yqSummon&&S.yqSummon.name===n.name)return '正在御前见陛下，先让他退下再调派';
+ if(S.yqSummon&&S.yqSummon.name===n.name)return '正在御书房见陛下，先让他退下再调派';
  const p=postings()[n.name];
  if(p&&p.atAbs!=null&&absDay()-p.atAbs<30)return '刚调动过，间隔30日（还差'+(30-(absDay()-p.atAbs))+'日），不能频繁调动';
  return ''}
@@ -1985,7 +1986,7 @@ function dispatchPanel(name){
   <option value="deputy"${defLevel==='deputy'?' selected':''}>副职（皇帝主批）</option>
   <option value="head">主官（皇帝主批，替换现任）</option>
  </select>
- <p style="font-size:12px;opacity:.75">东宫/御前主官是太子/陛下本人，不可替换，只能调副职/属员。</p>
+ <p style="font-size:12px;opacity:.75">东宫/御书房主官是太子/陛下本人，不可替换，只能调副职/属员。</p>
  <div id="dispatchPreview">${dispatchPreviewHtml(name,defDept,defLevel)}</div>
  <button onclick="doDispatch('${name}')" style="width:100%;margin-top:8px" ${block?'disabled':''}>③ 确认调派</button>
  <div class="quick"><button class="alt" onclick="toggleFavorite('${name}','person')">${isFavorite(name)?'⭐ 取消亲信':'☆ 标为亲信'}</button><button class="alt" onclick="dispatchPanel()">← 换一个人调派</button><button class="alt" onclick="showPerson('${name}')">看${esc(name)}档案</button></div>`)}
@@ -2026,113 +2027,113 @@ function doDispatch(name){
  save();refreshTraj();clock();
  showPerson(name)}
 
-// ===== 御前 · 皇帝办公场所（与东宫同级：召见真移动、太子请示、皇帝亲批下旨真生效）=====
+// ===== 御书房 · 皇帝办公场所（与东宫同级：召见真移动、太子请示、皇帝亲批下旨真生效）=====
 // 权限：朱元璋皇帝主批，太子朱标监国辅批/请示；重大处置仍走奏本证据与批红流程，不绕过。
 let yqPick='',_yqAt=0,_yqBusy=false;
 function yqNight(){const h=gameNow().hour;return h>=22||h<4}
 function yqLog(t){S.yqLog=Array.isArray(S.yqLog)?S.yqLog:[];S.yqLog.unshift(gameStamp()+' '+t);S.yqLog=S.yqLog.slice(0,20);S.sys.unshift('👑 '+t)}
-function yqRefresh(){const h=document.querySelector('.panelBody h2');if(h&&/御前/.test(h.textContent)&&panel.style.display!=='none')yqianPanel()}
+function yqRefresh(){const h=document.querySelector('.panelBody h2');if(h&&/御书房/.test(h.textContent)&&panel.style.display!=='none')yqianPanel()}
 function canYqSummon(n){return canSummon(n)&&!(S.summon&&S.summon.name===n.name)}
 function yqPhase(){const h=gameNow().hour;
  if(yqNight())return '🌙 夜深，陛下已歇息乾清宫：不夜召大臣，请示呈御案候明日朱批';
- if(courtOn())return '🏛️ 朝会进行中：百官列班奉天殿，散朝后御前召见';
- if(h<8)return '🌅 卯时将至：陛下准备升座上朝，御前可短召';
- if(h<17)return '☀️ 陛下在御书房批奏章、看密报，御前召见问话';
- return '🌆 陛下回乾清宫理宫务，御前仍可召见（召谁谁真赶来，陛下亲临御书房）'}
+ if(courtOn())return '🏛️ 朝会进行中：百官列班奉天殿，散朝后御书房召见';
+ if(h<8)return '🌅 卯时将至：陛下准备升座上朝，御书房可短召';
+ if(h<17)return '☀️ 陛下在御书房批奏章、看密报，御书房召见问话';
+ return '🌆 陛下回乾清宫理宫务，御书房仍可召见（召谁谁真赶来，陛下亲临御书房）'}
 function yqianPanel(){
  const zhu=personByName('朱元璋'),cur=S.yqSummon,c=deskCounts(),D=ensureDesk();
- const pending=D.items.filter(x=>x.status==='待批红').slice(0,6);
+ const pending=D.items.filter(x=>x.status==='待批红').slice(0,4);const _cc=deskCatCounts();
  if(curScene.id!=='yqian')curScene={id:'yqian',who:(cur&&cur.status==='present'?cur.name:'朱元璋'),bubble:''};
  if(cur&&cur.status==='present'&&!['朱元璋','朱标（T）',cur.name].includes(curScene.who))curScene.who=cur.name;
  if(!cur&&!['朱元璋','朱标（T）'].includes(curScene.who))curScene.who='朱元璋';
  const groups=[['文武大臣',LAND.filter(n=>canYqSummon(n)&&n.kind==='official')],['勋贵皇亲',LAND.filter(n=>canYqSummon(n)&&n.kind==='figure')],['市井百姓',LAND.filter(n=>canYqSummon(n)&&n.kind==='commoner')]];
  const opts=groups.map(g=>`<optgroup label="${g[0]}">${g[1].map(n=>`<option value="${n.name}"${n.name===yqPick?' selected':''}>${n.name} · ${dispRole(n)}</option>`).join('')}</optgroup>`).join('');
- const bubble=curScene.bubble||(cur&&cur.reply&&curScene.who===cur.name?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:yqNight()?'<b>内侍：</b>陛下已歇息，太子请示可呈御案，明日卯时朱批。':'<b>朱元璋：</b>标儿，御前无虚言。奏本拿不准的呈上来，朕亲批；想问谁，召到御前来。');
- const curHtml=cur?`<div class="summonBox"><div class="row"><span>👑 御前现见</span><b>${esc(cur.name)} · ${cur.status==='coming'?'召见中，正往御前赶…':'已到御前跪见'}</b></div>
+ const bubble=curScene.bubble||(cur&&cur.reply&&curScene.who===cur.name?`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`:yqNight()?'<b>内侍：</b>陛下已歇息，太子请示可呈御案，明日卯时朱批。':'<b>朱元璋：</b>标儿，御书房无虚言。奏本拿不准的呈上来，朕亲批；想问谁，召到御书房来。');
+ const curHtml=cur?`<div class="summonBox"><div class="row"><span>👑 御书房现见</span><b>${esc(cur.name)} · ${cur.status==='coming'?'召见中，正往御书房赶…':'已到御书房跪见'}</b></div>
  <div class="row"><span>召见事项</span><b>${esc(cur.topic||'（未写事项，召来问话）')}</b></div>
- ${cur.reply?`<div class="msg"><b>${esc(cur.name)}回话：</b>${esc(cur.reply)}</div>`:'<p>内侍已去传旨，看地图圆点正往御前走，不瞬移…</p>'}
+ ${cur.reply?`<div class="msg"><b>${esc(cur.name)}回话：</b>${esc(cur.reply)}</div>`:'<p>内侍已去传旨，看地图圆点正往御书房走，不瞬移…</p>'}
  ${cur.status==='present'?`<div class="quick"><button class="alt" onclick="yqMinisterAct('scold')">⚡ 陛下训诫</button><button class="alt" onclick="yqMinisterAct('reward')">🎁 陛下嘉奖赏银500两</button><button onclick="dismissYqSummon()">退下回府</button></div>`:''}</div>`
- :'<p>御前暂无召见之人。选大臣勋贵百姓召到御前问话，人会真走到御前跪见回话，办完退下真离开。在押、流放、已故、孩童、办差中、正在东宫的都召不了。</p>';
+ :'<p>御书房暂无召见之人。选大臣勋贵百姓召到御书房问话，人会真走到御书房跪见回话，办完退下真离开。在押、流放、已故、孩童、办差中、正在东宫的都召不了。</p>';
  const pendHtml=pending.length?pending.map(it=>`<div class="summonBox" style="margin:6px 0">
   <div class="row"><span>${it.icon} <b>${esc(it.title)}</b>${it.secret?' 🌑绝密':''}</span><b>陛下倾向：${esc(it.lean)}</b></div>
   <p style="font-size:12.5px;margin:4px 0">${esc(it.presenter)}呈递。${esc(it.body)}</p>
   <div class="quick"><button onclick="yqImperial('${it.id}')">👑 请陛下亲批（照倾向）</button><button class="alt" onclick="deskOpen('${it.id}')">📥 太子去奏本看证据批红</button></div></div>`).join('')
- :'<p>御案已清，暂无待批红。奏折、范本、案卷、候决一呈上来，先摆东宫案头，拿不准再呈御前。</p>';
+ :'<p>御案已清，暂无待批红。奏折、范本、案卷、候决一呈上来，先摆东宫案头，拿不准再呈御书房。</p>';
  const dlg=(brainOf(zhu).dialogue||[]).filter(d=>d[1]&&d[1]!=='（沉吟…）').slice(-6);
- P(eastStageHtml(['朱元璋','朱标（T）',cur?cur.name:null],bubble,curScene.who,'court3.jpg','御前 · 奉天殿办公')
- +sceneTalkHtml('在御前跟'+curScene.who+'说话…')
- +`<h2>👑 御前 · 皇帝办公场所</h2>
- <p style="font-size:12.5px;opacity:.85">与东宫同级：东宫是太子监国班差，御前是陛下办公批奏。朱元璋皇帝主批，太子朱标（T）辅批请示。</p>
+ P(eastStageHtml(['朱元璋','朱标（T）',cur?cur.name:null],bubble,curScene.who,'court3.jpg','御书房 · 皇帝办公处')
+ +sceneTalkHtml('在御书房跟'+curScene.who+'说话…')
+ +`<h2>👑 御书房 · 皇帝办公处</h2>
+ <p style="font-size:12.5px;opacity:.85">陛下办公批奏处，与东宫同级。朱元璋皇帝主批，太子朱标（T）辅批请示。</p>
  <div class="row"><span>皇帝状态</span><b>${esc(activity(zhu))}</b></div>
  <div class="row"><span>皇帝位置 / 心情</span><b>${esc(trajPlace(zhu))} · 心情${Math.round(zhu.mood)}/100</b></div>
- <div class="row"><span>御前时段</span><b>${esc(yqPhase())}</b></div>
- ${deptStaff('yqian').length?`<div class="row"><span>御前属官</span><b>${deptStaff('yqian').map(nm=>esc(nm)+(isFavorite(nm)?'⭐':'')).join('、')}</b></div>`:''}
+ <div class="row"><span>御书房时段</span><b>${esc(yqPhase())}</b></div>
+ ${deptStaff('yqian').length?`<div class="row"><span>御书房属官</span><b>${deptStaff('yqian').map(nm=>esc(nm)+(isFavorite(nm)?'⭐':'')).join('、')}</b></div>`:''}
  <div class="row"><span>国库 / 案头</span><b>${S.treasury.toLocaleString()}两 · 待批红${c.pending} · 留中${c.held} · 执行中${c.running} · 回报${c.report}</b></div>
- <p style="margin-top:12px"><b>📥 御前待批（与东宫奏本同一案头，真打通）</b></p>${pendHtml}
+ <p style="margin-top:12px"><b>📥 御书房待批（与东宫奏本同一案头）</b></p><p style="font-size:12px;opacity:.85">已批阅分类：准奏${_cc.approve} · 驳回${_cc.reject} · 留中${_cc.held} · 派查${_cc.investigate} · 已办结${_cc.done}，进奏本展开看。</p>${pendHtml}
  <div class="quick"><button class="alt" onclick="show('desk')">📥 进东宫奏本全册</button><button class="alt" onclick="show('east')">🏯 回东宫</button><button class="alt" onclick="show('court')">🏛️ 朝堂</button></div>
- <p style="margin-top:12px"><b>📣 召大臣到御前</b></p>${curHtml}
+ <p style="margin-top:12px"><b>📣 召大臣到御书房</b></p>${curHtml}
  <div class="quick">${['胡惟庸','毛骧','刘伯温','徐达','李善长','朱棣'].map(n=>`<button class="alt" onclick="yqPick='${n}';show('yqian')">${n}</button>`).join('')}</div>
  <select id="yqSel">${opts}</select>
  <input id="yqTopic" placeholder="陛下召他问什么（可不写）" maxlength="60">
- <button onclick="doYqSummon()" style="width:100%;margin-top:8px" ${cur||yqNight()||courtOn()?'disabled':''}>👑 传旨召到御前</button>
- ${cur?'<p style="font-size:12px;opacity:.75">御前正见着人，先让他退下再召下一位。</p>':yqNight()?'<p style="font-size:12px;opacity:.75">🌙 夜深候旨：陛下歇息，不夜召满朝，明日卯时再召。</p>':courtOn()?'<p style="font-size:12px;opacity:.75">🏛️ 朝会进行中，散朝后御前召见。</p>':''}
+ <button onclick="doYqSummon()" style="width:100%;margin-top:8px" ${cur||yqNight()||courtOn()?'disabled':''}>👑 传旨召到御书房</button>
+ ${cur?'<p style="font-size:12px;opacity:.75">御书房正见着人，先让他退下再召下一位。</p>':yqNight()?'<p style="font-size:12px;opacity:.75">🌙 夜深候旨：陛下歇息，不夜召满朝，明日卯时再召。</p>':courtOn()?'<p style="font-size:12px;opacity:.75">🏛️ 朝会进行中，散朝后御书房召见。</p>':''}
  <p style="margin-top:12px"><b>🙏 太子向陛下请示</b></p>
  ${S.yqAsk?`<div class="summonBox"><b>📜 请示已呈御案候朱批：</b>${esc(S.yqAsk.text)}<p style="font-size:12px;margin:4px 0">陛下歇息中，明日卯时后朱批回复，不半夜硬吵。</p></div>`:''}
  <div class="compose"><input id="yqAskInput" placeholder="标儿请示父皇：……（如：请父皇批两位暗影卫）" maxlength="90" onkeydown="if(event.key==='Enter')yqAsk()"><button onclick="yqAsk()">请示</button></div>
- ${S.yqReceipt?`<div class="summonBox" style="border-color:#ffd700"><b>🧾 御前请示回执：</b>${esc(S.yqReceipt)}</div>`:''}
+ ${S.yqReceipt?`<div class="summonBox" style="border-color:#ffd700"><b>🧾 御书房请示回执：</b>${esc(S.yqReceipt)}</div>`:''}
  <p style="font-size:12px;opacity:.75">请示获准真落账：增暗影卫/拨银/拨粮/减税/增兵照规则封顶生效，每日获准生效至多3次；驳回不生效。绝密请示不进播报。</p>
- ${dlg.length?dlg.map(d=>`<div class="msg">${avatarByName(d[0])}<b>${esc(d[0])}</b> ${esc(d[1])}</div>`).join(''):'<p style="font-size:12px;opacity:.75">父子御前对话记在这里，陛下记得太子请示过什么。</p>'}
+ ${dlg.length?dlg.map(d=>`<div class="msg">${avatarByName(d[0])}<b>${esc(d[0])}</b> ${esc(d[1])}</div>`).join(''):'<p style="font-size:12px;opacity:.75">父子御书房对话记在这里，陛下记得太子请示过什么。</p>'}
  <p style="margin-top:12px"><b>📜 皇帝下旨（真生效，每日每旨一次）</b></p>
  <div class="quick"><button onclick="yqEdict('audit')">⚖️ 严查贪腐（国库-1000，胡案证据+5）</button><button class="alt" onclick="yqEdict('tax')">🌾 减免市税安民（国库-2000，威望+2）</button><button class="alt" onclick="yqEdict('grain')">🛡️ 增拨边军粮草（国库-3000，粮草+6）</button></div>
- ${(S.yqLog||[]).length?`<p style="margin-top:12px"><b>御前记录</b></p>${S.yqLog.slice(0,8).map(x=>`<div class="msg">👑 ${esc(x)}</div>`).join('')}`:''}`)}
+ ${(S.yqLog||[]).length?`<p style="margin-top:12px"><b>御书房记录</b></p>${S.yqLog.slice(0,8).map(x=>`<div class="msg">👑 ${esc(x)}</div>`).join('')}`:''}`)}
 function doYqSummon(){
  if(S.yqSummon)return;
- if(yqNight()){yqLog('夜深候旨，御前不夜召大臣，明日卯时再传。');save();yqianPanel();return}
- if(courtOn()){yqLog('朝会进行中，散朝后御前召见。');save();yqianPanel();return}
+ if(yqNight()){yqLog('夜深候旨，御书房不夜召大臣，明日卯时再传。');save();yqianPanel();return}
+ if(courtOn()){yqLog('朝会进行中，散朝后御书房召见。');save();yqianPanel();return}
  const sel=document.getElementById('yqSel'),name=sel?sel.value:yqPick;
  const n=LAND.find(x=>x.name===name);if(!canYqSummon(n))return;
  const topic=(document.getElementById('yqTopic')||{}).value?.trim()||'';
  S.yqSummon={name,topic,status:'coming',reply:'',at:Date.now()};
- yqLog('传旨召'+name+'到御前'+(topic?'问「'+topic+'」':'问话')+'，内侍已去传旨。');
+ yqLog('传旨召'+name+'到御书房'+(topic?'问「'+topic+'」':'问话')+'，内侍已去传旨。');
  n.mood=Math.min(100,n.mood+2);
  LAND.forEach(x=>{if(x.name!==name&&x.jealousy>=55)x.jealousy=Math.min(100,x.jealousy+1)});
  save();refreshTraj();yqianPanel();
- setTimeout(()=>{if(S.yqSummon&&S.yqSummon.name===name&&S.yqSummon.status==='coming'){yqLog(name+'路远未到御前，仍在路上（看地图圆点），不瞬移。');save();yqRefresh()}},14000)}
+ setTimeout(()=>{if(S.yqSummon&&S.yqSummon.name===name&&S.yqSummon.status==='coming'){yqLog(name+'路远未到御书房，仍在路上（看地图圆点），不瞬移。');save();yqRefresh()}},14000)}
 function yqTick(now){
  if(now-_yqAt<700)return;_yqAt=now;
  const cur=S.yqSummon;
  if(cur){const n=LAND.find(x=>x.name===cur.name);
-  if(!n||isDead(n)||isAway(n)){S.yqSummon=null;yqLog('召见作罢：'+cur.name+(n&&isDead(n)?'已故':'在押/流放')+'，不能到御前。');save();refreshTraj();yqRefresh()}
+  if(!n||isDead(n)||isAway(n)){S.yqSummon=null;yqLog('召见作罢：'+cur.name+(n&&isDead(n)?'已故':'在押/流放')+'，不能到御书房。');save();refreshTraj();yqRefresh()}
   else if(cur.status==='coming'){const t=trajOf(n);
    if(Math.hypot(t.x-50,t.y-36.8)<2.2)yqArrive()}}
  if(S.yqAsk&&!yqNight()&&!_yqBusy)yqResolveAsk()}
 async function yqArrive(){
  const cur=S.yqSummon;if(!cur||cur.status!=='coming'||_yqBusy)return;_yqBusy=true;
  const n=personByName(cur.name);cur.status='present';
- yqLog(cur.name+'已到御前跪见陛下，太子侍立。');save();refreshTraj();yqRefresh();
- try{cur.reply=await askBrain(n,'陛下朱元璋召你到御前'+(cur.topic?'问：「'+cur.topic+'」':'问话')+'，太子朱标侍立一旁。你跪见回话：如实禀报、带你的立场与私心，2-4句。','御前召见',{userMsg:'（陛下召见）'+(cur.topic||'御前问话')});
-  brainRemember(n,'陛下召我到御前'+(cur.topic?'问「'+cur.topic+'」':'问话')+'，我跪见回了话');
+ yqLog(cur.name+'已到御书房跪见陛下，太子侍立。');save();refreshTraj();yqRefresh();
+ try{cur.reply=await askBrain(n,'陛下朱元璋召你到御书房'+(cur.topic?'问：「'+cur.topic+'」':'问话')+'，太子朱标侍立一旁。你跪见回话：如实禀报、带你的立场与私心，2-4句。','御书房召见',{userMsg:'（陛下召见）'+(cur.topic||'御书房问话')});
+  brainRemember(n,'陛下召我到御书房'+(cur.topic?'问「'+cur.topic+'」':'问话')+'，我跪见回了话');
   curScene.bubble=`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`}catch(e){}
  _yqBusy=false;save();yqRefresh()}
 function dismissYqSummon(){if(!S.yqSummon)return;const name=S.yqSummon.name;
- yqLog(name+'御前奏对毕，叩首退下回府。');S.yqSummon=null;curScene={id:'yqian',who:'朱元璋',bubble:`<b>内侍：</b>${esc(name)}已叩首退下回府。`};save();refreshTraj();yqianPanel()}
+ yqLog(name+'御书房奏对毕，叩首退下回府。');S.yqSummon=null;curScene={id:'yqian',who:'朱元璋',bubble:`<b>内侍：</b>${esc(name)}已叩首退下回府。`};save();refreshTraj();yqianPanel()}
 async function yqMinisterAct(kind){
  const cur=S.yqSummon;if(!cur||cur.status!=='present'||_yqBusy)return;
  const n=personByName(cur.name);
  if(kind==='reward'){if(S.treasury<500){cur.reply='内侍：国库现银不足500两，嘉奖赏银发不下，先等赋税入库。';yqianPanel();return}
   S.treasury-=500;n.wallet=(n.wallet||0)+500;n.mood=Math.min(100,n.mood+10);
   brainOf(n).rel['朱元璋']=Math.min(100,(brainOf(n).rel['朱元璋']??50)+6);
-  brainRemember(n,'陛下在御前嘉奖我，赏银500两，此恩记下');
-  yqLog('陛下御前嘉奖'+cur.name+'赏银500两，国库-'+(500).toLocaleString()+'两（现'+S.treasury.toLocaleString()+'两）。')}
+  brainRemember(n,'陛下在御书房嘉奖我，赏银500两，此恩记下');
+  yqLog('陛下御书房嘉奖'+cur.name+'赏银500两，国库-'+(500).toLocaleString()+'两（现'+S.treasury.toLocaleString()+'两）。')}
  else{n.mood=Math.max(0,n.mood-6);n.jealousy=Math.max(0,n.jealousy-3);
-  brainRemember(n,'陛下在御前训诫我，我叩首认错，回去改过');
-  yqLog('陛下御前训诫'+cur.name+'，他叩首认错，回去改过自新。')}
+  brainRemember(n,'陛下在御书房训诫我，我叩首认错，回去改过');
+  yqLog('陛下御书房训诫'+cur.name+'，他叩首认错，回去改过自新。')}
  save();_yqBusy=true;
- try{cur.reply=await askBrain(n,kind==='reward'?'陛下刚在御前嘉奖你赏银500两，太子侍立。你叩谢回话，2句。':'陛下刚在御前训诫你，太子侍立。你叩首认错回话，2句。','御前'+(kind==='reward'?'嘉奖':'训诫'),{userMsg:kind==='reward'?'（陛下嘉奖赏银500两）':'（陛下训诫）'});
+ try{cur.reply=await askBrain(n,kind==='reward'?'陛下刚在御书房嘉奖你赏银500两，太子侍立。你叩谢回话，2句。':'陛下刚在御书房训诫你，太子侍立。你叩首认错回话，2句。','御书房'+(kind==='reward'?'嘉奖':'训诫'),{userMsg:kind==='reward'?'（陛下嘉奖赏银500两）':'（陛下训诫）'});
   curScene.bubble=`<b>${esc(cur.name)}：</b>${esc(cur.reply)}`}catch(e){}
  _yqBusy=false;save();yqRefresh()}
 
-// ===== 御前请示落账：AI只判准驳，规则白名单校验后真生效 =====
+// ===== 御书房请示落账：AI只判准驳，规则白名单校验后真生效 =====
 function yqParseNum(t,def){t=String(t||'').replace(/([十百千万])两/g,'$1').replace(/两$/,'');
  const am=t.match(/(\d+(?:\.\d+)?)\s*(万)?/);if(am)return Math.round(parseFloat(am[1])*(am[2]?10000:1));
  const cm=t.match(/[一二两三四五六七八九十百千]+/);if(!cm)return def;
@@ -2165,13 +2166,13 @@ function yqApplyPetition(v,reply){
  P.seen[key]=1;
  if(verdict==='reject'){
   const rc='❌ 已驳回：陛下不准，此请示未生效。';
-  if(secret){slog('御前请示增派暗影卫，陛下驳回，未增人。');deskLog('👑 御前绝密请示已驳回，未生效。',true)}
-  else deskLog('👑 御前请示「'+String(v).slice(0,40)+'」陛下驳回，未生效。',false);
+  if(secret){slog('御书房请示增派暗影卫，陛下驳回，未增人。');deskLog('👑 御书房绝密请示已驳回，未生效。',true)}
+  else deskLog('👑 御书房请示「'+String(v).slice(0,40)+'」陛下驳回，未生效。',false);
   return done(rc)}
  if((P.count||0)>=3){
-  const rc='📜 今日御前获准生效已达3次封顶，此请示未落账，明日再请示。';
-  if(secret){slog('御前请示获准但今日生效封顶，未增人。');deskLog('👑 御前绝密请示获准，今日封顶未落账。',true)}
-  else deskLog('👑 御前请示「'+String(v).slice(0,40)+'」获准，今日生效封顶未落账。',false);
+  const rc='📜 今日御书房获准生效已达3次封顶，此请示未落账，明日再请示。';
+  if(secret){slog('御书房请示获准但今日生效封顶，未增人。');deskLog('👑 御书房绝密请示获准，今日封顶未落账。',true)}
+  else deskLog('👑 御书房请示「'+String(v).slice(0,40)+'」获准，今日生效封顶未落账。',false);
   return done(rc)}
  let rc='';
  if(kind==='shadow'){
@@ -2179,27 +2180,27 @@ function yqApplyPetition(v,reply){
   add=Math.min(add,40-(S.shadow2.agents||12),Math.floor(S.treasury/400));
   if(add<=0)return done('📜 陛下准了，但'+((S.shadow2.agents||12)>=40?'暗影卫已满40人封顶':'国库不足内帑经费（每人400两）')+'，未增人。');
   S.treasury-=add*400;S.shadow2.agents=(S.shadow2.agents||12)+add;
-  slog('御前获准增派暗影卫+'+add+'，现'+S.shadow2.agents+'人、可派'+shadowFree()+'，内帑经费-'+(add*400).toLocaleString()+'两。此事只皇帝太子知，不进播报。');
-  deskLog('👑 御前绝密请示获准已生效（详情只在暗影卫密档）。',true);
+  slog('御书房获准增派暗影卫+'+add+'，现'+S.shadow2.agents+'人、可派'+shadowFree()+'，内帑经费-'+(add*400).toLocaleString()+'两。此事只皇帝太子知，不进播报。');
+  deskLog('👑 御书房绝密请示获准已生效（详情只在暗影卫密档）。',true);
   rc='✅ 已生效：暗影卫+'+add+'（现'+S.shadow2.agents+'人，可派'+shadowFree()+'，内帑-'+(add*400).toLocaleString()+'两）。在哪找：东宫🌑暗影卫卡 / 太子中枢🌑暗影卫 / 左侧🌑图标，点进去派密查。';
  }else if(kind==='silver'){
   let amt=Math.min(20000,Math.max(100,yqParseNum(v,5000)));amt=Math.min(amt,S.treasury);
   if(amt<=0)return done('📜 陛下准了，但国库现银不足，未拨银。');
   S.treasury-=amt;const taizi=LAND.find(x=>x.name.includes('朱标'));if(taizi)taizi.wallet=(taizi.wallet||0)+amt;
-  deskLog('👑 御前请示获准拨银'+amt.toLocaleString()+'两入东宫用度，国库现'+S.treasury.toLocaleString()+'两。',false);
+  deskLog('👑 御书房请示获准拨银'+amt.toLocaleString()+'两入东宫用度，国库现'+S.treasury.toLocaleString()+'两。',false);
   rc='✅ 已生效：国库拨银'+amt.toLocaleString()+'两入东宫（国库现'+S.treasury.toLocaleString()+'两）';
  }else if(kind==='grain'){
   let pts=Math.min(15,Math.max(1,yqParseNum(v,6)));pts=Math.min(pts,100-(S.war.grain||0),Math.floor(S.treasury/500));
   if(pts<=0)return done('📜 陛下准了，但'+((S.war.grain||0)>=100?'边军粮草已满':'国库不足筹粮银（每点500两）')+'，未拨粮。');
   S.treasury-=pts*500;S.war.grain=Math.min(100,(S.war.grain||0)+pts);
-  deskLog('👑 御前请示获准增拨边军粮草+'+pts+'（现'+S.war.grain+'），国库-'+(pts*500).toLocaleString()+'两。',false);
+  deskLog('👑 御书房请示获准增拨边军粮草+'+pts+'（现'+S.war.grain+'），国库-'+(pts*500).toLocaleString()+'两。',false);
   rc='✅ 已生效：边军粮草+'+pts+'（现'+S.war.grain+'，国库-'+(pts*500).toLocaleString()+'两）';
  }else if(kind==='tax'){
   let cut=Math.min(2,Math.max(1,yqParseNum(v,1)));const before=S.eco.tax||10;cut=Math.min(cut,before-3);
   if(cut<=0)return done('📜 陛下准了，但市税已到下限3%，不能再减。');
   S.eco.tax=before-cut;S.prestige=Math.min(100,(S.prestige||60)+1);
   try{ensureOps().provinces.forEach(p=>p.loyalty=Math.min(100,p.loyalty+1))}catch(e){}
-  deskLog('👑 御前请示获准减市税'+before+'%→'+S.eco.tax+'%，威望+1、各府民心+1。',false);
+  deskLog('👑 御书房请示获准减市税'+before+'%→'+S.eco.tax+'%，威望+1、各府民心+1。',false);
   rc='✅ 已生效：市税'+before+'%→'+S.eco.tax+'%（威望+1，民心+1）';
  }else if(kind==='troops'){
   let add=Math.min(5000,Math.max(100,yqParseNum(v,2000)));
@@ -2207,7 +2208,7 @@ function yqApplyPetition(v,reply){
   if(add<=0)return done('📜 陛下准了，但'+((S.war.troops||0)>=140000?'北伐兵力已满封顶':'国库不足募兵银')+'，未增兵。');
   const cost=Math.round(add*0.5);S.treasury-=cost;S.war.troops=(S.war.troops||0)+add;
   try{const jy=ensureOps().army.weis[0];if(jy)jy.troops=Math.min(70000,jy.troops+add)}catch(e){}
-  deskLog('👑 御前请示获准增兵'+add.toLocaleString()+'人入北伐/京营，国库-'+cost.toLocaleString()+'两。',false);
+  deskLog('👑 御书房请示获准增兵'+add.toLocaleString()+'人入北伐/京营，国库-'+cost.toLocaleString()+'两。',false);
   rc='✅ 已生效：增兵+'+add.toLocaleString()+'人（北伐兵力'+S.war.troops.toLocaleString()+'，国库-'+cost.toLocaleString()+'两）';
  }
  P.count=(P.count||0)+1;
@@ -2219,15 +2220,15 @@ async function yqAsk(){
   save();yqianPanel();return}
  _yqBusy=true;const zhu=personByName('朱元璋');
  curScene.bubble=`<b>太子朱标：</b>${esc(v)}<br><b>朱元璋：</b>沉吟…`;yqianPanel();
- try{const reply=await askBrain(zhu,v,'御前请示');
+ try{const reply=await askBrain(zhu,v,'御书房请示');
   const rc=yqApplyPetition(v,reply);
   curScene.bubble=`<b>太子朱标：</b>${esc(v)}<br><b>朱元璋：</b>${esc(reply)}`+(rc?'<br><b>'+esc(rc)+'</b>':'');
-  if(yqPetitionKind(v)!=='shadow')yqLog('太子御前请示「'+v.slice(0,40)+'」，陛下已朱批回复。'+(rc?' '+rc:''))}catch(e){}
+  if(yqPetitionKind(v)!=='shadow')yqLog('太子御书房请示「'+v.slice(0,40)+'」，陛下已朱批回复。'+(rc?' '+rc:''))}catch(e){}
  _yqBusy=false;save();yqRefresh()}
 async function yqResolveAsk(){
  const ask=S.yqAsk;if(!ask||_yqBusy)return;_yqBusy=true;S.yqAsk=null;
  const zhu=personByName('朱元璋');
- try{const reply=await askBrain(zhu,'太子昨夜呈御案请示：「'+ask.text+'」。你今早朱批回复，2-4句。','御前请示',{userMsg:ask.text});
+ try{const reply=await askBrain(zhu,'太子昨夜呈御案请示：「'+ask.text+'」。你今早朱批回复，2-4句。','御书房请示',{userMsg:ask.text});
   const rc=yqApplyPetition(ask.text,reply);
   curScene.bubble=`<b>朱元璋朱批：</b>${esc(reply)}`+(rc?'<br><b>'+esc(rc)+'</b>':'');
   if(yqPetitionKind(ask.text)!=='shadow')yqLog('陛下朱批回复太子请示「'+ask.text.slice(0,40)+'」：'+reply.slice(0,60)+(rc?' '+rc:''))}catch(e){S.yqAsk=ask}
@@ -2243,17 +2244,17 @@ function yqImperialAct(it){
 function yqImperial(id){
  const D=deskSync(),it=D.items.find(x=>x.id===id);
  if(!it||it.status!=='待批红'){yqianPanel();return}
- if(yqNight()){yqLog('夜深陛下歇息，「'+it.title+'」候明日御前亲批，不半夜硬批。');save();yqianPanel();return}
+ if(yqNight()){yqLog('夜深陛下歇息，「'+it.title+'」候明日御书房亲批，不半夜硬批。');save();yqianPanel();return}
  const act=yqImperialAct(it);
  if(act==='hold'){it.holdCount=(it.holdCount||0)+1;it.dueDay=absDay()+1;it.status='留中积压';
   if(it.source.type==='memorial'){const m=govOf().memorials.find(x=>x.id===it.source.ref);if(m){m.holdCount=it.holdCount;m.holdDay=absDay();m.dueDay=absDay()+1}}
   if(it.source.type==='held'){const h=heldList().find(x=>x.key===it.source.ref);if(h){h.count=it.holdCount;h.dueDay=absDay()+1}}
   if(it.source.type==='courtReport'){const r=courtReports().find(x=>x.key===it.source.ref);if(r){r.count=it.holdCount;r.dueDay=absDay()+1}}
-  deskLog('👑 陛下御前亲批留中「'+it.title+'」第'+it.holdCount+'回，明日再议；留中三回陛下清积压。',it.secret);
-  yqLog('陛下御前留中「'+it.title+'」，明日再议。');save();yqianPanel();return}
+  deskLog('👑 陛下御书房亲批留中「'+it.title+'」第'+it.holdCount+'回，明日再议；留中三回陛下清积压。',it.secret);
+  yqLog('陛下御书房留中「'+it.title+'」，明日再议。');save();yqianPanel();return}
  const label=(deskActions(it).find(a=>a[0]===act)||[act,act])[1].replace(/^[^一-龥]+/,'');
- if(severeDesk(act)&&!confirm('陛下御前亲批「'+label+'」：'+it.title+'？\n证据：'+(it.evidence[0]||it.body)+'\n谁执行：'+deskExecutor(it,act)+'\n陛下倾向：'+it.lean+'。此令一出，派人执行，办完回报呈案。'))return;
- yqLog('陛下御前亲批「'+it.title+'」：'+label+'，执行令已发。');
+ if(severeDesk(act)&&!confirm('陛下御书房亲批「'+label+'」：'+it.title+'？\n证据：'+(it.evidence[0]||it.body)+'\n谁执行：'+deskExecutor(it,act)+'\n陛下倾向：'+it.lean+'。此令一出，派人执行，办完回报呈案。'))return;
+ yqLog('陛下御书房亲批「'+it.title+'」：'+label+'，执行令已发。');
  deskOrder(it,act,true,true)}
 function yqEdict(kind){
  if(yqNight()){yqLog('夜深陛下歇息，下旨候明日，不半夜折腾满朝。');save();yqianPanel();return}
@@ -2269,8 +2270,8 @@ function yqEdict(kind){
   r='市税减免，百姓念陛下太子好，威望+2、各府民心+2，国库-2,000两'}
  else{S.war.grain=Math.min(100,S.war.grain+6);S.war.morale=Math.min(100,S.war.morale+2);
   r='边军粮草+6、士气+2，国库-3,000两'}
- const zhu=personByName('朱元璋');brainRemember(zhu,'朕在御前下旨「'+spec.name+'」：'+r);
- yqLog('陛下御前下旨「'+spec.name+'」：'+r+'（国库现'+S.treasury.toLocaleString()+'两）。');
+ const zhu=personByName('朱元璋');brainRemember(zhu,'朕在御书房下旨「'+spec.name+'」：'+r);
+ yqLog('陛下御书房下旨「'+spec.name+'」：'+r+'（国库现'+S.treasury.toLocaleString()+'两）。');
  save();clock();yqianPanel()}
 
 const HISTORY={1:'洪武元年：大明开国，定都南京，北伐中原。',2:'洪武二年：常遇春卒于北伐途中——生死抉择报太子。',3:'洪武三年：大封功臣与诸王，李善长韩国公、徐达魏国公，朱棣封燕王（尚在京读书，未就藩）。',4:'洪武四年：诸王在京受教，藩地营建筹备。',13:'洪武十三年：胡惟庸案发、罢中书省——保不保，太子拍板；燕王就藩北平。',10:'洪武十年：朱允炆降生——生死抉择报太子。',15:'洪武十五年：马皇后病重——生死抉择报太子。',25:'洪武二十五年：太子朱标病重——命运节点，太子自决。',26:'洪武二十六年：蓝玉案——保不保，太子拍板。',31:'洪武三十一年：朱元璋驾崩，立储之争——太子拍板。',32:'洪武三十二年：靖难之役将起——改不改走向，太子拍板。'};
@@ -3363,7 +3364,7 @@ function deskSources(){const out=[];try{
   urgency:/赈|灾|边粮|私盐/.test(m.title)?3:2,secret:false,source:{type:'memorial',ref:m.id}}));
  courtReports().filter(r=>!r.done).forEach(r=>{const L=r.lean||zhuLean([r.name,r.title,r.text,r.amt,r.verdict,null]);
   out.push({key:'court:'+r.key,stamp:r.key+':'+(r.count||0),kind:'下朝奏报',icon:'📜',
-   title:r.name+'奏报（下朝送御前）',presenter:r.name+'（散朝后内侍送御前朱元璋案头）',subject:r.name,body:r.text,
+   title:r.name+'奏报（下朝送御书房）',presenter:r.name+'（散朝后内侍送御书房朱元璋案头）',subject:r.name,body:r.text,
    evidence:['奏报原文：'+r.text,'准奏国库影响：'+(r.amt?((r.amt>0?'+':'−')+Math.abs(r.amt).toLocaleString()+'两'):'不动银两'),(r.count?'已留中'+r.count+'回':'新送未批')],
    lean:L[0],leanWhy:L[2]||'朱元璋已标倾向，皇帝主批、太子辅批。',urgency:2,secret:false,source:{type:'courtReport',ref:r.key}})});
  heldList().forEach(h=>{const L=zhuLean(heldToM(h));out.push({key:'held:'+h.key,stamp:h.key+':'+(h.count||1),kind:'朝会留中',icon:'📥',
@@ -3416,7 +3417,12 @@ function deskSync(){const D=ensureDesk(),src=deskSources(),keys=new Set(src.map(
 function deskCounts(){const D=deskSync();return {pending:D.items.filter(x=>x.status==='待批红').length,
  held:D.items.filter(x=>x.status==='留中积压').length,running:D.items.filter(x=>x.status==='执行中').length,
  report:D.items.filter(x=>x.status==='回报呈案').length}}
-function deskBannerHtml(){const c=deskCounts();return `<div class="summonBox" style="border-color:#ffd700"><div class="row"><span>📥 东宫奏本案头</span><b>待批红${c.pending} · 留中${c.held} · 执行中${c.running} · 回报${c.report}</b></div><p style="font-size:12.5px;margin:4px 0">奏折、暗影卫范本、锦衣卫案卷、诏狱候决、差事回报都呈到案上：先看证据与朱元璋倾向，太子批红下令，派人执行，办完回报归档。</p><button onclick="deskOpenFirst()" style="width:100%">📥 进东宫奏本 · 批红下令</button></div>`}
+function deskBannerHtml(){const c=deskCounts(),D=ensureDesk(),cc=deskCatCounts();
+ const recent=D.items.filter(x=>x.status==='待批红').slice(0,3);
+ return `<div class="summonBox" style="border-color:#ffd700"><div class="row"><span>📥 东宫奏本案头</span><b>待批红${c.pending} · 留中${c.held} · 执行中${c.running} · 回报${c.report}</b></div>
+ ${recent.length?recent.map(it=>`<p style="font-size:12.5px;margin:3px 0">${it.icon} ${esc(it.title)}（陛下倾向：${esc(it.lean)}）</p>`).join(''):'<p style="font-size:12.5px;margin:3px 0">案头已清，暂无待批。</p>'}
+ <p style="font-size:12px;margin:4px 0;opacity:.85">已批阅分类收纳：准奏${cc.approve} · 驳回${cc.reject} · 留中${cc.held} · 派查${cc.investigate} · 已办结${cc.done}（进奏本展开看，不在东宫平铺）</p>
+ <button onclick="deskOpenFirst()" style="width:100%">📥 进奏本 · 批红 / 看分类</button></div>`}
 function deskActions(it){if(it.status==='回报呈案')return [['archive','🗄️ 阅毕归档封存']];
  if(it.status!=='待批红')return [];
  const t=it.source&&it.source.type;
@@ -3439,9 +3445,32 @@ function deskExecutor(it,act){const t=it.source&&it.source.type;
  if(t==='held'||t==='courtReport')return act==='reject'?'内侍传旨发还':'内侍传旨，'+it.subject+'领旨办理';
  if(t==='errand')return '东宫内侍传太子嘉奖令';
  return '东宫内侍传令办理'}
+
+const DESK_CATS=[['approve','✅ 准奏'],['reject','❌ 驳回'],['held','📥 留中'],['investigate','🔍 派查'],['done','🗄️ 已办结归档']];
+function deskCatOf(it){
+ if(it.status==='留中积压')return 'held';
+ if(it.action==='reject')return 'reject';
+ if(it.status==='已归档')return 'done';
+ if(it.action==='approve')return 'approve';
+ if(it.action==='investigate')return 'investigate';
+ if(it.status==='执行中'||it.status==='回报呈案')return 'approve';
+ return 'done'}
+function deskCatCounts(){const D=ensureDesk(),out={};DESK_CATS.forEach(c=>out[c[0]]=0);
+ D.items.forEach(it=>{if(it.status==='待批红')return;out[deskCatOf(it)]++});return out}
+function deskSearch(q){q=String(q||'').trim();document.querySelectorAll('.deskArchRow').forEach(r=>{
+ const hit=!q||(r.getAttribute('data-s')||'').includes(q);r.style.display=hit?'':'none';
+ if(q&&hit){const d=r.closest('details');if(d)d.open=true}})}
+function deskArchiveHtml(){const D=ensureDesk();
+ const done=D.items.filter(x=>x.status!=='待批红');
+ const counts=deskCatCounts();
+ const rowA=it=>`<div class="msg deskArchRow" data-s="${esc(it.title+' '+it.presenter+' '+(it.subject||'')+' '+(it.decision||''))}" onclick="deskOpen('${it.id}')" style="cursor:pointer">${it.icon} <b>${esc(it.title)}</b> · ${esc(it.presenter)}<br><span style="opacity:.85">${it.status}${it.decision?' · '+esc(it.decision):''}${it.result?' · '+esc(String(it.result).slice(0,60)):''}</span></div>`;
+ return `<p style="margin-top:14px"><b>🗂️ 已批阅奏本 · 分类收纳</b>（点分类展开，不平铺占地方）</p>
+ <input placeholder="🔍 搜呈递人 / 奏本关键词" oninput="deskSearch(this.value)" style="width:100%;box-sizing:border-box">
+ ${DESK_CATS.map(c=>{const list=done.filter(x=>deskCatOf(x)===c[0]);
+  return `<details class="deskCat"><summary>${c[1]}（${counts[c[0]]}）</summary>${list.length?list.map(rowA).join(''):'<p style="font-size:12px;opacity:.75">暂无。</p>'}</details>`}).join('')}`}
 function deskPanel(focusDetail){const D=deskSync(),c=deskCounts();
  curScene={id:'desk',who:'宋濂',bubble:''};
- const sel=D.items.find(x=>x.id===D.sel&&x.status!=='已归档')||D.items.find(x=>x.status==='待批红')||D.items.find(x=>x.status==='回报呈案')||D.items.find(x=>x.status==='执行中');
+ const sel=D.items.find(x=>x.id===D.sel)||D.items.find(x=>x.status==='待批红')||D.items.find(x=>x.status==='回报呈案')||D.items.find(x=>x.status==='执行中');
  const row=it=>{const age=Math.max(0,absDay()-it.createdAbs);
   const prog=it.status==='执行中'?Math.min(100,Math.max(5,Math.round((Date.now()-(it.orderAt||Date.now()))/Math.max(1,(it.dueAt||Date.now())-(it.orderAt||Date.now()))*100))):0;
   return `<div class="summonBox" style="margin:6px 0;${sel&&sel.id===it.id?'border-color:#ffd700':''}" onclick="deskOpen('${it.id}')">
@@ -3462,15 +3491,15 @@ function deskPanel(focusDetail){const D=deskSync(),c=deskCounts();
   <div class="quick">${deskActions(sel).map(a=>`<button onclick="deskAct('${sel.id}','${a[0]}')">${a[1]}</button>`).join('')}</div>
   ${sel.status==='留中积压'?'<p style="font-size:12px">📥 已留中，明日自动再呈案头；三回未决朱元璋亲批清积压。</p>':''}
   ${sel.status==='执行中'?'<p style="font-size:12px">⏳ 执行令已发出，等回报呈案再归档，不用重复点。</p>':''}</div>`:'<p>案头已清。奏折、范本、案卷、候决、回报一呈上来，就会摆在这里候批。</p>';
- const groups=[['待批红','📥 待太子批红'],['回报呈案','🧾 执行回报 · 阅毕归档'],['执行中','✍️ 已批红 · 执行中'],['留中积压','📦 留中积压 · 明日再议']];
+ const groups=[['待批红','📥 待太子批红'],['回报呈案','🧾 执行回报 · 阅毕归档'],['执行中','✍️ 已批红 · 执行中']];
  P(`<h2>📥 东宫奏本呈递 · 批红下令</h2>
   <div class="route"><span class="on">① 呈案</span><span>② 看证据</span><span>③ 朱元璋倾向</span><span>④ 太子批红</span><span>⑤ 派人执行</span><span>⑥ 回报归档</span></div>
   <div class="row"><span>案头总览</span><b>待批红${c.pending} · 留中${c.held} · 执行中${c.running} · 回报${c.report}</b></div>
   ${detail}
   ${sceneHtml('east.jpg','东宫奏本 · 案头',['朱标（T）','宋濂','刘伯温'],`<b>宋濂：</b>殿下，案头待批红${c.pending}件、回报${c.report}件。证据都呈在案上，先看再批。`,'宋濂')}
   ${groups.map(g=>{const list=D.items.filter(x=>x.status===g[0]);return list.length?`<p style="margin-top:12px"><b>${g[1]}（${list.length}）</b></p>`+list.map(row).join(''):''}).join('')}
-  ${D.items.some(x=>x.status==='已归档')?`<p style="margin-top:12px"><b>🗄️ 已归档封存</b></p>`+D.items.filter(x=>x.status==='已归档').slice(0,8).map(it=>`<div class="msg">${it.icon} ${esc(it.title)}：${esc(it.result||'已办结')}</div>`).join(''):''}
-  <p style="margin-top:12px"><b>呈递批红日志</b>（绝密件只记此处）</p>${D.log.slice(0,12).map(x=>`<div class="msg">📥 ${esc(x)}</div>`).join('')||'<p>暂无。</p>'}
+  ${deskArchiveHtml()}
+  <details class="deskCat"><summary>📜 呈递批红日志（绝密件只记此处）</summary>${D.log.slice(0,12).map(x=>`<div class="msg">📥 ${esc(x)}</div>`).join('')||'<p>暂无。</p>'}</details>
   <div class="quick"><button class="alt" onclick="show('east')">🏯 回东宫传唤</button><button class="alt" onclick="show('shadow')">🌑 暗影卫</button><button class="alt" onclick="show('prison')">⛓️ 诏狱</button><button class="alt" onclick="opsPanel('memorial')">📜 奏折原册</button></div>`);
  if(focusDetail)deskScrollDetail()}
 function deskScrollDetail(){requestAnimationFrame(()=>{const el=document.getElementById('deskDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})})}
@@ -3497,7 +3526,7 @@ function deskOrder(it,act,byZhu,stay){const label=(deskActions(it).find(a=>a[0]=
  it.status='执行中';it.decision=(byZhu?'朱元璋亲批·':'太子批红·')+label;it.action=act;it.executor=deskExecutor(it,act);
  it.orderAt=Date.now();it.dueAt=Date.now()+(act==='investigate'?30000:severeDesk(act)?25000:15000);it.result='';
  deskLog('✍️ '+(byZhu?'朱元璋亲批':'太子批红')+'「'+it.title+'」：'+label+'。执行令已发，'+it.executor+'领命去办，办完回报东宫案头。',it.secret);
- const subj=LAND.find(x=>x.name===it.subject);if(subj&&!it.secret)brainRemember(subj,(byZhu?'陛下在御前亲批':'太子在东宫案头批红')+'「'+it.title+'」：'+label);
+ const subj=LAND.find(x=>x.name===it.subject);if(subj&&!it.secret)brainRemember(subj,(byZhu?'陛下在御书房亲批':'太子在东宫案头批红')+'「'+it.title+'」：'+label);
  save();if(stay)yqianPanel();else deskPanel()}
 function severeDesk(act){return ['white','behead','secret','raid','black','zhaoyu'].includes(act)}
 function deskArrest(n,prison){const Z=ensurePunish(),q=PRISONS[prison];
@@ -3557,9 +3586,9 @@ function deskComplete(it){const act=it.action,t=it.source&&it.source.type,n=LAND
   else if(t==='courtReport'){const r=courtReports().find(x=>x.key===it.source.ref);
    if(!r||r.done)result='此奏报已在别处办结，封存归档。';
    else{r.done=true;let amt=act==='approve'?(r.amt||0):0;
-    if(amt<0&&S.treasury+amt<0){r.done=false;it.status='待批红';result='国库现银不足，奏报退回御前案头，待赋税入库再批。'}
+    if(amt<0&&S.treasury+amt<0){r.done=false;it.status='待批红';result='国库现银不足，奏报退回御书房案头，待赋税入库再批。'}
     else{S.treasury+=amt;const author=LAND.find(x=>x.name===r.name);
-     if(author){author.mood=Math.max(0,Math.min(100,author.mood+(act==='approve'?5:-5)));brainRemember(author,'下朝奏报送御前，'+(act==='approve'?'已准奏施行':'被驳回'))}
+     if(author){author.mood=Math.max(0,Math.min(100,author.mood+(act==='approve'?5:-5)));brainRemember(author,'下朝奏报送御书房，'+(act==='approve'?'已准奏施行':'被驳回'))}
      result=r.name+'奏报已'+(act==='approve'?'准奏施行'+(amt?'（国库'+(amt>0?'+':'')+amt.toLocaleString()+'两）':''):'驳回发还')+'，内侍传旨办毕，回报呈案。'}}}
   else if(t==='held'){const h=heldList().find(x=>x.key===it.source.ref);
    if(!h)result='此朝奏已在朝会办结，封存归档。';
@@ -3923,7 +3952,7 @@ function hubPanel(){worldDaily();cityDaily();const W=worldOf(),O=ensureOps(),C=c
  ${C.shops.slice(0,4).map(sh=>`<div class="row" onclick="showPerson('${sh.owner}')"><span>${esc(sh.name)}</span><b>库存${sh.stock} · 昨卖${sh.lastSale} · 入账${sh.income.toLocaleString()}两</b></div>`).join('')}
  <div class="quick"><button onclick="visitCity()">🚶 微服私访南京（每日一次）</button><button class="alt" onclick="show('market')">🏮 秦淮市井看商铺</button></div>
  <h3>🗂️ 全系统索引（点原名直达）</h3>
- ${[['🏛️ 朝政',['court','east','desk','yqian','feast','honor','gate','history','rank']],['⚔️ 军政监察',['camp','war','offices','jinyi','shadow','prison','power','exam']],['🏮 南京市井',['market','tour','fief','harem','roster']],['🧭 系统运营',['world','ops','brain','cloud']]].map(c=>`<p style="margin:8px 0 2px"><b>${c[0]}</b></p><div class="hubGrid">${c[1].map(k=>{const f=FEATURES.find(x=>x[0]===k)||({court:['court','🏛️','朝堂'],east:['east','🏯','东宫'],desk:['desk','📥','奏本'],yqian:['yqian','👑','御前']}[k]);return `<button class="alt" onclick="show('${k}')">${f[1]}<small>${f[2]}</small></button>`}).join('')}</div>`).join('')}
+ ${[['🏛️ 朝政',['court','east','desk','yqian','feast','honor','gate','history','rank']],['⚔️ 军政监察',['camp','war','offices','jinyi','shadow','prison','power','exam']],['🏮 南京市井',['market','tour','fief','harem','roster']],['🧭 系统运营',['world','ops','brain','cloud']]].map(c=>`<p style="margin:8px 0 2px"><b>${c[0]}</b></p><div class="hubGrid">${c[1].map(k=>{const f=FEATURES.find(x=>x[0]===k)||({court:['court','🏛️','朝堂'],east:['east','🏯','东宫'],desk:['desk','📥','奏本'],yqian:['yqian','👑','御书房']}[k]);return `<button class="alt" onclick="show('${k}')">${f[1]}<small>${f[2]}</small></button>`}).join('')}</div>`).join('')}
  <h3>📢 最近动静</h3>
  ${(S.sys||[]).slice(0,5).map(m=>`<div class="msg">📢 ${esc(m)}</div>`).join('')}`);
  save()}
