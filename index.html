@@ -603,6 +603,7 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
 .dfoot.on{display:flex}
 .player,.pctrl,.dmbar{background:var(--bg)}
 #detail,#sheet{overscroll-behavior:contain}
+@media (orientation:landscape) and (max-height:500px){.player{position:relative}.vwrap{max-height:62vh;margin:0 auto}}
 </style></head><body>
 <header><button class="acctmod" id="acctBtn" aria-label="账号信息" aria-expanded="false"><span class="acctava" id="acctAvatar">客</span><span class="acctmeta"><span class="acctname" id="acctName">未登录</span><span class="acctsub" id="acctSub">点开登录 / 注册</span></span><span class="acctchev">›</span></button><div class="logo">Ai<b>Tv</b></div><div class="tag" id="srcTag">AI 搜剧 · 11 个源</div></header>
 <div class="acctpanel" id="acctPanel" hidden>
@@ -675,6 +676,7 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
 <div class="overlay sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="toast" id="toast"></div>
 <script>
+const APP_VERSION='v5.8';
 const TV = /[?&]tv=1\b/.test(location.search) || location.hash.includes('tv');
 if (TV) {
   document.body.classList.add('tv');
@@ -684,6 +686,9 @@ if (TV) {
   markFocusable(document);
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(FOCUSABLE)) n.setAttribute('tabindex','0'); markFocusable(n); } }))).observe(document.body, {childList:true, subtree:true});
   document.addEventListener('keydown', e => {
+    if (['Escape','Backspace','BrowserBack','GoBack'].includes(e.key) || [4,461,10009].includes(e.keyCode)){
+      if (window.__goBack && window.__goBack()) e.preventDefault(); return; }
+    if (e.key === 'MediaPlayPause'){ const v=document.querySelector('#video'); if(v){ v.paused?v.play():v.pause(); e.preventDefault(); } return; }
     if (e.key !== 'Enter') return;
     const el = document.activeElement;
     if (el && el.matches && el.matches(FOCUSABLE)) { e.preventDefault(); el.click(); }
@@ -759,7 +764,9 @@ function timeoutSignal(ms){
 /* pure helpers: resume-episode clamp + next-source pick (manual switch cycles) */
 function clampEp(ep, len){ ep = +ep || 0; return len > 0 ? Math.max(0, Math.min(ep, len - 1)) : Math.max(0, ep); }
 function pickNextSrc(variants, tried, cur, manual){
-  let n = variants.findIndex((v, i) => !tried.has(i) && (v.eps.length || v.dpId));
+  const want = window.__wantEpIdx || 0;
+  let n = variants.findIndex((v, i) => !tried.has(i) && (v.eps.length > want || v.dpId));
+  if (n < 0) n = variants.findIndex((v, i) => !tried.has(i) && (v.eps.length || v.dpId));
   if (n < 0 && manual){
     tried.clear(); tried.add(cur);
     n = variants.findIndex((v, i) => i !== cur && (v.eps.length || v.dpId));
@@ -1193,6 +1200,8 @@ function homeCacheRead(){
   try{ const c=store.get('homeCacheV55',null);
     if(c&&Array.isArray(c.items)&&c.items.length&&Date.now()-(c.at||0)<86400000){
       const mon=new Date(c.mon); mon.setHours(0,0,0,0);
+      const now=new Date(), curMon=new Date(now); curMon.setDate(now.getDate()-((now.getDay()+6)%7)); curMon.setHours(0,0,0,0);
+      if(mon.getTime()!==curMon.getTime()) return null;
       c.items.forEach(m=>{(m.variants||[]).forEach(v=>catalog.set(v.key,v));});
       return {mon,items:c.items,at:c.at,fromCache:true};
     } }catch(e){}
@@ -1205,15 +1214,16 @@ function homeCacheWrite(hw){
 async function fetchRecent(onPartial){
   const now = new Date();
   const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay()+6)%7)); mon.setHours(0,0,0,0);
-  const hours = Math.min(72, Math.max(1, Math.ceil((now - mon)/36e5) + 1));
+  const hours = Math.max(1, Math.ceil((now - mon)/36e5) + 1); /* v5.8 full week, no 72h shrink */
   const all = []; let done=0;
   const build=()=>{ const mergedAll=mergeItems(all);
     mergedAll.forEach(m=>{ m.time=m.variants.map(v=>v.time).sort().pop()||''; m.hits=Math.max(...m.variants.map(v=>v.hits||0)); });
     return {mon, items:mergedAll, at:Date.now()}; };
   const jobs=cmsSources().map(async src => {
     try{
-      const j = await cms(src, {ac:'detail', h:hours, pagesize:60, pg:1}, 3500);
-      (j.list||[]).forEach(v => { const it = norm(v, src); if (it.eps.length) all.push(it); });
+      for(let pg=1;pg<=2;pg++){ const j = await cms(src, {ac:'detail', h:hours, pagesize:60, pg}, 3500);
+        const lst=j.list||[]; lst.forEach(v => { const it = norm(v, src); if (it.eps.length) all.push(it); });
+        if(lst.length<60) break; }
     }catch(e){}
     done++;
     if(onPartial && all.length && (done===1 || done%3===0)) { try{ onPartial(build()); }catch(e){} }
@@ -1223,16 +1233,17 @@ async function fetchRecent(onPartial){
   Promise.allSettled(jobs).then(()=>{ if(all.length){ const full=build(); homeCacheWrite(full); if(onPartial) try{onPartial(full);}catch(e){} } });
   return hw;
 }
+const homeMerged=new Map();
 function miniCard(m){
-  const it = m.variants[0];
-  return `<div class="minicard" data-open="${esc(it.key)}">${poster(it)}<div><div class="t">${esc(m.name)}</div><div class="s">${esc(m.remarks||m.type||'')}</div></div></div>`;
+  const it = m.variants[0]; const hk='home:'+m.name+'|'+(m.year||''); homeMerged.set(hk,m);
+  return `<div class="minicard" data-open="${esc(hk)}">${poster(it)}<div><div class="t">${esc(m.name)}</div><div class="s">${esc(m.remarks||m.type||'')}</div></div></div>`;
 }
 function renderHome(){
   if (!homeWeek || !homeWeek.items) return;
   const {mon} = homeWeek;
   const items = visibleItems(homeWeek.items);
   const todayK = dayKey(new Date());
-  if (!homeSelDay) homeSelDay = todayK;
+  if (!homeSelDay || homeSelDay < dayKey(mon) || homeSelDay > dayKey(new Date(mon.getTime()+6*86400000))) homeSelDay = todayK;
   const days = [...Array(7)].map((_,i)=>{ const d=new Date(mon); d.setDate(mon.getDate()+i); return d; });
   const byDay = {}; days.forEach(d=>byDay[dayKey(d)]=[]);
   items.forEach(m=>{ const k=(m.time||'').slice(0,10); if (byDay[k]) byDay[k].push(m); });
@@ -1241,18 +1252,20 @@ function renderHome(){
   const catRow = (title, re) => {
     const list = items.filter(m=>re.test(m.type||'')).sort((a,b)=>(b.time||'').localeCompare(a.time||''));
     if (!list.length) return '';
-    return `<div class="sechead"><h2>${title}</h2><span class="cnt">${list.length} 部</span></div><div class="row">${list.slice(0,10).map(miniCard).join('')}</div>`;
+    return `<div class="sechead"><h2>${title}</h2><span class="cnt">前 ${Math.min(10,list.length)} 部</span></div><div class="row">${list.slice(0,10).map(miniCard).join('')}</div>`;
   };
   const selList = byDay[homeSelDay] || [];
+  const _rowScroll=[...document.querySelectorAll('#homeRows .row')].map(el=>el.scrollLeft);
   $('#homeRows').innerHTML = `
-    <div class="sechead"><h2>热门影片</h2><button class="more2" id="hotMore">${hotExpanded?'收起':'展开全部'} ▾</button></div>
-    <div class="hotgrid">${hot.map(m=>`<div class="hotitem" data-open="${esc(m.variants[0].key)}"><b>▶</b><span>${esc(m.name)}</span></div>`).join('') || '<div class="empty">暂无数据</div>'}</div>
+    <div class="sechead"><h2>热门影片</h2><button class="more2" id="hotMore">${hotExpanded?'收起':'展开前30'} ▾</button></div>
+    <div class="hotgrid">${hot.map(m=>{homeMerged.set('home:'+m.name+'|'+(m.year||''),m);return `<div class="hotitem" data-open="${esc('home:'+m.name+'|'+(m.year||''))}"><b>▶</b><span>${esc(m.name)}</span></div>`}).join('') || '<div class="empty">暂无数据</div>'}</div>
     <div class="sechead"><h2>📅 本周追剧</h2><span class="cnt">按日期查看影片更新</span></div>
     <div class="week">${days.map(d=>{const k=dayKey(d);return `<div class="day ${k===todayK?'today':''} ${k===homeSelDay?'sel':''}" data-day="${k}"><div class="w">${'周一二三四五六日'[d.getDay()===0?6:d.getDay()-1] ? '周'+'一二三四五六日'[(d.getDay()+6)%7] : ''}</div><div class="d">${d.getDate()}日</div><div class="c">${byDay[k].length}部</div></div>`}).join('')}</div>
     <div class="sechead"><h2>${homeSelDay===todayK?'今日更新':homeSelDay.slice(5)+' 更新'}</h2><span class="cnt">${selList.length} 部</span></div>
     ${selList.length?`<div class="row">${selList.slice(0,12).map(miniCard).join('')}</div>`:'<div class="empty">这一天暂无更新</div>'}
     ${catRow('电视剧',/剧/)}${catRow('动漫',/动漫|动画/)}${catRow('综艺',/综艺/)}${catRow('电影',/电影|片/)}`;
   bindCards($('#homeRows'));
+  document.querySelectorAll('#homeRows .row').forEach((el,i)=>{ if(_rowScroll[i]) el.scrollLeft=_rowScroll[i]; });
   $('#homeRows').querySelectorAll('img').forEach((im,i)=>{ if(i<6){ im.loading='eager'; im.fetchPriority='high'; } });
   $('#hotMore').onclick = () => { hotExpanded = !hotExpanded; renderHome(); };
   document.querySelectorAll('.day').forEach(el => el.onclick = () => { homeSelDay = el.dataset.day; renderHome(); });
@@ -1263,7 +1276,7 @@ async function loadHome(){
   const cached=homeCacheRead();
   if(cached && !homeWeek){ homeWeek=cached; renderHome(); }
   try {
-    const hw = await fetchRecent(partial=>{ if(partial.items.length){ homeWeek=partial; renderHome(); } });
+    const hw = await fetchRecent(partial=>{ if(partial.items.length){ homeWeek=partial; if(curView==='home' && !$('#detail').classList.contains('on')) renderHome(); } });
     if (!hw.items.length && !cached) throw new Error('empty');
     if(hw.items.length){ homeWeek=hw; renderHome(); homeCacheWrite(hw); }
   } catch(e){
@@ -1277,6 +1290,8 @@ async function loadHome(){
 function markLoaded(root){ root.querySelectorAll('img').forEach(im=>{ if(im.complete&&im.naturalWidth) im.classList.add('ld'); }); }
 function bindCards(root){ markLoaded(root);
   root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => {
+    const hm = homeMerged.get(el.dataset.open);
+    if (hm) return openDetail(hm);
     const it = catalog.get(el.dataset.open);
     if (it) openDetail(mergeItems([it])[0]);
   });
@@ -1291,16 +1306,17 @@ function smartKeyword(q){
 }
 $('#m-quick').onclick = () => setMode('quick');
 $('#m-smart').onclick = () => setMode('smart');
-function setMode(m){ mode = m; store.set('mode', m); $('#m-quick').classList.toggle('on', m === 'quick'); $('#m-smart').classList.toggle('on', m === 'smart'); }
+function setMode(m){ const changed=mode!==m; mode = m; store.set('mode', m); $('#m-quick').classList.toggle('on', m === 'quick'); $('#m-smart').classList.toggle('on', m === 'smart');
+  if(changed && $('#q').value.trim() && merged.length) doSearch(); }
 setMode(mode);
 $('#go').onclick = doSearch;
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); doSearch(); } });
 
 let searchSeq = 0;
 async function doSearch(){
-  const seq = ++searchSeq;
   const raw = $('#q').value.trim();
   if (!raw) return toast('先输入片名');
+  const seq = ++searchSeq;
   const kw = mode === 'smart' ? smartKeyword(raw) : raw;
   try { const sk = 'sessions_' + (typeof user === 'function' ? (user() || 'guest') : 'guest');
     const ss = store.get(sk, []).filter(x => !(x.q === raw && x.mode === mode));
@@ -1309,13 +1325,15 @@ async function doSearch(){
   $('#results').innerHTML = `<h3>正在搜「${esc(kw)}」…</h3>` + Array(5).fill('<div class="skelrow"><div class="skel"></div><div style="flex:1"><div class="skelline" style="width:55%"></div><div class="skelline" style="width:35%"></div><div class="skelline" style="width:70%"></div></div></div>').join('');
   const settled = await Promise.allSettled(searchSources().map(async s => {
     if (s.kind === 'dp') return dpSearch(kw);
-    const j = await cms(s, {ac:'detail', wd:kw});
+    const j = await cms(s, {ac:'detail', wd:kw}, 3500);
     return (j.list || []).map(v => norm(v, s)).filter(i => i.eps.length);
   }));
   if (seq !== searchSeq) return; /* a newer search superseded this one */
   const okSrc = settled.filter(r => r.status === 'fulfilled').length;
   const items = settled.flatMap(r => r.status === 'fulfilled' ? r.value : []);
-  merged = visibleItems(mergeItems(items));
+  merged = visibleItems(mergeItems(items)).sort((a,b)=>{
+    const score=m=>m.name===kw?100:m.name.startsWith(kw)?60:m.name.includes(kw)?30:0;
+    return score(b)-score(a)||b.variants.length-a.variants.length; });
   if (!merged.length){
     $('#results').innerHTML = `<h3>${okSrc ? '没找到「' + esc(kw) + '」' : '片源连不上'}</h3>
       <div class="empty">${okSrc ? '换个片名试试' : '网络或片源暂时不可用'}<br><br><button class="btn play" onclick="doSearch()">重新搜</button></div>`;
@@ -1325,7 +1343,7 @@ async function doSearch(){
 }
 let relFolded = false;
 function resKind(m){
-  const t = m.type || '';
+  const t = (m.variants||[]).map(v=>v.type).join(' ') || m.type || '';
   if (/短剧|爽文|总裁|重生|穿越/.test(t)) return '短剧';
   if (/剧|连续/.test(t)) return '剧集';
   if (/动漫|动画|综艺|纪录|记录/.test(t)) return '其他';
@@ -1362,11 +1380,11 @@ function renderResults(kw, filter){
     <div class="relhead"><h3>相关结果（约${merged.length}）</h3><button class="fold" id="relFold">${relFolded ? '点击展开' : '点击收起'}</button></div>
     ${relFolded ? '' : `
     <div class="filters">${chips.map(c => `<button class="${c.k === filter ? 'on' : ''}" data-f="${esc(c.k)}">${esc(c.k)}<span class="fc">${c.n}</span></button>`).join('')}</div>
-    <div class="grphead"><div class="gt">${esc(filter)}</div><div class="gs">已整理 ${list.length} 个相关版本</div></div>
+    <div class="grphead"><div class="gt">${esc(filter)}</div><div class="gs">共 ${list.length} 条结果</div></div>
     ${list.length ? list.map(m => `<div class="rcard" data-m="${merged.indexOf(m)}">${poster(m)}
       <div><div class="rt">${esc(m.name)}</div><div class="rm">${esc([m.year, m.type, m.area].filter(Boolean).join(' · '))}</div>
       <span class="rtag">${m.variants.length} 个源</span>${m.remarks ? `<span class="rtag">${esc(m.remarks)}</span>` : ''}
-      <div class="rbtns"><button class="btn" data-fav="${merged.indexOf(m)}">片单</button><button class="btn play" data-play="${merged.indexOf(m)}">▶ 播放</button></div></div></div>`).join('')
+      <div class="rbtns"><button class="btn" data-fav="${merged.indexOf(m)}">${isFav(m)?'已收藏·取消':'加入片单'}</button><button class="btn play" data-play="${merged.indexOf(m)}">▶ 播放</button></div></div></div>`).join('')
       : '<div class="empty">这一类没有结果</div>'}`}`;
   markLoaded($('#results'));
   const cp = $('#contPlay');
@@ -1376,7 +1394,7 @@ function renderResults(kw, filter){
   $('#results').querySelectorAll('[data-f]').forEach(b => b.onclick = () => renderResults(kw, b.dataset.f));
   $('#results').querySelectorAll('[data-m]').forEach(el => el.onclick = e => {
     const m = merged[+el.dataset.m];
-    if (e.target.closest('[data-fav]')) return addToList(m, 'fav');
+    if (e.target.closest('[data-fav]')){ addToList(m, 'fav'); renderResults(kw, filter); return; }
     openDetail(m, true); /* v5.2: poster click plays in top player, no second step */
   });
 }
@@ -1467,7 +1485,7 @@ function loadClassMap(){
       const j = await cms(s, {ac:'list'});
       map[s.id] = new Map((j.class || []).map(c => [c.type_name, c.type_id]));
     }));
-    if (!Object.keys(map).length) classMapP = null;
+    if (Object.keys(map).length < srcs.length) classMapP = null; /* v5.8 retry missing sources next time */
     return map;
   })();
   return classMapP;
@@ -1545,7 +1563,8 @@ function renderCatBrowse(){
       ? `<div class="grid">${idx.map(i => cardHTML({...b.items[i], key:'cat:' + i, remarks: b.items[i].remarks || b.items[i].year})).join('')}</div>`
       : (b.loading || (!b.done && !b.failed && !b.items.length)) ? '<div class="skelgrid">' + '<div class="skel"></div>'.repeat(12) + '</div>' + (active && b.items.length ? '<div class="empty" style="padding:18px">正在按筛选加载…</div>' : '')
       : ''}</div>
-    ${b.failed ? '<div class="empty">分类加载失败，网络或片源暂时不可用<br><br><button class="btn play" id="catRetry">重试</button></div>'
+    ${b.noClass ? '<div class="empty">这个分类在片源里没有对应条目，换个分类看看</div>'
+      : b.failed ? '<div class="empty">分类加载失败，网络或片源暂时不可用<br><br><button class="btn play" id="catRetry">重试</button></div>'
       : idx.length && !b.done ? `<button class="loadmore" id="catMore" ${b.loading ? 'disabled' : ''}>${b.loading ? '加载中…' : '加载更多'}</button>`
       : !idx.length && active && !b.done && !b.loading ? `<div class="empty">已加载 ${b.items.length} 部，这个筛选下还没匹配到<br><br><button class="btn play" id="catMore">继续加载</button> <button class="btn dark" id="catClearFilter">清除筛选</button></div>`
       : b.done && idx.length ? `<div class="empty">${active ? '筛选下没有更多了' : '没有更多了'}</div>`
@@ -1614,7 +1633,7 @@ async function loadCatPage(){
       first = false;
       b.done = false;
       b.page++;
-      const {mergedList, ok} = await fetchCategory(b.cat, b.sub, b.page, b.sub ? 20 : 5, 10);
+      const {mergedList, ok, totalJobs} = await fetchCategory(b.cat, b.sub, b.page, 20, 4);
       if (catBrowse !== b) return;
       if ((b.gen || 0) !== gen){ stale = true; break; }
       let added = 0;
@@ -1623,10 +1642,14 @@ async function loadCatPage(){
         if (b.seen.has(k)){
           const old = b.seen.get(k);
           for (const v of m.variants) if (!old.variants.some(x => x.srcId === v.srcId)) old.variants.push(v);
+          if(!old.pic&&m.pic)old.pic=m.pic; if(!old.remarks&&m.remarks)old.remarks=m.remarks;
+          if((m.hits||0)>(old.hits||0))old.hits=m.hits; if((m.time||'')>(old.time||''))old.time=m.time;
         } else { b.seen.set(k, m); b.items.push(m); added++; }
       }
+      if (!totalJobs){ b.noClass=true; b.done=true; break; }
       if (!ok){ b.failed = true; b.done = true; b.page = Math.max(0, b.page - 1); break; }
-      if (!mergedList.length || added === 0) b.done = true;
+      if (!mergedList.length) b.done = true;
+      if (added===0){ b.emptyStreak=(b.emptyStreak||0)+1; if(b.emptyStreak>=2) b.done=true; } else b.emptyStreak=0;
       if (!b.items.length) b.done = true;
       const cnt = $('#catBody .catcnt');
       if (cnt && c8FilterActive(b)) cnt.textContent = '筛选中… 匹配 ' + c8FilteredIdx(b.items, b.area, b.year).length + ' 部 · 已加载 ' + b.items.length + ' 部';
@@ -1661,7 +1684,7 @@ async function loadCatPage(){
 
 /* ranking page */
 let rankTab = 'movie', rankSeq = 0;
-const rankCache = {};
+const rankCache = {}, rankInflight = {};
 function renderRank(){
   const seq = ++rankSeq;
   const tabs = CATS.filter(c => c.key !== 'other');
@@ -1670,13 +1693,15 @@ function renderRank(){
   $('#rankTabs').querySelectorAll('[data-rank]').forEach(b => b.onclick = () => { rankTab = b.dataset.rank; renderRank(); });
   const cat = CATS.find(c => c.key === rankTab);
   const cached = rankCache[rankTab];
-  if (cached){ if ($('#rankBody').dataset.painted !== rankTab) paintRank(cat, cached); return; }
+  if (cached && Date.now()-cached.at < 900000){ if ($('#rankBody').dataset.painted !== rankTab) paintRank(cat, cached.list, cached.ok); return; }
+  if (rankInflight[rankTab]) return;
   $('#rankBody').innerHTML = Array(8).fill('<div class="skelrow"><div class="skel"></div><div style="flex:1"><div class="skelline" style="width:50%"></div><div class="skelline" style="width:65%"></div></div></div>').join('');
-  fetchCategory(cat, null, 1, 10, 8).then(({mergedList, ok}) => {
+  rankInflight[cat.key] = fetchCategory(cat, null, 1, 10, 4).then(({mergedList, ok}) => {
     const list = mergedList.sort(byRank).slice(0, 50);
-    rankCache[cat.key] = list;
-    if (seq === rankSeq && rankTab === cat.key) paintRank(cat, list, ok);
-  }).catch(() => { if (seq === rankSeq && rankTab === cat.key) $('#rankBody').innerHTML = '<div class="empty">排行榜加载失败，稍后再试</div>'; });
+    if (list.length && ok) rankCache[cat.key] = {at:Date.now(), list, ok};
+    if (rankTab === cat.key) paintRank(cat, list, ok);
+  }).catch(() => { if (rankTab === cat.key) $('#rankBody').innerHTML = '<div class="empty">排行榜加载失败<br><br><button class="btn play" onclick="renderRank()">重试</button></div>'; })
+  .finally(()=>{ delete rankInflight[cat.key]; });
 }
 function paintRank(cat, list, ok){
   $('#rankBody').dataset.painted = cat.key;
@@ -1689,7 +1714,7 @@ function paintRank(cat, list, ok){
       ${m.hits ? '热度 ' + m.hits.toLocaleString() + ' · ' : ''}${m.variants.length} 个源</div></div>
     </div>`).join('')
     : '<div class="empty">这个分类暂时没拿到数据</div>')
-    + '<div class="empty" style="padding:18px">按采集源的播放热度排序，热度缺失时按更新时间和源数排</div>';
+    + (list.length ? '<div class="empty" style="padding:18px">按采集源的播放热度排序，热度缺失时按更新时间和源数排</div>' : '<div class="empty"><button class="btn play" onclick="renderRank()">重试</button></div>');
   markLoaded($('#rankBody'));
   $('#rankBody').querySelectorAll('[data-rank-i]').forEach(el => el.onclick = () =>
     openDetail(list[+el.dataset.rankI]));
@@ -1698,10 +1723,10 @@ function paintRank(cat, list, ok){
 /* ---------- detail ---------- */
 function openDetail(m, autoplay, resumeEp){
   if (!m || !Array.isArray(m.variants) || !m.variants.length) return toast('这条记录已损坏，重新搜一下吧');
-  if (!visibleItem(m)) return;
+  if (!visibleItem(m)) return toast('这条记录当前不可见');
   autoplay = true; /* v5.6: poster tap = top player immediately, synopsis/eps below, no middle step */
-  wantPlay = !!autoplay;
-  stopPlayback();
+  wantPlay = false; stopPlayback(); wantPlay = !!autoplay;
+  window.__lastFocus = document.activeElement; histSuppress = false;
   current = m; curSrcIdx = 0; srcOpen = false;
   if (resumeEp == null && m.ep != null) resumeEp = m.ep;
   window.__resumePos = (m.pos > 5) ? m.pos : 0;
@@ -1710,12 +1735,13 @@ function openDetail(m, autoplay, resumeEp){
     if (h && h.ep != null) resumeEp = h.ep;
     if (h && h.pos > 5 && (resumeEp == null || h.ep === resumeEp)) window.__resumePos = h.pos; else window.__resumePos = 0;
   }
-  curEpIdx = clampEp(resumeEp, m.variants[0] ? m.variants[0].eps.length : 0);
+  window.__wantEpIdx = Math.max(0, +resumeEp || 0); curEpIdx = clampEp(resumeEp, m.variants[0] ? m.variants[0].eps.length : 0);
   renderDetail();
   ensureDpDetail(m, autoplay, curEpIdx);
   setDetailOpen(true);
   if (autoplay){ $('#player').classList.add('on'); syncDetailChrome(); } /* player visible immediately */
   $('#detail').scrollTop = 0;
+  if (TV) setTimeout(()=>{ const b=document.querySelector('#detailIn [data-ep].on')||document.querySelector('#pBack'); if(b) b.focus(); },50);
   const v0 = m.variants[0];
   if (autoplay && !(v0 && v0.dpId && !v0.eps.length)) playCurrent(curEpIdx);
 }
@@ -1755,6 +1781,7 @@ function renderDetail(){
   const m = current, v = m.variants[curSrcIdx];
   const _st = $('#detail').scrollTop;
   const _synOpen = !!(document.getElementById('syn') && document.getElementById('syn').classList.contains('open'));
+  const _ae=document.activeElement, _fk=_ae&&_ae.dataset?(_ae.dataset.ep!=null?'ep:'+_ae.dataset.ep:_ae.dataset.src!=null?'src:'+_ae.dataset.src:null):null;
   $('#detailIn').innerHTML = `
     <button class="x" id="dClose">✕</button>
     <div style="font-size:26px;font-weight:900;padding-right:48px">${esc(m.name)}</div>
@@ -1763,20 +1790,21 @@ function renderDetail(){
       ${v.actor ? `<div class="rm">主演：${esc(v.actor)}</div>` : ''}
       ${v.director ? `<div class="rm">导演：${esc(v.director)}</div>` : ''}
       <div class="syn" id="syn">${esc(v.content || '暂无简介')}</div>
-      <span class="more" id="synMore">展开</span>
+      ${(v.content||'').length>60?'<span class="more" id="synMore">展开</span>':''}
     </div></div>
     <button class="srcbar" id="srcToggle">源 <b>${esc(srcLabel(v))}</b><span>${v.eps.length ? v.eps.length + '集' : '点开加载'} · 共 ${m.variants.length} 个源</span><span class="chev">${srcOpen ? '收起 ⌃' : '换源 ⌄'}</span></button>
     ${(TV || srcOpen) ? `<div class="srcs">${m.variants.map((x, i) =>
       `<button class="${i === curSrcIdx ? 'on' : ''}" data-src="${i}">${esc(srcLabel(x))}（${x.eps.length ? x.eps.length + '集' : '点开加载'}）</button>`).join('')}</div>` : ''}
     <h3 style="margin:8px 0">剧集列表</h3>
     <div class="eps">${v.eps.length ? v.eps.map((e, i) => `<button class="${i === curEpIdx && $('#player').classList.contains('on') ? 'on' : ''}" data-ep="${i}">${esc(e.name)}</button>`).join('')
-      : '<div class="empty" style="grid-column:1/-1">正在从线路11拿剧集…</div>'}</div>`;
+      : `<div class="empty" style="grid-column:1/-1">${v.dpId?'正在从线路11拿剧集…':'这一源没拿到剧集，点换源试试'}</div>`}</div>`;
   $('#dClose').onclick = () => { if (typeof exitDetail === 'function') exitDetail(); else { stopPlayback(); setDetailOpen(false); } }; /* v5.2: X exits detail in one tap, not just player */
-  $('#synMore').onclick = () => { const s = $('#syn'); s.classList.toggle('open'); $('#synMore').textContent = s.classList.contains('open') ? '收起' : '展开'; };
+  const _sm=$('#synMore'); if(_sm) _sm.onclick = () => { const s = $('#syn'); s.classList.toggle('open'); $('#synMore').textContent = s.classList.contains('open') ? '收起' : '展开'; };
   const st = $('#srcToggle'); if (st) st.onclick = () => { srcOpen = !srcOpen; renderDetail(); };
   $('#detailIn').querySelectorAll('[data-src]').forEach(b => b.onclick = () => {
+    if (video.currentTime>5) window.__resumePos = video.currentTime;
     curSrcIdx = +b.dataset.src; srcOpen = false;
-    curEpIdx = Math.min(curEpIdx, Math.max(0, current.variants[curSrcIdx].eps.length - 1));
+    curEpIdx = clampEp(window.__wantEpIdx!=null?window.__wantEpIdx:curEpIdx, current.variants[curSrcIdx].eps.length);
     renderDetail();
     if (current.variants[curSrcIdx].dpId && !current.variants[curSrcIdx].eps.length)
       ensureDpDetail(current, $('#player').classList.contains('on'), curEpIdx);
@@ -1784,9 +1812,11 @@ function renderDetail(){
   });
   $('#detailIn').querySelectorAll('[data-ep]').forEach(b => b.onclick = () => playCurrent(+b.dataset.ep));
   if (_synOpen){ const sy = document.getElementById('syn'); if (sy){ sy.classList.add('open'); const sm = document.getElementById('synMore'); if (sm) sm.textContent = '收起'; } }
-  $('#detail').scrollTop = _st; /* v5.4: re-render must not bounce synopsis into view */
+  $('#detail').scrollTop = _st;
+  const df=$('#dFav'); if(df) df.textContent = isFav(m)?'已收藏 · 点击取消':'加入片单';
+  if(TV && _fk){ const [k,val]=_fk.split(':'); const nb=document.querySelector(`#detailIn [data-${k}="${val}"]`); if(nb) nb.focus(); }
 }
-$('#dFav').onclick = () => current && addToList(current, 'fav');
+$('#dFav').onclick = () => { if(current){ addToList(current,'fav'); renderDetail(); } };
 
 /* ---------- player ---------- */
 const video = $('#video');
@@ -1802,6 +1832,8 @@ function playCurrent(epIdx){
   if (!current || !$('#detail').classList.contains('on')) return;
   wantPlay = true;
   const v = current.variants[curSrcIdx];
+  if (epIdx != null && epIdx !== window.__wantEpIdx) window.__resumePos = 0;
+  window.__wantEpIdx = Math.max(0, +epIdx || 0);
   curEpIdx = clampEp(epIdx, v.eps.length);
   triedSrc = new Set([curSrcIdx]);
   if (v.dpId && !v.eps.length){ ensureDpDetail(current, true, curEpIdx); return; }
@@ -1811,11 +1843,11 @@ let playSeq = 0;
 async function startPlay(){
   const seq = ++playSeq;
   const v = current.variants[curSrcIdx], ep = v.eps[curEpIdx];
-  if (!ep) return toast('这一集没有播放地址');
+  if (!ep){ if(current.variants.length>1) return failSwitch('这一源没这一集'); return toast('这一集没有播放地址'); }
   if (ep.token && !ep.url){
     $('#player').classList.add('on'); syncDetailChrome();
     setLoading(true, '正在从线路11换播放地址');
-    try { await dpResolveEp(ep); }
+    try { await Promise.race([dpResolveEp(ep), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),12000))]); }
     catch(e){ if (seq === playSeq && wantPlay) failSwitch('线路11换链失败'); return; }
     if (seq !== playSeq || !current || !wantPlay || !$('#detail').classList.contains('on')) return; /* v5.2 */
   }
@@ -1854,15 +1886,18 @@ async function startPlay(){
     hls = new Hls(loaderClass ? {maxBufferLength: 30, loader: loaderClass} : {maxBufferLength: 30});
     if (p2pEngine) { try { p2pml.hlsjs.initHlsJsPlayer(hls); } catch(e){} }
     hls.loadSource(ep.url); hls.attachMedia(video);
-    const myHls = hls; hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal && hls === myHls && seq === playSeq) failSwitch('线路出错'); });
+    const myHls = hls; hls.on(Hls.Events.ERROR, (e, d) => { if (hls !== myHls || seq !== playSeq) return;
+      if (d.fatal) failSwitch('线路出错');
+      else if (window.Hls && d.type === Hls.ErrorTypes.NETWORK_ERROR) myHls.startLoad();
+      else if (window.Hls && d.type === Hls.ErrorTypes.MEDIA_ERROR) myHls.recoverMediaError(); });
   } else {
     video.src = ep.url;
   }
   video.playbackRate = store.get('speed', 1);
-  video.play().catch(err => { if (err && err.name === 'AbortError') return; clearTimeout(playTimer); setLoading(false); $('#bigPlay').classList.add('on'); });
+  video.play().catch(err => { if (seq !== playSeq || (err && err.name === 'AbortError')) return; clearTimeout(playTimer); setLoading(false); $('#bigPlay').classList.add('on'); });
   const fsm = SET.fsMode();
-  if (fsm === 'auto') enterFullscreen();
-  else if (fsm === 'ask'){
+  if (fsm === 'auto' && !window.__fsDone){ window.__fsDone=true; enterFullscreen(); }
+  else if (fsm === 'ask' && !window.__fsDone){ window.__fsDone=true;
     $('#fsAsk').classList.add('on');
     clearTimeout(fsAskT); fsAskT = setTimeout(() => $('#fsAsk').classList.remove('on'), 6000);
   } else $('#fsAsk').classList.remove('on');
@@ -1871,27 +1906,36 @@ let lastFailAt = 0;
 function failSwitch(why, manual){
   if (!wantPlay || !$('#detail').classList.contains('on') || !$('#player').classList.contains('on')) return; /* v5.2 */
   const now = Date.now();
-  if (!manual && now - lastFailAt < 800) return; /* debounce: one failure, one switch */
-  lastFailAt = now;
+  if (!manual && window.__failSeq === playSeq && now - lastFailAt < 800) return;
+  window.__failSeq = playSeq; lastFailAt = now;
+  if (video.currentTime > 5) window.__resumePos = video.currentTime;
   clearTimeout(playTimer);
   const next = pickNextSrc(current.variants, triedSrc, curSrcIdx, !!manual);
   if (next < 0){
-    setLoading(false);
+    setLoading(false); wantPlay=false;
+    try{ video.pause(); }catch(e){}
+    $('#bigPlay').classList.add('on');
     toast(current.variants.length + ' 个源都播不了，点换源可再试一轮');
     return;
   }
   const retrySame = next === curSrcIdx;
   triedSrc.add(next); curSrcIdx = next;
-  curEpIdx = clampEp(curEpIdx, current.variants[next].eps.length);
+  curEpIdx = clampEp(window.__wantEpIdx!=null?window.__wantEpIdx:curEpIdx, current.variants[next].eps.length);
   toast(retrySame ? '再试一次' + srcLabel(current.variants[next]) : why + '，' + (manual ? '换到' : '自动换到') + srcLabel(current.variants[next]));
   if (current.variants[next].dpId && !current.variants[next].eps.length) ensureDpDetail(current, true, curEpIdx);
   else startPlay();
 }
-video.addEventListener('playing', () => { playStarted = true; clearTimeout(playTimer); setLoading(false); $('#bigPlay').classList.remove('on'); saveHistory(); });
+let stallT=null, stallPos=0;
+function armStall(){ clearTimeout(stallT); stallPos=video.currentTime||0;
+  stallT=setTimeout(()=>{ if(wantPlay && !video.paused && $('#detail').classList.contains('on') && (video.currentTime||0)-stallPos<0.5) failSwitch('播放卡死'); },12000); }
+video.addEventListener('playing', () => { if(!wantPlay) return; playStarted = true; clearTimeout(playTimer); setLoading(false); $('#bigPlay').classList.remove('on'); if(!video.seeking) saveHistory(); armStall(); });
 video.addEventListener('canplay', () => { /* v5.4: canplay alone can still black-screen; watchdog stays until playing */ });
-video.addEventListener('waiting', () => { setLoading(true, '缓冲中…'); });
-video.addEventListener('error', () => { if (video.currentSrc) failSwitch('播放出错'); });
+video.addEventListener('waiting', () => { if(!wantPlay) return; setLoading(true, '缓冲中…'); armStall(); });
+video.addEventListener('stalled', () => { if(wantPlay) armStall(); });
+video.addEventListener('error', () => { if (wantPlay && video.currentSrc) failSwitch('播放出错'); });
 video.addEventListener('loadedmetadata', () => { video.playsInline = true;
+  if (window.__resumePos > 5 && (!isFinite(video.duration) || !video.duration)){
+    const rp=window.__resumePos; video.addEventListener('durationchange',()=>{ if(rp<video.duration-10){video.currentTime=rp; toast('已续播到上次位置');} },{once:true}); window.__resumePos=0; return; }
   if (window.__resumePos > 5 && video.duration && window.__resumePos < video.duration - 10){
     video.currentTime = window.__resumePos; toast('已续播到上次位置'); window.__resumePos = 0; introDone = true; return;
   } window.__resumePos = 0;
@@ -1920,6 +1964,7 @@ video.addEventListener('timeupdate', () => {
   }
 });
 video.addEventListener('ended', () => {
+  if (!wantPlay) return;
   if (store.get('autoNext', true) && curEpIdx + 1 < current.variants[curSrcIdx].eps.length) playCurrent(curEpIdx + 1);
 });
 /* 本机弹幕: stored per title+episode with timestamp, replayed scrolling. No external source. */
@@ -1950,6 +1995,7 @@ $('#dmInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isC
 $('#bigPlay').onclick = () => video.play().catch(() => toast('点播放键再试'));
 $('#pBack').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closePlayer(); });
 function stopPlayback(){
+  wantPlay = false; window.__fsDone=false; if(typeof stallT!=='undefined') clearTimeout(stallT);
   playSeq++; /* v5.2: invalidate pending startPlay/dpResolve so back can't be undone by async */
   clearTimeout(playTimer);
   if (current && playStarted) { try { saveHistory(); } catch(e){} }
@@ -1986,7 +2032,8 @@ openDetail=function(m,autoplay,resumeEp){
   } else if(!pushedDetail){ history.pushState({aitv:'detail'},''); pushedDetail=true; }
 };
 window.__pushCat=function(){ if(!pushedCat){history.pushState({aitv:'catlist'},'');pushedCat=true;} };
-function closeDetail(){ pushedDetail=false; wantPlay=false; stopPlayback(); setDetailOpen(false); }
+function closeDetail(){ pushedDetail=false; wantPlay=false; stopPlayback(); setDetailOpen(false);
+  histSuppress=false; if(TV && window.__lastFocus && document.contains(window.__lastFocus)) window.__lastFocus.focus(); }
 function exitDetail(){
   if(!$('#detail').classList.contains('on')) return;
   const was = pushedDetail; closeDetail(); lastBackAt = Date.now(); lastBackLayer='detail';
@@ -1996,11 +2043,23 @@ function exitCatList(){ pushedCat=false; catBrowse=null; if(curView==='cat')rend
 let lastBackAt=0, pendingPops=0, lastBackLayer='', lastGestureBackAt=0, lastPopAt=0;
 function navBack(){ pendingPops++; const mine = pendingPops; history.back();
   setTimeout(() => { if (pendingPops >= mine) pendingPops = Math.max(0, pendingPops - 1); }, 900); /* v5.4: no popstate -> don't swallow next real back */ }
-function openSheet(html){ $('#sheetIn').innerHTML = html; $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; syncDetailChrome();
+let sheetStack=[];
+function openSheet(html){ const sh=$('#sheet');
+  if(sh.classList.contains('on') && $('#sheetIn').innerHTML) sheetStack.push({html:$('#sheetIn').innerHTML, scroll:sh.scrollTop});
+  $('#sheetIn').innerHTML = html; sh.classList.add('on'); sh.scrollTop = 0; syncDetailChrome();
   if(!pushedSheet){ history.pushState({aitv:'sheet'},''); pushedSheet = true; } }
-function closeSheet(){ pushedSheet = false; $('#sheet').classList.remove('on'); syncDetailChrome(); }
+function closeSheet(){ pushedSheet = false; sheetStack=[]; $('#sheet').classList.remove('on'); syncDetailChrome(); }
 function sheetBack(){
   if(!$('#sheet').classList.contains('on')) return;
+  if(sheetStack.length){ const prev=sheetStack.pop(); $('#sheetIn').innerHTML=prev.html; $('#sheet').scrollTop=prev.scroll||0;
+    /* rebind common sheet buttons after restore */
+    bindSheetBack();
+    const rb={svcSettings:openSettings,svcDownload:openDownload};
+    document.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>openLib(b.dataset.lib));
+    if($('#svcSettings'))$('#svcSettings').onclick=openSettings;
+    if($('#svcAdmin'))$('#svcAdmin').onclick=openAdmin;
+    if($('#mineLogin'))$('#mineLogin').onclick=openAuth;
+    return; }
   const was = pushedSheet; closeSheet(); lastBackAt = Date.now(); lastBackLayer='sheet';
   if(was) navBack();
 }
@@ -2021,7 +2080,11 @@ addEventListener('popstate',()=>{
   if(pendingPops > 0){ pendingPops--; return; } /* our own back, UI already updated */
   if(Date.now() - lastGestureBackAt < 700 && lastBackLayer && lastBackLayer !== 'player'){
     /* same swipe already closed sheet/detail/cat in goBack: absorb, don't cascade home */
-    lastGestureBackAt = 0; history.pushState({aitv:curView},''); return;
+    lastGestureBackAt = 0;
+    const layer = lastBackLayer==='detail'?'detail':lastBackLayer==='sheet'?'sheet':lastBackLayer==='cat'?'catlist':curView;
+    history.pushState({aitv:layer},'');
+    if(layer==='detail')pushedDetail=true; if(layer==='sheet')pushedSheet=true; if(layer==='catlist')pushedCat=true;
+    return;
   }
   /* Same edge-swipe also fired native back: absorb it and restore the entry
      for the layer still on screen, instead of cascading to the next layer. */
@@ -2055,7 +2118,7 @@ document.addEventListener('touchend',e=>{ if(swX===null)return;
   if(Date.now()-swT>900||Math.abs(dy)>70)return;
   const inSheet = $('#sheet').classList.contains('on');
   const inDetail = $('#detail').classList.contains('on');
-  const edgeRight = x0<24 && dx>70 && Math.abs(dy)<70; /* v5.4: edge back wins even over player/eps */
+  const edgeRight = x0<24 && dx>70 && Math.abs(dy)<70 && !(swH && $('#player').classList.contains('on')); /* v5.4: edge back wins even over player/eps */
   /* v5.2: sheet/detail are edge-only (anywhere-swipe while scrolling synopsis
      closed detail / popped layers); anywhere-swipe only on plain views */
   const anywhereRight = !h && !inSheet && !inDetail && dx>80 && dx>Math.abs(dy)*1.6;
@@ -2112,6 +2175,7 @@ function getList(kind){ const v = store.get(listKey(kind), []); return Array.isA
 function snapshot(m){ return {name:m.name, year:m.year, pic:m.pic, type:m.type, area:m.area, remarks:m.remarks, adult:isAdultItem(m), variants:m.variants}; }
 function visibleSaved(kind){ return visibleItems(getList(kind)); }
 function visibleCount(kind){ return visibleSaved(kind).length; }
+function isFav(m){ return !!m && getList('fav').some(x=>x.name===m.name && x.year===m.year); }
 function addToList(m, kind){
   if (kind === 'midnight' && !c8Enabled()) return;
   if (kind === 'midnight' && !user()) return toast('午夜片单登录后才能用');
@@ -2125,10 +2189,9 @@ function addToList(m, kind){
 function saveHistory(){
   if (!current) return;
   if (histSuppress){
-    const k = current.name + '|' + current.year + '|' + curEpIdx;
-    /* v5.7: cleared with nothing open -> key is empty; that must not block
-       history for the rest of the session, only the title playing at clear time */
-    if (window.__histSuppressKey && window.__histSuppressKey === k) return;
+    /* v5.8: suppression binds to the playing session (title), not episode;
+       auto-next stays suppressed, exit/reopen clears it in openDetail/closeDetail */
+    if (window.__histSuppressKey && window.__histSuppressKey === current.name + '|' + current.year) return;
     histSuppress = false; window.__histSuppressKey = '';
   }
   const h = getList('history').filter(x => !(x.name === current.name && x.year === current.year));
@@ -2147,9 +2210,9 @@ function openSaved(item){
 function armClear(el, label, fn){
   if (!el) return;
   el.onclick = () => {
-    if (el.dataset.armed){ delete el.dataset.armed; fn(); return; }
+    if (el.dataset.armed){ delete el.dataset.armed; const o=el.dataset.oldHtml; fn(); if(el.isConnected&&o){el.innerHTML=o; el.style.color='';} return; }
     el.dataset.armed = '1';
-    const old = el.innerHTML;
+    const old = el.innerHTML; el.dataset.oldHtml = old;
     el.innerHTML = '再点一次确认' + label;
     el.style.color = '#ff7b72';
     setTimeout(() => { if (el.isConnected && el.dataset.armed){ delete el.dataset.armed; el.innerHTML = old; el.style.color = ''; } }, 3000);
@@ -2157,7 +2220,7 @@ function armClear(el, label, fn){
 }
 function clearHistoryAll(){
   histSuppress = true;
-  window.__histSuppressKey = current ? (current.name + '|' + current.year + '|' + curEpIdx) : '';
+  window.__histSuppressKey = current ? (current.name + '|' + current.year) : '';
   const keep = list => c8Enabled() ? [] : list.filter(isAdultItem);
   try { Object.keys(localStorage).filter(k => k.startsWith('aitv_history_')).forEach(k => {
     let v = []; try { v = JSON.parse(localStorage.getItem(k)) || []; } catch(e){}
@@ -2180,10 +2243,16 @@ function renderLists(){
   $('#listTabs').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { listTab = b.dataset.tab; renderLists(); });
   const list = visibleSaved(listTab);
   $('#listBody').innerHTML = list.length
-    ? `<div class="grid">${list.map((m, i) => cardHTML({...m, key:'saved:' + i, remarks: m.remarks || m.year})).join('')}</div>
-       <div style="padding:0 16px"><button class="btn full" id="clearList" style="background:#161616;color:#ccc;border-color:#333">清空这一栏</button></div>`
+    ? `<div class="grid">${list.map((m, i) => cardHTML({...m, key:'saved:' + i, remarks: listTab==='history'&&m.ep!=null?('第'+(m.ep+1)+'集'+(m.dur&&m.pos?' · 已看'+Math.round(m.pos/m.dur*100)+'%':'')):(m.remarks || m.year)})).join('')}</div>
+       <div style="padding:0 16px"><button class="btn full" id="clearList">${listTab==='history'?'清空本机全部账号观看记录':'清空这一栏'}</button></div>`
     : `<div class="empty">${listTab === 'history' ? '还没看过片，搜一部开始' : '这里是空的，看到喜欢的点「加入片单」'}${c8Enabled() && !user() ? '<br>登录后有午夜片单' : ''}</div>`;
   $('#listBody').querySelectorAll('[data-open]').forEach(el => el.onclick = () => openSaved(list[+el.dataset.open.split(':')[1]]));
+  if(listTab!=='history' && list.length){
+    const bar=document.createElement('div'); bar.style.cssText='padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px';
+    bar.innerHTML=list.map((m,i)=>`<button class="chip" data-unfav="${i}">✕ ${esc(m.name)}</button>`).join('');
+    $('#listBody').appendChild(bar);
+    bar.querySelectorAll('[data-unfav]').forEach(b=>b.onclick=()=>{ addToList(list[+b.dataset.unfav], listTab); renderLists(); });
+  }
   const cl = $('#clearList');
   if (cl) armClear(cl, '清空', () => {
     if (listTab === 'history'){ clearHistoryAll(); renderLists(); return; }
@@ -2290,14 +2359,14 @@ function renderMine(){
       ${owner && !TV ? '<button class="svcrow" id="svcAdmin"><span class="libic">🛠</span>站长后台<span class="chev">›</span></button>' : ''}
       ${u ? '<button class="svcrow red" id="svcLogout"><span class="libic">⎋</span>退出登录<span class="chev">›</span></button>' : ''}
     </div>
-    <div class="empty">AiTv v5.7 · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
+    <div class="empty">AiTv ${APP_VERSION} · ${visibleSources().length} 个源${TV ? '<br>电视版' : ''}</div>`;
   if ($('#mineLogin')) $('#mineLogin').onclick = openAuth;
   document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
   $('#svcSettings').onclick = openSettings;
   $('#svcDownload').onclick = openDownload;
   $('#svcShare').onclick = async () => {
     const data = {title: 'AiTv', text: 'AiTv AI 搜剧', url: siteUrl()};
-    if (navigator.share){ try { await navigator.share(data); } catch(e){} }
+    if (navigator.share){ try { await navigator.share(data); } catch(e){ if(e.name!=='AbortError') copyText(siteUrl(), '链接已复制'); } }
     else copyText(siteUrl(), '链接已复制');
   };
   if ($('#svcAdmin')) $('#svcAdmin').onclick = openAdmin;
@@ -2336,8 +2405,10 @@ function openAuth(){
     if (!store.get('owner', null)) store.set('owner', name);
     for (const kind of ['fav','history']){
       const guest = store.get(kind + '_guest', []), mine = store.get(kind + '_' + name, []);
-      const seen = new Set(mine.map(x => x.name + x.year));
-      store.set(kind + '_' + name, mine.concat(guest.filter(x => !seen.has(x.name + x.year))));
+      const seen = new Set(); const cap = kind==='history'?100:200;
+      const mergedList = mine.concat(guest).filter(x=>{const k=x.name+'|'+x.year; if(seen.has(k))return false; seen.add(k); return true;})
+        .sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,cap);
+      store.set(kind + '_' + name, mergedList);
       store.set(kind + '_guest', []);
     }
     const gs = store.get('sessions_guest', []), ms = store.get('sessions_' + name, []);
@@ -2535,7 +2606,7 @@ function openSettings(){
       <div class="setrow" id="clearHist" style="cursor:pointer"><div class="sl"><b>清空观看记录</b></div><span style="color:var(--muted)">›</span></div>
       <div class="setrow" id="clearSess2" style="cursor:pointer"><div class="sl"><b>清空找片会话</b></div><span style="color:var(--muted)">›</span></div>
     </div>
-    <div class="empty">AiTv v5.7 · 设置都存在这台设备上</div>`);
+    <div class="empty">AiTv ${APP_VERSION} · 设置都存在这台设备上</div>`);
   bindSheetBack();
   bindSeg('setTheme', v => { store.set('theme', v); applyAppearance(); });
   bindSeg('setLayout', v => { store.set('layout', v); applyAppearance(); });
@@ -2565,17 +2636,15 @@ function openSettings(){
   bindSeg('dmSpeed', v => store.set('dmSpeed', v));
   $('#p2p').onchange = e => { store.set('p2p', e.target.checked); toast(e.target.checked ? 'P2P 已开（iPhone 原生播放不生效）' : 'P2P 已关'); };
   $('#srcHealth').onclick = () => runHealth($('#healthOut'));
-  armClear($('#clearHist'), '清空观看记录', () => { clearHistoryAll(); renderMine(); });
-  armClear($('#clearSess2'), '清空找片会话', () => { clearSessionsAll(); renderMine(); }); /* v5.3 */
+  armClear($('#clearHist'), '清空本机全部账号观看记录', () => { clearHistoryAll(); renderMine(); openSettings(); });
+  armClear($('#clearSess2'), '清空找片会话', () => { clearSessionsAll(); renderMine(); openSettings(); }); /* v5.3 */
   if ($('#setSecurity')) $('#setSecurity').onclick = openSecurity;
-  if ($('#recoverOwner')) $('#recoverOwner').onclick = () => {
+  if ($('#recoverOwner')) armClear($('#recoverOwner'), '找回站长权限（任何能操作这台设备的人都能接管）', () => {
     const u = user();
     if (u && isOwnerUser()) return toast('当前账号已是站长');
-    if (!confirm(u ? '把当前登录账号「' + u + '」设为站长？原站长绑定会被替换，用户、历史、收藏不删。' : '清除本机站长绑定？清除后，重新注册/登录的第一个账号将成为站长。用户、历史、收藏不删。')) return;
-    if (!confirm('再确认一次：真的找回站长权限？')) return;
-    if (u){ store.set('owner', u); renderMine(); toast('已设为站长：' + u); }
-    else { store.set('owner', null); renderMine(); toast('站长绑定已清除，重新注册/登录的第一个账号将成为站长'); }
-  };
+    if (u){ store.set('owner', u); renderMine(); openSettings(); toast('已设为站长：' + u); }
+    else { store.set('owner', null); renderMine(); openSettings(); toast('站长绑定已清除，尽快用你的账号登录成为站长'); }
+  });
 }
 async function runHealth(out){
   out.innerHTML = '<div class="setrow"><div class="sl"><span>检查中…</span></div></div>';
@@ -2641,13 +2710,13 @@ function openAdmin(){
     <div class="setcard">
       ${setRow('公告横幅', '显示在首页顶部，可关闭', sw('annOn', !!ann.on))}
       <div class="setrow"><input id="annText" placeholder="公告文字" value="${esc(ann.text || '')}"
-        style="flex:1;background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:11px;font-size:15px">
+        style="flex:1;min-width:0;background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:11px;font-size:15px">
         <button class="btn play" id="annSave">保存</button></div>
       ${setRow('C8', '快捷开关，关时相关分类与记录全隐藏', sw('adminC8', c8Enabled()))}
     </div>
     <div class="setsec">数据备份</div>
     <div class="setcard">
-      <div class="setrow"><div class="sl"><b>导出本机数据</b><span>历史/收藏/片单/设置/找片会话/弹幕，不含账号密码</span></div>
+      <div class="setrow"><div class="sl"><b>导出本机数据</b><span>含本机全部账号历史/收藏/片单/设置/会话/弹幕，不含账号密码与首页缓存</span></div>
         <button class="btn" id="bkExport" style="background:var(--card2);color:var(--text);border-color:var(--border)">导出 JSON</button></div>
       <div class="setrow"><div class="sl"><b>导入恢复</b><span>选之前导出的 JSON 文件</span></div>
         <button class="btn" id="bkImportBtn" style="background:var(--card2);color:var(--text);border-color:var(--border)">导入</button>
@@ -2663,18 +2732,25 @@ function openAdmin(){
   document.querySelectorAll('[data-deluser]').forEach(b => b.onclick = () => {
     const n = b.dataset.deluser;
     if (n === user()) return toast('不能删当前登录的站长账号');
-    if (!confirm('删除用户「' + n + '」？他的历史/收藏一起删')) return;
+    if (!b.dataset.armed){ b.dataset.armed='1'; b.textContent='再点确认删除'; setTimeout(()=>{delete b.dataset.armed; b.textContent='删除';},3000); return; }
     const users2 = store.get('users', {}); delete users2[n]; store.set('users', users2);
     ['fav','history','midnight','sessions'].forEach(k => localStorage.removeItem('aitv_' + k + '_' + n));
     toast('已删除用户 ' + n); openAdmin();
   });
   document.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => {
-    const n = b.dataset.reset, pw = prompt('给「' + n + '」设新密码（至少 4 位）');
-    if (pw === null) return;
-    if (pw.length < 4) return toast('密码至少 4 位');
-    const users2 = store.get('users', {}), rec = users2[n];
-    users2[n] = {h: hash(pw), at: (rec && rec.at) || Date.now()}; store.set('users', users2);
-    toast('已重置 ' + n + ' 的密码');
+    const n = b.dataset.reset;
+    openSheet(sheetHead('重置密码') + `<div class="panel" style="margin:14px 0">
+      <div style="color:var(--muted);font-size:14px">给「${esc(n)}」设新密码，密保保留不变。</div>
+      <input id="rpw" type="password" placeholder="新密码（至少 4 位）" autocomplete="new-password">
+      <button class="btn play full" id="rpwSave">保存新密码</button></div>`);
+    bindSheetBack();
+    $('#rpwSave').onclick = () => {
+      const pw = $('#rpw').value;
+      if (pw.length < 4) return toast('密码至少 4 位');
+      const users2 = store.get('users', {}), rec = users2[n];
+      users2[n] = {...(typeof rec==='object'&&rec?rec:{}), h: hash(pw), at: (rec && rec.at) || Date.now()};
+      store.set('users', users2); toast('已重置 ' + n + ' 的密码'); sheetBack(); openAdmin();
+    };
   });
   SOURCES.forEach(src => {
     const el = document.getElementById('src_' + src.id);
@@ -2708,10 +2784,10 @@ function openAdmin(){
   $('#bkExport').onclick = () => {
     const data = {};
     Object.keys(localStorage).filter(k => k.startsWith('aitv_')).forEach(k => {
-      if (['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
+      if (['aitv_users','aitv_session','aitv_owner','aitv_homeCacheV55','aitv_proxyPref'].includes(k)) return;
       try { data[k] = JSON.parse(localStorage.getItem(k)); } catch(e){}
     });
-    const blob = new Blob([JSON.stringify({app: 'AiTv', version: 'v5.6', exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({app: 'AiTv', version: APP_VERSION, exportedAt: new Date().toISOString(), data}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'aitv-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
@@ -2719,28 +2795,45 @@ function openAdmin(){
   };
   $('#bkImportBtn').onclick = () => $('#bkFile').click();
   $('#bkFile').onchange = e => {
-    const f = e.target.files[0]; if (!f) return;
+    const f = e.target.files[0]; e.target.value=''; if (!f) return;
     f.text().then(t => {
       let j; try { j = JSON.parse(t); } catch(err){ return toast('文件不对，不是备份 JSON'); }
-      const data = (j && j.data) || j;
-      if (!data || typeof data !== 'object') return toast('文件不对，不是备份 JSON');
-      if (!confirm('导入会覆盖本机现有的历史/收藏/设置，继续？')) return;
-      let n = 0;
-      Object.entries(data).forEach(([k, v]) => {
-        if (!k.startsWith('aitv_') || ['aitv_users','aitv_session','aitv_owner'].includes(k)) return;
-        localStorage.setItem(k, JSON.stringify(v)); n++;
-      });
+      if (!j || j.app !== 'AiTv' || !j.data || typeof j.data !== 'object') return toast('文件不对，不是 AiTv 备份');
+      const data = j.data, clean = {};
+      const isListKey = k => /^aitv_(history|fav|midnight|sessions)_/.test(k);
+      for (const [k, v] of Object.entries(data)){
+        if (!k.startsWith('aitv_') || ['aitv_users','aitv_session','aitv_owner','aitv_homeCacheV55'].includes(k)) continue;
+        if (isListKey(k)){
+          if (!Array.isArray(v)) return toast('备份损坏：' + k + ' 不是列表，已整包拒绝');
+          clean[k] = v.filter(x => x && typeof x === 'object' && (k.includes('sessions') ? typeof x.q === 'string' : (x.name && Array.isArray(x.variants))));
+        } else if (k === 'aitv_disabledSrcs'){
+          if (!Array.isArray(v)) return toast('备份损坏：源停用列表不对，已整包拒绝');
+          clean[k] = v.filter(x => typeof x === 'string');
+        } else if (k === 'aitv_theme'){ if (!['auto','light','dark'].includes(v)) continue; clean[k]=v; }
+        else if (k === 'aitv_layout'){ if (!['classic','liquid'].includes(v)) continue; clean[k]=v; }
+        else if (k === 'aitv_announce'){ if (!v || typeof v !== 'object') continue; clean[k]={on:!!v.on, text:String(v.text||'')}; }
+        else if (k === 'aitv_danmaku'){ if (!v || typeof v !== 'object' || Array.isArray(v)) continue; clean[k]=v; }
+        else if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'string') clean[k]=v;
+      }
+      const btn = $('#bkImportBtn');
+      if (!btn.dataset.armed){ btn.dataset.armed='1'; btn.textContent='再点导入确认覆盖';
+        window.__pendingImport = clean;
+        setTimeout(()=>{ delete btn.dataset.armed; btn.textContent='导入'; window.__pendingImport=null; }, 8000);
+        return toast('备份校验通过，再点一次「导入」确认覆盖'); }
+      delete btn.dataset.armed; btn.textContent='导入';
+      const use = window.__pendingImport || clean; window.__pendingImport=null;
+      let n=0; Object.entries(use).forEach(([k,v])=>{ localStorage.setItem(k, JSON.stringify(v)); n++; });
       applyAppearance(); updateAnnounce(); classMapP = null;
-      toast('已导入 ' + n + ' 项数据'); renderMine(); openAdmin();
+      viewDirty.list=true; viewDirty.cat=true; viewDirty.mine=true; homeWeek=null;
+      toast('已导入 ' + n + ' 项数据'); renderMine(); openAdmin(); loadHome();
     }).catch(() => toast('读取文件失败'));
   };
   armClear($('#dangerHist'), '清空本机观看记录', () => { clearHistoryAll(); renderMine(); openAdmin(); });
-  $('#dangerWipe').onclick = () => {
-    if (!confirm('清空全部本机数据？账号/历史/收藏/设置全删')) return;
-    if (!confirm('再确认一次：真的全删？不可恢复')) return;
+  armClear($('#dangerWipe'), '清空全部本机数据（不可恢复）', () => {
     Object.keys(localStorage).filter(k => k.startsWith('aitv_')).forEach(k => localStorage.removeItem(k));
-    toast('已清空全部本机数据'); sheetBack(); applyAppearance(); updateAnnounce(); renderMine();
-  };
+    viewDirty.list=true; viewDirty.cat=true; viewDirty.mine=true; homeWeek=null;
+    toast('已清空全部本机数据'); sheetBack(); applyAppearance(); updateAnnounce(); renderMine(); loadHome();
+  });
 }
 /* midnight add from detail: long-press fav button */
 $('#dFav').addEventListener('contextmenu', e => {
@@ -2757,8 +2850,9 @@ loadHome();
   idle(() => { try {
     if (!rankCache.movie){
       const cat = CATS.find(c => c.key === 'movie');
-      fetchCategory(cat, null, 1, 10, 8).then(({mergedList}) => {
-        if (!rankCache.movie) rankCache.movie = mergedList.sort(byRank).slice(0, 50);
+      fetchCategory(cat, null, 1, 10, 4).then(({mergedList, ok}) => {
+        const list = mergedList.sort(byRank).slice(0, 50);
+        if (!rankCache.movie && list.length && ok) rankCache.movie = {at:Date.now(), list, ok};
       }).catch(() => {});
     }
   } catch(e){} });
