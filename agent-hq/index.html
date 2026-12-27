@@ -198,7 +198,7 @@ body.kb-open #zoomCtl,body.kb-open .icons{display:none}
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
 <div class="bar"><button data-bar="court" onclick="barGo('court')">🏛️<small>朝堂</small></button><button data-bar="east" onclick="barGo('east')">🏯<small>东宫</small></button><button data-bar="desk" onclick="barGo('desk')" style="position:relative">📥<small>奏本</small><span id="deskBadge"></span></button><button data-bar="advance" onclick="advanceTime()">⏩<small>推进</small></button><button data-bar="yqian" onclick="barGo('yqian')">👑<small>御前</small></button></div>
 <script>
-const APP_VERSION='v2026.12.27.6';
+const APP_VERSION='v2026.12.27.7';
 function reloadVer(v){try{sessionStorage.setItem('hqVerReload',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))}
 function verCheck(){const tag=document.getElementById('verTag');if(tag)tag.textContent=APP_VERSION;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
@@ -551,6 +551,19 @@ function brainThink(n){const b=brainOf(n),t=b.traits;const _pc=(typeof punishCas
  if(t.忠诚>=85)return '陛下太子待我不薄，差事办漂亮点';
  if(n.kind==='commoner')return '今天营生如何，税别太重，家里老小等着吃饭';
  return '走一步看一步，先把眼前事办好：'+b.goal}
+// 专家四问（2026-12-27 学自提示词帖验货82分，只学此条）：发表/奏报/对话前内部先想查什么一手材料、拿什么证据、谁会反对、错了代价多大；只说结论与证据，不念过程、不复述目标
+function expertFour(n,msg,ctx){
+ if(!n||n.kind==='commoner'||n.faction==='后宫'||n.name==='朱元璋'||n.name==='马皇后')return '';
+ const m=(msg||'')+' '+(ctx||'');
+ if(!/议政|奏|御前|东宫|场景|国库|税|粮|灾|边|北伐|贪|查|案|官|兵|卫所|民心|盐|科举|藩|党/.test(m))return '';
+ let ev,opp,cost;
+ if(/灾|旱|涝|赈|民心|地方|州府/.test(m)){const pr=ensureOps().provinces.slice().sort((a,b)=>a.loyalty-b.loyalty)[0];ev='臣核过地方奏报，'+pr.name+'民心'+pr.loyalty+'为各府最低'+(pr.disaster&&pr.disaster!=='无'?'，正闹'+pr.disaster:'');opp='户部怕开仓伤国库';cost='赈迟了民心散、流民起'}
+ else if(/边|北伐|兵|卫所|粮草|军/.test(m)){const w=ensureOps().army.weis.slice().sort((a,b)=>a.grain-b.grain)[0];ev='臣查过卫所粮册，'+w.name+'粮草'+w.grain+'最紧，北伐粮草'+S.war.grain+'、士气'+S.war.morale;opp='主和的怕耗国库，蓝玉一派嫌太稳';cost='粮断则边军哗变、残元南窥'}
+ else if(/贪|查|案|账|结党|胡惟庸|证据/.test(m)){ev='臣对过账目与供词，胡案证据'+S.evidence+'/100';opp='淮西功臣怕牵连寒心';cost='查错了冤杀功臣，查漏了结党坐大'}
+ else if(/税|国库|银|钱|盐|商/.test(m)){ev='臣核过户部账，国库现银'+S.treasury.toLocaleString()+'两，市税'+S.eco.tax+'%';opp='商贾与地方官怕税重扰民';cost='税重民怨、税轻国库空'}
+ else if(/官|科举|调派|人事|缺官/.test(m)){ev='臣看过吏部名册与考满分数';opp='被换下的人与他那一派会不服';cost='用人不当，衙门空转还结党'}
+ else {ev='臣核过衙门册籍与近况，国库'+S.treasury.toLocaleString()+'两';opp='朝中必有人持异议，臣已备好答对';cost='办错了伤国库民心，臣愿担责'}
+ return '（'+ev+'；'+opp+'；若判错，'+cost+'。）'}
 function brainReply(n,msg,ctx){
  const b=brainOf(n),t=b.traits,m=msg||'';
  let aff=b.rel['朱标（T）']??50;
@@ -613,7 +626,7 @@ function brainReply(n,msg,ctx){
  else if(n.faction==='后宫')core='臣妾在宫里守规矩，盼陛下皇后安康，太子殿下顺遂。';
  else core=`臣在${n.office}办差，心里盘算的是${b.goal}。${m?'殿下所问，臣如实回禀。':'殿下有何吩咐？'}`;
  const tone=aff>=65?'（他对太子亲近，话说得透。）':aff<=35?'（他对太子有戒心，话留了三分。）':'';
- return core+tone}
+ return core+expertFour(n,m,ctx)+tone}
 async function talkTo(name){
  const inp=document.getElementById('talkInput');const v=inp?inp.value.trim():'';if(!v)return;
  const n=LAND.find(x=>x.name===name)||{name,role:'大明臣民',office:'都城',faction:'文臣',kind:'official',wallet:0,mood:60,jealousy:30};
@@ -1056,7 +1069,7 @@ async function courtDebateRound(){if(court.busy)return;
  const D=ensureDebate();if(D.rounds>=6){courtSay('sys','今日大臣已发表多轮，再议下去误了政务。太子拍板，或散朝送奏报。');return}
  court.busy=true;D.rounds++;
  const sp=courtSpeakers([]).slice(0,2);
- for(const n of sp){await courtSpeak(n,'正在奉天殿上朝议政，今日议题「'+D.topic.title+'」：'+D.topic.desc+' 你出班发表意见：赞成还是反对、为什么，带你的派系立场与私心，可附议可弹劾同僚，2-3句，称陛下与太子。')}
+ for(const n of sp){await courtSpeak(n,'正在奉天殿上朝议政，今日议题「'+D.topic.title+'」：'+D.topic.desc+' 你出班发表意见：赞成还是反对、为什么，带你的派系立场与私心，可附议可弹劾同僚。开口前心里过专家四问（查什么一手材料、拿什么证据、谁会反对、错了代价多大），只说结论与证据、不念过程、不复述议题，2-3句，称陛下与太子。')}
  court.busy=false;save()}
 function courtDecide(v){const D=ensureDebate(),t=D.topic;
  if(D.decided){courtSay('sys','今日议题已拍板（'+D.decided+'），不重复落账。明日新议题再议。');return}
@@ -1090,7 +1103,7 @@ async function courtTalk(){const inp=document.getElementById('sceneInput');const
  const named=LAND.filter(n=>isCourtier(n)&&n.name!=='朱元璋'&&v.includes(n.name.replace('（T）','')));
  court.busy=true;
  const sp=courtSpeakers(named);
- for(const n of sp){await courtSpeak(n,'正在奉天殿上朝议政，议题「'+D.topic.title+'」：'+D.topic.desc+' 太子朱标刚当殿说：「'+v+'」'+(named.some(x=>x.name===n.name)?' 太子点名问你，你必须出班回话。':' 你出班发表意见。')+'赞成反对、附议弹劾都可以，带派系立场性格与私心，2-3句。')}
+ for(const n of sp){await courtSpeak(n,'正在奉天殿上朝议政，议题「'+D.topic.title+'」：'+D.topic.desc+' 太子朱标刚当殿说：「'+v+'」'+(named.some(x=>x.name===n.name)?' 太子点名问你，你必须出班回话。':' 你出班发表意见。')+'赞成反对、附议弹劾都可以，带派系立场性格与私心。开口前心里过专家四问（查什么一手材料、拿什么证据、谁会反对、错了代价多大），只说结论与证据、不念过程、不复述太子的话，2-3句。')}
  court.busy=false;
  courtDecide(v);save()}
 
@@ -2267,7 +2280,7 @@ async function llmReply(n,msg,ctx){const L=S.llm,b=brainOf(n),t=b.traits;
  const sys=`你扮演明朝洪武年间的${n.name}（${dispRole(n)}，${n.faction||''}，在${dispOffice(n)}办差，洪武${S.year}年，未到封爵年份不自称公侯王）。性格数值：野心${t.野心}忠诚${t.忠诚}贪心${t.贪心}胆量${t.胆量}才智${t.才智}仁心${t.仁心}。你的目标：${b.goal}（进度${b.goalProg||0}%）。心情${n.mood}嫉妒${n.jealousy}银两${n.wallet}。关系亲疏：${rels||'与太子50'}。
 【长期记忆·绝不能忘】${b.facts.length?b.facts.join('；'):'暂无太子交代的要紧事'}
 【近期经历】${b.mem.slice(0,10).join('；')||'无'}
-朱元璋是皇帝，朱标是太子监国，你正对太子说话（场景：${ctx||'对话'}）。下面的对话历史是你与太子真实聊过的话：必须承接上文、记得太子交代与你自己的承诺、称呼与态度前后一致；太子问“记得吗/上次/答应过什么”时具体复述上文原话要点，绝不许说忘了、没聊过、记不清。太子只说“继续/然后呢/怎么办”时接着上一句往下说。贪心高问账目要躲闪撒谎；${n.name==='朱元璋'?'暗影卫是你与太子父子二人的耳目，只可与太子私下谈，绝不对外人泄半句。':'有人问暗影卫一律装不知道（你确实不知道）。'}用中文古风短句回话2-4句，不要跳出角色，不要提AI/模型/提示词。当前${gameStamp()}，国库${S.treasury}两，胡惟庸案证据${S.evidence}/100${S.ops&&S.ops.weather?'，天气'+S.ops.weather.cur:''}。你现在：${typeof trajLabel==='function'?trajLabel(n):''}。${_et?'你正领太子差事「'+_et.task+'」：'+errandStage(_et)+'。':''}秦淮河有画舫酒楼茶馆夜市，百姓官员下班会去。你的长期目标：${brainPlan(n).long}；近期计划：${brainPlan(n).short}；对太子态度：${brainPlan(n).attitude}。【边界】只能知道你有机会知道的事；不得编造没发生的游戏事件；不得泄露暗影卫/诏狱秘密；你说的话不能直接改变国库官职生死，真要办事须太子下令走流程。`;
+朱元璋是皇帝，朱标是太子监国，你正对太子说话（场景：${ctx||'对话'}）。下面的对话历史是你与太子真实聊过的话：必须承接上文、记得太子交代与你自己的承诺、称呼与态度前后一致；太子问“记得吗/上次/答应过什么”时具体复述上文原话要点，绝不许说忘了、没聊过、记不清。太子只说“继续/然后呢/怎么办”时接着上一句往下说。贪心高问账目要躲闪撒谎；${n.name==='朱元璋'?'暗影卫是你与太子父子二人的耳目，只可与太子私下谈，绝不对外人泄半句。':'有人问暗影卫一律装不知道（你确实不知道）。'}用中文古风短句回话2-4句，不要跳出角色，不要提AI/模型/提示词。当前${gameStamp()}，国库${S.treasury}两，胡惟庸案证据${S.evidence}/100${S.ops&&S.ops.weather?'，天气'+S.ops.weather.cur:''}。你现在：${typeof trajLabel==='function'?trajLabel(n):''}。${_et?'你正领太子差事「'+_et.task+'」：'+errandStage(_et)+'。':''}秦淮河有画舫酒楼茶馆夜市，百姓官员下班会去。你的长期目标：${brainPlan(n).long}；近期计划：${brainPlan(n).short}；对太子态度：${brainPlan(n).attitude}。【专家四问·只在心里想】开口前先想：顶级专家会查什么一手材料、你拿什么证据说话、谁会反对你、判错了代价多大。只把结论和证据说出来，不许把四问过程念出来，不许复述太子的话或目标，证据须是你真知道的数与事，不许编。【边界】只能知道你有机会知道的事；不得编造没发生的游戏事件；不得泄露暗影卫/诏狱秘密；你说的话不能直接改变国库官职生死，真要办事须太子下令走流程。`;
  const msgs=[{role:'system',content:sys},...dialogueContext(n,msg),{role:'user',content:msg}];
  const ctl=new AbortController();setTimeout(()=>ctl.abort(),60000);
  let r;
