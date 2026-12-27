@@ -198,7 +198,7 @@ body.kb-open #zoomCtl,body.kb-open .icons{display:none}
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
 <div class="bar"><button data-bar="court" onclick="barGo('court')">🏛️<small>朝堂</small></button><button data-bar="east" onclick="barGo('east')">🏯<small>东宫</small></button><button data-bar="desk" onclick="barGo('desk')" style="position:relative">📥<small>奏本</small><span id="deskBadge"></span></button><button data-bar="advance" onclick="advanceTime()">⏩<small>推进</small></button><button data-bar="yqian" onclick="barGo('yqian')">👑<small>御前</small></button></div>
 <script>
-const APP_VERSION='v2026.12.27.7';
+const APP_VERSION='v2026.12.27.8';
 function reloadVer(v){try{sessionStorage.setItem('hqVerReload',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))}
 function verCheck(){const tag=document.getElementById('verTag');if(tag)tag.textContent=APP_VERSION;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
@@ -256,7 +256,7 @@ function advanceDays(n){const cap=Math.min(n,3650);let taxGain=0;
   if(monthDom(S.day).dom===MONTH_DAYS[monthDom(S.day).month-1]&&S.eco){const g=Math.round(S.eco.shops*S.eco.tax*2.2);taxGain+=g;S.treasury+=g;
    const _base={'粮价':32,'布价':18,'盐价':26,'茶价':41,'铁价':55};Object.keys(S.eco.prices).forEach(k=>{const b=_base[k]||30;S.eco.prices[k]=Math.max(5,Math.round(S.eco.prices[k]+(b-S.eco.prices[k])*0.18+(Math.random()-0.5)*b*0.12))})}
   if(S.war&&S.war.stage>0&&S.war.stage<7&&S.day%5===0)S.war.grain=Math.max(0,S.war.grain-1);
-  if(typeof opsDaily==='function')opsDaily();if(typeof punishDaily==='function')punishDaily();if(typeof worldDaily==='function')worldDaily();if(typeof cityDaily==='function')cityDaily();histTitleDaily();
+  if(typeof opsDaily==='function')opsDaily();if(typeof punishDaily==='function')punishDaily();if(typeof worldDaily==='function')worldDaily();if(typeof cityDaily==='function')cityDaily();histTitleDaily();if(typeof courtReportBacklogDaily==='function')courtReportBacklogDaily();
  }
  Object.keys(S.done).forEach(k=>{const m=/_(\d+)$/.exec(k);const y=/^(\d+)_/.exec(k.slice(k.search(/\d/)));if(m&&S.year*365+(S.day||0)-((parseInt((k.match(/(\d+)_(\d+)$/)||[])[1])||S.year)*365+(+m[1]))>400)delete S.done[k]});if(taxGain)S.sys.unshift('市井月税入国库+'+taxGain.toLocaleString()+'两（游戏时间推进）');
  if(n>0)save()}
@@ -1026,16 +1026,25 @@ function sendCourtReports(list,dayAbs){const R=courtReports();let n=0;
  (list||[]).forEach(m=>{const key='cr'+(dayAbs!=null?dayAbs:absDay())+'|'+heldKeyOf(m);
   if(R.some(r=>r.key===key))return;
   R.unshift({key,name:m[0],title:m[1]||'',text:m[2],amt:m[3]||0,verdict:m[4]||'',lean:m[5]||null,count:0,firstDay:absDay(),dueDay:absDay(),done:false});n++});
- S.courtReports=R.slice(0,30);return n}
+ S.courtReports=R.filter(r=>!r.done).concat(R.filter(r=>r.done).slice(0,12));return n}
+function courtReportBacklogDaily(){try{const R=courtReports();let pend=R.filter(r=>!r.done).sort((a,b)=>(a.firstDay||0)-(b.firstDay||0));let cleared=0;
+ while(pend.length&&(pend.length>15||absDay()-(pend[0].firstDay||absDay())>=7)){const r=pend.shift();const L=r.lean||zhuLean([r.name,r.title,r.text,r.amt,r.verdict,null]);
+  let ok=L[0]==='准',amt=ok?Math.round((r.amt||0)*(L[3]!=null?L[3]:1)):0;
+  if(amt<0&&S.treasury+amt<0){ok=false;amt=0}
+  r.done=true;r.autoByZhu=true;if(amt)S.treasury+=amt;cleared++;
+  const author=LAND.find(x=>x.name===r.name);if(author){author.mood=Math.max(0,Math.min(100,(author.mood||60)+(ok?4:-4)));if(typeof brainRemember==='function')brainRemember(author,'下朝奏报积压御前，朱元璋亲批'+(ok?'准奏施行':'作罢'))}
+  S.sys.unshift('👑 奏报积压'+(absDay()-(r.firstDay||absDay()))+'日，朱元璋亲批清积压：'+r.name+'奏报'+(ok?'照准施行':'作罢')+(amt?'（国库'+(amt>0?'+':'')+amt.toLocaleString()+'两）':'')+'。')}
+ if(cleared){S.courtReports=R.filter(r=>!r.done).concat(R.filter(r=>r.done).slice(0,12));S.sys=S.sys.slice(0,60)}
+ return cleared}catch(e){return 0}}
 function courtTopic(){const ops=(typeof ensureOps==='function')?ensureOps():null;
  const dis=ops?ops.provinces.filter(x=>x.disaster&&x.disaster!=='无').sort((a,b)=>a.loyalty-b.loyalty)[0]:null;
  const wei=ops?ops.army.weis.slice().sort((a,b)=>a.grain-b.grain)[0]:null;
  const prov=ops?ops.provinces.slice().sort((a,b)=>a.loyalty-b.loyalty)[0]:null;
  const cand=[];
- if(dis)cand.push({kind:'disaster',title:dis.name+dis.disaster+'请赈',desc:dis.name+'遭'+dis.disaster+'，民心'+dis.loyalty+'，地方请开仓赈济、减免赋税。拨银2500两赈灾，拖久民心跌、流民起。',amt:-2500,presenter:'杨思义',opponent:'胡惟庸'});
- if(wei&&wei.grain<45)cand.push({kind:'grain',title:wei.name+'粮草告急',desc:wei.name+'驻'+wei.place+'，粮草只剩'+wei.grain+'，主将'+wei.commander+'请调粮。拨银2000两调粮补给，边关不能饿着。',amt:-2000,presenter:'徐达',opponent:'蓝玉'});
+ if(dis)cand.push({kind:'disaster',title:dis.name+dis.disaster+'请赈',desc:dis.name+'遭'+dis.disaster+'，民心'+dis.loyalty+'，地方请开仓赈济、减免赋税。拨银2500两赈灾，拖久民心跌、流民起。',amt:-2500,target:dis.name,presenter:'杨思义',opponent:'胡惟庸'});
+ if(wei&&wei.grain<45)cand.push({kind:'grain',title:wei.name+'粮草告急',desc:wei.name+'驻'+wei.place+'，粮草只剩'+wei.grain+'，主将'+wei.commander+'请调粮。拨银2000两调粮补给，边关不能饿着。',amt:-2000,target:wei.name,presenter:'徐达',opponent:'蓝玉'});
  if((S.evidence||0)>=40)cand.push({kind:'audit',title:'胡案与贪腐查办',desc:'锦衣卫胡案证据'+S.evidence+'/100，朝野议论纷纷。严查贪腐需拨银1000两办案，证据再进一截；查太急怕打草惊蛇。',amt:-1000,presenter:'陈宁',opponent:'李善长'});
- if(prov&&prov.loyalty<55)cand.push({kind:'tax',title:prov.name+'民心不稳请减税',desc:prov.name+'民心'+prov.loyalty+'为各府最低，请减免一成杂税安民，少收约1500两，民心回升。',amt:-1500,presenter:'刘伯温',opponent:'杨思义'});
+ if(prov&&prov.loyalty<55)cand.push({kind:'tax',title:prov.name+'民心不稳请减税',desc:prov.name+'民心'+prov.loyalty+'为各府最低，请减免一成杂税安民，少收约1500两，民心回升。',amt:-1500,target:prov.name,presenter:'刘伯温',opponent:'杨思义'});
  cand.push({kind:'treasury',title:'国库拨付与休养生息',desc:'国库现银'+S.treasury.toLocaleString()+'两。六部请拨经费2000两理政务，淮西想扩属官，浙东主张休养生息、账目要清。',amt:-2000,presenter:'胡惟庸',opponent:'刘伯温'});
  const t=cand[Math.floor(hash('topic'+absDay())*cand.length)]||cand[cand.length-1];
  const ok=n=>{const x=LAND.find(y=>y.name===n);return x&&isCourtier(x)};
@@ -1073,7 +1082,8 @@ async function courtDebateRound(){if(court.busy)return;
  court.busy=false;save()}
 function courtDecide(v){const D=ensureDebate(),t=D.topic;
  if(D.decided){courtSay('sys','今日议题已拍板（'+D.decided+'），不重复落账。明日新议题再议。');return}
- let kind='';if(/不准|驳回|作罢|不办|否了/.test(v))kind='驳';
+ let kind='';if(/要不要|该不该|是否|能不能|可不可以/.test(v)&&!/准了|就这么办|拍板/.test(v))return;
+ if(/不准|驳回|作罢|不办|否了|不要办|先别办|别拨|不要拨|不拨银|勿拨|暂缓施行|先不施行/.test(v))kind='驳';
  else if(/留中|再议|压一压|先放/.test(v))kind='留中';
  else if(/准了|就这么办|照此|拍板|下旨|拨银|开仓|赈济|严查|查办|减税|调粮|施行/.test(v))kind='准';
  if(!kind)return;
@@ -1081,10 +1091,10 @@ function courtDecide(v){const D=ensureDebate(),t=D.topic;
  if(kind==='准'){let amt=t.amt||0;
   if(amt<0&&S.treasury+amt<0){amt=-S.treasury}
   S.treasury+=amt;
-  if(t.kind==='disaster'){const ops=ensureOps();ops.provinces.forEach(p=>{if(p.disaster&&p.disaster!=='无'){p.loyalty=Math.min(100,p.loyalty+6);p.disasterDays=Math.max(0,(p.disasterDays||20)-12);if(p.disasterDays<=0)p.disaster='无'}});S.prestige=Math.min(100,(S.prestige||60)+2)}
-  if(t.kind==='grain'){S.war.grain=Math.min(100,(S.war.grain||50)+6);ensureOps().army.weis.forEach(w=>{w.grain=Math.min(100,w.grain+5);w.morale=Math.min(100,w.morale+1)})}
+  if(t.kind==='disaster'){const ops=ensureOps();const p=ops.provinces.find(x=>x.name===t.target&&x.disaster&&x.disaster!=='无')||ops.provinces.filter(x=>x.disaster&&x.disaster!=='无').sort((a,b)=>a.loyalty-b.loyalty)[0];if(p){p.loyalty=Math.min(100,p.loyalty+6);p.disasterDays=Math.max(0,(p.disasterDays||20)-12);if(p.disasterDays<=0)p.disaster='无'}S.prestige=Math.min(100,(S.prestige||60)+2)}
+  if(t.kind==='grain'){S.war.grain=Math.min(100,(S.war.grain||50)+6);const w=ensureOps().army.weis.find(x=>x.name===t.target);if(w){w.grain=Math.min(100,w.grain+12);w.morale=Math.min(100,w.morale+2)}}
   if(t.kind==='audit'){S.evidence=Math.min(100,(S.evidence||0)+5)}
-  if(t.kind==='tax'){ensureOps().provinces.forEach(p=>p.loyalty=Math.min(100,p.loyalty+3));S.prestige=Math.min(100,(S.prestige||60)+1)}
+  if(t.kind==='tax'){const p=ensureOps().provinces.find(x=>x.name===t.target);if(p)p.loyalty=Math.min(100,p.loyalty+6);S.prestige=Math.min(100,(S.prestige||60)+1)}
   pres.mood=Math.min(100,pres.mood+6);opp.mood=Math.max(0,opp.mood-3);
   brainRemember(pres,'朝会议政我陈情「'+t.title+'」，太子拍板准了');brainRemember(opp,'朝会议政「'+t.title+'」太子准了，与我意见相左，我记下了');
   courtSay('zhu','<b>朱元璋：</b>太子拍板，朕准了——「'+esc(t.title)+'」照此施行'+(amt?'（国库'+amt.toLocaleString()+'两，现'+S.treasury.toLocaleString()+'两）':'')+'。群臣领旨，办不好唯你们是问。');
@@ -3417,6 +3427,7 @@ function deskAct(id,act){const D=deskSync(),it=D.items.find(x=>x.id===id);if(!it
  if(act==='hold'){it.holdCount=(it.holdCount||0)+1;it.dueDay=absDay()+1;
   if(it.source.type==='memorial'){const m=govOf().memorials.find(x=>x.id===it.source.ref);if(m){m.holdCount=it.holdCount;m.holdDay=absDay();m.dueDay=absDay()+1}}
   if(it.source.type==='held'){const h=heldList().find(x=>x.key===it.source.ref);if(h){h.count=it.holdCount;h.dueDay=absDay()+1}}
+  if(it.source.type==='courtReport'){const r=courtReports().find(x=>x.key===it.source.ref);if(r){r.count=it.holdCount;r.dueDay=absDay()+1}}
   if(it.holdCount>=3){const byLean=/驳|赦免|释放/.test(it.lean)?(it.source.type==='shadow'?'spare':it.source.type==='prison'?'release':'reject'):(it.source.type==='shadow'?'raid':it.source.type==='prison'?'interrogate':'approve');
    deskLog('「'+it.title+'」留中三回，朱元璋亲批清积压，照其倾向「'+it.lean+'」施行。',it.secret);
    it.holdCount=0;save();deskOrder(it,byLean,true);return}
