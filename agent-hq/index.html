@@ -198,7 +198,7 @@ body.kb-open #zoomCtl,body.kb-open .icons{display:none}
 <div class="icons" id="iconsL"></div><div class="icons r" id="iconsR"></div><div id="panel"></div></div>
 <div class="bar"><button data-bar="court" onclick="barGo('court')">🏛️<small>朝堂</small></button><button data-bar="east" onclick="barGo('east')">🏯<small>东宫</small></button><button data-bar="desk" onclick="barGo('desk')" style="position:relative">📥<small>奏本</small><span id="deskBadge"></span></button><button data-bar="advance" onclick="advanceTime()">⏩<small>推进</small></button><button data-bar="yqian" onclick="barGo('yqian')">👑<small>御书房</small></button></div>
 <script>
-const APP_VERSION='v2026.12.27.12';
+const APP_VERSION='v2026.12.27.13';
 function reloadVer(v){try{sessionStorage.setItem('hqVerReload',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))}
 function verCheck(){const tag=document.getElementById('verTag');if(tag)tag.textContent=APP_VERSION;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
@@ -227,7 +227,7 @@ S.day??=0;S.lastReal??=Date.now();S.nightOverride??=null;S.courtDone??=[];S.jiny
 let _saveWarnAt=0;
 function saveBytes(){try{return new Blob([JSON.stringify(S)]).size}catch(e){try{return JSON.stringify(S).length}catch(e2){return 0}}}
 function saveCompress(hard){if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=(Array.isArray(b.dialogue)?b.dialogue:[]).slice(hard?-8:-16);b.mem=(Array.isArray(b.mem)?b.mem:[]).slice(0,hard?10:20);b.facts=(Array.isArray(b.facts)?b.facts:[]).slice(0,hard?8:14)});S.sys=(S.sys||[]).slice(0,hard?25:40);S.brainLog=(S.brainLog||[]).slice(0,hard?10:20);if(S.desk&&Array.isArray(S.desk.items))S.desk.items=S.desk.items.filter(x=>x.status!=='已归档').concat(S.desk.items.filter(x=>x.status==='已归档').slice(0,hard?3:6))}
-const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.shadowLog=(S.shadowLog||[]).slice(0,30);if(S.shadow2&&S.shadow2.cases)Object.values(S.shadow2.cases).forEach(c=>{if(c&&Array.isArray(c.findings))c.findings=c.findings.slice(0,12)});if(S.punish){S.punish.log=(S.punish.log||[]).slice(0,40);S.punish.executions=(S.punish.executions||[]).slice(0,30)}S.sys=(S.sys||[]).slice(0,60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6));if(S.courtHeld)S.courtHeld=S.courtHeld.slice(0,20);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}if(S.desk&&Array.isArray(S.desk.items))S.desk.items=S.desk.items.filter(x=>x.status!=='已归档').concat(S.desk.items.filter(x=>x.status==='已归档').slice(0,12));if(S.punish&&S.punish.cases)Object.values(S.punish.cases).forEach(c=>{if(c&&Array.isArray(c.log))c.log=c.log.slice(0,20)});try{const _dk=Object.keys(S.done);if(_dk.length>400){const _cur=String(S.year)+'_';_dk.forEach(k=>{if(!k.includes(_cur)&&!/^(feast|tour|exam)\d+$/.test(k))delete S.done[k]})}S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);let _txt=JSON.stringify(S);
+const save=()=>{if(S.brains)Object.values(S.brains).forEach(b=>{if(!b||typeof b!=='object')return;b.dialogue=Array.isArray(b.dialogue)?b.dialogue.slice(-32):[];b.mem=Array.isArray(b.mem)?b.mem.slice(0,30):[];b.facts=Array.isArray(b.facts)?b.facts.slice(0,20):[]});S.brainLog=(S.brainLog||[]).slice(0,40);S.shadowLog=(S.shadowLog||[]).slice(0,30);if(S.shadow2&&S.shadow2.cases)Object.values(S.shadow2.cases).forEach(c=>{if(c&&Array.isArray(c.findings))c.findings=c.findings.slice(0,12)});if(S.punish){S.punish.log=(S.punish.log||[]).slice(0,40);S.punish.executions=(S.punish.executions||[]).slice(0,30)}S.sys=(S.sys||[]).slice(0,60);if(S.ops){if(S.ops.factionLog)S.ops.factionLog=S.ops.factionLog.slice(0,40);if(S.ops.salary)S.ops.salary.log=(S.ops.salary.log||[]).slice(0,24);if(S.ops.gov){const G=S.ops.gov;['memLog','tourLog'].forEach(k=>{if(G[k])G[k]=G[k].slice(0,24)});['salt','clan','rite','courier','map'].forEach(k=>{if(G[k]&&G[k].log)G[k].log=G[k].log.slice(0,20)});if(G.memorials)G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6));if(S.courtHeld)S.courtHeld=S.courtHeld.slice(0,20);if(G.courier&&G.courier.urgent)G.courier.urgent=G.courier.urgent.slice(0,8)}}if(S.power){S.power.log=(S.power.log||[]).slice(0,50);S.power.docs=(S.power.docs||[]).slice(0,30)}if(S.desk&&Array.isArray(S.desk.items))S.desk.items=S.desk.items.filter(x=>x.status!=='已归档').concat(S.desk.items.filter(x=>x.status==='已归档').slice(0,12));if(S.punish&&S.punish.cases)Object.values(S.punish.cases).forEach(c=>{if(c&&Array.isArray(c.log))c.log=c.log.slice(0,20)});try{const _nowD=S.year*365+(S.day||0);Object.keys(S.done).forEach(k=>{const m=/(\d+)_(\d+)$/.exec(k);if(m&&_nowD-(+m[1]*365+(+m[2]))>60)delete S.done[k]});/*每日冷却键60日后清,永久键无日期后缀不受影响*/S.landDyn={};LAND.forEach(n=>S.landDyn[n.name]=[Math.round(n.wallet||0),Math.round(n.mood||0),Math.round(n.jealousy||0),n.title||'',n.role||'']);let _txt=JSON.stringify(S);
  if(_txt.length>540000){saveCompress(false);_txt=JSON.stringify(S)}
  if(_txt.length>580000){saveCompress(true);_txt=JSON.stringify(S)}
  try{localStorage.setItem('hqweb',_txt)}catch(e){saveCompress(true);try{localStorage.setItem('hqweb',JSON.stringify(S))}catch(e2){if(Date.now()-_saveWarnAt>60000){_saveWarnAt=Date.now();alert('⚠️ 存档空间不足，本次没存上！去存档面板导出文件备份，旧对话已自动压缩。')}}}
@@ -266,7 +266,7 @@ function advanceDays(n){const cap=Math.min(n,3650);let taxGain=0;
   if(monthDom(S.day).dom===MONTH_DAYS[monthDom(S.day).month-1]&&S.eco){const g=Math.round(S.eco.shops*S.eco.tax*2.2);taxGain+=g;S.treasury+=g;
    const _base={'粮价':32,'布价':18,'盐价':26,'茶价':41,'铁价':55};Object.keys(S.eco.prices).forEach(k=>{const b=_base[k]||30;S.eco.prices[k]=Math.max(5,Math.round(S.eco.prices[k]+(b-S.eco.prices[k])*0.18+(Math.random()-0.5)*b*0.12))})}
   if(S.war&&S.war.stage>0&&S.war.stage<7&&S.day%5===0)S.war.grain=Math.max(0,S.war.grain-1);
-  if(typeof opsDaily==='function')opsDaily();if(typeof punishDaily==='function')punishDaily();if(typeof worldDaily==='function')worldDaily();if(typeof cityDaily==='function')cityDaily();if(typeof haremDaily==='function')haremDaily();histTitleDaily();if(typeof courtReportBacklogDaily==='function')courtReportBacklogDaily();
+  if(typeof opsDaily==='function')opsDaily();if(typeof govTick==='function')govTick();if(typeof punishDaily==='function')punishDaily();if(typeof worldDaily==='function')worldDaily();if(typeof cityDaily==='function')cityDaily();if(typeof haremDaily==='function')haremDaily();histTitleDaily();if(typeof courtReportBacklogDaily==='function')courtReportBacklogDaily();
  }
  Object.keys(S.done).forEach(k=>{const m=/_(\d+)$/.exec(k);const y=/^(\d+)_/.exec(k.slice(k.search(/\d/)));if(m&&S.year*365+(S.day||0)-((parseInt((k.match(/(\d+)_(\d+)$/)||[])[1])||S.year)*365+(+m[1]))>400)delete S.done[k]});if(taxGain)S.sys.unshift('市井月税入国库+'+taxGain.toLocaleString()+'两（游戏时间推进）');
  if(n>0)save()}
@@ -670,14 +670,14 @@ function brainDecide(n){
  const allies=LAND.filter(x=>x.name!==n.name&&x.faction===n.faction&&x.kind!=='commoner'&&!isDead(x)&&!isAway(x));
  const rivals=LAND.filter(x=>x.name!==n.name&&!isDead(x)&&!isAway(x)&&((n.faction==='淮西派'&&x.faction==='浙东派')||(n.faction==='浙东派'&&x.faction==='淮西派')||x.jealousy>60));
  let act='',chat='';
- if(n.name==='毛骧'&&!S.raided&&r<.5){S.evidence=Math.min(100,S.evidence+1);act='暗查胡府，证据+1'}
+ if(n.name==='毛骧'&&!S.raided&&r<.5){const _g=autoEvidence(1);act=_g?'暗查胡府，证据+'+_g:'暗查胡府，盯梢名单又厚一分（自主暗查证据封顶65，须太子推进查案）'}
  else if(n.name==='胡惟庸'&&r<.5){S.strife=Math.min(100,S.strife+2);act='给锦衣卫里的人递话，搅浑案卷';chat='中书省账目，诸位莫要多问。'}
  else if(r<.28&&allies.length){const a=allies[Math.floor(Math.random()*allies.length)];b.rel[a.name]=Math.min(100,relOf(n,a.name)+4);brainOf(a).rel[n.name]=Math.min(100,relOf(a,n.name)+3);brainRemember(a,n.name+'来与我结交示好');act='结交'+a.name+'，拉拢关系';chat=Math.random()<.4?(n.faction==='淮西派'?'淮西老兄弟，往后互相照应。':n.faction==='浙东派'?'浙东同僚，谨言慎行。':'同僚之间，互相照应。'):''}
  else if(r<.45&&rivals.length&&t.野心>55){const a=rivals[Math.floor(Math.random()*rivals.length)];b.rel[a.name]=Math.max(0,relOf(n,a.name)-5);a.jealousy=Math.min(100,a.jealousy+2);brainRemember(a,n.name+'暗中排挤我');act='暗中排挤'+a.name}
  else if(r<.7){b.goalProg=Math.min(100,b.goalProg+Math.round(2+t.才智/25));act='推进自己的目标：'+b.goal+'（'+b.goalProg+'%）';
    if(b.goalProg>=100){b.goalProg=55;S.sys.unshift(n.name+'目标达成一程：'+b.goal);brainRemember(n,'目标达成一程：'+b.goal);chat='这一步，总算走成了。'}}
  else if(n.kind==='commoner'){const earn=Math.round((Math.random()-.4)*60);n.wallet=Math.max(0,n.wallet+earn);act=(earn>=0?'营生赚钱+':'营生亏了')+earn+'两';chat=earn>40?'今天生意不错，盼太子轻点税。':''}
- else if(t.贪心>70&&n.kind!=='commoner'){n.wallet+=120;if(Math.random()<.25)S.evidence=Math.min(100,S.evidence+1);act='私下收了一笔孝敬，银子落袋（有被盯上的风险）';}
+ else if(t.贪心>70&&n.kind!=='commoner'){n.wallet+=120;if(Math.random()<.25)autoEvidence(1);act='私下收了一笔孝敬，银子落袋（有被盯上的风险）';}
  else{n.mood=Math.max(0,Math.min(100,n.mood+Math.round((Math.random()-.45)*8)));act='处理'+n.office+'事务，心情有起伏';chat=t.忠诚>85?'陛下太子圣明，臣等用心办差。':''}
  b.act=act;b.actAt=Date.now();b.decisions=(b.decisions||0)+1;brainRemember(n,'我决定：'+act);
  S.brainLog.unshift(`${n.name}自主决策：${act}`);S.brainLog=S.brainLog.slice(0,40);
@@ -705,7 +705,8 @@ const POWERS={
  '徐达':{post:'魏国公·大将军',rank:90,quota:2,cap:5000,acts:[['military','调边军布防'],['people','调将领防区']]},
  '李善长':{post:'韩国公·淮西领袖',rank:86,quota:1,cap:3000,acts:[['people','保举淮西功臣'],['doc','参议朝政文书']]}
 };
-function ensurePower(){S.power??={};const P=S.power;P.log??=[];P.docs??=[];P.influence??={};P.checks??={};P.used??={};P.suspended??={};P.checkedDay??={};
+function ensurePower(){S.power??={};const P=S.power;P.log??=[];P.docs??=[];P.influence??={};P.checks??={};P.used??={};P.suspended??={};P.checkedDay??={};P.autoStat??={month:'',count:0,skim:0,income:0};P.worksMonth??='';
+ const _pd=powerDay();[P.used,P.checkedDay].forEach(o=>Object.keys(o).forEach(k=>{const m=/@(\d+)$/.exec(k);if(m&&+m[1]<_pd-1)delete o[k]})); // 按日键只留今昨,防存档年年胀
  Object.keys(POWERS).forEach(n=>{P.influence[n]??=POWERS[n].rank-25;P.checks[n]??=0});return P}
 function powerDay(){return S.year*365+(S.day||0)}
 function powerUsed(name){const P=ensurePower();const k=name+'@'+powerDay();return P.used[k]||0}
@@ -721,13 +722,14 @@ function powerAct(name,kind,auto){
  const label=(pw.acts.find(a=>a[0]===kind)||[kind,kind])[1];
  if((P.suspended[name]||0)>=powerDay())return name+'实权被制衡停职中，今日不能行使。';
  if(powerUsed(name)>=pw.quota)return name+'今日实权额度已用完（'+pw.quota+'次/游戏日），明日再办。';
- const t=brainOf(n).traits;let txt='',amt=0;
- const spend=(a)=>{a=Math.min(a,pw.cap);if(S.treasury<a)return 0;S.treasury-=a;return a};
+ const t=brainOf(n).traits;let txt='',amt=0,_skim=0;const _t0=S.treasury;
+ const mk=S.year+'-'+monthDom(S.day).month;if(P.autoStat.month!==mk)P.autoStat={month:mk,count:0,skim:0,income:0};
+ const spend=(a)=>{a=Math.min(a,pw.cap,S.treasury);if(a<=0)return 0;S.treasury-=a;return a}; // 自主行使走部务月例不抽国库,太子催办才真拨银
  if(kind==='money'){
-   if(name==='杨思义'&&Math.random()<.55){amt=700+Math.round(Math.random()*1100);S.treasury+=amt;txt='户部追缴欠税、盘点盐引，国库+'+amt.toLocaleString()+'两'}
-   else if(name==='毛骧'){const v=pickTarget(n,'greedy');amt=Math.min(v.wallet||0,Math.min(1500,Math.max(200,Math.round(v.wallet*.06))));v.wallet-=amt;S.treasury+=amt;v.mood=Math.max(0,v.mood-6);txt='锦衣卫查抄'+v.name+'一笔小贪，赃银'+amt.toLocaleString()+'两入国库'}
-   else{amt=spend(1200+Math.round(Math.random()*pw.cap*.6));if(!amt)return '国库不足，'+name+'调不了钱。';
-     const skim=t.贪心>=65?Math.round(amt*.15):0;n.wallet+=skim;txt=name+'以'+pw.post+'实权调拨国库'+amt.toLocaleString()+'两办'+(name==='胡惟庸'?'中书省政务':name==='汪广洋'?'营造工程':'本部事务')+(skim?'（暗中截留'+skim+'两落私囊）':'，账目留档')}
+   if(name==='杨思义'&&Math.random()<.55){amt=auto?100+Math.round(Math.random()*200):700+Math.round(Math.random()*1100);S.treasury+=amt;txt='户部追缴欠税、盘点盐引，国库+'+amt.toLocaleString()+'两'}
+   else if(name==='毛骧'){const v=pickTarget(n,'greedy');amt=Math.min(v.wallet||0,Math.min(auto?250:1500,Math.max(auto?40:200,Math.round(v.wallet*.06))));v.wallet-=amt;S.treasury+=amt;v.mood=Math.max(0,v.mood-6);txt='锦衣卫查抄'+v.name+'一笔小贪，赃银'+amt.toLocaleString()+'两入国库'}
+   else{amt=auto?300+Math.round(Math.random()*500):spend(1200+Math.round(Math.random()*pw.cap*.6));if(!amt)return '国库不足，'+name+'调不了钱。';
+     const skim=t.贪心>=65?Math.round(amt*.15):0;_skim=skim;n.wallet+=skim;txt=name+'以'+pw.post+'实权'+(auto?'用部务月例':'调拨国库')+amt.toLocaleString()+'两办'+(name==='胡惟庸'?'中书省政务':name==='汪广洋'?'营造工程':'本部事务')+(skim?'（暗中截留'+skim+'两落私囊）':'，账目留档')}
  }else if(kind==='people'){
    const a=pickTarget(n,'ally'),r=pickTarget(n,'rival');
    brainOf(n).rel[a.name]=Math.min(100,relOf(n,a.name)+6);brainOf(a).rel[name]=Math.min(100,relOf(a,name)+5);
@@ -739,31 +741,33 @@ function powerAct(name,kind,auto){
    const blocked=name!=='宋濂'&&Math.random()<.12;
    P.docs.unshift({from:name,title:titles[name]||label,status:blocked?'被通政使宋濂封驳':'已批行生效',year:S.year});
    if(blocked){P.influence.宋濂=Math.min(100,(P.influence.宋濂||54)+2);txt=name+'批的「'+(titles[name]||label)+'」被通政使宋濂封驳，退回重拟——批文权也不是一言堂'}
-   else{amt=spend(300+Math.round(Math.random()*900));
-     txt=name+'以'+pw.post+'批文权批行「'+(titles[name]||label)+'」，已生效执行'+(amt?'，国库拨'+amt.toLocaleString()+'两':'')}
+   else{amt=auto?0:spend(300+Math.round(Math.random()*900));
+     txt=name+'以'+pw.post+'批文权批行「'+(titles[name]||label)+'」，已生效执行'+(amt?'，国库拨'+amt.toLocaleString()+'两':auto?'，走部务月例不另抽国库':'')}
  }else if(kind==='impeach'){
    const v=name==='陈宁'&&Math.random()<.5?LAND.find(x=>x.name==='汪广洋'):pickTarget(n,'greedy');
-   const fine=brainOf(v).traits.贪心>=55?Math.min(v.wallet||0,Math.min(1500,Math.max(200,Math.round(v.wallet*.08)))):0;v.wallet-=fine;S.treasury+=fine;
+   const fine=brainOf(v).traits.贪心>=55?Math.min(v.wallet||0,Math.min(auto?250:1500,Math.max(auto?40:200,Math.round(v.wallet*.08)))):0;v.wallet-=fine;S.treasury+=fine;
    P.influence[v.name]=Math.max(0,(P.influence[v.name]||40)-8);v.mood=Math.max(0,v.mood-8);v.jealousy=Math.min(100,v.jealousy+4);
-   if(v.name==='胡惟庸')S.evidence=Math.min(100,S.evidence+2);
+   if(v.name==='胡惟庸'){if(auto)autoEvidence(1);else S.evidence=Math.min(100,S.evidence+2)}
    brainRemember(v,name+'弹劾了我，罚银'+fine+'两');
    txt=fine?name+'行弹劾权参劾'+v.name+'贪墨，经核查罚银'+fine.toLocaleString()+'两入国库，'+v.name+'权势-8':name+'弹劾'+v.name+'，核查无实据，驳回不罚银（弹劾须有据）'+(v.name==='胡惟庸'?'，胡案证据+2':'');
  }else if(kind==='arrest'){
-   S.evidence=Math.min(100,S.evidence+1);S.strife=Math.min(100,S.strife+1);
-   txt='毛骧行锦衣卫缉拿权：夜捕胡府递话者审讯，胡案证据+1，内纷争+1';
+   const _g=auto?autoEvidence(1):(S.evidence=Math.min(100,S.evidence+1),1);S.strife=Math.min(100,S.strife+1);
+   txt='毛骧行锦衣卫缉拿权：夜捕胡府递话者审讯，'+(_g?'胡案证据+'+_g:'卷宗又厚一分（自主暗查封顶65）')+'，内纷争+1';
  }else if(kind==='military'){
-   amt=spend(1500+Math.round(Math.random()*2500));S.war.grain=Math.min(100,S.war.grain+6);S.war.morale=Math.min(100,S.war.morale+3);
-   txt=name+'行调兵权：调卫所兵马粮草赴边，北伐粮草+6、士气+3'+(amt?'，国库拨'+amt.toLocaleString()+'两':'（国库紧，只调存粮）');
+   amt=auto?0:spend(1500+Math.round(Math.random()*2500));const _gr=amt?6:2,_mo=amt?3:1;S.war.grain=Math.min(100,S.war.grain+_gr);S.war.morale=Math.min(100,S.war.morale+_mo);
+   txt=name+'行调兵权：调卫所兵马粮草赴边，北伐粮草+'+_gr+'、士气+'+_mo+(amt?'，国库拨'+amt.toLocaleString()+'两':'（只调存粮，不另抽国库）');
  }else if(kind==='trial'){
-   const v=pickTarget(n,'greedy');const fine=brainOf(v).traits.贪心>=55?Math.min(v.wallet||0,Math.min(1200,Math.max(200,Math.round(v.wallet*.06)))):0;
-   v.wallet-=fine;S.treasury+=fine;S.evidence=Math.min(100,S.evidence+2);v.mood=Math.max(0,v.mood-6);
-   txt='吴琳行刑部审案权：严审'+v.name+'贪案，罚银'+fine.toLocaleString()+'两入国库，胡案证据+2';
+   const v=pickTarget(n,'greedy');const fine=brainOf(v).traits.贪心>=55?Math.min(v.wallet||0,Math.min(auto?250:1200,Math.max(auto?40:200,Math.round(v.wallet*.06)))):0;
+   v.wallet-=fine;S.treasury+=fine;const _g=auto?autoEvidence(1):(S.evidence=Math.min(100,S.evidence+2),2);v.mood=Math.max(0,v.mood-6);
+   txt='吴琳行刑部审案权：严审'+v.name+'贪案，罚银'+fine.toLocaleString()+'两入国库'+(_g?'，胡案证据+'+_g:'，卷宗又厚一分（自主暗查封顶65）');
  }else if(kind==='works'){
-   amt=spend(2000+Math.round(Math.random()*2500));if(!amt)return '国库不足，工部营造停工。';
-   S.eco.shops+=1;const skim=t.贪心>=60?Math.round(amt*.12):0;n.wallet+=skim;
-   txt='汪广洋行工部营造权：修码头城墙，国库-'+amt.toLocaleString()+'两，商铺+1'+(skim?'（工程款截留'+skim+'两）':'');
+   amt=auto?500+Math.round(Math.random()*700):spend(2000+Math.round(Math.random()*2500));if(!amt)return '国库不足，工部营造停工。';
+   let _shop;if(S.eco.shops<80&&(!auto||P.worksMonth!==mk)){S.eco.shops+=1;if(auto)P.worksMonth=mk;_shop='商铺+1'}else _shop=S.eco.shops>=80?'商铺已满80家，只修缮不增铺':'本月月例已增一铺，只修缮';
+   const skim=t.贪心>=60?Math.round(amt*.12):0;_skim=skim;n.wallet+=skim;
+   txt='汪广洋行工部营造权：修码头城墙，'+(auto?'工部月例':'国库-')+amt.toLocaleString()+'两，'+_shop+(skim?'（工程款截留'+skim+'两）':'');
  }else txt=name+'行使'+label;
  const k=name+'@'+powerDay();P.used[k]=(P.used[k]||0)+1;
+ if(auto){P.autoStat.count++;P.autoStat.skim+=_skim;if(S.treasury>_t0)P.autoStat.income+=S.treasury-_t0}
  P.influence[name]=Math.min(100,(P.influence[name]||pw.rank-25)+3);
  const b=brainOf(n);b.act='行使实权：'+label;b.actAt=Date.now();b.decisions=(b.decisions||0)+1;brainRemember(n,'我行使实权：'+txt);
  powerLog((auto?'【自主】':'【太子过问】')+txt);S.sys.unshift('⚖️实权 '+(auto?'自主行使：':'')+txt);
@@ -776,8 +780,10 @@ function powerAct(name,kind,auto){
 function powerAuto(){const P=ensurePower();
  // 权势每日自然回落，防无限膨胀
  if(P.decayDay!==powerDay()){P.decayDay=powerDay();Object.keys(P.influence).forEach(n=>P.influence[n]=Math.max(20,P.influence[n]-2))}
+ if(P.autoDay!==powerDay()){P.autoDay=powerDay();P.autoDayCount=0}
+ if((P.autoDayCount||0)>=2)return; // 自主行使全朝每日至多2件,防40秒轮转刷爆国库/证据
  const names=Object.keys(POWERS).filter(n=>{const _n=LAND.find(x=>x.name===n);return _n&&!isDead(_n)&&!isAway(_n)&&(P.suspended[n]||0)<powerDay()&&powerUsed(n)<POWERS[n].quota});
- for(let i=0;i<2&&names.length;i++){const n=names.splice(Math.floor(Math.random()*names.length),1)[0];powerAct(n,null,true)}}
+ for(let i=0;i<2-(P.autoDayCount||0)&&names.length;i++){const n=names.splice(Math.floor(Math.random()*names.length),1)[0];P.autoDayCount=(P.autoDayCount||0)+1;powerAct(n,null,true)}}
 function checkPower(name,who){const P=ensurePower(),n=LAND.find(x=>x.name===name);if(!n||!POWERS[name])return;
  const k=who+name+'@'+powerDay();if(who!=='release'&&P.checkedDay[k]){P2(name,'今日已制衡过，明日再压。');return}
  let txt='';
@@ -799,14 +805,15 @@ function powerHtml(n){const pw=POWERS[n.name];if(!pw)return '';const P=ensurePow
  <button class="alt" onclick="checkPower('${n.name}','taizi')">太子制衡</button>
  <button class="alt" onclick="checkPower('${n.name}','emperor')">请皇帝朱批</button>
  ${sus?`<button class="alt" onclick="checkPower('${n.name}','release')">解除制衡</button>`:''}</div>
- <p style="font-size:11.5px;opacity:.75">实权他自己会自主行使（每40秒朝野轮转，不用等你点）；你点是过问催办。调钱真动国库、调人真动关系、批文真生效、弹劾真罚银降权。</p>`}
+ <p style="font-size:11.5px;opacity:.75">实权他自己会自主行使（每40秒朝野轮转，不用等你点）；你点是过问催办。自主走部务月例不抽国库，催办调钱才真动国库；调人真动关系、批文真生效、弹劾真罚银降权。</p>`}
 function powerManual(name,kind){const t=powerAct(name,kind,false);powerPanel();const el=document.getElementById('powerMsg');if(el)el.innerHTML='<p><b>'+esc(t)+'</b></p>'}
-function powerPanel(){const PW=ensurePower();
+function powerPanel(){const PW=ensurePower();const _mk=S.year+'-'+monthDom(S.day).month;const _as=PW.autoStat&&PW.autoStat.month===_mk?PW.autoStat:{count:0,skim:0,income:0};
  const rows=Object.keys(POWERS).sort((a,b)=>(PW.influence[b]||0)-(PW.influence[a]||0)).map(name=>{const pw=POWERS[name],inf=PW.influence[name]||0,sus=(PW.suspended[name]||0)>=powerDay();
   return `<div class="row"><span>${avatarByName(name)}<b onclick="showPerson('${name}')">${name}</b> ${esc(pw.post)}<br><small>${pw.acts.map(a=>a[1]).join(' · ')}｜今日${powerUsed(name)}/${pw.quota}${sus?'｜⛔停权中':''}</small></span><b>权势${inf}</b></div>
   <div class="quick"><button onclick="powerManual('${name}')">催他行使实权</button><button class="alt" onclick="checkPower('${name}','taizi')">太子制衡</button><button class="alt" onclick="checkPower('${name}','emperor')">请皇帝朱批</button>${sus?`<button class="alt" onclick="checkPower('${name}','release')">解除</button>`:''}</div>`}).join('');
  P(`<h2>⚖️ 各职位实权 · 自主行使</h2><div id="powerMsg"></div>
- <p style="font-size:12.5px;opacity:.9">丞相六部尚书都御史锦衣卫指挥使等都有真权限：<b>调钱真动国库、调人真动关系嫉妒、批文真生效（通政使可封驳）、弹劾真罚银降权、缉拿真涨证据</b>。他们每40秒自己轮转行使，不用等你点；权势涨太高皇帝自动朱批制衡，你太子监国也可随时制衡。</p>
+ <p style="font-size:12.5px;opacity:.9">丞相六部尚书都御史锦衣卫指挥使等都有真权限：<b>调人真动关系嫉妒、批文真生效（通政使可封驳）、弹劾真罚银降权、缉拿涨证据（自主封顶65）</b>。他们每40秒自己轮转行使，走部务月例不抽国库；你催办调钱才真拨国库大额。权势涨太高皇帝自动朱批制衡，你太子监国也可随时制衡。</p>
+ <div class="row"><span>📊 本月自主行使（部务月例）</span><b>${_as.count}件 · 截留${_as.skim.toLocaleString()}两 · 追税罚银入国库${_as.income.toLocaleString()}两</b></div>
  ${rows}
  <h2>📜 批文记录</h2>${PW.docs.length?PW.docs.slice(0,8).map(d=>`<div class="msg">洪武${d.year}年 ${esc(d.from)}「${esc(d.title)}」— ${esc(d.status)}</div>`).join(''):'<p>暂无批文，等他们自主批。</p>'}
  <h2>⚖️ 实权动态</h2>${PW.log.length?PW.log.slice(0,15).map(x=>`<div class="msg">${esc(x)}</div>`).join(''):'<p>暂无动态，40秒内他们会自己行使。</p>'}`)}
@@ -2314,6 +2321,7 @@ function yqEdict(kind){
 
 const HISTORY={1:'洪武元年：大明开国，定都南京，北伐中原。',2:'洪武二年：常遇春卒于北伐途中——生死抉择报太子。',3:'洪武三年：大封功臣与诸王，李善长韩国公、徐达魏国公，朱棣封燕王（尚在京读书，未就藩）。',4:'洪武四年：诸王在京受教，藩地营建筹备。',13:'洪武十三年：胡惟庸案发、罢中书省——保不保，太子拍板；燕王就藩北平。',10:'洪武十年：朱允炆降生——生死抉择报太子。',15:'洪武十五年：马皇后病重——生死抉择报太子。',25:'洪武二十五年：太子朱标病重——命运节点，太子自决。',26:'洪武二十六年：蓝玉案——保不保，太子拍板。',31:'洪武三十一年：朱元璋驾崩，立储之争——太子拍板。',32:'洪武三十二年：靖难之役将起——改不改走向，太子拍板。'};
 function advanceYear(){if(_advBusy)return;if(!confirm('推进一整年？俸禄赋税科举灾害逐日结算，朝会将散。'))return;if(courtOn())endCourt();advanceChunked(365,()=>{const ev=HISTORY[S.year]||'天下渐安，史书续写。';S.sys.unshift('历史推进一整年至洪武'+S.year+'年'+monthDom(S.day).month+'月：'+ev+'（俸禄赋税科举灾害婚丧均已逐日结算）');S.sys=S.sys.slice(0,60);save();clock();show('history')})}
+function autoEvidence(g){if(S.raided||S.evidence>=65)return 0;const now=absDay();if(S.autoEvDay!=null&&now-S.autoEvDay<5)return 0;S.autoEvDay=now;const add=Math.min(g||1,65-S.evidence);S.evidence+=add;return add} // 自主暗查统一闸门:封顶65/每5日至多涨一回,冲70抄家须太子推进查案
 function evidenceTick(){if(S.raided)return;const now=absDay();if(S.evidenceDay==null){S.evidenceDay=now;save();return}const add=Math.min(3,Math.floor(Math.max(0,now-S.evidenceDay)/10));if(add>0){S.evidence=Math.min(65,S.evidence+add);S.evidenceDay+=add*10;save()}}
 function doExam(){if(S.done['exam'+S.year])return;const names=['练子宁','黄子澄','齐泰','方孝孺','解缙'];S.scholar=names[Math.floor(hash('exam'+S.year)*names.length)];if(act('殿试放榜：状元'+S.scholar+'钦点入朝班，琼林宴国库-1000两。',-1000)){S.done['exam'+S.year]=1;save()}}
 async function doFeast(){if(S.treasury<6000){act('国库不足6000两，赐宴办不起（不烧冷却）。');return}if(!onceSpan('feast',30)){act('赐宴一月至多一次，酒席太频反生奢靡。');return}if(!act('赐宴大宴，酒后吐真言，国库-6000两。',-6000))return;LAND.filter(n=>!isDead(n)&&!isAway(n)).forEach(n=>{if(n.jealousy>40)n.jealousy=Math.min(100,n.jealousy+2);n.mood=Math.min(100,n.mood+3)});save();
@@ -2613,8 +2621,8 @@ async function qinhuaiTick(){
    brainOf(other).rel[n.name]=Math.min(100,relOf(other,n.name)+3);
    brainRemember(other,n.name+'在'+place+'请我吃酒，交情更近了')}
   event=n.name+'在'+place+(other?'宴请'+other.name:'小酌听曲')+'，花了'+spend+'两，心情大好';
-  if(n.name==='胡惟庸'&&Math.random()<0.4){S.evidence=Math.min(100,S.evidence+1);
-   event+='（锦衣卫便衣在邻桌记下了同席名单，胡案证据+1）'}
+  if(n.name==='胡惟庸'&&Math.random()<0.4){const _g=autoEvidence(1);
+   event+=_g?'（锦衣卫便衣在邻桌记下了同席名单，胡案证据+'+_g+'）':'（锦衣卫便衣在邻桌记下了同席名单，卷宗又厚一分）'}
  }else if(place.includes('茶馆')){
   n.mood=Math.min(100,n.mood+3);
   const b=brainOf(n);b.goalProg=Math.min(100,(b.goalProg||0)+2);
@@ -3194,10 +3202,12 @@ function govMonthly(month){const G=govOf();
  G.clan.log=G.clan.log.slice(0,20);mapMonthly()}
 function govTick(){const G=govOf();if(G.tickDay===absDay())return;G.tickDay=absDay();
  const pending=G.memorials.filter(m=>m.status==='待批'&&(m.dueDay||0)<=absDay());
- if(pending.length>=4){const m=pending[pending.length-1];if(absDay()-((m.absDay!=null)?m.absDay:absDay())<3)return;
-  if(m.lean==='准'&&S.treasury>=m.cost){S.treasury-=m.cost;S.treasury+=m.gain;m.status='朱批已准';
+ const _oldM=pending.length?pending.slice().sort((a,b)=>(a.absDay??absDay())-(b.absDay??absDay()))[0]:null;
+ if(_oldM&&(pending.length>=4||absDay()-(_oldM.absDay??absDay())>=10)&&absDay()-(G.empMemDay??-99)>=7){const m=_oldM;
+  if(absDay()-((m.absDay!=null)?m.absDay:absDay())>=3){G.empMemDay=absDay();
+  if(m.lean==='准'&&S.treasury>=m.cost&&(m.cost<=1500||S.treasury>150000)){S.treasury-=m.cost;S.treasury+=m.gain;m.status='朱批已准';
    govLog(G.memLog,'🟡 奏折积压，朱元璋亲批《'+m.title+'》（'+m.from+'），照准施行。')}
-  else{m.status='朱批已驳';govLog(G.memLog,'🟡 奏折积压，朱元璋亲批《'+m.title+'》（'+m.from+'），驳回。')}
+  else{m.status='朱批已驳';govLog(G.memLog,'🟡 奏折积压，朱元璋亲批《'+m.title+'》（'+m.from+'），'+(m.lean==='准'?'国库须留底线，大额暂驳。':'驳回。'))}}
   G.memorials=G.memorials.filter(x=>x.status==='待批').concat(G.memorials.filter(x=>x.status!=='待批').slice(0,6))}
  if(G.courier.urgent.length&&Math.random()<.5){const u=G.courier.urgent.pop();
   S.war.intel=Math.min(100,(S.war.intel||40)+2);
@@ -3208,7 +3218,7 @@ function govTick(){const G=govOf();if(G.tickDay===absDay())return;G.tickDay=absD
 function govPanelHtml(O){const G=O.gov;let h='';
  if(opsView==='all'||opsView==='memorial'){const pending=G.memorials.filter(m=>m.status==='待批');
   const _held=pending.filter(m=>(m.holdCount||0)>0),_oldest=_held.length?Math.max(..._held.map(m=>absDay()-((m.absDay!=null)?m.absDay:absDay()))):0;
-  h+=`<p><b>📜 奏折批阅（通政司入内，朱元璋主批倾向已标注，太子监国批阅；积压4道朱元璋亲批）</b></p>
+  h+=`<p><b>📜 奏折批阅（通政司入内，朱元璋主批倾向已标注，太子监国批阅；积压4道或压满10日朱元璋亲批）</b></p>
   <div class="row"><span>待批奏折</span><b>${pending.length}道</b></div>`+
   (_held.length?`<div class="row"><span>📥 留中积压</span><b>${_held.length}道${_oldest>0?' · 最久'+_oldest+'日':''} · 明日再议，留中三回朱批</b></div>`:'')+
   (opsView==='all'?pending.slice(0,2):pending).map(m=>{const _due=(m.dueDay||0)<=absDay();return `<div class="msg"><b>${esc(m.from)}《${esc(m.title)}》</b>${(m.holdCount||0)>0?' 📥留中'+m.holdCount+'回'+(_due?' · 🔁今日再议':' · 明日再议'):''} ${esc(m.body)}<br>朱元璋倾向：<b>${m.lean}</b>${m.cost?' · 批准国库-'+m.cost.toLocaleString()+'两':''}${m.gain?' · 进项+'+m.gain.toLocaleString()+'两':''}<br>${_due?`<button style="min-height:28px;padding:2px 12px" onclick="memorialAct('${m.id}','approve')">准</button> <button style="min-height:28px;padding:2px 12px" onclick="memorialAct('${m.id}','reject')">驳</button> <button style="min-height:28px;padding:2px 12px" onclick="memorialAct('${m.id}','hold')">留中</button>`:'<span style="opacity:.8">📥 已留中积压，明日再议（今日不重复批）</span>'}</div>`}).join('')+
