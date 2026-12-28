@@ -561,7 +561,7 @@ html[data-theme="light"] .searchbox textarea{color:var(--text)}
 body:not(.tv){padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 body:not(.tv) nav,html.liquid body:not(.tv) nav{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;height:64px;padding:6px;border:1px solid rgba(255,255,255,.20);border-radius:999px;background:rgba(30,30,34,.52);backdrop-filter:blur(24px) saturate(1.9);-webkit-backdrop-filter:blur(24px) saturate(1.9);box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06);overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
 html[data-theme="light"] body:not(.tv) nav{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08);box-shadow:0 14px 36px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.75)}
-.navind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:999px;background:rgba(245,197,24,.24);border:1px solid rgba(245,197,24,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(245,197,24,.18);transition:transform .48s cubic-bezier(.34,1.45,.4,1);pointer-events:none;will-change:transform}
+.navind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);border-radius:999px;background:rgba(245,197,24,.24);border:1px solid rgba(245,197,24,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(245,197,24,.18);transition:transform .48s cubic-bezier(.34,1.45,.4,1);pointer-events:none;will-change:transform}
 html[data-theme="light"] .navind{background:rgba(245,197,24,.34)}
 body:not(.tv) nav button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:4px 0;border-radius:999px;color:var(--muted)}
 body:not(.tv) nav button.on{color:#f5c518}
@@ -611,6 +611,33 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
 .player,.pctrl,.dmbar{background:var(--bg)}
 #detail,#sheet{overscroll-behavior:contain}
 @media (orientation:landscape) and (max-height:500px){.player{position:relative}.vwrap{max-height:62vh;margin:0 auto}}
+
+/* ===== v6.0 接口栏 ===== */
+.ifhead{display:flex;align-items:center;gap:10px;margin:18px 16px 4px}
+.ifhead h2{margin:0}
+.ifadd{margin-left:auto;background:#f5c518;color:#000;border:0;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:800;cursor:pointer}
+.ifrow{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none}
+.ifrow::-webkit-scrollbar{display:none}
+.ifrow button{flex:none;background:var(--card2);border:1px solid var(--border);color:var(--muted2);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;white-space:nowrap}
+.ifrow button.on{background:#f5c518;color:#000;font-weight:800;border-color:#f5c518}
+.ifboards button{border-radius:14px;padding:10px 16px;font-size:15px}
+.ifbar{display:flex;align-items:center;gap:8px;margin:12px 16px 0;flex-wrap:wrap}
+.ifbar .bname{font-size:18px;font-weight:800}
+.ifbar .btype{font-size:12px;color:#f5c518;border:1px solid rgba(245,197,24,.45);border-radius:999px;padding:2px 10px}
+.ifbar .ops{margin-left:auto;display:flex;gap:8px}
+.ifbar .ops button{background:var(--card2);border:1px solid var(--border);color:var(--muted2);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.ifsearch{display:flex;gap:8px;margin:12px 16px 0}
+.ifsearch input{flex:1;background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:11px 16px;font-size:15px;outline:0;min-width:0}
+.ifsearch button{background:#f5c518;color:#000;border:0;border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer}
+.iflist{margin:6px 16px}
+.ifrowitem{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--border);cursor:pointer}
+.ifrowitem img,.ifrowitem .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.ifrowitem .t{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ifrowitem .s{font-size:12.5px;color:var(--muted)}
+.ifmsg{color:var(--muted);text-align:center;padding:40px 24px;line-height:1.8}
+.ifmsg button{background:#f5c518;color:#000;border:0;border-radius:999px;padding:11px 26px;font-size:15px;font-weight:800;cursor:pointer;margin-top:14px}
+.panel textarea{width:100%;background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px;margin:6px 0;font-size:15px;font-family:inherit;resize:vertical}
+body.tv .ifrow button,body.tv .ifbar .ops button{font-size:17px;padding:12px 20px}
 </style></head><body>
 <header><button class="acctmod" id="acctBtn" aria-label="账号信息" aria-expanded="false"><span class="acctava" id="acctAvatar">客</span><span class="acctmeta"><span class="acctname" id="acctName">未登录</span><span class="acctsub" id="acctSub">点开登录 / 注册</span></span><span class="acctchev">›</span></button><div class="logo">Ai<b>Tv</b></div><div class="tag" id="srcTag">AI 搜剧 · 11 个源</div></header>
 <div class="acctpanel" id="acctPanel" hidden>
@@ -652,11 +679,14 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
 
 <section id="v-mine" class="view"><div id="mineBody"></div></section>
 
+<section id="v-iface" class="view"><div id="ifaceBody"></div></section>
+
 <nav id="tabbar"><div class="navind" id="navInd"></div>
   <button data-v="home" class="on"><span class="ic">⌂</span>首页</button>
   <button data-v="cat"><span class="ic">▤</span>分类</button>
   <button data-v="rank"><span class="ic">♛</span>排行榜</button>
   <button data-v="list"><span class="ic">▦</span>片单</button>
+  <button data-v="iface"><span class="ic">⛓</span>接口</button>
   <button data-v="mine"><span class="ic">◉</span>我的</button>
 </nav>
 
@@ -684,7 +714,7 @@ body:not(.tv) .rcard img,body:not(.tv) .rcard .ph{width:72px;height:100px;border
 <div class="overlay sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APP_VERSION='v5.9';
+const APP_VERSION='v6.0';
 const TV = /[?&]tv=1\b/.test(location.search) || location.hash.includes('tv');
 if (TV) {
   document.body.classList.add('tv');
@@ -830,7 +860,7 @@ function skipOutroHit(cur, dur, on, sec){ return !!(on && dur > sec + 120 && dur
 function dmDue(items, cur, shown){ return (items || []).filter((d, i) => !shown.has(i) && Math.abs(d.t - cur) < 0.7); }
 const disabledSrcs = () => store.get('disabledSrcs', []);
 const enabledSources = () => SOURCES.filter(x => !disabledSrcs().includes(x.id));
-const srcLabel = v => (SOURCES.find(x => x.id === (v && v.srcId)) || {}).name || '线路';
+const srcLabel = v => (SOURCES.find(x => x.id === (v && v.srcId)) || {}).name || (v && v.srcName) || '线路';
 const cmsSources = () => enabledSources().filter(x => !x.kind && !x.c8Only);
 const visibleSources = () => SOURCES.filter(x => !x.c8Only || c8Enabled());
 { const t = document.getElementById('srcTag'); if (t) t.textContent = 'AI 搜剧 · ' + visibleSources().length + ' 个源'; }
@@ -1121,7 +1151,7 @@ function mergeItems(items){
 
 
 /* v4.6 liquid glass tab bar: sliding indicator + drag-to-switch (phone only) */
-const NAV_VIEWS=['home','cat','rank','list','mine'];
+const NAV_VIEWS=['home','cat','rank','list','iface','mine'];
 function moveInd(i,animate=true){
   const ind=document.getElementById('navInd'); if(!ind||i<0) return;
   if(!animate) ind.style.transition='none';
@@ -1138,6 +1168,7 @@ function show(v){
     if (v === 'list' && viewDirty.list){ renderLists(); viewDirty.list = false; }
     if (v === 'mine' && viewDirty.mine){ renderMine(); viewDirty.mine = false; }
     if (v === 'cat' && viewDirty.cat){ renderCats(); viewDirty.cat = false; }
+    if (v === 'iface') renderIface();
     window.scrollTo({top:0, behavior:'smooth'}); return; }
   viewScroll[curView] = window.scrollY;
   const _ap = document.getElementById('acctPanel'); if (_ap) _ap.hidden = true;
@@ -1152,6 +1183,7 @@ function show(v){
   if (v === 'rank') renderRank();
   if (v === 'list' && viewDirty.list){ renderLists(); viewDirty.list = false; }
   if (v === 'mine' && viewDirty.mine){ renderMine(); viewDirty.mine = false; }
+  if (v === 'iface') renderIface();
   window.scrollTo(0, viewScroll[v] || 0);
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
@@ -1160,7 +1192,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.da
   const nav=document.getElementById('tabbar'), ind=document.getElementById('navInd');
   if(!nav||!ind||TV) return;
   let startX=0,startIdx=0,pos=0,dragging=false,moved=false,lastX=0,vel=0,suppressClick=false;
-  const btnW=()=> (nav.clientWidth-12)/5;
+  const btnW=()=> (nav.clientWidth-12)/6;
   nav.addEventListener('pointerdown',e=>{
     startX=lastX=e.clientX; startIdx=lastNavIdx; pos=startIdx;
     dragging=true; moved=false; vel=0;
@@ -1172,7 +1204,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.da
     if(!moved && Math.abs(dx)<7) return;
     moved=true; nav.classList.add('dragging');
     vel=e.clientX-lastX; lastX=e.clientX;
-    pos=Math.min(4,Math.max(0,startIdx+dx/btnW()));
+    pos=Math.min(5,Math.max(0,startIdx+dx/btnW()));
     const stretch=1+Math.min(.22,Math.abs(vel)*.012);
     ind.style.transform='translateX('+(pos*100)+'%) scale('+stretch+',1.10)';
     const near=Math.round(pos);
@@ -2926,6 +2958,410 @@ $('#dFav').addEventListener('contextmenu', e => {
   e.preventDefault();
   if (c8Enabled() && current) addToList(current, 'midnight');
 });
+
+/* ===== v6.0 接口栏：用户自己加接口，每接口一个独立板块，配置只存本机 =====
+   不内置任何接口/片源；全部请求走现有代理链 fetchViaProxy/fetchJSON。 */
+const IF_CATS = [['all','全部'],['film','影视'],['live','直播'],['lib','媒体库'],['drive','网盘'],['parse','解析'],['direct','直链']];
+const IF_TYPES = {
+  cms:{label:'苹果CMS采集接口', cat:'film'}, json:{label:'通用JSON列表', cat:'film'},
+  live:{label:'直播列表', cat:'live'}, emby:{label:'Emby媒体库', cat:'lib'},
+  jellyfin:{label:'Jellyfin媒体库', cat:'lib'}, alist:{label:'AList/OpenList网盘', cat:'drive'},
+  webdav:{label:'WebDAV网盘', cat:'drive'}, parse:{label:'解析接口', cat:'parse'},
+  direct:{label:'直链', cat:'direct'}
+};
+let ifaceCat = 'all', ifaceCurId = null;
+const ifaceCache = {};   /* boardId -> {items,cats,catId,page,kw,path,loading,err} */
+const ifaces = () => { const a = store.get('ifaces', []); return Array.isArray(a) ? a.filter(b => b && b.id && IF_TYPES[b.type]) : []; };
+const saveIfaces = a => store.set('ifaces', a);
+const ifaceById = id => ifaces().find(b => b.id === id);
+const ifaceId = () => 'if' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const trimSlash = u => String(u || '').trim().replace(/\/+$/, '');
+
+/* --- 纯逻辑：类型识别 / 直播列表解析 / TVBox 配置展开（可单测） --- */
+function ifaceDetect(raw){
+  const t = String(raw || '').trim();
+  if (!t) return '';
+  if (t.startsWith('{') || t.startsWith('[')){
+    try { const j = JSON.parse(t); return (j && (j.sites || j.lives || j.parses)) ? 'tvbox' : 'json'; }
+    catch(e){ return 'json'; }
+  }
+  if (!/^https?:\/\//i.test(t)) return '';
+  const u = t.toLowerCase();
+  if (/\.(m3u8|mp4|webm|mov|mkv|flv|avi)(\?|#|$)/.test(u)) return 'direct';
+  if (/\.m3u(\?|#|$)/.test(u) || /\.txt(\?|#|$)/.test(u)) return 'live';
+  if (u.includes('api.php/provide') || u.includes('/provide/vod') || /[?&]ac=(list|detail|videolist)/.test(u)) return 'cms';
+  if (u.includes('/api/fs/') || /(alist|openlist)/.test(u)) return 'alist';
+  if (/[?&](url|v|jx)=?$/.test(u) || u.endsWith('=') || /\/(jx|parse|jiexi)\b/.test(u)) return 'parse';
+  if (/:(8096|8920)(\/|$)/.test(u)) return 'emby';
+  if (/\.json(\?|#|$)/.test(u)) return 'jsonurl';   /* 可能是TVBox配置或JSON列表，添加时抓取再分 */
+  return 'jsonurl';
+}
+function ifaceParseLive(text){
+  const items = [];
+  const lines = String(text || '').split(/\r?\n/);
+  if (/#EXTM3U|#EXTINF/.test(text)){
+    let name = '', logo = '', group = '';
+    for (const ln of lines){
+      const l = ln.trim();
+      if (l.startsWith('#EXTINF')){
+        name = (l.split(',').pop() || '').trim();
+        logo = (l.match(/tvg-logo="([^"]*)"/) || [])[1] || '';
+        group = (l.match(/group-title="([^"]*)"/) || [])[1] || '';
+      } else if (/^https?:\/\//i.test(l)){
+        items.push({name: name || '直播频道', pic: logo, sub: group || '直播', group, url: l});
+        name = ''; logo = '';
+      }
+    }
+  } else {
+    let group = '';
+    for (const ln of lines){
+      const l = ln.trim(); if (!l) continue;
+      if (/,#genre#$/i.test(l)){ group = l.split(',')[0].trim(); continue; }
+      const i = l.indexOf(',');
+      if (i > 0 && /^https?:\/\//i.test(l.slice(i + 1).trim()))
+        items.push({name: l.slice(0, i).trim(), pic: '', sub: group || '直播', group, url: l.slice(i + 1).trim()});
+      else if (/^https?:\/\//i.test(l))
+        items.push({name: '直播频道', pic: '', sub: group || '直播', group, url: l});
+    }
+  }
+  return items;
+}
+/* TVBox/影视仓配置 -> 板块数组；爬虫类站点(type!=0/1)跳过并计数 */
+function ifaceExpandTvbox(j){
+  const boards = []; let skipped = 0;
+  for (const s of (j && j.sites) || []){
+    if (!s || !s.api) continue;
+    const ty = (s.type == null ? 0 : +s.type);
+    if (ty !== 0 && ty !== 1){ skipped++; continue; }
+    if (!/^https?:\/\//i.test(String(s.api))){ skipped++; continue; }
+    boards.push({name: s.name || '影视站', type: 'cms', url: String(s.api)});
+  }
+  for (const l of (j && j.lives) || []){
+    if (l && l.url && /^https?:\/\//i.test(String(l.url)))
+      boards.push({name: l.name || '直播', type: 'live', url: String(l.url)});
+  }
+  for (const p of (j && j.parses) || []){
+    if (p && p.url && /^https?:\/\//i.test(String(p.url)))
+      boards.push({name: p.name || '解析', type: 'parse', url: String(p.url)});
+  }
+  return {boards, skipped};
+}
+function ifaceJsonItems(j){
+  const arr = Array.isArray(j) ? j : (j && (j.list || j.data || j.items || j.results || j.videos)) || [];
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(x => x && typeof x === 'object').map(x => {
+    const eps = Array.isArray(x.eps) ? x.eps.map(e => ({name: e.name || e.title || '正片', url: e.url || e.link || ''})).filter(e => e.url)
+      : (x.url || x.play_url || x.link) ? [{name: '正片', url: x.url || x.play_url || x.link}] : [];
+    return {name: x.name || x.title || x.vod_name || '未命名', pic: x.pic || x.img || x.poster || x.cover || x.vod_pic || '',
+      sub: x.remarks || x.year || x.type || x.vod_remarks || '', year: x.year || x.vod_year || '',
+      type: x.type || x.type_name || '', content: String(x.content || x.desc || x.vod_content || '').replace(/<[^>]+>/g, ''), eps};
+  }).filter(x => x.eps.length);
+}
+
+/* --- 各类型加载 --- */
+async function ifaceFetchText(url, opts){
+  const r = await fetchViaProxy(url, opts || {timeout: 10000});
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.text();
+}
+const cmsBase = u => { const t = String(u).trim(); return t.includes('?') ? t.replace(/[?&]ac=[^&]*/g, '').replace(/[?&]$/, '') : t; };
+async function ifaceLoadCms(b, st){
+  const base = cmsBase(b.url);
+  const sep = base.includes('?') ? '&' : '?';
+  const params = st.kw ? {ac: 'detail', wd: st.kw, pg: st.page}
+    : {ac: 'detail', pg: st.page, ...(st.catId ? {t: st.catId} : {})};
+  const j = await fetchJSON(base + sep + new URLSearchParams(params).toString(), 10000);
+  if (!st.cats && Array.isArray(j.class)) st.cats = j.class.map(c => ({id: String(c.type_id), name: c.type_name})).filter(c => c.name);
+  const items = (j.list || []).map(v => {
+    const it = norm(v, {id: 'iface:' + b.id, name: b.name});
+    return {name: it.name, pic: it.pic, sub: it.remarks || it.year || it.type, year: it.year, type: it.type,
+      content: it.content, actor: it.actor, director: it.director, eps: it.eps, vodId: String(v.vod_id)};
+  });
+  st.hasMore = st.page < (+j.pagecount || 1);
+  return items;
+}
+async function ifaceLoad(b, st, append){
+  st.loading = true; st.err = '';
+  try {
+    let items = [];
+    if (b.type === 'cms') items = await ifaceLoadCms(b, st);
+    else if (b.type === 'live'){
+      const all = ifaceParseLive(await ifaceFetchText(b.url));
+      st.cats = [...new Set(all.map(x => x.group).filter(Boolean))].map(g => ({id: g, name: g}));
+      items = st.catId ? all.filter(x => x.group === st.catId) : all;
+      if (st.kw) items = items.filter(x => x.name.includes(st.kw));
+      st.hasMore = false;
+    } else if (b.type === 'json'){
+      const j = b.data ? JSON.parse(b.data) : JSON.parse(await ifaceFetchText(b.url));
+      items = ifaceJsonItems(j);
+      if (st.kw) items = items.filter(x => x.name.includes(st.kw));
+      st.hasMore = false;
+    } else if (b.type === 'emby' || b.type === 'jellyfin'){
+      const base = trimSlash(b.url), key = encodeURIComponent(b.key || '');
+      const q = st.kw ? '&SearchTerm=' + encodeURIComponent(st.kw) : '';
+      const j = JSON.parse(await ifaceFetchText(base + '/Items?Recursive=true&IncludeItemTypes=Movie,Series&SortBy=DateCreated&SortOrder=Descending&StartIndex=' + ((st.page - 1) * 60) + '&Limit=60&Fields=Overview,ProductionYear' + q + '&api_key=' + key));
+      items = (j.Items || []).map(x => ({name: x.Name || '未命名', sub: [x.ProductionYear, x.Type === 'Series' ? '剧集' : '电影'].filter(Boolean).join(' · '),
+        year: x.ProductionYear ? String(x.ProductionYear) : '', type: x.Type === 'Series' ? '电视剧' : '电影',
+        pic: base + '/Items/' + x.Id + '/Images/Primary?maxWidth=300&api_key=' + key,
+        content: x.Overview || '', mediaId: x.Id, isSeries: x.Type === 'Series', eps: []}));
+      st.hasMore = items.length >= 60;
+    } else if (b.type === 'alist'){
+      const base = trimSlash(b.url);
+      const r = await fetchViaProxy(base + '/api/fs/list', {method: 'POST', headers: {'content-type': 'application/json'},
+        body: JSON.stringify({path: st.path || '/', password: b.pass || '', page: 1, per_page: 200, refresh: false}), timeout: 10000});
+      const j = await r.json();
+      if (!j || j.code !== 200) throw new Error((j && j.message) || '网盘列表失败');
+      items = ((j.data && j.data.content) || []).map(x => ({name: x.name, pic: x.thumb || '',
+        sub: x.is_dir ? '文件夹' : '视频文件', isDir: !!x.is_dir, path: (st.path || '/').replace(/\/$/, '') + '/' + x.name, eps: []}))
+        .filter(x => x.isDir || /\.(mp4|mkv|webm|mov|m3u8|flv|avi|ts)$/i.test(x.name));
+      if (st.kw) items = items.filter(x => x.name.includes(st.kw));
+      st.hasMore = false;
+    } else if (b.type === 'webdav'){
+      const base = trimSlash(b.url) + (st.path || '/');
+      const headers = {Depth: '1'};
+      if (b.user) headers.Authorization = 'Basic ' + btoa(unescape(encodeURIComponent(b.user + ':' + (b.pass || ''))));
+      const xml = await ifaceFetchText(base, {method: 'PROPFIND', headers, timeout: 10000});
+      const doc = new DOMParser().parseFromString(xml, 'text/xml');
+      items = [...doc.getElementsByTagName('*')].filter(el => /response$/i.test(el.localName || '')).map(el => {
+        const get = n => { const e = [...el.getElementsByTagName('*')].find(x => (x.localName || '') === n); return e ? e.textContent : ''; };
+        const href = decodeURIComponent(get('href') || '');
+        const isDir = [...el.getElementsByTagName('*')].some(x => (x.localName || '') === 'collection');
+        const name = get('displayname') || href.replace(/\/$/, '').split('/').pop();
+        return {name, pic: '', sub: isDir ? '文件夹' : '视频文件', isDir, href, eps: []};
+      }).filter(x => x.name && x.href && (x.isDir || /\.(mp4|mkv|webm|mov|m3u8|flv|avi|ts)$/i.test(x.name)));
+      if (items.length && items[0].href && (st.path || '/') !== '/' || items.length > 1) items = items.slice(1);
+      if (st.kw) items = items.filter(x => x.name.includes(st.kw));
+      st.hasMore = false;
+    } else if (b.type === 'direct'){
+      items = [{name: b.name, pic: '', sub: '直链', eps: [{name: '正片', url: b.url}]}];
+      st.hasMore = false;
+    } else if (b.type === 'parse'){
+      items = []; st.hasMore = false;
+    }
+    st.items = append ? (st.items || []).concat(items) : items;
+  } catch(e){ st.err = '这个接口没连上：' + (e && e.message ? e.message : '网络错误') + '。检查链接，或点「测连通」。'; if (!append) st.items = []; }
+  st.loading = false;
+  if (curView === 'iface' && ifaceCurId === b.id) renderIfaceBody();
+}
+
+/* --- 播放：构造现有 openDetail 的 variants/eps 结构 --- */
+async function ifacePlay(b, item){
+  try {
+    if (b.type === 'cms' && !item.eps.length && item.vodId){
+      toast('正在拿剧集…');
+      const base = cmsBase(b.url), sep = base.includes('?') ? '&' : '?';
+      const j = await fetchJSON(base + sep + 'ac=detail&ids=' + encodeURIComponent(item.vodId), 10000);
+      const v = (j.list || [])[0];
+      if (v){ const it = norm(v, {id: 'iface:' + b.id, name: b.name}); item.eps = it.eps; item.content = item.content || it.content; item.actor = it.actor; item.director = it.director; }
+    }
+    if ((b.type === 'emby' || b.type === 'jellyfin') && !item.eps.length){
+      const base = trimSlash(b.url), key = encodeURIComponent(b.key || '');
+      if (item.isSeries){
+        toast('正在拿剧集…');
+        const j = JSON.parse(await ifaceFetchText(base + '/Shows/' + item.mediaId + '/Episodes?api_key=' + key));
+        item.eps = (j.Items || []).map(e => ({name: e.Name || ('第' + (e.IndexNumber || '') + '集'),
+          url: base + '/Videos/' + e.Id + '/stream?static=true&api_key=' + key}));
+      } else item.eps = [{name: '正片', url: base + '/Videos/' + item.mediaId + '/stream?static=true&api_key=' + key}];
+    }
+    if (b.type === 'alist' && !item.eps.length){
+      const base = trimSlash(b.url);
+      const r = await fetchViaProxy(base + '/api/fs/get', {method: 'POST', headers: {'content-type': 'application/json'},
+        body: JSON.stringify({path: item.path, password: b.pass || ''}), timeout: 10000});
+      const j = await r.json();
+      const raw = j && j.data && (j.data.raw_url || j.data.url);
+      item.eps = [{name: '正片', url: raw || (base + '/d' + item.path.split('/').map(encodeURIComponent).join('/'))}];
+    }
+    if (b.type === 'webdav' && !item.eps.length){
+      let u = /^https?:\/\//i.test(item.href) ? item.href : new URL(item.href, trimSlash(b.url) + '/').href;
+      if (b.user){ const url = new URL(u); url.username = b.user; url.password = b.pass || ''; u = url.href; }
+      item.eps = [{name: '正片', url: u}];
+    }
+    if (b.type === 'live' && item.url) item.eps = [{name: item.name, url: item.url}];
+    if (!item.eps || !item.eps.length) return toast('这一条没拿到播放地址');
+    const variant = {key: 'iface:' + b.id + ':' + item.name, srcId: 'iface:' + b.id, srcName: b.name,
+      name: item.name, pic: item.pic || '', year: item.year || '', type: item.type || '', area: '',
+      remarks: item.sub || '', actor: item.actor || '', director: item.director || '', hits: 0, time: '',
+      adult: false, content: item.content || '', eps: item.eps};
+    catalog.set(variant.key, variant);
+    openDetail({name: item.name, year: item.year || '', pic: item.pic || '', type: item.type || '',
+      area: '', remarks: item.sub || '', hits: 0, time: '', adult: false, variants: [variant]}, true);
+  } catch(e){ toast('播放失败：' + (e && e.message ? e.message : '网络错误')); }
+}
+
+/* --- 界面 --- */
+function renderIface(){
+  const all = ifaces();
+  const shown = all.filter(b => ifaceCat === 'all' || IF_TYPES[b.type].cat === ifaceCat);
+  if (!shown.some(b => b.id === ifaceCurId)) ifaceCurId = shown.length ? shown[0].id : null;
+  $('#ifaceBody').innerHTML =
+    '<div class="ifhead"><h2>接口</h2><button class="ifadd" id="ifAdd">＋ 添加接口</button></div>' +
+    '<div class="ifrow">' + IF_CATS.map(([k, n]) => '<button data-ifcat="' + k + '" class="' + (ifaceCat === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
+    (all.length
+      ? '<div class="ifrow ifboards">' + (shown.length
+          ? shown.map(b => '<button data-ifboard="' + b.id + '" class="' + (b.id === ifaceCurId ? 'on' : '') + '">' + esc(b.name) + '</button>').join('')
+          : '<span style="color:var(--muted);padding:8px 2px">这个分类下还没有接口</span>') + '</div><div id="ifBoard"></div>'
+      : '<div class="ifmsg">还没有接口。<br>把你自己找的链接粘进来，一个接口就是一个板块，各自分开。<br>支持苹果CMS、TVBox/影视仓配置、直播列表、JSON、Emby、Jellyfin、AList、WebDAV、解析、直链。<br>只存在这台设备上，不上传。<br><button id="ifAdd2">＋ 添加第一个接口</button></div>');
+  document.querySelectorAll('[data-ifcat]').forEach(el => el.onclick = () => { ifaceCat = el.dataset.ifcat; renderIface(); });
+  document.querySelectorAll('[data-ifboard]').forEach(el => el.onclick = () => { ifaceCurId = el.dataset.ifboard; renderIface(); });
+  const add = () => openIfaceAdd();
+  if ($('#ifAdd')) $('#ifAdd').onclick = add;
+  if ($('#ifAdd2')) $('#ifAdd2').onclick = add;
+  if (ifaceCurId) renderIfaceBody(true);
+}
+function renderIfaceBody(maybeLoad){
+  const b = ifaceById(ifaceCurId), box = $('#ifBoard');
+  if (!b || !box) return;
+  const st = ifaceCache[b.id] || (ifaceCache[b.id] = {items: null, cats: null, catId: '', page: 1, kw: '', path: '/', hasMore: false});
+  let html = '<div class="ifbar"><span class="bname">' + esc(b.name) + '</span><span class="btype">' + IF_TYPES[b.type].label + '</span>' +
+    '<span class="ops"><button id="ifTest">测连通</button><button id="ifRename">改名</button><button id="ifDel">删除</button></span></div>';
+  if (b.type === 'parse'){
+    html += '<div class="ifsearch"><input id="ifParseUrl" placeholder="粘贴要解析的视频网页链接"><button id="ifParseGo">解析播放</button></div>' +
+      '<div class="ifmsg">把视频网页链接粘进来，拼上这个解析接口打开播放。</div>';
+  } else {
+    html += '<div class="ifsearch"><input id="ifKw" placeholder="在这个板块里搜" value="' + esc(st.kw || '') + '"><button id="ifKwGo">搜索</button></div>';
+    if (st.cats && st.cats.length)
+      html += '<div class="ifrow">' + ['<button data-ifsub="" class="' + (!st.catId ? 'on' : '') + '">全部</button>']
+        .concat(st.cats.slice(0, 60).map(c => '<button data-ifsub="' + esc(c.id) + '" class="' + (st.catId === c.id ? 'on' : '') + '">' + esc(c.name) + '</button>')).join('') + '</div>';
+    if ((b.type === 'alist' || b.type === 'webdav') && st.path && st.path !== '/')
+      html += '<div class="ifbar"><button class="backbtn" id="ifUp">‹ 上一层</button><span style="color:var(--muted);font-size:13px">' + esc(st.path) + '</span></div>';
+    if (st.loading && !st.items) html += '<div class="ifmsg">正在加载这个板块…</div>';
+    else if (st.err && !(st.items && st.items.length)) html += '<div class="ifmsg">' + esc(st.err) + '<br><button id="ifRetry">重试</button></div>';
+    else if (st.items && st.items.length){
+      const posterTypes = ['cms', 'json', 'emby', 'jellyfin'];
+      if (posterTypes.includes(b.type))
+        html += '<div class="grid">' + st.items.map((it, i) =>
+          '<div class="card" data-ifitem="' + i + '">' + poster(it) + '<div class="t">' + esc(it.name) + '</div><div class="s">' + esc(it.sub || '') + '</div></div>').join('') + '</div>';
+      else
+        html += '<div class="iflist">' + st.items.map((it, i) =>
+          '<div class="ifrowitem" data-ifitem="' + i + '">' + (it.pic ? poster(it) : '<div class="ph">' + (it.isDir ? '📁' : '▶') + '</div>') +
+          '<div style="min-width:0"><div class="t">' + esc(it.name) + '</div><div class="s">' + esc(it.sub || '') + '</div></div></div>').join('') + '</div>';
+      if (st.hasMore) html += '<button class="loadmore" id="ifMore" ' + (st.loading ? 'disabled' : '') + '>' + (st.loading ? '加载中…' : '加载更多') + '</button>';
+    } else if (st.items) html += '<div class="ifmsg">这个板块暂时没有内容，换个分类或搜一下试试。</div>';
+  }
+  box.innerHTML = html;
+  $('#ifTest').onclick = () => ifaceTest(b);
+  $('#ifRename').onclick = () => {
+    const n = prompt('板块改名', b.name);
+    if (n && n.trim()){ const a = ifaces(); const t = a.find(x => x.id === b.id); if (t) t.name = n.trim(); saveIfaces(a); renderIface(); }
+  };
+  $('#ifDel').onclick = () => {
+    if (!confirm('删除板块「' + b.name + '」？只删这个接口，不影响别的。')) return;
+    saveIfaces(ifaces().filter(x => x.id !== b.id)); delete ifaceCache[b.id]; ifaceCurId = null; renderIface(); toast('已删除');
+  };
+  if (b.type === 'parse'){
+    $('#ifParseGo').onclick = () => {
+      const v = $('#ifParseUrl').value.trim();
+      if (!/^https?:\/\//i.test(v)) return toast('先粘贴视频网页链接');
+      const u = b.url.includes('{url}') ? b.url.replace('{url}', encodeURIComponent(v)) : b.url + encodeURIComponent(v);
+      window.open(u, '_blank');
+    };
+    return;
+  }
+  const doKw = () => { st.kw = $('#ifKw').value.trim(); st.page = 1; st.items = null; ifaceLoad(b, st); renderIfaceBody(); };
+  $('#ifKwGo').onclick = doKw;
+  $('#ifKw').onkeydown = e => { if (e.key === 'Enter') doKw(); };
+  box.querySelectorAll('[data-ifsub]').forEach(el => el.onclick = () => { st.catId = el.dataset.ifsub; st.page = 1; st.items = null; ifaceLoad(b, st); renderIfaceBody(); });
+  box.querySelectorAll('[data-ifitem]').forEach(el => el.onclick = () => {
+    const it = st.items[+el.dataset.ifitem]; if (!it) return;
+    if (it.isDir){ st.path = b.type === 'alist' ? it.path : (it.href || '/'); st.items = null; ifaceLoad(b, st); renderIfaceBody(); return; }
+    ifacePlay(b, it);
+  });
+  if ($('#ifMore')) $('#ifMore').onclick = () => { st.page++; ifaceLoad(b, st, true); };
+  if ($('#ifRetry')) $('#ifRetry').onclick = () => { st.items = null; ifaceLoad(b, st); renderIfaceBody(); };
+  if ($('#ifUp')) $('#ifUp').onclick = () => {
+    st.path = (st.path || '/').replace(/\/[^/]*\/?$/, '') || '/'; st.items = null; ifaceLoad(b, st); renderIfaceBody();
+  };
+  if (maybeLoad && st.items === null && !st.loading){ ifaceLoad(b, st); }
+}
+async function ifaceTest(b){
+  toast('正在测「' + b.name + '」…');
+  try {
+    if (b.type === 'cms'){
+      const base = cmsBase(b.url), sep = base.includes('?') ? '&' : '?';
+      const j = await fetchJSON(base + sep + 'ac=list&pg=1', 10000);
+      if (!j || (!j.list && !j.class)) throw new Error('返回不对');
+    } else if (b.type === 'emby' || b.type === 'jellyfin'){
+      const j = JSON.parse(await ifaceFetchText(trimSlash(b.url) + '/System/Info/Public'));
+      if (!j || !j.ServerName && !j.Id) throw new Error('返回不对');
+    } else if (b.type === 'alist'){
+      const r = await fetchViaProxy(trimSlash(b.url) + '/api/fs/list', {method: 'POST', headers: {'content-type': 'application/json'},
+        body: JSON.stringify({path: '/', password: b.pass || '', page: 1, per_page: 1}), timeout: 10000});
+      const j = await r.json(); if (!j || j.code !== 200) throw new Error((j && j.message) || '返回不对');
+    } else if (b.type === 'webdav'){
+      const headers = {Depth: '0'};
+      if (b.user) headers.Authorization = 'Basic ' + btoa(unescape(encodeURIComponent(b.user + ':' + (b.pass || ''))));
+      await ifaceFetchText(trimSlash(b.url) + '/', {method: 'PROPFIND', headers, timeout: 10000});
+    } else if (b.type === 'json' && b.data){ JSON.parse(b.data); }
+    else if (b.type === 'parse' || b.type === 'direct'){ await ifaceFetchText(b.url.split('{url}')[0], {timeout: 8000}); }
+    else await ifaceFetchText(b.url);
+    toast('「' + b.name + '」连通正常');
+  } catch(e){ toast('「' + b.name + '」没连上：' + (e && e.message ? e.message : '网络错误')); }
+}
+function openIfaceAdd(){
+  const opts = ['<option value="auto">自动识别（推荐）</option>']
+    .concat(Object.entries(IF_TYPES).map(([k, v]) => '<option value="' + k + '">' + v.label + '</option>'))
+    .concat(['<option value="tvbox">TVBox/影视仓配置</option>']).join('');
+  openSheet(sheetHead('添加接口') +
+    '<div class="panel" style="margin:14px 0">' +
+    '<div style="color:var(--muted);font-size:13.5px;line-height:1.6">粘贴你自己找的链接，或直接粘贴 TVBox/影视仓的 JSON 配置。加完自动成一个独立板块，只存在这台设备上。</div>' +
+    '<input id="ifName" placeholder="板块名字（可不填，自动起名）">' +
+    '<select id="ifType">' + opts + '</select>' +
+    '<textarea id="ifUrl" rows="4" placeholder="接口链接，或粘贴 JSON 配置"></textarea>' +
+    '<input id="ifKey" placeholder="API 密钥（Emby/Jellyfin 才填）">' +
+    '<input id="ifUser" placeholder="账号（WebDAV 才填）">' +
+    '<input id="ifPass" type="password" placeholder="密码（WebDAV/AList 才填）">' +
+    '<button class="btn play full" id="ifSave">添加成板块</button></div>');
+  $('#ifSave').onclick = async () => {
+    const raw = $('#ifUrl').value.trim(), nameIn = $('#ifName').value.trim();
+    let type = $('#ifType').value;
+    if (!raw) return toast('先粘贴链接或配置');
+    if (type === 'auto') type = ifaceDetect(raw);
+    if (!type) return toast('没认出这个链接，手动选个类型试试');
+    const extra = {key: $('#ifKey').value.trim(), user: $('#ifUser').value.trim(), pass: $('#ifPass').value};
+    const btn = $('#ifSave'); btn.disabled = true; btn.textContent = '正在识别…';
+    try {
+      let added = [];
+      if (type === 'tvbox' || (type === 'jsonurl' && raw.startsWith('{'))){
+        const j = raw.startsWith('{') ? JSON.parse(raw) : JSON.parse(await ifaceFetchText(raw));
+        const {boards, skipped} = ifaceExpandTvbox(j);
+        if (!boards.length) throw new Error('配置里没有网页版能用的站点');
+        added = boards;
+        if (skipped) toast('已跳过 ' + skipped + ' 个爬虫类站点，网页版跑不了');
+      } else if (type === 'jsonurl'){
+        const text = await ifaceFetchText(raw);
+        let j = null; try { j = JSON.parse(text); } catch(e){}
+        if (j && (j.sites || j.lives || j.parses)){
+          const {boards, skipped} = ifaceExpandTvbox(j);
+          if (!boards.length) throw new Error('配置里没有网页版能用的站点');
+          added = boards;
+          if (skipped) toast('已跳过 ' + skipped + ' 个爬虫类站点，网页版跑不了');
+        } else if (j && (j.list || j.class) && (j.list || []).some(x => x && x.vod_id != null)){
+          added = [{name: nameIn || '影视接口', type: 'cms', url: raw}];
+        } else if (j) added = [{name: nameIn || 'JSON列表', type: 'json', url: raw}];
+        else if (/#EXTM3U|#EXTINF|,#genre#/.test(text)) added = [{name: nameIn || '直播', type: 'live', url: raw}];
+        else throw new Error('没认出这个链接的内容，手动选个类型试试');
+      } else if (type === 'json' && (raw.startsWith('{') || raw.startsWith('['))){
+        JSON.parse(raw);
+        added = [{name: nameIn || 'JSON列表', type: 'json', url: '', data: raw}];
+      } else {
+        if (!/^https?:\/\//i.test(raw)) throw new Error('链接要以 http 开头');
+        const host = (() => { try { return new URL(raw).hostname; } catch(e){ return ''; } })();
+        added = [{name: nameIn || (IF_TYPES[type].label.replace(/接口|列表|网盘|媒体库/g, '') + (host ? ' · ' + host : '')), type, url: raw, ...extra}];
+      }
+      const all = ifaces();
+      const fresh = added.map(x => ({id: ifaceId(), ...x}));
+      saveIfaces(all.concat(fresh));
+      ifaceCat = 'all'; ifaceCurId = fresh[0].id;
+      sheetBack(); show('iface');
+      toast('已添加 ' + fresh.length + ' 个板块');
+    } catch(e){
+      btn.disabled = false; btn.textContent = '添加成板块';
+      toast('添加失败：' + (e && e.message ? e.message : '网络错误'));
+    }
+  };
+}
+
+
 renderAcctMod();
 try { updateAnnounce(); } catch(e){}
 loadHome();
