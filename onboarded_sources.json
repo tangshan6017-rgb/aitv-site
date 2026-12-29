@@ -1,0 +1,82 @@
+[
+ {
+  "name": "TVMaze公开源",
+  "url": "https://api.tvmaze.com/shows?page=0",
+  "kind": "tvmaze",
+  "status": "ok",
+  "checked_at": "2026-12-29 23:11",
+  "error": null,
+  "categories": [
+   "Drama",
+   "Science-Fiction",
+   "Thriller",
+   "Action",
+   "Crime",
+   "Horror",
+   "Romance",
+   "Adventure",
+   "Espionage",
+   "Music",
+   "Mystery",
+   "Supernatural",
+   "Fantasy",
+   "Family",
+   "Anime",
+   "Comedy",
+   "History",
+   "Medical",
+   "Legal",
+   "Western"
+  ],
+  "item_count": 240,
+  "sample": [
+   {
+    "id": "1",
+    "title": "Under the Dome",
+    "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/610/1525272.jpg",
+    "summary": "Under the Dome is the story of a small town that is suddenly and inexplicably sealed off from the rest of the world by an enormous transparent dome. The town's inhabitants must deal with surviving the",
+    "category": "Drama/Science-Fiction/Thriller",
+    "source": "TVMaze公开源",
+    "play": ""
+   },
+   {
+    "id": "2",
+    "title": "Person of Interest",
+    "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/163/407679.jpg",
+    "summary": "You are being watched. The government has a secret system, a machine that spies on you every hour of every day. I know because I built it. I designed the Machine to detect acts of terror but it sees e",
+    "category": "Action/Crime/Science-Fiction",
+    "source": "TVMaze公开源",
+    "play": ""
+   },
+   {
+    "id": "3",
+    "title": "Bitten",
+    "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/0/15.jpg",
+    "summary": "Based on the critically acclaimed series of novels from Kelley Armstrong. Set in Toronto and upper New York State, Bitten follows the adventures of 28-year-old Elena Michaels, the world's only female ",
+    "category": "Drama/Horror/Romance",
+    "source": "TVMaze公开源",
+    "play": ""
+   },
+   {
+    "id": "4",
+    "title": "Arrow",
+    "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/143/358967.jpg",
+    "summary": "After a violent shipwreck, billionaire playboy Oliver Queen was missing and presumed dead for five years before being discovered alive on a remote island in the Pacific. He returned home to Starling C",
+    "category": "Drama/Action/Science-Fiction",
+    "source": "TVMaze公开源",
+    "play": ""
+   },
+   {
+    "id": "5",
+    "title": "True Detective",
+    "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/490/1226764.jpg",
+    "summary": "Touch darkness and darkness touches you back. True Detective centers on troubled cops and the investigations that drive them to the edge. Each season features a new cast and a new case.True Detective ",
+    "category": "Drama/Crime/Thriller",
+    "source": "TVMaze公开源",
+    "play": ""
+   }
+  ],
+  "http_status": 200,
+  "complete": true
+ }
+]
