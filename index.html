@@ -2753,7 +2753,7 @@ function openSettings(){
   bindSeg('dmOpacity', v => store.set('dmOpacity', +v));
   bindSeg('dmSpeed', v => store.set('dmSpeed', v));
   $('#p2p').onchange = e => { store.set('p2p', e.target.checked); toast(e.target.checked ? 'P2P 已开（iPhone 原生播放不生效）' : 'P2P 已关'); };
-  $('#srcHealth').onclick = () => runHealth($('#healthOut'));
+  $('#srcHealth').onclick = () => runHealth($('#healthOut')); renderLineState($('#healthOut'), store.get('lineState', null) || LINE_STATE_FALLBACK, '');
   armClear($('#clearHist'), '清空本机全部账号观看记录', () => { clearHistoryAll(); renderMine(); openSettings(); });
   armClear($('#clearSess2'), '清空找片会话', () => { clearSessionsAll(); renderMine(); openSettings(); }); /* v5.3 */
   if ($('#setSecurity')) $('#setSecurity').onclick = openSecurity;
@@ -2764,17 +2764,26 @@ function openSettings(){
     else { store.set('owner', null); renderMine(); openSettings(); toast('站长绑定已清除，尽快用你的账号登录成为站长'); }
   });
 }
+const LINE_STATE_FALLBACK = {"summary": {"total": 24, "accessible": 10, "inaccessible": 0, "unknown": 14, "interface_usable": 10, "playback_verified": 0}, "records": [{"id": "hongniu", "name": "线路1", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 680, "error": null}, {"id": "modu", "name": "线路2", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 2399, "error": null}, {"id": "ruyi", "name": "线路3", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 1707, "error": null}, {"id": "jinying", "name": "线路4", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 1003, "error": null}, {"id": "baidu", "name": "线路5", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 1038, "error": null}, {"id": "zy360", "name": "线路6", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 2921, "error": null}, {"id": "ikun", "name": "线路7", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 1057, "error": null}, {"id": "feifan", "name": "线路8", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 1812, "error": null}, {"id": "liangzi", "name": "线路9", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 1957, "error": null}, {"id": "baofeng", "name": "线路10", "c8Only": false, "accessible": true, "interface_usable": true, "playback_verified": false, "http_status": 200, "elapsed_ms": 1432, "error": null}, {"id": "c8a", "name": "线路12", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8b", "name": "线路13", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8c", "name": "线路14", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8d", "name": "线路15", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8e", "name": "线路16", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8f", "name": "线路17", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8g", "name": "线路18", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8h", "name": "线路19", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8i", "name": "线路20", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8j", "name": "线路21", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8k", "name": "线路22", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8l", "name": "线路23", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8m", "name": "线路24", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}, {"id": "c8n", "name": "线路25", "c8Only": true, "accessible": null, "interface_usable": null, "playback_verified": false, "http_status": null, "elapsed_ms": null, "error": "needs_authorized_check"}], "checked_at": "2026-12-29 23:07"};
+function renderLineState(out, state, note){
+  const s = state.summary, at = state.checked_at || '未知';
+  const label = r => r.accessible === null ? ['待检查','#e8c15a'] : r.interface_usable ? ['接口可用 · 未验播放','#7ee787'] : r.accessible ? ['可访问 · 接口异常','#e8c15a'] : ['不可访问','#ff9c9c'];
+  out.innerHTML = `<div class="setrow"><div class="sl"><b>线路状态</b><span>共${s.total} · 可访问${s.accessible} · 不可访问${s.inaccessible} · 待检查${s.unknown} · 接口可用${s.interface_usable} · 播放已验${s.playback_verified}<br>最后检测 ${at}${note ? ' · ' + note : ''}</span></div></div>` +
+    state.records.map(r => { const [t,c] = label(r); return `<div class="setrow"><div class="sl"><b style="font-weight:400">${r.name}</b><span>${r.elapsed_ms == null ? '响应 —' : '响应 ' + r.elapsed_ms + 'ms'} · ${at}${r.error ? ' · ' + r.error : ''}</span></div><b style="color:${c};font-size:13px;text-align:right">${t}</b></div>`; }).join('');
+}
 async function runHealth(out){
-  out.innerHTML = '<div class="setrow"><div class="sl"><span>检查中…</span></div></div>';
-  const dis = disabledSrcs();
-  const rs = await Promise.all(visibleSources().map(async s => {
-    if (dis.includes(s.id)) return [s.name, '已停用', '#999'];
-    try { const j = s.kind === 'dp' ? {list: await dpSearch('战狼2')} : s.c8Only ? await cms(s, {ac:'list'}) : await cms(s, {ac:'detail', wd:'战狼2'}); const ok = ((j.list || j.class || []).length > 0);
-      return [s.name, ok ? '正常' : '无结果', ok ? '#7ee787' : '#ff9c9c']; }
-    catch { return [s.name, '连不上', '#ff9c9c']; }
-  }));
-  out.innerHTML = rs.map(([n, t, c]) =>
-    `<div class="setrow"><div class="sl"><b style="font-weight:400">${n}</b></div><b style="color:${c}">${t}</b></div>`).join('');
+  const cached = store.get('lineState', null) || LINE_STATE_FALLBACK;
+  renderLineState(out, cached, '正在检测…');
+  try {
+    const r = await fetch('line_state.json', {cache:'no-store'});
+    if (!r.ok) throw new Error('http ' + r.status);
+    const state = await r.json();
+    if (!state.records || !state.summary) throw new Error('bad state');
+    store.set('lineState', state);
+    renderLineState(out, state, '');
+  } catch(e) {
+    renderLineState(out, cached, '刷新失败，保留上次记录');
+  }
 }
 
 /* ---------- 站长后台 (grouped, local data only) ---------- */

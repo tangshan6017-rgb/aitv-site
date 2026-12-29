@@ -1,0 +1,277 @@
+{
+ "summary": {
+  "total": 24,
+  "accessible": 10,
+  "inaccessible": 0,
+  "unknown": 14,
+  "interface_usable": 10,
+  "playback_verified": 0
+ },
+ "records": [
+  {
+   "id": "hongniu",
+   "name": "线路1",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 680,
+   "error": null
+  },
+  {
+   "id": "modu",
+   "name": "线路2",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 2399,
+   "error": null
+  },
+  {
+   "id": "ruyi",
+   "name": "线路3",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 1707,
+   "error": null
+  },
+  {
+   "id": "jinying",
+   "name": "线路4",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 1003,
+   "error": null
+  },
+  {
+   "id": "baidu",
+   "name": "线路5",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 1038,
+   "error": null
+  },
+  {
+   "id": "zy360",
+   "name": "线路6",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 2921,
+   "error": null
+  },
+  {
+   "id": "ikun",
+   "name": "线路7",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 1057,
+   "error": null
+  },
+  {
+   "id": "feifan",
+   "name": "线路8",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 1812,
+   "error": null
+  },
+  {
+   "id": "liangzi",
+   "name": "线路9",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 1957,
+   "error": null
+  },
+  {
+   "id": "baofeng",
+   "name": "线路10",
+   "c8Only": false,
+   "accessible": true,
+   "interface_usable": true,
+   "playback_verified": false,
+   "http_status": 200,
+   "elapsed_ms": 1432,
+   "error": null
+  },
+  {
+   "id": "c8a",
+   "name": "线路12",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8b",
+   "name": "线路13",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8c",
+   "name": "线路14",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8d",
+   "name": "线路15",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8e",
+   "name": "线路16",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8f",
+   "name": "线路17",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8g",
+   "name": "线路18",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8h",
+   "name": "线路19",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8i",
+   "name": "线路20",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8j",
+   "name": "线路21",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8k",
+   "name": "线路22",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8l",
+   "name": "线路23",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8m",
+   "name": "线路24",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  },
+  {
+   "id": "c8n",
+   "name": "线路25",
+   "c8Only": true,
+   "accessible": null,
+   "interface_usable": null,
+   "playback_verified": false,
+   "http_status": null,
+   "elapsed_ms": null,
+   "error": "needs_authorized_check"
+  }
+ ],
+ "checked_at": "2026-12-29 23:07"
+}
